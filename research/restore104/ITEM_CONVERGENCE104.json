@@ -1,0 +1,97 @@
+{
+  "artifact_reconstruction_sha": "827ea732a6fe242886336499e581fc34f8d68f59cfc05c079d15f2ccccaa3261",
+  "claims": [
+    {
+      "claim": "For an equal-prior native schedule label, posterior-weighted JS is the conditional entropy decrease and accumulated pointwise information equals log posterior/prior. All3072 R66 histories and393216 draws reconstructed; fixed equal-prior JS exceeds cumulative posterior JS on both evaluator cohorts with pointwise paired intervals excluding zero. Native likelihood information is not physical entropy or work.",
+      "evidence": [
+        "mqft_restore104_20261129/THEORY.md",
+        "mqft_restore104_20261129/NATIVE104.json",
+        "mqft_restore104_20261129/NATIVE104.npz",
+        "mqft_restore104_20261129/SUMMARY104.json",
+        "mqft_restore104_20261129/INDEPENDENT104.json"
+      ],
+      "id": "INFO-SEQUENTIAL-32",
+      "items": [
+        "L08",
+        "L18",
+        "L32"
+      ],
+      "limit": "Known schedule mixture under same forward clock; existing histories, not native reverse dynamics or calibrated physical T.",
+      "stage": 104,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "For the declared matched system-record finite Gibbs reference, beta W_cycle equals conditional relaxation EP plus terminal Gibbs KL plus measurement and reset KL costs; blind reset adds residual correlation and its different dissipation. 2496 full-support conditions with both reset variants, all nonnegative total work,832 noiseless measurement conditions excluded from finite exact closure. R85 832 and R100 312 archived independent F/R cases re-evaluated with support-aware signed balances.",
+      "evidence": [
+        "mqft_restore104_20261129/THEORY.md",
+        "mqft_restore104_20261129/THERMO104.json",
+        "mqft_restore104_20261129/SUMMARY104.json",
+        "mqft_restore104_20261129/INDEPENDENT104.json"
+      ],
+      "id": "THERMO-MATCHED-33",
+      "items": [
+        "L06",
+        "L08",
+        "L18",
+        "L32",
+        "L33"
+      ],
+      "limit": "Explicit classical reference with prescribed frozen system and external conditional Hamiltonians; not an autonomous device or actual native bath, reverse or physical work.",
+      "stage": 104,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Matched record conditional versus blind degenerate-memory reset differs in reversible work bound by I1; finite saving I1+d_blind-d_side, and single full refresh exact equality by linear cross entropy. 9152 finite memory protocols,2600 independent alternative refits, one negative K4 saving retained, all832 positive at K16/K64 within tested cases.",
+      "evidence": [
+        "mqft_restore104_20261129/THEORY.md",
+        "mqft_restore104_20261129/THERMO104.json",
+        "mqft_restore104_20261129/SUMMARY104.json",
+        "mqft_restore104_20261129/INDEPENDENT104.json"
+      ],
+      "id": "THERMO-RESET-34",
+      "items": [
+        "L08",
+        "L18",
+        "L32",
+        "L33"
+      ],
+      "limit": "Finite log-geodesic full-refresh reference with chosen q and interaction; no general finite-protocol advantage theorem or physical controller cost.",
+      "stage": 104,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "accepted": "THERMO-MATCHED-33",
+      "id": "L06",
+      "remaining_final_acceptance": "Compute energy and entropy in a specified driven model, exact work/heat and forward/reverse Jarzynski with uncertainty and support.",
+      "scope": "Actual-conditioned R85 feedback reference system energy and entropy evolution, signed work/heat and terminal Gibbs restoration; independent R100 work-heat law; not native physical T."
+    },
+    {
+      "accepted": "INFO-SEQUENTIAL-32;THERMO-MATCHED-33;THERMO-RESET-34",
+      "id": "L08",
+      "remaining_final_acceptance": "Define record, mutual information and feedback protocol; actual Sagawa-Ueda identity and work/energy sign, physical controller cost separate.",
+      "scope": "Native schedule Bayesian information separated from explicit measurement and feedback record information; matched finite measurement/reset work, conditional/blind comparison and finite support failures; no native device cost."
+    },
+    {
+      "accepted": "INFO-SEQUENTIAL-32;THERMO-MATCHED-33;THERMO-RESET-34",
+      "id": "L18",
+      "remaining_final_acceptance": "Define heat/work/entropy and physical reverse or explicit reference; validate signed full balance, Crooks and finite sample rare tails.",
+      "scope": "Full corrected finite non-equilibrium reference report: signed work/heat, entropy production, matched record reset, support-aware feedback fluctuation relation, independent R100 F/R work-heat and finite sample diagnostics; no native physical reversal or bath."
+    },
+    {
+      "accepted": "INFO-SEQUENTIAL-32;THERMO-MATCHED-33;THERMO-RESET-34",
+      "id": "L32",
+      "remaining_final_acceptance": "Explicit information-to-work feedback, actual record variable, work sign and erasure/reset cost with finite protocol verification.",
+      "scope": "Explicit matched information-to-work reference with same terminal record, conditional and blind reset, finite-step cost and residual correlation; no net device extraction, deterministic measurement singular."
+    },
+    {
+      "accepted": "THERMO-MATCHED-33;THERMO-RESET-34",
+      "id": "L33",
+      "remaining_final_acceptance": "Explicit evolving Hamiltonian/channel, signed energy/work/heat and entropy ledger, temporal control and reverse reference.",
+      "scope": "Actual-conditioned finite system and memory evolution, signed energy/heat/work ledger and declared stage clock, exact full-support cycle and independent F/R reference samples; no native physical time or bath."
+    }
+  ],
+  "parent_convergence_sha256": "9e3cd8db94522437900c127353b8d35be09cd592057cc11e696005fa63fb7185",
+  "parent_quality_matrix_sha256": "ffd6f1d52bc848cb03411d13ffb20b5a6ddf09226020e616cbdc0b8fdc9b8731"
+}

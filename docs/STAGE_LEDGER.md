@@ -1,21 +1,21 @@
-# R103 R1-R10 C1-C10
-R1: R69 exact SSOT and R102 parent, 6 original targets, preregistered conditional and projection design.
-R2: original archive functions and helper, prior R79/R91/R98/R99/R100/R102, Exa/SciSpace/Parallel literature excerpts.
-R3: actual conditional score slope, A/X mixture and full support, physical energy scale distinction.
-R4: three fixed feature families, conditional score/Q grid and signed bounded scaling alternatives.
-R5: moment matching, Fisher curvature, constrained KL identity, mixture gap and affine score-scale gauge.
-R6: flat/singular and same-history exact counterexample; preserve sign and boundary masks.
-R7: Wolfram two-level derivatives, independent bisection and raw law verification.
-R8: heldout actual size/budget model comparison and negative results.
-R9: cross-history endogeneity extension, typed counts and original output mapping.
-R10: six corrected scoped outputs, three accepted finite claims, DAG and next handoff.
-C1: locked inputs and tolerances.
-C2: 5280 raw receipt hashes and exact input arrays.
-C3: stable log law, true startup and endpoint feature map.
-C4: 62400 projections, 5760 prior cuts, fixed grid and 64 scaling models.
-C5: source103.py measure103.py prior103.py fit103.py verify103.py cross103.py plot103.py verify_fit103.py.
-C6: actual calculation and fit count repair, retained log.
-C7: independent projection, likelihood, grid/scaling and exact covariance checks.
-C8: holdout and boundary cases, cross-history and nontrivial scaling outcome.
-C9: 8 distinct PNG/PDF pairs, hashes/format checks, same-agent audit.
-C10: DAG, Git publication, verified Dropbox snapshot and redundant local archive cleanup.
+# R104 R1-R10 C1-C10
+R1: R69 authority, R103 parent, five original targets and preregistered finite protocols.
+R2: exact archive functions and study, R66/R74/R85/R91/R100/R103 evidence, Exa/SciSpace/Parallel sources.
+R3: native Bayesian label posterior, declared thermal reference, matched record conditional control and signed energy.
+R4: compare conditional/blind reset, finite K vs reversible bounds, singular detector case.
+R5: conditional JS entropy chain, feedback entropy balance, memory quench and refresh, closed cycle cost.
+R6: single-step zero saving, singular support, finite negative saving and no physical calibration.
+R7: Wolfram cancellation, exact conditional and independent work calculations.
+R8: actual native finite estimates and archived F/R sample diagnostics; nonnegative matched cycle cost.
+R9: full-support conditional reset and typed measurement ledger, exact source crosswalk.
+R10: scoped acceptance, DAG, next work.
+C1: locked inputs and tolerance.
+C2: 5520 raw path hashes and pinned inputs.
+C3: actual native path posterior and explicit thermal distributions.
+C4: 832 feedback cases,312 driven cases,9152 memory protocols,2496 full-support cycle conditions.
+C5: source104.py common104.py native104.py thermo104.py verify104.py plot104.py.
+C6: actual execution; metadata/display repairs and full rerun.
+C7: independent posterior, terminal joint, alternative memory work, histogram, first law and entropy.
+C8: finite sample uncertainty and finite-step costs; preserve support and negative evidence.
+C9: eight distinct PNG/PDF pairs, format and hashes.
+C10: DAG, Git publication, Dropbox-only backup verification and redundant local copy cleanup.
