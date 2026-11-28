@@ -2,7 +2,7 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE104.json",
+  "convergence_ledger": "CONVERGENCE105.json",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -58,7 +58,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-06",
+  "entry": "REPLAN-04.R",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -121,7 +121,7 @@
   },
   "first_traversal_status": "all_13_nodes_have_scoped_evidence_not_all_original_claims_complete",
   "mainline_priorities": [
-    "R105 L13/L29/L35-L38 RG legacy; inspect exact original acceptance list",
+    "R106 foundational ensemble/observable legacy L01/L02/L07/L12/L14/L15/L17/L19; inspect exact remaining acceptance",
     "Direct original reconstruction; no optimizer drift",
     "Six open science claims, Q10 Q36 Q19/Q20 partial"
   ],
@@ -142,7 +142,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE105-LEGACY-RG",
+  "next_stage_id": "MQFT-RESTORE106-LEGACY-ENSEMBLE-OBSERVABLES",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -507,6 +507,26 @@
       "record_repeat_followup": "RESTORE36 actual disjoint vs overlapping records, injective empirical MI artifact, declared complex coherent/tag/CQ lifts and label-write channel. Preserve all scope limits; no native physical phase or general scaling.",
       "remaining_scope": "autonomous coarse Markov kernel, dynamical RG flow, size-dependent critical scaling, native phase identification and cost-matched selector remain unresolved",
       "response_selector_followup": "RESTORE35 true path-score response and independent utility; fixed contrast correction not admitted, declared complex phase/noise controls preserve diagonal utility, change coherent probe. No general quantum advantage.",
+      "restore105_followup": {
+        "accepted_subclaims": [
+          "RG-DETAIL-35",
+          "RG-MARK-36",
+          "RG-DECODER-37"
+        ],
+        "artifact": "mqft_restore105_20261129/{ORIGINAL_OUTPUT_REPORT105.md,ITEM_RECONSTRUCTION105.json,CONVERGENCE105.json}",
+        "corrected_artifacts": [
+          "L13",
+          "L29",
+          "L35",
+          "L36",
+          "L38"
+        ],
+        "evidence": "4320 raw receipts,215040 selections,62400 scale rows;243200 decoder evaluations and352 heldout conditions",
+        "partial": [
+          "L37"
+        ],
+        "remaining": "Physical autonomous RG, fixed point and critical exponent not identified."
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -1657,8 +1677,8 @@
     ],
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
-  "previous_entry": "REPLAN-01",
-  "quality_matrix": "QUALITY_MATRIX104.csv",
+  "previous_entry": "REPLAN-06",
+  "quality_matrix": "QUALITY_MATRIX105.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -1929,6 +1949,57 @@
     "selection_events": 393216,
     "singular_measurement_conditions": 832,
     "status": "five_corrected_artifacts_three_new_scoped_claims"
+  },
+  "restore105": {
+    "CONVERGENCE105.json_sha256": "a4264221b1d7f80bf7056f8b3e783a5b2877f6d1a8529b74f7161a4da085acc0",
+    "DECODER105.json_sha256": "21035102653f969d41139915ee284ee897406308a29101c0f6014150c94ba4e6",
+    "DRIFT_WATCHDOG.md_sha256": "1f615c678b1eecb0816ba41c96e325f01b0cd1a12ccdf3c64fbf38c6fdd4b142",
+    "INDEPENDENT105.json_sha256": "6ef2139ec7bff817524c12b2bfdd0630ab26d8beb41dcc7af4c44d11d87a03b3",
+    "ITEM_CONVERGENCE105.json_sha256": "3bf7771fb0d36b8d40e75095c2170e84a57db4eb7c1d7f891b1b4f2efde1192f",
+    "ITEM_RECONSTRUCTION105.json_sha256": "842481420539c8c5dca9e4ba5c910ae8bea4c42fba370b0472614d8f22e02743",
+    "NEXT_DYNAMICS.md_sha256": "e90e0055c1b1d53481a485a2bb798e2a289ff029123f9d87cde3d9cbdc8d2ae0",
+    "ORIGINAL_OUTPUT_EVIDENCE105.csv_sha256": "85071ec0fe1f43454cba9127b623d428e0c0c5941bd6d17b782d747647bd581a",
+    "ORIGINAL_OUTPUT_PROGRESS105.csv_sha256": "042f2738e483232cb3682d7eb3389f4ad7919fd7265231880831d0aff247f566",
+    "ORIGINAL_OUTPUT_REPORT105.md_sha256": "787df8ae4ba036577783a3b89a66f38d44b611a69803bc421e4823bced1af57c",
+    "ORIGINAL_SOURCE105.json_sha256": "d83a39456a79b6dcfac7d05d2b5fc2b358170b369093fecf28254fdfa2e27a1a",
+    "PLOT_INVENTORY105.csv_sha256": "600ca1251f8220c630d622b8125a94cff8a9235fb3588265c014caf2e40746f0",
+    "PLOT_MANIFEST105.json_sha256": "643bc4c5492db6f5ebb4a19acd4c0bba6b30a98a94b18afcf8b74b65c6733802",
+    "PROGRESS105.json_sha256": "17ca6e574a71051140e0dcc11d0ec3fbbca241abc8d1d49656c0a321f1cec963",
+    "QUALITY_MATRIX105.csv_sha256": "7c5103c18d369222ab8a474c0ffec1b653c20ae98d49c0c4b3a77561178abfed",
+    "REGISTRATION.json_sha256": "3301fedc0a4cddef8645f332273c65a955af29cd82c2e5ca35a52165a93e33ca",
+    "RG105.json_sha256": "c728483f2ddab062658d3d0eba8f2e7c18eb53570ffb616f1dceae9f6e8280f1",
+    "RG105.npz_sha256": "766d35d8aae0798e2a298f1a5fcd0432eeb2603c1c696c18f665cfdc2a4e2fd5",
+    "SUMMARY105.json_sha256": "31e2423850014f65208719c8e58078b24f205637b47de247d1e227870d299a8a",
+    "THEORY.md_sha256": "f2cebd7912ecf3fdf0aabc73e7e29b735e1bf68a6ee57dee053dd14d71decacf",
+    "THEORY_REGISTERED105.md_sha256": "b6f1ff82cda8705f402779045e0d6f236719039f2116967b30ee34822325632a",
+    "accepted_corrected_subclaims": 61,
+    "animations": 0,
+    "corrected_report_artifact_accepted": 94,
+    "cumulative_fixed_root_histories": 93336,
+    "decoder_evaluations": 243200,
+    "decoder_paths": 3040,
+    "figures": 8,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "heldout_cases": 352,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 5,
+    "original_evidence_items": 6,
+    "original_evidence_union_R55_R105": 121,
+    "original_obligations": 121,
+    "parent_commit": "1fe89a8a429b4e5bb5880616c7a7929c19f3ce30",
+    "parent_dag_sha256": "def5c78955f2d20b339c2cfed297e52a65fa7a9c7f20db565f421fd33c8c9ef4",
+    "prefixes": 10400,
+    "raw_receipts": 4320,
+    "remaining": "27 corrected artifact obligations; L37 partial; six open science claims; ensemble observable legacy next.",
+    "retained_pairs": 804,
+    "reused_native_paths": 4320,
+    "scale_rows": 62400,
+    "selection_events": 215040,
+    "status": "five_corrected_artifacts_one_partial_three_new_scoped_claims",
+    "trained_choices": 128
   },
   "restore41": {
     "common_backups": 10032,
@@ -5519,8 +5590,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE104_20261129",
-  "scope": "Convergence: native sequential information and matched finite thermal feedback",
+  "revision": "RESTORE105_20261129",
+  "scope": "Convergence: exact marked density hierarchy and heldout finite decoder",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE104-LEGACY-THERMAL-FEEDBACK"
+  "supersedes_next": "MQFT-RESTORE105-LEGACY-RG"
 }

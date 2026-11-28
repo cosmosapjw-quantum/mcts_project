@@ -1,0 +1,106 @@
+{
+  "artifact_reconstruction_sha": "842481420539c8c5dca9e4ba5c910ae8bea4c42fba370b0472614d8f22e02743",
+  "claims": [
+    {
+      "claim": "Nested legal-reference density projection yields exact orthogonal chi-square details and KL reference-lift loss, with relative participation and signed empirical innovation/cross decomposition. 62400 actual prefix-scale rows and independent scatter-add checked. Exact scalar permutation collision has identical fine H and chi-square but coarse TV3/8, precluding universal scalar closure.",
+      "evidence": [
+        "mqft_restore105_20261129/THEORY.md",
+        "mqft_restore105_20261129/RG105.json",
+        "mqft_restore105_20261129/RG105.npz",
+        "mqft_restore105_20261129/SUMMARY105.json",
+        "mqft_restore105_20261129/INDEPENDENT105.json"
+      ],
+      "id": "RG-DETAIL-35",
+      "items": [
+        "L13",
+        "L35",
+        "L36",
+        "L37",
+        "L38"
+      ],
+      "limit": "Finite legal-reference spatial averaging, not autonomous physical RG or a critical fixed point.",
+      "stage": 105,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Actual additive marked counts, first and second sums close exactly under nested spatial grouping. Global mark mean and total variance invariant; between-block variance loss is weighted child-parent detail, transferred into within-block variance. All10400 prefixes,62400 scale rows and independent R103/R102 mark reconstruction checked.",
+      "evidence": [
+        "mqft_restore105_20261129/THEORY.md",
+        "mqft_restore105_20261129/RG105.json",
+        "mqft_restore105_20261129/RG105.npz",
+        "mqft_restore105_20261129/SUMMARY105.json",
+        "mqft_restore105_20261129/INDEPENDENT105.json"
+      ],
+      "id": "RG-MARK-36",
+      "items": [
+        "L13",
+        "L35",
+        "L36",
+        "L38"
+      ],
+      "limit": "Observed marked empirical law, not physical coupling running or time-decimation closure.",
+      "stage": 105,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Early16 to disjoint late48 reconstruction conditional on supplied target block mass and distinct full forecast with early-only coarse mass obey exact KL chain. 3040 existing B64 histories,243200 candidates,128 development-only selections,352 L21 cases. Early A positive nonzero-control conditional/full KL point gains128/128 each vs reference, intervals120/128 and118/128; early X124/128 and118/128, negative cases retained.",
+      "evidence": [
+        "mqft_restore105_20261129/THEORY.md",
+        "mqft_restore105_20261129/RG105.npz",
+        "mqft_restore105_20261129/DECODER105.json",
+        "mqft_restore105_20261129/SUMMARY105.json",
+        "mqft_restore105_20261129/INDEPENDENT105.json"
+      ],
+      "id": "RG-DECODER-37",
+      "items": [
+        "L13",
+        "L29",
+        "L35",
+        "L36"
+      ],
+      "limit": "Existing cohorts, pointwise intervals, conditional oracle masses explicitly separate; lambda chosen for conditional risk, not universal closure or optimized full prediction.",
+      "stage": 105,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "accepted": "RG-DETAIL-35;RG-MARK-36;RG-DECODER-37",
+      "id": "L13",
+      "remaining_final_acceptance": "Define scale transformation and normalized state/kernel, test semigroup/closure against heldout; fixed points only on defined map.",
+      "scope": "Exact legal-reference nested spatial pushforward, orthogonal density details, marked additive moments and heldout conditional/full decoder; no native autonomous RG closure."
+    },
+    {
+      "accepted": "RG-DECODER-37",
+      "id": "L29",
+      "remaining_final_acceptance": "Specified map on probability laws or couplings; autonomous closure and multiscale predictive validation; time decimation distinct.",
+      "scope": "Explicit finite early-history decoder with true target coarse masses only for conditional reconstruction, separate unconditional full forecast, 128 development-only choices and352 L21 conditions; no universal autonomous RG."
+    },
+    {
+      "accepted": "RG-DETAIL-35;RG-MARK-36;RG-DECODER-37",
+      "id": "L35",
+      "remaining_final_acceptance": "Derive normalized transformation and flow trajectories with coupling coordinates and actual coarse measure, verify composition and fixed points.",
+      "scope": "Actual mark mean and variance decomposition, finite log-scale relative-density differences and multiscale trajectories, precise spatial widths; no physical beta function."
+    },
+    {
+      "accepted": "RG-DETAIL-35;RG-MARK-36;RG-DECODER-37",
+      "id": "L36",
+      "remaining_final_acceptance": "Define 2D projected flow and full-state closure/residual; reference stationarity not native physical fixed point.",
+      "scope": "Actual projected two-coordinate trajectories, reference-lift residual and exact equal-entropy/chi-square scalar collision; no autonomous physical flow."
+    },
+    {
+      "accepted": "RG-DETAIL-35",
+      "id": "L37",
+      "remaining_final_acceptance": "Original WF candidate fails beta_g; frozen-tau solution unstable; derive autonomous corrected coupling flow before physical fixed-point claim.",
+      "scope": "Partial: exact scalar obstruction, original WF and frozen-tau audit retained, finite projector fixed locus and prior critical model competition; no physical autonomous fixed point or exponent."
+    },
+    {
+      "accepted": "RG-DETAIL-35;RG-MARK-36",
+      "id": "L38",
+      "remaining_final_acceptance": "Scale-dependent entropy/Q/participation and cumulants with fixed normalization, joint adjacent-block law and uncertainty; controlled limit.",
+      "scope": "Exact marked moments, relative KL/chi-square, reference-relative participation and empirical innovation/cross split, actual independent budget and size strata; no physical continuum limit."
+    }
+  ],
+  "parent_convergence_sha256": "63bc7c5cca8100014327766844b3caa361cb9982c349e277326d0f3b055dc664",
+  "parent_quality_matrix_sha256": "f195a06673e75bf3f11cc57bc92b566d34aabaf34146bf018e1401d448f07aad"
+}

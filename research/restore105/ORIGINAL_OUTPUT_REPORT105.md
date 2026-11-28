@@ -1,0 +1,10 @@
+# RESTORE105 original output crosswalk
+
+- L13: Exact legal-reference nested spatial pushforward, orthogonal density details, marked additive moments and heldout conditional/full decoder; no native autonomous RG closure. (L13_relative_density_scale_flow; L13_orthogonal_detail_and_lift; L35_L36_finite_flow_coordinates; L37_scalar_collision_original_fixed_point_partial; L29_heldout_conditional_decoder; L29_full_forecast_and_conditional_comparison)
+- L29: Explicit finite early-history decoder with true target coarse masses only for conditional reconstruction, separate unconditional full forecast, 128 development-only choices and352 L21 conditions; no universal autonomous RG. (L29_heldout_conditional_decoder; L29_full_forecast_and_conditional_comparison)
+- L35: Actual mark mean and variance decomposition, finite log-scale relative-density differences and multiscale trajectories, precise spatial widths; no physical beta function. (L13_relative_density_scale_flow; L35_marked_measure_moments; L35_L36_finite_flow_coordinates; L29_full_forecast_and_conditional_comparison)
+- L36: Actual projected two-coordinate trajectories, reference-lift residual and exact equal-entropy/chi-square scalar collision; no autonomous physical flow. (L13_orthogonal_detail_and_lift; L35_L36_finite_flow_coordinates; L38_participation_and_innovation; L37_scalar_collision_original_fixed_point_partial; L29_heldout_conditional_decoder)
+- L37: Partial: exact scalar obstruction, original WF and frozen-tau audit retained, finite projector fixed locus and prior critical model competition; no physical autonomous fixed point or exponent. (L37_scalar_collision_original_fixed_point_partial)
+- L38: Exact marked moments, relative KL/chi-square, reference-relative participation and empirical innovation/cross split, actual independent budget and size strata; no physical continuum limit. (L13_relative_density_scale_flow; L13_orthogonal_detail_and_lift; L35_marked_measure_moments; L38_participation_and_innovation)
+
+Full scientific certification remains 0/121.
