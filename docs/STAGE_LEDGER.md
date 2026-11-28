@@ -1,21 +1,21 @@
-# R105 R1-R10 C1-C10
-R1: R69 authority, R104 parent, six original targets and fixed hierarchy/decoder contract.
-R2: exact original spans and study docs, R77/R98/R99/R102/R103 prior evidence, Exa/SciSpace/Parallel.
-R3: legal-reference spatial density, actual marked law, scale vs backup clock.
-R4: exact projector and early-history conditional/full decoder, uniform null.
-R5: orthogonal details and KL chain, marked total variance and additive sufficient statistics.
-R6: scalar permutation collision, original fixed-point obstruction, explicit oracle vs full forecast distinction.
-R7: Wolfram exact weighted detail and rational collision, actual independent numerical checks.
-R8: heldout L21 results and negative cases, no autonomous fixed-point admission.
-R9: six original plots/reports correspondence, five scoped acceptances one partial.
-R10: scoped claims and DAG/next handoff.
-C1: locked inputs, tolerances, grid.
-C2: 4320 raw receipts rehashed, three archives and input manifests.
-C3: actual law/mark replay, nested partitions and reference lift.
-C4: 62400 scale rows and243200 decoder evaluations, 128 train-only choices.
-C5: source105.py common105.py rg105.py verify105.py plot105.py.
+# R106 R1-R10 and C1-C10
+R1: R69 authority, parent, exact 7 target contracts.
+R2: original sources, R76/R87/R92/R99/R103/R105, Exa/SciSpace/Parallel literature.
+R3: frozen score law vs adaptive path and graph topology.
+R4: finite snapshot grid, cpuct controls, same-history likelihood and permutation comparison.
+R5: log partition derivatives, entropy and score martingale, path likelihood, H0 forest identity.
+R6: two-level finite peak, overlap limitations and support/graph distinctions; physical critical obstruction.
+R7: Wolfram and independent numerical checks.
+R8: actual finite peak/overlap, root uncertainty, preserve prior negative critical results.
+R9: seven source panels, four scoped corrected three partial.
+R10: claims, DAG and next work.
+C1: locked inputs/grid.
+C2:4640 raw hashes and pinned input archives.
+C3: exact recorded law and score, topology.
+C4:10720 prefixes,353760 grid points,21440 persistence cases and20480 shuffles,270 likelihood conditions.
+C5: source106.py common106.py phase106.py verify106.py weight_check106.py plot106.py.
 C6: actual full execution.
-C7: independent scatter-add and prefix differences, exact rational control.
-C8: actual heldout 352 cases and root intervals, retain negatives.
-C9: eight distinct PNG/PDF pairs and format/hash verification.
-C10: DAG, Git publication, verified Dropbox snapshot and redundant standalone archive cleanup.
+C7: independent direct likelihood/score replay, R103/R76 arrays, connected-components and spanning forest.
+C8: root-block uncertainty, normalized/unnormalized overlap and partial critical scope.
+C9: eight PNG/PDF pairs, file format/hash verification.
+C10: DAG, Git and verified Dropbox snapshot, remove exact duplicates.

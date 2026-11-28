@@ -1,0 +1,113 @@
+{
+  "artifact_reconstruction_sha": "cfa62d91aea766b66387676498ae2c8e4e7e3bb912fed2eba86cf8f0f22d5fc0",
+  "claims": [
+    {
+      "claim": "For uniform-centered recorded score, W derivatives are mean, variance and third cumulant, and H derivative=-beta Var; centered reference -W/beta continuous at zero. 10720 actual prefix snapshots and353760 frozen grid evaluations; 408/410 group mean peaks interior on declared grid, history-dependent peak positions. Actual cpuct scan320 extra+160 baseline, independent budget/size panels; prior critical comparisons retained.",
+      "evidence": [
+        "mqft_restore106_20261129/THEORY.md",
+        "mqft_restore106_20261129/PHASE106.json",
+        "mqft_restore106_20261129/PHASE106.npz",
+        "mqft_restore106_20261129/SUMMARY106.json",
+        "mqft_restore106_20261129/INDEPENDENT106.json"
+      ],
+      "id": "SCALE-FROZEN-38",
+      "items": [
+        "L01",
+        "L07",
+        "L14",
+        "L17",
+        "L27",
+        "L28",
+        "L45"
+      ],
+      "limit": "Frozen categorical reference and finite grid maxima, not adaptive derivative, physical temperature, critical point or universal exponent.",
+      "stage": 106,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Conditional path score and predictable bracket, same-history beta likelihood ratio under common downstream kernels. 270 matched conditions and2160 root comparisons;3200 independent direct RN prefix checks. Severe overlap deficit and normalized/unnormalized estimates diverging from actual target; fresh L21 dense B64 target16 mean root log sample mass -423.568567 and self-normalized peak .083990 vs actual .420898.",
+      "evidence": [
+        "mqft_restore106_20261129/THEORY.md",
+        "mqft_restore106_20261129/PHASE106.npz",
+        "mqft_restore106_20261129/REWEIGHT106.json",
+        "mqft_restore106_20261129/SUMMARY106.json",
+        "mqft_restore106_20261129/INDEPENDENT106.json"
+      ],
+      "id": "SCALE-OVERLAP-39",
+      "items": [
+        "L14",
+        "L17",
+        "L27",
+        "L45"
+      ],
+      "limit": "Finite existing histories, exact identity conditional on common downstream kernels, no certified counterfactual replay or physical entropy production.",
+      "stage": 106,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Legal four-neighbor superlevel H0 with finite positive lifetimes and essential components separate; truncated Betti area equals vertex height sum minus maximum spanning forest merge weights. 21440 actual prefix-field cases and20480 seeded legal-site permutation controls; independent threshold, essential and area checks. Nonzero-control A persistence lifetime sums lower than permutation averages in fresh dense five-size B64 aggregate.",
+      "evidence": [
+        "mqft_restore106_20261129/THEORY.md",
+        "mqft_restore106_20261129/PHASE106.json",
+        "mqft_restore106_20261129/PHASE106.npz",
+        "mqft_restore106_20261129/SUMMARY106.json",
+        "mqft_restore106_20261129/INDEPENDENT106.json"
+      ],
+      "id": "SCALE-H0-40",
+      "items": [
+        "L01",
+        "L14",
+        "L27"
+      ],
+      "limit": "Finite graph geometry and multiset-preserving descriptive controls, not continuum topology, physical criticality or simultaneous inferential test.",
+      "stage": 106,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "accepted": "SCALE-FROZEN-38;SCALE-H0-40",
+      "id": "L01",
+      "remaining_final_acceptance": "Reproduce independent c_puct/selector-beta scans with order parameters and critical-point uncertainty, actual persistent features if defined.",
+      "scope": "Actual R76 cpuct scan and R87 beta scan with explicit finite order and response, legal four-neighbor H0 superlevel persistence, matched density permutation control, no critical-point certification."
+    },
+    {
+      "accepted": "SCALE-FROZEN-38",
+      "id": "L07",
+      "remaining_final_acceptance": "Resolve internal peaks and scaling limit, infer exponents with uncertainty and corrections against null/crossover.",
+      "scope": "Partial: frozen-score curvature/capacity grid maxima and root dispersion; previous R87/R99 crossover evidence retained, no identified physical critical point or scaling exponent."
+    },
+    {
+      "accepted": "SCALE-FROZEN-38;SCALE-OVERLAP-39;SCALE-H0-40",
+      "id": "L14",
+      "remaining_final_acceptance": "Compute order, susceptibility and connected distance covariance for independent L,B; quantify valid scaling window and uncertainty.",
+      "scope": "Actual independent L/B finite order, frozen curvature and path score bracket, signed connected radial covariance from authenticated R92, legal graph H0 and finite-budget uncertainty; no physical correlation length."
+    },
+    {
+      "accepted": "SCALE-FROZEN-38;SCALE-OVERLAP-39",
+      "id": "L17",
+      "remaining_final_acceptance": "Replace assumed phase boundaries by independent control scan, phase observable, correlation length and entropy-production definition; test crossover.",
+      "scope": "Partial: actual beta scans, same-history path likelihood and explicit overlap failures; signed radial covariance and prior scaling comparison, no physical entropy production or correlation-length identification."
+    },
+    {
+      "accepted": "SCALE-FROZEN-38;SCALE-OVERLAP-39;SCALE-H0-40",
+      "id": "L27",
+      "remaining_final_acceptance": "Actual phase observable versus control, independent sizes and crossing/heldout model comparison; no physical T-axis substitution.",
+      "scope": "Actual phase-observable versus programmed beta/cpuct, fixed-score reference separated, independent size/budget and existing held-size model comparisons; no physical T axis or phase boundary."
+    },
+    {
+      "accepted": "SCALE-FROZEN-38",
+      "id": "L28",
+      "remaining_final_acceptance": "Original 3D Ising equality contradicted; use primary exponents and new controlled scaling to establish any replacement universality.",
+      "scope": "Partial: R76 Ising mismatch, primary Hasenbusch reference, R87/R99 controlled heldout critical model comparisons and finite reference peaks; no new universal exponent."
+    },
+    {
+      "accepted": "SCALE-FROZEN-38;SCALE-OVERLAP-39",
+      "id": "L45",
+      "remaining_final_acceptance": "Reconstruct actual observable-temperature panels in score scale; physical free energy/susceptibility require defined equilibrium H,T.",
+      "scope": "Actual score-scale entropy, order, frozen Fisher and centered reference free energy, continuous beta0 limit and independent finite budgets; no physical thermal calibration."
+    }
+  ],
+  "parent_convergence_sha256": "a4264221b1d7f80bf7056f8b3e783a5b2877f6d1a8529b74f7161a4da085acc0",
+  "parent_quality_matrix_sha256": "7c5103c18d369222ab8a474c0ffec1b653c20ae98d49c0c4b3a77561178abfed"
+}
