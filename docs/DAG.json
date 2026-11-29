@@ -2,7 +2,7 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE106.json",
+  "convergence_ledger": "CONVERGENCE107.json",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -58,7 +58,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-02",
+  "entry": "REPLAN-01",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -121,7 +121,7 @@
   },
   "first_traversal_status": "all_13_nodes_have_scoped_evidence_not_all_original_claims_complete",
   "mainline_priorities": [
-    "R107 L02/L12/L15/L19/L30 record redundancy, pointer and comprehensive reports; inspect exact remaining acceptance",
+    "R108 L46/L47 authentic archived training and final science obligation assessment; inspect exact remaining acceptance",
     "Direct original reconstruction; no optimizer drift",
     "Six open science claims, Q10 Q36 Q19/Q20 partial"
   ],
@@ -142,7 +142,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE107-LEGACY-RECORD-COMPREHENSIVE",
+  "next_stage_id": "MQFT-RESTORE108-LEGACY-TRAINING-FINAL-SCIENCE",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -178,6 +178,20 @@
         "evidence": "5280 raw receipts, 215040 selections and 30720 prior waves; 62400 projections and 5760 prior cuts; 50 heldout conditions and 3200 cross-history blocks",
         "partial": [],
         "remaining": "Independent physical energy and bath temperature calibration not identified."
+      },
+      "restore107_followup": {
+        "accepted_subclaims": [
+          "Q-SBS-41",
+          "SEQ-ROBUST-43"
+        ],
+        "artifact": "mqft_restore107_20261129/{ORIGINAL_OUTPUT_REPORT107.md,ITEM_RECONSTRUCTION107.json,CONVERGENCE107.json}",
+        "corrected_artifacts": [
+          "L02",
+          "L12"
+        ],
+        "evidence": "4184 raw receipts,3456 native paths,442368 backups,25920 record fragment cases,10368 Schmidt and sequence TV checks;80 archived games",
+        "partial": [],
+        "remaining": "Native physical objectivity/envariance and prior physical identifications unresolved."
       },
       "restore37_followup": "Priority returns to original complete-game outputs; fixed-root and declared model measurements do not substitute for these.",
       "restore68_followup": {
@@ -839,6 +853,22 @@
         "evidence": "6408 raw receipts, 2160 path source evaluations and 192 coarse checks; 41472 local channels, 5184 complex joint states",
         "partial": [],
         "remaining": "Physical hbar, native coherent observation, global adaptive channel and continuum QFT not identified."
+      },
+      "restore107_followup": {
+        "accepted_subclaims": [
+          "Q-SBS-41",
+          "Q-SCHMIDT-42",
+          "SEQ-ROBUST-43"
+        ],
+        "artifact": "mqft_restore107_20261129/{ORIGINAL_OUTPUT_REPORT107.md,ITEM_RECONSTRUCTION107.json,CONVERGENCE107.json}",
+        "corrected_artifacts": [
+          "L15",
+          "L19",
+          "L30"
+        ],
+        "evidence": "4184 raw receipts,3456 native paths,442368 backups,25920 record fragment cases,10368 Schmidt and sequence TV checks;80 archived games",
+        "partial": [],
+        "remaining": "Native physical objectivity/envariance and prior physical identifications unresolved."
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore64_followup": {
@@ -1710,8 +1740,8 @@
     ],
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
-  "previous_entry": "REPLAN-04.R",
-  "quality_matrix": "QUALITY_MATRIX106.csv",
+  "previous_entry": "REPLAN-02",
+  "quality_matrix": "QUALITY_MATRIX107.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -2085,6 +2115,61 @@
     "shuffle_cases": 20480,
     "status": "four_corrected_artifacts_three_partial_three_new_scoped_claims",
     "topo_cases": 21440
+  },
+  "restore107": {
+    "COMPREHENSIVE107.json_sha256": "54f1ad1facd63d4bfc91eef48bc7569b3efe322947da253789ecdfb4cc9894ef",
+    "CONVERGENCE107.json_sha256": "3cc7d637cd038673c2e3c126c40fef93d2a189720787b596842faeebfae5c2fe",
+    "DRIFT_WATCHDOG.md_sha256": "5b5ff6f87ad4dbf25f11a109071d748b0ee0af591e51ad034b2d65fd267a578c",
+    "ENVARIANCE107.json_sha256": "40da0ec96c7ec166a208d80ef3aa679d32b3bc2aab2e01d4e73bc0deee60fbce",
+    "ENVARIANCE_EXTENSION107.md_sha256": "281257fa2c51cd60d95b94e3f0939c607eefa74961e05e1c80321d0206c26a05",
+    "INDEPENDENT107.json_sha256": "bb0b649dc2f6917435cb19398b53a8e8c5bc2826b000810efa8c97767b8db21f",
+    "ITEM_CONVERGENCE107.json_sha256": "71d45de514cea3c7b07ae101c9979afa715ebed8eedeb14aed591c7ec28b5aec",
+    "ITEM_RECONSTRUCTION107.json_sha256": "a2d899eaa2553c22b02c49939f18a703c26aee52971c7c0e0955f57f1604f534",
+    "NEXT_DYNAMICS.md_sha256": "0d9e9e8daaedb49d755147dd1fe4c2976ddcee6c08fabdafdd6e023b56005ea4",
+    "ORIGINAL_OUTPUT_EVIDENCE107.csv_sha256": "e66bd87fd87889bde5bb35da1ffd4333fde0bd598f9852458c8592433490d9b1",
+    "ORIGINAL_OUTPUT_PROGRESS107.csv_sha256": "8a1ab83ca59f8130a9112fb6633da3349aa87de633efacde090c98f6a9f8594c",
+    "ORIGINAL_OUTPUT_REPORT107.md_sha256": "087dc44f0864aab3dfe9bed2c20242f32dcebcab7110827659700fd92baa067e",
+    "ORIGINAL_SOURCE107.json_sha256": "e852213e28b48f0941a1bcfe7d3c63401c7d2a0d756b8b740792401a0a75c15a",
+    "PLOT_INVENTORY107.csv_sha256": "9cb1cb27c7d20eaaa121286cbbcef5d401c275d0c18f58da616befdff5eb8fd1",
+    "PLOT_MANIFEST107.json_sha256": "ece851bb1c519be132ee85d7f4ae8cc6ba271632cd5079e821d9748563828db3",
+    "PROGRESS107.json_sha256": "9f350cbe64587433824617bbbed917d25549f740e8509f55d047aa85c66012fc",
+    "QUALITY_MATRIX107.csv_sha256": "0d1660c26dd8e7b2066951f18c4b51c5cc3bec00ff3e6c3eff95674fb833cc5f",
+    "RECORD107.json_sha256": "099335a19554d1bc69b6b94716e5a8f8e2e825af00baec13bc1aa9223f909bdd",
+    "REGISTRATION.json_sha256": "4ff2f211d47a9cfa646cdc3822808db493585a713a5fdd3227c5ba5aa350925c",
+    "SEQUENCE107.json_sha256": "f2247280e94e41632fd5c7bdf3d62c0b0a762e13f91d38b0f28937dac28d35a4",
+    "SEQUENCE107.npz_sha256": "1ca92056de086f8f96f502b1dfa5e94b0c2bc7cf000b041c51c3dc04a5515ea3",
+    "SUMMARY107.json_sha256": "fa17578cf09bc9285f7bdf5b788044c3ce9b279c3ff81ab8f7f64ddf7003c0d7",
+    "THEORY.md_sha256": "2be788233ad2ec923005e86be4fab2d0ba50d5b0f7f1976190b24bca4df2473a",
+    "THEORY_REGISTERED107.md_sha256": "cde40200291f263dd9c71c5268681a7e0bf571296efbf89a988a7cedf755881f",
+    "accepted_corrected_subclaims": 67,
+    "animations": 0,
+    "archived_games": 80,
+    "complete_games": 78,
+    "corrected_report_artifact_accepted": 103,
+    "cumulative_fixed_root_histories": 93336,
+    "figures": 11,
+    "final_scientific_certified": 0,
+    "fragment_cases": 25920,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "heldout_root_arm_conditions": 432,
+    "native_backups": 442368,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 5,
+    "original_evidence_items": 5,
+    "original_evidence_union_R55_R107": 121,
+    "original_obligations": 121,
+    "parent_commit": "01973d97962756da9aeb851760bcbe4862693122",
+    "parent_dag_sha256": "558030dae746558c8b5e14cf5f3d62f6d7ad9b764895836af13dbf33e0fa96c8",
+    "raw_receipts": 4184,
+    "record_states": 5184,
+    "remaining": "18 corrected artifact obligations; six open science claims; authentic archived training and final science audit next.",
+    "retained_pairs": 823,
+    "reused_native_paths": 3456,
+    "schmidt_cases": 10368,
+    "sequence_TV_checks": 10368,
+    "status": "five_corrected_artifacts_three_new_scoped_claims"
   },
   "restore41": {
     "common_backups": 10032,
@@ -5675,8 +5760,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE106_20261129",
-  "scope": "Convergence: frozen response, adaptive likelihood overlap and actual graph H0",
+  "revision": "RESTORE107_20261129",
+  "scope": "Convergence: fixed-pointer SBS bounds, actual sequence stability and comprehensive reconstruction",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE106-LEGACY-ENSEMBLE-OBSERVABLES"
+  "supersedes_next": "MQFT-RESTORE107-LEGACY-RECORD-COMPREHENSIVE"
 }

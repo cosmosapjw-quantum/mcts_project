@@ -1,0 +1,94 @@
+{
+  "artifact_reconstruction_sha": "a2d899eaa2553c22b02c49939f18a703c26aee52971c7c0e0955f57f1604f534",
+  "claims": [
+    {
+      "claim": "Any fixed binary pointer SBS has distance at least max(pointer dephasing TD, individual optimal Bayes errors); explicit orthogonal local product candidate provides upper bound. All5184 declared states and25920 fragment cases;3456 independent full-fragment checks; GHZ and conditional XOR controls. Plus depth3 xi1 system-Z mean bounds .496117/.825309 native-repeat and .488107/.884402 pair diagnostic, all72 each lower>.1. Actual joint readout differs from conditional product approximation.",
+      "evidence": [
+        "mqft_restore107_20261129/THEORY.md",
+        "mqft_restore107_20261129/RECORD107.json",
+        "mqft_restore107_20261129/SUMMARY107.json",
+        "mqft_restore107_20261129/INDEPENDENT107.json"
+      ],
+      "id": "Q-SBS-41",
+      "items": [
+        "L15",
+        "L30",
+        "L02"
+      ],
+      "limit": "Fixed-basis finite declared conditional density states and specified product readout; not physical native objectivity or optimized SBS distance.",
+      "stage": 107,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Explicit purified mixed record states and Schmidt bipartition of system or first record vs remaining records+ancilla: compensated swap residual sqrt(2)|sqrt(lambda0)-sqrt(lambda1)|; compensated phase cancels. 10368 cases with independent reduced eigenvalue and amplitude checks. Pointer basis distinct from Schmidt basis.",
+      "evidence": [
+        "mqft_restore107_20261129/THEORY.md",
+        "mqft_restore107_20261129/ENVARIANCE_EXTENSION107.md",
+        "mqft_restore107_20261129/ENVARIANCE107.json",
+        "mqft_restore107_20261129/INDEPENDENT107.json"
+      ],
+      "id": "Q-SCHMIDT-42",
+      "items": [
+        "L19",
+        "L15"
+      ],
+      "limit": "Post-main extension of auxiliary purification; no native physical envariance or generic pointer selection.",
+      "stage": 107,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Actual cumulative visited-path empirical TV change equals new-window fraction times TV of earlier cumulative law and new window. All3456 R81 histories/442368 backups,26076 depth>=3,10368 adjacent checks,432 independent-repeat train/late modal comparisons. Plus arm disjoint final adjacent TV .995443/.980632/.992839, heldout modal mass .000651/.000326/0. Archive cross-validation independently rehashed80 games with78 complete and2 failures; typed panel crosswalk.",
+      "evidence": [
+        "mqft_restore107_20261129/THEORY.md",
+        "mqft_restore107_20261129/SEQUENCE107.json",
+        "mqft_restore107_20261129/SEQUENCE107.npz",
+        "mqft_restore107_20261129/COMPREHENSIVE107.json",
+        "mqft_restore107_20261129/SUMMARY107.json",
+        "mqft_restore107_20261129/INDEPENDENT107.json"
+      ],
+      "id": "SEQ-ROBUST-43",
+      "items": [
+        "L19",
+        "L12",
+        "L02"
+      ],
+      "limit": "Finite actual visited path distribution not exact original tree snapshots, independent repetitions on same roots, no population or physical convergence. Existing game evidence, no new search or matched cost.",
+      "stage": 107,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "accepted": "Q-SBS-41;SEQ-ROBUST-43",
+      "id": "L02",
+      "remaining_final_acceptance": "All original comprehensive analyzer panel sources and sub-obligations must be satisfied or transparently marked corrected/blocked; no aggregate success flag.",
+      "scope": "Original ten-panel numerical and typed ensemble report with pinned actual source results and companion reports; every critical or physical identification gap explicit, no aggregate success flag."
+    },
+    {
+      "accepted": "SEQ-ROBUST-43",
+      "id": "L12",
+      "remaining_final_acceptance": "Compare authentic same-evaluator matched independent cohorts; preserve temperature, barrier, critical counts and actual failures in each domain.",
+      "scope": "Authentic archived R68 same pretrained evaluator family and distinct search comparison; all80 raw game hashes, legality, terminal outcomes,853 native searches and471 external moves independently checked; two failures retained, actual typed thermal, barrier and critical evidence, not same-wall-cost or causal utility."
+    },
+    {
+      "accepted": "Q-SBS-41;Q-SCHMIDT-42",
+      "id": "L15",
+      "remaining_final_acceptance": "Specify actual adaptive record instrument, disjoint fragments and pointer information plateau/packing; decision prediction is not redundancy.",
+      "scope": "Declared R95 complex record states at actual-conditioned prefixes, R96 accessible information and exact disjoint packing retained, SBS lower/constructive upper, simultaneous local readout and full conditional correlation, actual history-conditioned coherence; no physical native objectivity."
+    },
+    {
+      "accepted": "Q-SCHMIDT-42;SEQ-ROBUST-43",
+      "id": "L19",
+      "remaining_final_acceptance": "Specify Schmidt/pointer states, compensated swaps, robustness and selection convergence under actual instrument; original sequence behavior unresolved.",
+      "scope": "Actual visited tree paths truncated at three, shorter paths and independent disjoint windows, heldout repetition modal mass and depth support; exact cumulative TV dilution, declared purification Schmidt swap/phase control separate, no native physical envariance or universal sequence emergence."
+    },
+    {
+      "accepted": "Q-SBS-41",
+      "id": "L30",
+      "remaining_final_acceptance": "Defined fragment fraction and actual disjoint record redundancy plateau, packing and independent geometry controls; separate predictive decision gain.",
+      "scope": "Explicit record fragment fractions, prior accessible bounds and disjoint packing, fixed-basis SBS distance and simultaneous readout with conditional correlations, success weights and negative redundancy evidence; not native physical objectivity."
+    }
+  ],
+  "parent_convergence_sha256": "c7bc7b44da07efce0c5192181b14ce898eb3ef44ee9c763e1a961b9bbc1a7248",
+  "parent_quality_matrix_sha256": "7cd5787881d78c52fcd8d4089b772367ddb532b0310cd914c63b8bbfb266ce02"
+}

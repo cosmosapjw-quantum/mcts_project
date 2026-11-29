@@ -1,21 +1,21 @@
-# R106 R1-R10 and C1-C10
-R1: R69 authority, parent, exact 7 target contracts.
-R2: original sources, R76/R87/R92/R99/R103/R105, Exa/SciSpace/Parallel literature.
-R3: frozen score law vs adaptive path and graph topology.
-R4: finite snapshot grid, cpuct controls, same-history likelihood and permutation comparison.
-R5: log partition derivatives, entropy and score martingale, path likelihood, H0 forest identity.
-R6: two-level finite peak, overlap limitations and support/graph distinctions; physical critical obstruction.
-R7: Wolfram and independent numerical checks.
-R8: actual finite peak/overlap, root uncertainty, preserve prior negative critical results.
-R9: seven source panels, four scoped corrected three partial.
-R10: claims, DAG and next work.
-C1: locked inputs/grid.
-C2:4640 raw hashes and pinned input archives.
-C3: exact recorded law and score, topology.
-C4:10720 prefixes,353760 grid points,21440 persistence cases and20480 shuffles,270 likelihood conditions.
-C5: source106.py common106.py phase106.py verify106.py weight_check106.py plot106.py.
-C6: actual full execution.
-C7: independent direct likelihood/score replay, R103/R76 arrays, connected-components and spanning forest.
-C8: root-block uncertainty, normalized/unnormalized overlap and partial critical scope.
-C9: eight PNG/PDF pairs, file format/hash verification.
-C10: DAG, Git and verified Dropbox snapshot, remove exact duplicates.
+# R107 R1-R10 and C1-C10
+R1: R69 authority/R106 parent and exact five targets.
+R2: original archive functions/helper and study, R95/96/97/101, R68 and prior panel sources, Exa/SciSpace/Parallel literature.
+R3: fixed pointer basis, SBS, conditional record and actual visited-tree sequence.
+R4: distance lower/constructive upper, joint readout, cumulative vs disjoint and independent repetition.
+R5: trace-distance bounds, conditional total correlation, exact cumulative TV dilution, Schmidt phase/swap identity.
+R6: GHZ and XOR controls, rare success and depth support, preserve negative evidence.
+R7: Wolfram exact GHZ and independent index/SVD/sequence checks.
+R8: actual 5184 declared states and 3456 native histories, archive game cross-validation.
+R9: original ten-panel and subordinate report reconstruction, typed unresolved physical panels.
+R10: scoped decisions, DAG and next work.
+C1: locked input/definition/threshold contract.
+C2:4184 raw hashes and pinned inputs.
+C3: explicit record and visited-path reconstruction.
+C4:25920 fragment cases,10368 sequence comparisons,432 heldout choices,10368 Schmidt cases extension.
+C5: source107.py common107.py record107.py sequence107.py verify107.py envariance107.py plot107.py.
+C6: execution, family mapping and group count repairs, full reruns.
+C7: independent bit-index and product Born/SVD, actual sequence identity and game terminal checks.
+C8: root-block uncertainties, negative SBS and sequence outcomes.
+C9: eleven PNG/PDF pairs, numerical and typed ten-panel report.
+C10: DAG/Git and verified Dropbox snapshot, duplicate removal.
