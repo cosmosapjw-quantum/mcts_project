@@ -1,0 +1,63 @@
+{
+  "count": 4,
+  "figures": [
+    {
+      "figure": "adaptive_discovery_scaling",
+      "items": [
+        "L07",
+        "L28",
+        "Q14"
+      ],
+      "pdf_sha": "f5e055342eab74258ce17e706900ebc8b25af280583e263cc806da170f7c68d4",
+      "png_sha": "091546106e3f8ed37fb75a27c6243620f49c2c65a4cf0b3d2e049e454acd51c1",
+      "scope": "Exact finite model and independently sampled holding times; finite-size corrections, no fitted spatial exponents."
+    },
+    {
+      "figure": "discovery_critical_window",
+      "items": [
+        "L07",
+        "L17",
+        "Q15"
+      ],
+      "pdf_sha": "62976bc151fa30caffee91ce9bde4de4eee9bf0408d82b61d5a248cdb004f1d4",
+      "png_sha": "5e71ec0736c3a204c54b4a0d29c2f7ed7c570bd6c2272e322b2230d77a921653",
+      "scope": "Defined critical window of adaptive discovery count; 3D source means visualization, not an assumed physical dimension."
+    },
+    {
+      "figure": "diffuse_bonus_control",
+      "items": [
+        "L07",
+        "Q14",
+        "Q31"
+      ],
+      "pdf_sha": "ec67316051ba7391975183016fe76814d6f62fac246829582cec0d71cecee184",
+      "png_sha": "3cf354643948224996940c4e773533791cd0d22e6476a5c11cadb63256953a94",
+      "scope": "Actual software categorical simulation; exact law comparison and per-draw discovery coupling. Not native engine performance."
+    },
+    {
+      "figure": "native_discovery_transfer",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "pdf_sha": "2654200b14bc31b7638a00eb03b6c57cb96e33c7c11dfdbb9a13f7b4b59d6e47",
+      "png_sha": "9f8da0911dcd0802684857a45bb01cb9476fefeab555bc96882fd2b6586bad5b",
+      "scope": "Finite native conditions fail automatic constant-positive-mark/diffuse-small-bonus transfer; no asymptotic native impossibility."
+    }
+  ],
+  "sources": {
+    "BONUS122.json": "2fffa355b283128ae37bdccc91ab07be7eb83a264da551447b250e0b2751a251",
+    "CONTROL122.json": "f3f525c35d574134eb1ab5d81d35ae030add688fdf6b40df990e78203d63603a",
+    "CONTROL_CASES122.csv": "5befd1018150226d53fb0933c49ba620394a8f7f35e8d255e294de7af65a8858",
+    "CONTROL_DISTRIBUTIONS122.npz": "57e3ad5ffefc31bf8b8f9a1eee9b8b5af383f218bb4db2030930a77f5d6fa73b",
+    "NATIVE122.json": "556364fe54808ec5775cf425fa0933c0e0cb2abf2c9962fc263d8cde75fc59e9",
+    "plot122.py": "06d3ec6749e7cd3ca356c48b7268fda3df97b70803f4876429835b01945d1d49"
+  },
+  "status": "GENERATED_STRUCTURALLY_CHECKED_AND_VISUALLY_REVIEWED",
+  "uncertainty": "Model sampling:2 SE. Native panels1 SE except martingale pointwise t7 95%; no simultaneous coverage claim.",
+  "visual_qa": "Parent inspected all four full panels in PLOT_CONTACT122.jpg; axes, legends, uncertainty and scope labels readable, no clipping or empty panels. Contact sheet is a preview, not an additional scientific plot."
+}

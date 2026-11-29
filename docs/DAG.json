@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE121.json",
-  "current_atlas_overlay": "mqft_restore121_20261130/ATLAS_SUPPLEMENT121.html",
+  "convergence_ledger": "CONVERGENCE122.json",
+  "current_atlas_overlay": "mqft_restore122_20261130/ATLAS_SUPPLEMENT122.html",
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
   "edges": [
     {
@@ -59,7 +59,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-06",
+  "entry": "REPLAN-04.C",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -152,9 +152,9 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R122 seek independent physical transducer, channel record and reverse; if absent preserve blocker and pivot to new critical control",
-    "Q06/Q19/Q20 still partial; no physical native thermal calibration",
-    "12 residual,4 original OPEN,2 prior negative; no optimizer drift"
+    "R123 bounded heterogeneous-return/prior discovery bridge with independently held-out prediction gate",
+    "Preserve source-limited physical measurement blocker; use calibrated records if supplied",
+    "12 residual,4 original OPEN,2 prior negative; no strength optimization or claim inflation"
   ],
   "migration": {
     "data_generation": "NOT_RUN_USER_EXPLICITLY_DEFERRED",
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE122-RESERVOIR-DISCRIMINATOR-OR-CRITICAL-PIVOT",
+  "next_stage_id": "MQFT-RESTORE123-HETEROGENEOUS-MARK-DISCOVERY-BRIDGE",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -1096,6 +1096,23 @@
         "remaining": "Finite instrument and regenerative clock evidence; physical action and intrinsic closure unresolved, see SCIENCE_OBLIGATIONS117.json.",
         "supplement": "mqft_restore117_20261129/ATLAS_SUPPLEMENT117.html"
       },
+      "restore122_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-ADAPTIVE-DISCOVERY-86",
+          "SCALE-NATIVE-DISCOVERY-87"
+        ],
+        "original_items": [
+          "L07",
+          "L17",
+          "L28",
+          "Q14",
+          "Q15",
+          "Q31"
+        ],
+        "remaining": "Heterogeneous return/prior free discovery prediction and independent native asymptotic/physical critical identification unresolved.",
+        "supplement": "mqft_restore122_20261130/ATLAS_SUPPLEMENT122.html"
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -1532,6 +1549,16 @@
         ],
         "remaining": "Independent native physical energy, reservoir channel heat and physical reversal unresolved.",
         "supplement": "mqft_restore121_20261130/ATLAS_SUPPLEMENT121.html"
+      },
+      "restore122_followup": {
+        "evidence": "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.md",
+        "original_items": [
+          "Q06",
+          "Q19",
+          "Q20"
+        ],
+        "remaining": "Native physical state energy, channel heat and reverse protocol not preserved in reviewed sources. Hardware metrology proposals exist.",
+        "status": "SOURCE_LIMITED_EXTERNAL_MEASUREMENT_BLOCKER"
       },
       "restore37_followup": "Actual same-clock P/Q/L/B, bounded path mixture, no generic variance improvement; declared finite Gibbs reset with identical M marginals, correlation entropy term; no physical reverse, native bath or strength.",
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
@@ -2450,7 +2477,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-06",
-  "quality_matrix": "QUALITY_MATRIX121.csv",
+  "quality_matrix": "QUALITY_MATRIX122.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -3889,6 +3916,101 @@
     "residual_original_items": 12,
     "retained_pairs": 885,
     "status": "PASS_BOUNDED_RESERVOIR_IDENTIFICATION"
+  },
+  "restore122": {
+    "ATLAS_SUPPLEMENT122.html_sha256": "29632506b49d1d76f1ea5020511764adfcd5d00d88ca658d0eb1428d8b965541",
+    "BONUS122.json_sha256": "2fffa355b283128ae37bdccc91ab07be7eb83a264da551447b250e0b2751a251",
+    "C9_AUDIT122.json_sha256": "b5f3bf8be3de56b185a7e55895964cb382b31a05f3cbcb38e6e7107951895577",
+    "C9_AUDIT122.md_sha256": "876dd2385f4df8a67ead0dd32adb425832e80604f294563098265475aa7a1f79",
+    "CONTROL122.json_sha256": "f3f525c35d574134eb1ab5d81d35ae030add688fdf6b40df990e78203d63603a",
+    "CONVERGENCE122.json_sha256": "9cc78f97b5d2103a33458f12ae5c6c6cb9f8a1bd545203af119f26d649bafaad",
+    "DRIFT_WATCHDOG.md_sha256": "1c61526f88fdbbffdce5ce8b485bd85b6e6f19770d1ad240338ee28d75b4e635",
+    "EXTERNAL_EVIDENCE122.json_sha256": "10d047a92ad12897f06a49ac712f9172134abcf467762125e3cb3a30f1e095ee",
+    "ITEM_CONVERGENCE122.json_sha256": "b22fe7173744d689d589d9e88b658db74556db098904a5bf2c08f811a61e29ce",
+    "ITEM_RECONSTRUCTION122.json_sha256": "0fbc3d6fa284329ef25ce2eb4778f5006c33f7a1ac01b61da12247e4994cc4ab",
+    "NATIVE122.json_sha256": "556364fe54808ec5775cf425fa0933c0e0cb2abf2c9962fc263d8cde75fc59e9",
+    "NEXT_DYNAMICS.md_sha256": "36dde0fd406144cfbe91bd7e9e66c29c31312d803995e9d10442e415a95fc4bf",
+    "ORIGINAL_OUTPUT_EVIDENCE122.csv_sha256": "6d105e62cf42b006e49990e9b2eee450a8ebe5679e78c97ee387f599ab16d127",
+    "ORIGINAL_OUTPUT_PROGRESS122.csv_sha256": "f53d4b2c4827755c37dc2451377f14b851eeeeb1a08ef35366a4d7c8c4702b18",
+    "ORIGINAL_OUTPUT_REPORT122.md_sha256": "d9627c0af8c92fa259ee48a237b142352db2ce83c7f745cfa596b1e1f4fcf9d9",
+    "PLOT_INVENTORY122.csv_sha256": "5fc292b5524b5a876779c3ed86f1d3ea029c51d9c58d4a6f9e78ad34358d5cbd",
+    "PLOT_MANIFEST122.json_sha256": "421ede101dc83e20a84117b8a27938efe588e421bf8f4ee530e465f08e065981",
+    "PROGRESS122.json_sha256": "771c21ce2a44e99dde5afef9e41f6e0490a628c21af85495c0543b559a0e7236",
+    "QUALITY_MATRIX122.csv_sha256": "97613086800f196f9802094050069619e20ee2be58fc0e186c6ca2f3e80fa90f",
+    "REGISTRATION.json_sha256": "24bb5367646fb31b7e2b469a02cd98cacaedd084ac6a8d25b95f0d3071bc1cfd",
+    "RESULTS_KO.md_sha256": "c1cc5d741e2d4d82c10726d5db1e3d1d2c7278cdcc56e1530549bd6d257dfeb2",
+    "REVIEW122.json_sha256": "ef91f765462d7e542eaffb5d980c907da948d9f2227fd1da5e060060c28673bf",
+    "SCIENCE_OBLIGATIONS122.json_sha256": "a159834f4dd3e1779518a4f5affc7c39027cc8c129622450a45709224cb632b5",
+    "STAGE_LEDGER.md_sha256": "4099969faa579636b8a99710b10d482941d9c7f9ff50b82e72617604b2ba3909",
+    "SUMMARY122.json_sha256": "235b6e80f5f033bb1b9998bf40e2671bdcff07c92fe9fd2639b556a7ed781852",
+    "THEORY.md_sha256": "99962f3cedcd16de3a32776124839ea2b8861f73407659fac671f60f82bfe9b8",
+    "THEORY_REGISTERED122.md_sha256": "828420f2da6e2764efbf7f3076450f097f559780eb1dc4cdef2761b4223d3193",
+    "THERMAL_SOURCE_AUDIT122.json_sha256": "6f5ef40d4fbf294cf93e76d6142c84f5891dab5d5a00dac2eb59ce08faaffe3f",
+    "accepted_corrected_subclaims": 111,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 109,
+    "counts": {
+      "accepted_scoped_claims": 111,
+      "bonus_draws": 2621440,
+      "bonus_paths": 8192,
+      "corrected_original_artifacts": 109,
+      "critical_cases": 120,
+      "cumulative_fixed_root_histories": 96664,
+      "cumulative_paired_files": 1778,
+      "cumulative_plot_pairs": 889,
+      "exact_distributions": 279,
+      "final_original_physical_certifications": 0,
+      "fresh_native_histories": 0,
+      "geometric_samples": 122880,
+      "geometric_waiting_draws": 54187250,
+      "hitting_moment_cases": 36,
+      "native_events_replayed": 66240,
+      "native_sized_controls": 15,
+      "native_waves": 17040,
+      "new_corrected_original_artifacts": 0,
+      "new_plot_pairs": 4,
+      "new_scoped_claims": 2,
+      "nodes_partial": 5,
+      "nodes_scope_complete": 1,
+      "nodes_scoped_verified": 7,
+      "nodes_with_evidence": 13,
+      "original_items": 121,
+      "original_open_claims": 4,
+      "prior_negative_dispositions": 2,
+      "residual_original_items": 12,
+      "reused_native_histories": 240,
+      "scaling_cases": 144
+    },
+    "cumulative_fixed_root_histories": 96664,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "EXECUTED",
+    "new_accepted_subclaims": 2,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 10,
+    "original_evidence_union_R55_R122": 121,
+    "original_obligations": 121,
+    "parent_commit": "29d2eea8976ff47b4d17efd6d184a44881ca5573",
+    "parent_dag_sha256": "1fe515c8978856a69c03e2d6a87ca7cfeb61c7a3fbe3a3a80dafaaa02e455df9",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "Constant-mark/diffuse control not automatically native; free heterogeneous discovery prediction and physical native calibration remain open.",
+    "residual_original_items": 12,
+    "retained_pairs": 889,
+    "status": "PASS_SCOPED_ADAPTIVE_DISCOVERY",
+    "subagent_independence": "Distinct native agents and independent algorithms; no claim of different underlying model families.",
+    "subagent_tasks": [
+      "/root/thermal_source_audit",
+      "/root/critical_constructor",
+      "/root/limit_reviewer"
+    ]
   },
   "restore41": {
     "common_backups": 10032,
@@ -7479,8 +7601,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE121_20261130",
-  "scope": "Declared two-bath observational equivalence with independent software calibration; physical native identification remains open",
+  "revision": "RESTORE122_20261130",
+  "scope": "Constructive adaptive-discovery critical control and exact finite-native novelty diagnostics; original physical critical/thermal claims remain open",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE121-INDEPENDENT-THERMODYNAMIC-PROTOCOL"
+  "supersedes_next": "MQFT-RESTORE122-RESERVOIR-DISCRIMINATOR-OR-CRITICAL-PIVOT"
 }

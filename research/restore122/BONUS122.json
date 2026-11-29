@@ -1,0 +1,731 @@
+{
+  "status": "COMPLETED_VERIFIED_SCOPED_CONTROL",
+  "exit_code": 0,
+  "assertion_tested": "8192 declared equal-mark diffuse-prior categorical paths; each of 2621440 draws obeys coupled lower_K <= actual_K <= upper_K+3; probability factorization, normalization, fixed-total counts and artifact roundtrip checked.",
+  "scope": "Software control with deterministic q=1; not native engine data or full-path total-variation result.",
+  "counts": {
+    "lanes": 8,
+    "paths": 8192,
+    "draws": 2621440,
+    "factorization_cases": 192
+  },
+  "seed": 12270,
+  "generator": "numpy Generator PCG64, 8 SeedSequence children",
+  "command": "python3 -u bonus122.py",
+  "input_hashes_before": {
+    "REGISTRATION.json": "24bb5367646fb31b7e2b469a02cd98cacaedd084ac6a8d25b95f0d3071bc1cfd",
+    "bonus122.py": "8ea5d5d9aa05a58bcbc9739a657ba37340940d525fff6a0754f1321f055104d7",
+    "THEORY_REGISTERED122.md": "828420f2da6e2764efbf7f3076450f097f559780eb1dc4cdef2761b4223d3193"
+  },
+  "input_hashes_after": {
+    "REGISTRATION.json": "24bb5367646fb31b7e2b469a02cd98cacaedd084ac6a8d25b95f0d3071bc1cfd",
+    "bonus122.py": "8ea5d5d9aa05a58bcbc9739a657ba37340940d525fff6a0754f1321f055104d7",
+    "THEORY_REGISTERED122.md": "828420f2da6e2764efbf7f3076450f097f559780eb1dc4cdef2761b4223d3193"
+  },
+  "versions": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "2.4.2",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39"
+  },
+  "artifact": {
+    "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore122_20261130/BONUS_PATHS122.npz",
+    "sha256": "d28c03f0ca2d13db812697055b95f621baaa0ee5b0f65a4caad9257378b40075",
+    "bytes": 15631
+  },
+  "runtime_seconds": 13.475268051028252,
+  "lanes": [
+    {
+      "n": 128,
+      "alpha": 1,
+      "beta": 4.852030263919617,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "uniform",
+      "C": 1.0,
+      "delta": 0.6004081128744851,
+      "budget": 128,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        0
+      ],
+      "paths": 1024,
+      "draws": 131072,
+      "actual_K": {
+        "mean": 17.251953125,
+        "se": 0.07034004561005744,
+        "min": 11,
+        "max": 25
+      },
+      "lower_K": {
+        "mean": 11.3388671875,
+        "se": 0.05945840888249999,
+        "min": 6,
+        "max": 18
+      },
+      "upper_K": {
+        "mean": 19.23046875,
+        "se": 0.07458601796927909,
+        "min": 12,
+        "max": 26
+      },
+      "P_K1": 0.0,
+      "P_K1_se": 0.0,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 1,
+      "max_probability_normalization_error": 1.7763568394002505e-15,
+      "max_group_partition_error": 1.1102230246251565e-15,
+      "factorization_cases": 24,
+      "max_factorization_error": 2.7755575615628914e-17,
+      "max_longdouble_probability_error": 2.220446049250313e-16,
+      "max_selected_category": 127,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 107
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5046727047212324,
+          "first_path_chosen_category": 107
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5105461436297996,
+          "first_path_chosen_category": 12
+        },
+        {
+          "clock": 4,
+          "first_path_k": 3,
+          "first_path_new_probability": 0.25666065286700585,
+          "first_path_chosen_category": 75
+        },
+        {
+          "clock": 16,
+          "first_path_k": 6,
+          "first_path_new_probability": 0.15543433648419971,
+          "first_path_chosen_category": 89
+        },
+        {
+          "clock": 124,
+          "first_path_k": 17,
+          "first_path_new_probability": 0.07786809406351337,
+          "first_path_chosen_category": 107
+        }
+      ],
+      "runtime_seconds": 0.23798786697443575
+    },
+    {
+      "n": 128,
+      "alpha": 1,
+      "beta": 4.852030263919617,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "cosine",
+      "C": 1.5,
+      "delta": 0.9006121693117277,
+      "budget": 128,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        1
+      ],
+      "paths": 1024,
+      "draws": 131072,
+      "actual_K": {
+        "mean": 17.2978515625,
+        "se": 0.06745222783060711,
+        "min": 11,
+        "max": 23
+      },
+      "lower_K": {
+        "mean": 9.8818359375,
+        "se": 0.052019469781961244,
+        "min": 6,
+        "max": 15
+      },
+      "upper_K": {
+        "mean": 21.7431640625,
+        "se": 0.07566509829769147,
+        "min": 14,
+        "max": 29
+      },
+      "P_K1": 0.0,
+      "P_K1_se": 0.0,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 2,
+      "max_probability_normalization_error": 6.661338147750939e-16,
+      "max_group_partition_error": 4.440892098500626e-16,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 1.1102230246251565e-16,
+      "max_selected_category": 127,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 35
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5052113277374176,
+          "first_path_chosen_category": 35
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5111042267668359,
+          "first_path_chosen_category": 35
+        },
+        {
+          "clock": 4,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5198383929541422,
+          "first_path_chosen_category": 35
+        },
+        {
+          "clock": 16,
+          "first_path_k": 6,
+          "first_path_new_probability": 0.1503668719315929,
+          "first_path_chosen_category": 95
+        },
+        {
+          "clock": 124,
+          "first_path_k": 18,
+          "first_path_new_probability": 0.07279592329444867,
+          "first_path_chosen_category": 24
+        }
+      ],
+      "runtime_seconds": 0.2219583559781313
+    },
+    {
+      "n": 128,
+      "alpha": 2,
+      "beta": 9.704060527839234,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "uniform",
+      "C": 1.0,
+      "delta": 1.2008162257489703,
+      "budget": 128,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        2
+      ],
+      "paths": 1024,
+      "draws": 131072,
+      "actual_K": {
+        "mean": 2.4345703125,
+        "se": 0.026999130285287488,
+        "min": 1,
+        "max": 6
+      },
+      "lower_K": {
+        "mean": 1.2763671875,
+        "se": 0.0152864747421492,
+        "min": 1,
+        "max": 3
+      },
+      "upper_K": {
+        "mean": 2.8828125,
+        "se": 0.0288836711869412,
+        "min": 1,
+        "max": 6
+      },
+      "P_K1": 0.11328125,
+      "P_K1_se": 0.009904258888937582,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 2,
+      "max_probability_normalization_error": 2.220446049250313e-15,
+      "max_group_partition_error": 1.5543122344752192e-15,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 8.881784197001252e-16,
+      "max_selected_category": 127,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 56
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.008107667390391503,
+          "first_path_chosen_category": 56
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.008494501493173705,
+          "first_path_chosen_category": 56
+        },
+        {
+          "clock": 4,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.009102586723315547,
+          "first_path_chosen_category": 56
+        },
+        {
+          "clock": 16,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.01142687612991423,
+          "first_path_chosen_category": 56
+        },
+        {
+          "clock": 124,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.024424897946172763,
+          "first_path_chosen_category": 56
+        }
+      ],
+      "runtime_seconds": 0.2217168710194528
+    },
+    {
+      "n": 128,
+      "alpha": 2,
+      "beta": 9.704060527839234,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "cosine",
+      "C": 1.5,
+      "delta": 1.8012243386234554,
+      "budget": 128,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        3
+      ],
+      "paths": 1024,
+      "draws": 131072,
+      "actual_K": {
+        "mean": 2.5068359375,
+        "se": 0.026934277382215897,
+        "min": 1,
+        "max": 6
+      },
+      "lower_K": {
+        "mean": 1.16796875,
+        "se": 0.012246535769007541,
+        "min": 1,
+        "max": 3
+      },
+      "upper_K": {
+        "mean": 3.744140625,
+        "se": 0.03191444230729314,
+        "min": 1,
+        "max": 7
+      },
+      "P_K1": 0.0859375,
+      "P_K1_se": 0.00875849175520122,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 3,
+      "max_probability_normalization_error": 1.1102230246251565e-15,
+      "max_group_partition_error": 1.1102230246251565e-15,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 3.3306690738754696e-16,
+      "max_selected_category": 127,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 126
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.007900256279284942,
+          "first_path_chosen_category": 126
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.008294009573804571,
+          "first_path_chosen_category": 126
+        },
+        {
+          "clock": 4,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.008931348255889524,
+          "first_path_chosen_category": 126
+        },
+        {
+          "clock": 16,
+          "first_path_k": 2,
+          "first_path_new_probability": 0.005055661699629583,
+          "first_path_chosen_category": 126
+        },
+        {
+          "clock": 124,
+          "first_path_k": 2,
+          "first_path_new_probability": 0.013050728477815302,
+          "first_path_chosen_category": 105
+        }
+      ],
+      "runtime_seconds": 0.22567438194528222
+    },
+    {
+      "n": 512,
+      "alpha": 1,
+      "beta": 6.238324625039508,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "uniform",
+      "C": 1.0,
+      "delta": 0.38597664399074044,
+      "budget": 512,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        4
+      ],
+      "paths": 1024,
+      "draws": 524288,
+      "actual_K": {
+        "mean": 34.3212890625,
+        "se": 0.10392182811877523,
+        "min": 24,
+        "max": 46
+      },
+      "lower_K": {
+        "mean": 25.5830078125,
+        "se": 0.09107427282251834,
+        "min": 17,
+        "max": 36
+      },
+      "upper_K": {
+        "mean": 36.7529296875,
+        "se": 0.10866021680320541,
+        "min": 27,
+        "max": 49
+      },
+      "P_K1": 0.0,
+      "P_K1_se": 0.0,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 1,
+      "max_probability_normalization_error": 1.7763568394002505e-15,
+      "max_group_partition_error": 1.1102230246251565e-15,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 5.551115123125783e-16,
+      "max_selected_category": 511,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 348
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5016434752343586,
+          "first_path_chosen_category": 348
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5035317725931615,
+          "first_path_chosen_category": 348
+        },
+        {
+          "clock": 4,
+          "first_path_k": 2,
+          "first_path_new_probability": 0.3372110151632868,
+          "first_path_chosen_category": 481
+        },
+        {
+          "clock": 16,
+          "first_path_k": 6,
+          "first_path_new_probability": 0.14726822045557886,
+          "first_path_chosen_category": 481
+        },
+        {
+          "clock": 508,
+          "first_path_k": 32,
+          "first_path_new_probability": 0.03927437579440129,
+          "first_path_chosen_category": 240
+        }
+      ],
+      "runtime_seconds": 3.67486387596
+    },
+    {
+      "n": 512,
+      "alpha": 1,
+      "beta": 6.238324625039508,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "cosine",
+      "C": 1.5,
+      "delta": 0.5789649659861107,
+      "budget": 512,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        5
+      ],
+      "paths": 1024,
+      "draws": 524288,
+      "actual_K": {
+        "mean": 34.427734375,
+        "se": 0.10083244756698771,
+        "min": 25,
+        "max": 45
+      },
+      "lower_K": {
+        "mean": 23.478515625,
+        "se": 0.08535283231386574,
+        "min": 16,
+        "max": 33
+      },
+      "upper_K": {
+        "mean": 40.3046875,
+        "se": 0.11163480120036806,
+        "min": 30,
+        "max": 52
+      },
+      "P_K1": 0.0,
+      "P_K1_se": 0.0,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 1,
+      "max_probability_normalization_error": 6.661338147750939e-16,
+      "max_group_partition_error": 4.440892098500626e-16,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 1.1102230246251565e-16,
+      "max_selected_category": 511,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 389
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5015823999997977,
+          "first_path_chosen_category": 389
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5034788874336125,
+          "first_path_chosen_category": 389
+        },
+        {
+          "clock": 4,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.5062994843650972,
+          "first_path_chosen_category": 389
+        },
+        {
+          "clock": 16,
+          "first_path_k": 4,
+          "first_path_new_probability": 0.20640858794931338,
+          "first_path_chosen_category": 189
+        },
+        {
+          "clock": 508,
+          "first_path_k": 31,
+          "first_path_new_probability": 0.0414394158549887,
+          "first_path_chosen_category": 253
+        }
+      ],
+      "runtime_seconds": 3.18365158198867
+    },
+    {
+      "n": 512,
+      "alpha": 2,
+      "beta": 12.476649250079015,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "uniform",
+      "C": 1.0,
+      "delta": 0.7719532879814809,
+      "budget": 512,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        6
+      ],
+      "paths": 1024,
+      "draws": 524288,
+      "actual_K": {
+        "mean": 2.1865234375,
+        "se": 0.026059207620748828,
+        "min": 1,
+        "max": 6
+      },
+      "lower_K": {
+        "mean": 1.4052734375,
+        "se": 0.017931048105866834,
+        "min": 1,
+        "max": 4
+      },
+      "upper_K": {
+        "mean": 2.4306640625,
+        "se": 0.028436339316366632,
+        "min": 1,
+        "max": 7
+      },
+      "P_K1": 0.19140625,
+      "P_K1_se": 0.01229400170771083,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 2,
+      "max_probability_normalization_error": 2.4424906541753444e-15,
+      "max_group_partition_error": 1.7763568394002505e-15,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 1.2212453270876722e-15,
+      "max_selected_category": 511,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 490
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.001978922796622508,
+          "first_path_chosen_category": 490
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.0020089844272231446,
+          "first_path_chosen_category": 490
+        },
+        {
+          "clock": 4,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.0020544422585028125,
+          "first_path_chosen_category": 490
+        },
+        {
+          "clock": 16,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.0022115590210181526,
+          "first_path_chosen_category": 490
+        },
+        {
+          "clock": 508,
+          "first_path_k": 2,
+          "first_path_new_probability": 0.0020875545535941438,
+          "first_path_chosen_category": 359
+        }
+      ],
+      "runtime_seconds": 2.9106366370106116
+    },
+    {
+      "n": 512,
+      "alpha": 2,
+      "beta": 12.476649250079015,
+      "q": 1.0,
+      "c": 1.4,
+      "prior": "cosine",
+      "C": 1.5,
+      "delta": 1.1579299319722214,
+      "budget": 512,
+      "wave_schedule": "1,1,2,4,...; shortened only if budget remainder",
+      "seed_entropy": 12270,
+      "seed_spawn_key": [
+        7
+      ],
+      "paths": 1024,
+      "draws": 524288,
+      "actual_K": {
+        "mean": 2.2099609375,
+        "se": 0.026395598255338056,
+        "min": 1,
+        "max": 5
+      },
+      "lower_K": {
+        "mean": 1.2998046875,
+        "se": 0.016201190682291717,
+        "min": 1,
+        "max": 4
+      },
+      "upper_K": {
+        "mean": 2.8740234375,
+        "se": 0.029518065581938004,
+        "min": 1,
+        "max": 6
+      },
+      "P_K1": 0.189453125,
+      "P_K1_se": 0.012245879346318269,
+      "coupling_violations": 0,
+      "min_lower_slack": 0,
+      "min_upper_plus3_slack": 3,
+      "max_probability_normalization_error": 1.3322676295501878e-15,
+      "max_group_partition_error": 1.3322676295501878e-15,
+      "factorization_cases": 24,
+      "max_factorization_error": 5.551115123125783e-17,
+      "max_longdouble_probability_error": 4.440892098500626e-16,
+      "max_selected_category": 511,
+      "samples": [
+        {
+          "clock": 0,
+          "first_path_k": 0,
+          "first_path_new_probability": 1.0,
+          "first_path_chosen_category": 312
+        },
+        {
+          "clock": 1,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.0019921826762518387,
+          "first_path_chosen_category": 312
+        },
+        {
+          "clock": 2,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.0020218527026050234,
+          "first_path_chosen_category": 312
+        },
+        {
+          "clock": 4,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.0020659902481133586,
+          "first_path_chosen_category": 312
+        },
+        {
+          "clock": 16,
+          "first_path_k": 1,
+          "first_path_new_probability": 0.002221220560913215,
+          "first_path_chosen_category": 312
+        },
+        {
+          "clock": 508,
+          "first_path_k": 2,
+          "first_path_new_probability": 0.0021707926574362642,
+          "first_path_chosen_category": 252
+        }
+      ],
+      "runtime_seconds": 2.763294179108925
+    }
+  ],
+  "max_normalization_error": 2.4424906541753444e-15,
+  "max_factorization_error": 5.551115123125783e-17,
+  "max_longdouble_error": 1.2212453270876722e-15,
+  "coupling_violations": 0,
+  "skill_context_used": "physmath-research-loop 1.3.0 CODING_LOOP C5-C8 and POLICY_INTEGRATION; parent theory registration"
+}

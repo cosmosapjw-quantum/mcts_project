@@ -1,0 +1,71 @@
+{
+  "stage": 122,
+  "scope": "Targeted primary-literature context and exact CAS controls; no claim of literature novelty.",
+  "tools_used": [
+    "Exa web_search_exa and web_fetch_exa",
+    "SciSpace search",
+    "Parallel web_search",
+    "Wolfram wolframcontext and wolframlanguageevaluator",
+    "Search service primary PDF"
+  ],
+  "queries": [
+    {
+      "provider": "Exa",
+      "query": "Research paper on coupon collector with reinforcement of previously discovered coupons, pure birth process discovery rates and geometric waiting times",
+      "requested_results": 5
+    },
+    {
+      "provider": "SciSpace",
+      "query": "Which theoretical papers derive limit laws for reinforced coupon collection or occupancy pure birth processes with geometric waiting times? limit:6"
+    },
+    {
+      "provider": "Parallel",
+      "search_queries": [
+        "Kurtz pure birth process limit theorem",
+        "coupon collector independent geometric waiting times"
+      ],
+      "search_id": "search_a5e9a0ce212829d30ee6f334f2146d6a"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A Markovian Perspective on the Classical Occupancy Problem with a Generalization to Pure Birth Processes",
+      "author": "Jim van Mechelen",
+      "version": "arXiv:2307.01223v1; thesis2020, uploaded2023",
+      "url": "https://arxiv.org/pdf/2307.01223",
+      "scispace_url": "https://scispace.com/papers/a-markovian-perspective-on-the-classical-occupancy-problem-3uvoq848",
+      "locations": "Section3.2 Eq3.7, Section3.3.2 Proposition5",
+      "used": "General first-passage representation by independent geometrically distributed holding times and sparse finite-state recurrences. R122 transition probabilities and logarithmic feedback scaling are derived directly.",
+      "caution": "SciSpace duplicate search result wrongly attributes Donglai Wang; primary PDF gives Jim van Mechelen. No priority claim."
+    },
+    {
+      "title": "A Coupon-Collector Model of Machine-Aided Discovery",
+      "url": "https://www.c3sr.com/pdf/CouponCollectorModelMachineAidedDiscovery.pdf",
+      "used": "Contrasting discovery model with noisy observations and fixed input probability, not the same adaptive visited-weight law."
+    },
+    {
+      "title": "Weighted-threshold Coupon Collection",
+      "url": "https://arxiv.org/abs/2607.08551",
+      "used": "Search returned independently clocked unequal-rate weighted-threshold model; not used to prove R122 adaptive reinforcement."
+    },
+    {
+      "title": "The Coupon Collector's Problem",
+      "url": "https://mat.uab.cat/matmat_antiga/PDFv2014/v2014n02.pdf",
+      "used": "Classical independent coupon waiting-time background, not a theorem about native MCTS."
+    }
+  ],
+  "wolfram_exact": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Symbol::undefined2: Warning: Global symbols \"R, R, R\" are undefined.\nGeneral::messages: Messages were generated which may indicate errors.\n\nOut[1]= {{0, 59049/371293, 505263420/891474493, 420059313720/1672474723829, 570289612680/25160636229911, 3478792/9534155449}, 1, 63654032400246349/29765032659984713, (j*R)/(-j + N), (j*(N + j*(-1 + R))*R)/(j - N)^2, E^(-(rho/E^z))}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "failures": [
+    "Search-service HTML/abstract fetch disabled for this arXiv record; PDF retrieval succeeded. Exa HTML fetch provided abstract only."
+  ],
+  "policy": "No source excerpt is reproduced beyond bibliographic metadata; raw tool responses remain in session logs."
+}

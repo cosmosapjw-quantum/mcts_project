@@ -1,0 +1,319 @@
+{
+  "stage": "RESTORE122",
+  "reviewer": "/root/limit_reviewer",
+  "scope": "Independent R6 derivation and finite exact checks; C9 implementation review pending parent code",
+  "parent_git": "29d2eea8976ff47b4d17efd6d184a44881ca5573",
+  "verdict": "proved as written under explicit singleton-start, positive-fixed-q and bounded-width hypotheses; uniform-bonus extension uses eventual r*exp(-delta)>=1",
+  "exact_cases": [
+    {
+      "n": 3,
+      "r": 1,
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_paths": 729,
+      "distribution": [
+        "0",
+        "1/243",
+        "62/243",
+        "20/27"
+      ],
+      "mean": "665/243"
+    },
+    {
+      "n": 3,
+      "r": 1,
+      "schedule": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "ordered_paths": 729,
+      "distribution": [
+        "0",
+        "1/243",
+        "62/243",
+        "20/27"
+      ],
+      "mean": "665/243"
+    },
+    {
+      "n": 3,
+      "r": 1,
+      "schedule": [
+        1,
+        1,
+        4
+      ],
+      "ordered_paths": 729,
+      "distribution": [
+        "0",
+        "1/243",
+        "62/243",
+        "20/27"
+      ],
+      "mean": "665/243"
+    },
+    {
+      "n": 3,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_paths": 729,
+      "distribution": [
+        "0",
+        "59049/161051",
+        "11711529342/20988327371",
+        "143770300/1908029761"
+      ],
+      "mean": "35862803313/20988327371"
+    },
+    {
+      "n": 3,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "ordered_paths": 729,
+      "distribution": [
+        "0",
+        "59049/161051",
+        "11524263822/20988327371",
+        "1768738820/20988327371"
+      ],
+      "mean": "36050068833/20988327371"
+    },
+    {
+      "n": 3,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        4
+      ],
+      "ordered_paths": 729,
+      "distribution": [
+        "0",
+        "59049/161051",
+        "11141037774/20988327371",
+        "2151964868/20988327371"
+      ],
+      "mean": "36433294881/20988327371"
+    },
+    {
+      "n": 4,
+      "r": 2,
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_paths": 4096,
+      "distribution": [
+        "0",
+        "32/3125",
+        "23056/84375",
+        "3246928/5788125",
+        "60019/385875"
+      ],
+      "mean": "82822388/28940625"
+    },
+    {
+      "n": 4,
+      "r": 2,
+      "schedule": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "ordered_paths": 4096,
+      "distribution": [
+        "0",
+        "32/3125",
+        "4448/16875",
+        "257081/459375",
+        "27542/165375"
+      ],
+      "mean": "11917243/4134375"
+    },
+    {
+      "n": 4,
+      "r": 2,
+      "schedule": [
+        1,
+        1,
+        4
+      ],
+      "ordered_paths": 4096,
+      "distribution": [
+        "0",
+        "32/3125",
+        "4106/16875",
+        "8293/15000",
+        "130663/675000"
+      ],
+      "mean": "1977599/675000"
+    },
+    {
+      "n": 4,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_paths": 4096,
+      "distribution": [
+        "0",
+        "243/1024",
+        "376731/640000",
+        "9151083/54880000",
+        "160381/21952000"
+      ],
+      "mean": "426758827/219520000"
+    },
+    {
+      "n": 4,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "ordered_paths": 4096,
+      "distribution": [
+        "0",
+        "243/1024",
+        "365751/640000",
+        "1427081/7840000",
+        "144001/15680000"
+      ],
+      "mean": "61562453/31360000"
+    },
+    {
+      "n": 4,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        4
+      ],
+      "ordered_paths": 4096,
+      "distribution": [
+        "0",
+        "243/1024",
+        "3094159/5760000",
+        "60373/288000",
+        "15251/960000"
+      ],
+      "mean": "11543597/5760000"
+    },
+    {
+      "n": 5,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ordered_paths": 15625,
+      "distribution": [
+        "0",
+        "59049/371293",
+        "505263420/891474493",
+        "420059313720/1672474723829",
+        "570289612680/25160636229911",
+        "3478792/9534155449"
+      ],
+      "mean": "63654032400246349/29765032659984713"
+    },
+    {
+      "n": 5,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "ordered_paths": 15625,
+      "distribution": [
+        "0",
+        "59049/371293",
+        "484996572/891474493",
+        "201352726104/749730048613",
+        "507128322824/18219771063039",
+        "194954680/371832062511"
+      ],
+      "mean": "6671796195096499/3079141309653591"
+    },
+    {
+      "n": 5,
+      "r": 9,
+      "schedule": [
+        1,
+        1,
+        4
+      ],
+      "ordered_paths": 15625,
+      "distribution": [
+        "0",
+        "59049/371293",
+        "445313628/891474493",
+        "7103305096/24069811311",
+        "1083244040/24069811311",
+        "10608232/8023270437"
+      ],
+      "mean": "53676920363/24069811311"
+    }
+  ],
+  "exact_ordered_paths": 75825,
+  "coupling_boundary_assertions": 6624,
+  "initial_burst_countercontrol": {
+    "n": 1000,
+    "width": 4,
+    "probability_four_initial_distinct": 0.994010994
+  },
+  "software": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39"
+  },
+  "command": "python3 stdin exact Fraction action-word enumeration; full source preserved in REVIEW122.md",
+  "execution_exit": 0,
+  "skill_context_used": [
+    "physmath-research-loop 1.3.0 SKILL.md",
+    "THEORY_LOOP.md R6",
+    "POLICY_INTEGRATION.md",
+    "mathbox proof-audit SKILL.md"
+  ],
+  "independence": "Fresh native delegated reasoning; same model family, supplied equations but no production code. Exact action-word enumeration independent of proposed occupancy recurrence.",
+  "report_sha256": "51c247b16add41af41fe000101c87f9456494e4c901e3ef5dde54105a526c60c",
+  "diffuse_prior_extension": "max pi_i<=C/n: sequential r exp(delta) lower and r exp(-delta) upper plus width-1; within-wave odds proof, no full-path TV claim",
+  "native_wave_factorial_moment": "independently derived, exact conditional finite-w formula"
+}

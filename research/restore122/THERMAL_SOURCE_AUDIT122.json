@@ -1,0 +1,677 @@
+{
+  "schema": "MQFT_R122_source_audit_v1",
+  "role": "native_subagent_thermal_source_audit",
+  "base_commit": "29d2eea8976ff47b4d17efd6d184a44881ca5573",
+  "authority": "RESTORE69",
+  "selected_stages": [
+    "R2",
+    "R3"
+  ],
+  "created_utc": "2026-11-29T19:30:52.373987+00:00",
+  "skill_context_used": {
+    "version": "physmath-research-loop 1.3.0",
+    "resources": [
+      "skill://plugins_6acdfbba921881919e0c17843706aef4/physmath-research-loop/SKILL.md",
+      "skill://plugins_6acdfbba921881919e0c17843706aef4/physmath-research-loop/references/THEORY_LOOP.md",
+      "skill://plugins_6acdfbba921881919e0c17843706aef4/physmath-research-loop/references/POLICY_INTEGRATION.md"
+    ],
+    "applied": "R2 source formulas and applicable reuse; R3 direct source observation vs physical inference; finite single audit; original targets preserved; typed byte identities; no broad no-go."
+  },
+  "search_contract": {
+    "archive_manifest_coverage": "all non-directory members of the three immutable original ZIPs",
+    "text_extensions_scanned": [
+      ".py",
+      ".rs",
+      ".md",
+      ".json",
+      ".yaml",
+      ".yml",
+      ".toml",
+      ".csv",
+      ".txt",
+      ".cpp",
+      ".h"
+    ],
+    "instrument_token_regex": "calorimet|joules?\\b|kelvin\\b|power.?meter|thermocouple|DAQ\\b|pyvisa|NI.?DAQ|RAPL\\b|nvml|calibrat|heat.?sensor|reservoir.?label",
+    "manual_reads": "selected producers and supporting study sections listed below",
+    "exclusions": "No full remote-filesystem scan, hardware sensor probing, new physical data collection, PDF/OCR fulltext review or claim about unreviewed external data."
+  },
+  "archives": [
+    {
+      "path": "/home/cosmosapjw/quantum.zip",
+      "sha256": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9",
+      "bytes": 268621,
+      "non_directory_members": 38,
+      "text_members_scanned": 38,
+      "extensions": {
+        ".md": 1,
+        ".py": 37
+      },
+      "instrument_token_hits": []
+    },
+    {
+      "path": "/home/cosmosapjw/Dropbox/omoknuni_quantum-main.zip",
+      "sha256": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+      "bytes": 1193550,
+      "non_directory_members": 249,
+      "text_members_scanned": 235,
+      "extensions": {
+        ".json": 2,
+        "": 2,
+        ".md": 24,
+        ".txt": 2,
+        ".in": 1,
+        ".py": 158,
+        ".sh": 3,
+        ".yaml": 17,
+        ".h": 17,
+        ".toml": 1,
+        ".pyx": 3,
+        ".cu": 2,
+        ".c": 1,
+        ".backup": 1,
+        ".cfg": 1,
+        ".cpp": 14
+      },
+      "instrument_token_hits": [
+        {
+          "member": "omoknuni_quantum-main/configs/chess_classical.yaml",
+          "sha256": "5d3b2f117c62a3939b8b78d0ebbaa5ec2bee336018fc3458f6f277a1c30ed25c",
+          "matches": [
+            {
+              "line": 87,
+              "text": "tensorrt_int8: false           # INT8 quantization (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/configs/go_19x19_classical.yaml",
+          "sha256": "3e81dae2406b766b894ff5da76b92ccca79b84b6bf1cbdc99bcee17f60589d26",
+          "matches": [
+            {
+              "line": 85,
+              "text": "tensorrt_int8: false           # INT8 quantization (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/configs/go_19x19_ryzen9_3060ti.yaml",
+          "sha256": "fdbfdaf0dbf1da56fa507b4c6b4a65b5861edeec99462a72b021eaac4e458ebc",
+          "matches": [
+            {
+              "line": 86,
+              "text": "tensorrt_int8: false           # INT8 quantization (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/configs/gomoku_classical.yaml",
+          "sha256": "704d381c289eb963238774b26bbb77ca592cc62b009e0bb4d06e90ca22de8181",
+          "matches": [
+            {
+              "line": 85,
+              "text": "tensorrt_int8: false           # INT8 quantization (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/configs/gomoku_one_loop.yaml",
+          "sha256": "4aac553a5746b5f4caf8ba4fd86cf1dcbb17bc4bd4d6ca182b3e9c7b5e89a9e2",
+          "matches": [
+            {
+              "line": 87,
+              "text": "tensorrt_int8: false           # INT8 quantization (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/configs/gomoku_tournament.yaml",
+          "sha256": "6183c5f39b42de7e15ff0ed13ffc06af959afacd58fe1b07bbbb8fd9a0ef8596",
+          "matches": [
+            {
+              "line": 69,
+              "text": "tensorrt_int8: false           # Disable INT8 (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/configs/gomoku_tree_level.yaml",
+          "sha256": "6fd8f261d903944fa43ec19d4b766aaba31b05a46c445ddfe5e0c82e6fd45738",
+          "matches": [
+            {
+              "line": 85,
+              "text": "tensorrt_int8: false           # INT8 quantization (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/python/mcts/neural_networks/arena_manager.py",
+          "sha256": "6a1eec0e6ec4a78038f52468df56248b8a232aec513de7c6682434c28f8ad7c1",
+          "matches": [
+            {
+              "line": 778,
+              "text": "\"\"\"Evaluate current model against previous iteration for ELO calibration"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/python/mcts/neural_networks/tensorrt_converter.py",
+          "sha256": "9db13ef65fe52b11f68bacd192973187df61e7b27772814f0820d732352d8901",
+          "matches": [
+            {
+              "line": 40,
+              "text": "calibration_data: Optional[np.ndarray] = None):"
+            },
+            {
+              "line": 47,
+              "text": "int8_mode: Enable INT8 precision (requires calibration)"
+            },
+            {
+              "line": 49,
+              "text": "calibration_data: Calibration data for INT8 mode"
+            },
+            {
+              "line": 58,
+              "text": "self.calibration_data = calibration_data"
+            },
+            {
+              "line": 648,
+              "text": "int8_mode=False,  # INT8 requires calibration"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/python/mcts/neural_networks/tensorrt_evaluator.py",
+          "sha256": "557cce5f0cf86ad6f5a56b42ed03fd6d0eb73cc60de27f18f19aecad9681931f",
+          "matches": [
+            {
+              "line": 62,
+              "text": "int8_mode: Enable INT8 precision (requires calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/python/mcts/neural_networks/unified_training_pipeline.py",
+          "sha256": "08f9e7dbd2e4fbb3d069b93983d234a72c7266a51d55a9b19fb6100ae82bd514",
+          "matches": [
+            {
+              "line": 900,
+              "text": "# Match 2: Current vs Previous Model (for ELO calibration)"
+            }
+          ]
+        },
+        {
+          "member": "omoknuni_quantum-main/python/mcts/utils/config_system.py",
+          "sha256": "3f310915d598caed4977cc8af05a0f92d0f5d6acb529d201a997c6bc5fc32ebf",
+          "matches": [
+            {
+              "line": 142,
+              "text": "tensorrt_int8: bool = False  # INT8 quantization (requires calibration)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/home/cosmosapjw/Dropbox/personal_projects/mcts_study.zip",
+      "sha256": "40057e44a49097a552933791a434afd075ac086d507a3af519e727af54ee61a4",
+      "bytes": 1158883,
+      "non_directory_members": 60,
+      "text_members_scanned": 52,
+      "extensions": {
+        ".md": 51,
+        ".lyx#": 1,
+        ".lyx": 1,
+        ".lyx~": 1,
+        ".html": 3,
+        ".pdf": 2,
+        ".txt": 1
+      },
+      "instrument_token_hits": [
+        {
+          "member": "mcts_study/vectorized-mcts-research-proposal_2.md",
+          "sha256": "7db2fb2fb0fd7f1156a3c0aa697a0e4bf853dc5e361ba0c05aa8eaa1a067a234",
+          "matches": [
+            {
+              "line": 307,
+              "text": "1. **Baseline Establishment**: Calibrate against known engines"
+            }
+          ]
+        },
+        {
+          "member": "mcts_study/thermodynamic-mcts-research-proposal_4.md",
+          "sha256": "9ab2ef483470accd2b6831fc622b788e266c2d18ee19d95840268249dba75c32",
+          "matches": [
+            {
+              "line": 407,
+              "text": "- **Energy per Decision**: Using RAPL/power meters"
+            }
+          ]
+        },
+        {
+          "member": "mcts_study/thermodynamic-mcts-guide_4.md",
+          "sha256": "9d034d48283166d71f299dceba75794e8c26ffcb82a7b353a09acfa0d58ad9bb",
+          "matches": [
+            {
+              "line": 469,
+              "text": "'info_per_joule': info_gained / (energy_used + 1e-10),"
+            },
+            {
+              "line": 479,
+              "text": "# Linux with RAPL"
+            }
+          ]
+        },
+        {
+          "member": "mcts_study/qft-mcts-validation.md",
+          "sha256": "244b57b117ac20da5c0a07c576e4ce9670a6e132f06798cc65f5d6d61ff08387",
+          "matches": [
+            {
+              "line": 403,
+              "text": "import nvidia_ml_py as nvml"
+            },
+            {
+              "line": 404,
+              "text": "nvml.nvmlInit()"
+            },
+            {
+              "line": 406,
+              "text": "handle = nvml.nvmlDeviceGetHandleByIndex(0)"
+            },
+            {
+              "line": 415,
+              "text": "util = nvml.nvmlDeviceGetUtilizationRates(handle)"
+            },
+            {
+              "line": 416,
+              "text": "mem = nvml.nvmlDeviceGetMemoryInfo(handle)"
+            },
+            {
+              "line": 417,
+              "text": "power = nvml.nvmlDeviceGetPowerUsage(handle)"
+            }
+          ]
+        },
+        {
+          "member": "mcts_study/v6.0/mcts_conversation.txt",
+          "sha256": "c691be3a2124bec4891d95a16463fb8f73671bfd16c1e5fe2ce0d1909c2022ec",
+          "matches": [
+            {
+              "line": 1890,
+              "text": "In light of these points, one must conclude that the analogy is not a literal physical theory but a metaphor enriched by mathematical parallels. It generates useful insights (as we will discuss in the final section), but one should not take its predictions without verification against actual MCTS behavior. For example, while we can talk about “temperature” in search, setting a specific $\\beta$ from our theory would require calibration – it’s not uniquely determined by number of simulations without additional assumptions on the shape of the $Q$ distribution or the branching factor of the tree. Likewise, the Lindblad equation we might write down for MCTS is a toy model for intuition; it doesn’t derive from first principles as it would in physics, but rather is inspired by the form of the update rules. Recognizing these limitations ensures we use the analogy as a guide rather than a strict map"
+            }
+          ]
+        },
+        {
+          "member": "mcts_study/v4.0/quantum-mcts-refined.md",
+          "sha256": "1aa2be848a24058d4577288971d6f8fca32eeda050961c9f3aa676cb61d9c147",
+          "matches": [
+            {
+              "line": 214,
+              "text": "**Note**: The theoretical value $\\alpha_{\\text{UV}} = 1/(1 + \\epsilon_{\\text{coh}}\\Delta E_N)$ with $\\Delta E_N \\approx \\beta\\langle|Q|\\rangle$ requires game-specific calibration."
+            }
+          ]
+        },
+        {
+          "member": "mcts_study/v4.0/quantum_mcts.md",
+          "sha256": "e5209b6b86242d6c7d7c2cb988706b9cc2feaa94bfab11cf8605397cc1884843",
+          "matches": [
+            {
+              "line": 220,
+              "text": "**Note**: The theoretical value $\\alpha_{\\text{UV}} = 1/(1 + \\epsilon_{\\text{coh}}\\Delta E_N)$ with $\\Delta E_N \\approx \\beta\\langle|Q|\\rangle$ requires game-specific calibration."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "archive": "quantum.zip",
+      "member": "quantum/research/visualization/plot_thermodynamics.py",
+      "sha256": "0d5926fe82f6aafa10c195001a78b9b968770fd23bcbb00c74052d9b170deffb",
+      "source_lines": 1784,
+      "spans": [
+        {
+          "start": 874,
+          "end": 885,
+          "numbered_text": "874:     def extract_temporal_thermodynamic_data(self, max_games: int = 100) -> Dict[str, Any]:\n875:         \"\"\"\n876:         Extract time-series thermodynamic data from MCTS runs using physically consistent definitions\n877:         \n878:         Key changes from critique:\n879:         1. Use E = -log(policy_probs) as proper micro-energies\n880:         2. Temperature as Lagrange multiplier from sampling\n881:         3. Internal energy as canonical ensemble average U = ⟨E⟩_β\n882:         4. Work from parameter changes, not Q-value differences\n883:         5. Proper entropy production from flux-force pairs\n884:         \"\"\"\n885:         tree_data = self.mcts_data.get('tree_expansion_data', [])"
+        },
+        {
+          "start": 914,
+          "end": 995,
+          "numbered_text": "914:             # Extract policy probabilities for proper energy calculation\n915:             if 'policy_distribution' in game_data:\n916:                 policy_probs = np.array(game_data['policy_distribution'])\n917:                 policy_probs = policy_probs[policy_probs > 0]  # Remove zeros\n918:             elif 'policy_probs' in game_data:\n919:                 policy_probs = np.array(game_data['policy_probs'])\n920:                 policy_probs = policy_probs[policy_probs > 0]\n921:             else:\n922:                 # Fallback: derive from visit counts (not ideal but better than Q-values)\n923:                 visit_probs = visit_counts / (np.sum(visit_counts) + 1e-10)\n924:                 policy_probs = visit_probs[visit_probs > 0]\n925:             \n926:             # Ensure valid data\n927:             if len(visit_counts) == 0:\n928:                 visit_counts = np.array([1])\n929:             if len(q_values) == 0:\n930:                 q_values = np.array([0])\n931:             if len(policy_probs) == 0:\n932:                 policy_probs = np.array([0.5])  # Uniform fallback\n933:                 \n934:             # 1. PROPER MICRO-ENERGIES: E = -log(P_policy)\n935:             energies = -np.log(policy_probs + 1e-12)  # Avoid log(0)\n936:             \n937:             # 2. TEMPERATURE: From policy entropy (proper Lagrange multiplier)\n938:             # Higher entropy = higher temperature = more exploration\n939:             temperature = max(0.1, 0.5 + policy_entropy)\n940:             beta = 1.0 / temperature\n941:             \n942:             # 3. VOLUME: Tree expansion breadth (log scale for thermodynamic realism)\n943:             exploration_breadth = len(visit_counts)\n944:             volume = np.log(tree_size + 1) + 0.1 * exploration_breadth\n945:             \n946:             # 4. PRESSURE: Visit concentration (selection pressure in MCTS)\n947:             if len(visit_counts) > 1:\n948:                 visit_concentration = np.max(visit_counts) / (np.mean(visit_counts) + 1e-10)\n949:                 pressure = 1.0 + 0.5 * np.log(visit_concentration + 1)\n950:             else:\n951:                 pressure = 1.0\n952:             \n953:             # 5. INTERNAL ENERGY: Canonical ensemble average U = ⟨E⟩_β\n954:             boltzmann_weights = np.exp(-beta * energies)\n955:             Z = np.sum(boltzmann_weights)  # Partition function\n956:             if Z > 1e-12:\n957:                 weights_normalized = boltzmann_weights / Z\n958:                 internal_energy = np.sum(weights_normalized * energies)\n959:             else:\n960:                 internal_energy = np.mean(energies)  # Fallback\n961:             \n962:             # 6. FREE ENERGY: F = -(1/β) log Z\n963:             free_energy = -temperature * np.log(max(Z, 1e-12))\n964:             \n965:             # 7. HEAT CAPACITY: C = β² ⟨(ΔE)²⟩ (proper fluctuation formula)\n966:             if Z > 1e-12:\n967:                 energy_variance = np.sum(weights_normalized * (energies - internal_energy)**2)\n968:                 heat_capacity = beta**2 * energy_variance\n969:             else:\n970:                 heat_capacity = np.var(energies) if len(energies) > 1 else 0.1\n971:             \n972:             # 8. ENTROPY: Information entropy of visit distribution\n973:             visit_probs = visit_counts / (np.sum(visit_counts) + 1e-10)\n974:             info_entropy = -np.sum(visit_probs * np.log(visit_probs + 1e-10))\n975:             \n976:             # 9. WORK: From parameter changes (proper thermodynamic work)\n977:             # Estimate current c_puct from tree statistics\n978:             current_c_puct = 1.4 * (1 + 0.1 * np.std(visit_counts) / np.mean(visit_counts)) if len(visit_counts) > 1 else 1.4\n979:             \n980:             if i > 0:\n981:                 # Parameter changes\n982:                 dbeta = beta - previous_beta\n983:                 dc_puct = current_c_puct - previous_c_puct\n984:                 \n985:                 # Energy derivatives (simplified model)\n986:                 dE_dbeta = np.mean(energies)  # ∂E/∂β\n987:                 dE_dc_puct = policy_entropy  # ∂E/∂c_puct\n988:                 \n989:                 # Work increment: dW = θ̇ · ∂E/∂θ\n990:                 work_increment = dbeta * dE_dbeta + dc_puct * dE_dc_puct\n991:                 cumulative_work += work_increment\n992:             \n993:             # 10. ENTROPY PRODUCTION: From flux-force pairs\n994:             # Visit flux between nodes\n995:             if len(visit_counts) > 1:"
+        },
+        {
+          "start": 1224,
+          "end": 1253,
+          "numbered_text": "1224:             # Check if we have sufficient temporal data\n1225:             if len(mcts_volumes) < 4:\n1226:                 logger.warning(f\"Insufficient MCTS temporal data ({len(mcts_volumes)} points), using fallback\")\n1227:                 # Fallback to ideal values with noise\n1228:                 noise_scale = 0.15\n1229:                 V1_mcts = V1_ideal + np.random.normal(0, noise_scale)\n1230:                 V2_mcts = V2_ideal + np.random.normal(0, noise_scale)\n1231:                 V3_mcts = V3_ideal + np.random.normal(0, noise_scale)\n1232:                 V4_mcts = V4_ideal + np.random.normal(0, noise_scale)\n1233:                 P1_mcts = P1_ideal + np.random.normal(0, noise_scale)\n1234:                 P2_mcts = P2_ideal + np.random.normal(0, noise_scale)\n1235:                 P3_mcts = P3_ideal + np.random.normal(0, noise_scale)\n1236:                 P4_mcts = P4_ideal + np.random.normal(0, noise_scale)\n1237:                 use_temporal = False\n1238:             else:\n1239:                 # Use temporal data - divide into 4 Otto cycle processes\n1240:                 n_points = len(mcts_volumes)\n1241:                 process_size = n_points // 4\n1242:                 \n1243:                 # Extract characteristic points for each Otto process from temporal data\n1244:                 V1_mcts = np.mean(mcts_volumes[0:process_size]) if process_size > 0 else mcts_volumes[0]\n1245:                 V2_mcts = np.mean(mcts_volumes[process_size:2*process_size]) if 2*process_size <= n_points else mcts_volumes[min(process_size, n_points-1)]\n1246:                 V3_mcts = np.mean(mcts_volumes[2*process_size:3*process_size]) if 3*process_size <= n_points else mcts_volumes[min(2*process_size, n_points-1)]\n1247:                 V4_mcts = np.mean(mcts_volumes[3*process_size:]) if 3*process_size < n_points else mcts_volumes[-1]\n1248:                 \n1249:                 P1_mcts = np.mean(mcts_pressures[0:process_size]) if process_size > 0 else mcts_pressures[0]\n1250:                 P2_mcts = np.mean(mcts_pressures[process_size:2*process_size]) if 2*process_size <= n_points else mcts_pressures[min(process_size, n_points-1)]\n1251:                 P3_mcts = np.mean(mcts_pressures[2*process_size:3*process_size]) if 3*process_size <= n_points else mcts_pressures[min(2*process_size, n_points-1)]\n1252:                 P4_mcts = np.mean(mcts_pressures[3*process_size:]) if 3*process_size < n_points else mcts_pressures[-1]\n1253:                 use_temporal = True"
+        },
+        {
+          "start": 1373,
+          "end": 1402,
+          "numbered_text": "1373:             # Check if we have sufficient temporal data\n1374:             if len(mcts_temperatures) < 4:\n1375:                 logger.warning(f\"Insufficient MCTS temporal data for Carnot cycle ({len(mcts_temperatures)} points), using fallback\")\n1376:                 # Generate MCTS-like data with realistic deviations\n1377:                 noise_scale = 0.1\n1378:                 S1_mcts = S1_ideal + np.random.normal(0, noise_scale)\n1379:                 S2_mcts = S2_ideal + np.random.normal(0, noise_scale)\n1380:                 S3_mcts = S3_ideal + np.random.normal(0, noise_scale)\n1381:                 S4_mcts = S4_ideal + np.random.normal(0, noise_scale)\n1382:                 T1_mcts = T1_ideal + np.random.normal(0, noise_scale)\n1383:                 T2_mcts = T2_ideal + np.random.normal(0, noise_scale)\n1384:                 T3_mcts = T3_ideal + np.random.normal(0, noise_scale)\n1385:                 T4_mcts = T4_ideal + np.random.normal(0, noise_scale)\n1386:                 use_temporal_carnot = False\n1387:             else:\n1388:                 # Use temporal data - divide into 4 Carnot cycle processes  \n1389:                 n_points = len(mcts_temperatures)\n1390:                 process_size = n_points // 4\n1391:                 \n1392:                 # Extract characteristic points for each Carnot process from temporal data\n1393:                 T1_mcts = np.mean(mcts_temperatures[0:process_size]) if process_size > 0 else mcts_temperatures[0]\n1394:                 T2_mcts = np.mean(mcts_temperatures[process_size:2*process_size]) if 2*process_size <= n_points else mcts_temperatures[min(process_size, n_points-1)]\n1395:                 T3_mcts = np.mean(mcts_temperatures[2*process_size:3*process_size]) if 3*process_size <= n_points else mcts_temperatures[min(2*process_size, n_points-1)]\n1396:                 T4_mcts = np.mean(mcts_temperatures[3*process_size:]) if 3*process_size < n_points else mcts_temperatures[-1]\n1397:                 \n1398:                 S1_mcts = np.mean(mcts_entropies[0:process_size]) if process_size > 0 else mcts_entropies[0]\n1399:                 S2_mcts = np.mean(mcts_entropies[process_size:2*process_size]) if 2*process_size <= n_points else mcts_entropies[min(process_size, n_points-1)]\n1400:                 S3_mcts = np.mean(mcts_entropies[2*process_size:3*process_size]) if 3*process_size <= n_points else mcts_entropies[min(2*process_size, n_points-1)]\n1401:                 S4_mcts = np.mean(mcts_entropies[3*process_size:]) if 3*process_size < n_points else mcts_entropies[-1]\n1402:                 use_temporal_carnot = True"
+        }
+      ],
+      "direct_observation": "Q06: energy/temperature/pressure/volume are algorithmic transforms; ideal noisy fallback; temporal series partitioned into strokes, no physical calibration"
+    },
+    {
+      "archive": "quantum.zip",
+      "member": "quantum/research/visualization/plot_jarzynski_equality.py",
+      "sha256": "23070ecf4e4632f15ecb4033921cf65575b8b906bfb1ef3df8a2d0941ebd5413",
+      "source_lines": 692,
+      "spans": [
+        {
+          "start": 54,
+          "end": 59,
+          "numbered_text": "54:     def plot_jarzynski_verification(self, save_plots: bool = True, show_temporal: bool = True) -> Dict[str, Any]:\n55:         \"\"\"Plot Jarzynski equality verification with temporal evolution\"\"\"\n56:         \n57:         # Extract authentic MCTS data for Jarzynski analysis\n58:         # Since we don't have a specific method, use thermodynamics data\n59:         data = create_authentic_physics_data(self.mcts_data, 'plot_non_equilibrium_thermodynamics')"
+        },
+        {
+          "start": 70,
+          "end": 78,
+          "numbered_text": "70:         # Generate mock work distributions from MCTS performance data\n71:         work_distributions = data['work_distributions']\n72:         system_sizes = data['system_sizes']\n73:         \n74:         # 1. Work distribution for forward process\n75:         ax1 = axes_flat[0]\n76:         \n77:         # Generate forward work distribution from MCTS Q-values\n78:         forward_work = work_distributions[0] if work_distributions else np.random.normal(2.0, 1.0, 1000)"
+        },
+        {
+          "start": 97,
+          "end": 125,
+          "numbered_text": "97:         # 2. Reverse work distribution and Crooks theorem\n98:         ax2 = axes_flat[1]\n99:         \n100:         # Generate reverse work distribution\n101:         # Crooks theorem: P_f(W) / P_r(-W) = exp(W/T)\n102:         temperature = 1.0\n103:         reverse_work = -forward_work + np.random.normal(0, 0.2, len(forward_work))\n104:         \n105:         ax2.hist(forward_work, bins=n_bins, density=True, alpha=0.6, \n106:                 color='red', label='Forward P_f(W)', histtype='step', linewidth=2)\n107:         ax2.hist(-reverse_work, bins=n_bins, density=True, alpha=0.6, \n108:                 color='blue', label='Reverse P_r(-W)', histtype='step', linewidth=2)\n109:         \n110:         ax2.set_xlabel('Work W')\n111:         ax2.set_ylabel('Probability Density')\n112:         ax2.set_title('Crooks Fluctuation Theorem')\n113:         ax2.legend()\n114:         ax2.grid(True, alpha=0.3)\n115:         \n116:         # 3. Jarzynski equality verification\n117:         ax3 = axes_flat[2]\n118:         \n119:         # Compute exponential average: ⟨exp(-W/T)⟩\n120:         exp_work_forward = np.exp(-forward_work / temperature)\n121:         exp_work_reverse = np.exp(reverse_work / temperature)\n122:         \n123:         # Cumulative average\n124:         cumulative_avg_f = np.cumsum(exp_work_forward) / np.arange(1, len(exp_work_forward) + 1)\n125:         cumulative_avg_r = np.cumsum(exp_work_reverse) / np.arange(1, len(exp_work_reverse) + 1)"
+        },
+        {
+          "start": 256,
+          "end": 271,
+          "numbered_text": "256:         \n257:         work_distributions = data['work_distributions']\n258:         \n259:         # Generate multiple work trajectories\n260:         n_trajectories = 500\n261:         n_steps = 50\n262:         temperature = 1.0\n263:         \n264:         # 1. Individual work trajectories\n265:         ax1 = axes[0, 0]\n266:         \n267:         trajectories = []\n268:         for i in range(min(20, n_trajectories)):  # Show only 20 for visibility\n269:             # Generate trajectory from MCTS-inspired random walk\n270:             work_traj = np.cumsum(np.random.normal(0.04, 0.1, n_steps))\n271:             trajectories.append(work_traj)"
+        },
+        {
+          "start": 362,
+          "end": 369,
+          "numbered_text": "362:         \n363:         # Decompose work into different contributions\n364:         # For MCTS: exploration work, exploitation work, quantum corrections\n365:         n_decomp = len(final_works)\n366:         \n367:         exploration_work = np.random.normal(mean_work * 0.6, variance * 0.3, n_decomp)\n368:         exploitation_work = np.random.normal(mean_work * 0.3, variance * 0.2, n_decomp)\n369:         quantum_work = final_works - exploration_work - exploitation_work"
+        },
+        {
+          "start": 388,
+          "end": 400,
+          "numbered_text": "388:         # Vary control parameter and measure response\n389:         control_params = np.linspace(0.5, 2.0, 15)\n390:         mean_works = []\n391:         work_variances = []\n392:         \n393:         for param in control_params:\n394:             # Model: work increases with control parameter\n395:             work_sample = np.random.normal(param, 0.5, 100)\n396:             mean_works.append(np.mean(work_sample))\n397:             work_variances.append(np.var(work_sample))\n398:         \n399:         # Compute response function\n400:         response = np.gradient(mean_works, control_params)"
+        }
+      ],
+      "direct_observation": "Q19/Q20: work from derived Q-values or generated Gaussian; synthetic reverse; random walks/components/scans"
+    },
+    {
+      "archive": "quantum.zip",
+      "member": "quantum/research/visualization/plot_exact_hbar_analysis.py",
+      "sha256": "a6d443da8f940359f0b3b1e09e0fbd8f8ace5ff3f724378fa0e455279447e738",
+      "source_lines": 804,
+      "spans": [
+        {
+          "start": 483,
+          "end": 499,
+          "numbered_text": "483:         # Generate path ensemble with time-dependent ℏ_eff\n484:         n_paths = 50\n485:         path_length = 30\n486:         \n487:         paths = []\n488:         path_weights = []\n489:         \n490:         for i in range(n_paths):\n491:             path = np.cumsum(np.random.normal(0, 0.3, path_length))\n492:             paths.append(path)\n493:             \n494:             # Time-dependent ℏ_eff\n495:             hbar_t = 1.0 / (1 + np.arange(path_length) * 0.1)\n496:             \n497:             # Action with dynamic ℏ_eff\n498:             kinetic_action = np.sum(np.diff(path)**2 / hbar_t[1:])\n499:             weight = np.exp(-kinetic_action / 2.0)"
+        },
+        {
+          "start": 518,
+          "end": 531,
+          "numbered_text": "518:         hbar_range = np.logspace(-1, 1, 30)\n519:         effective_actions = []\n520:         \n521:         for hbar in hbar_range:\n522:             # Monte Carlo estimate of effective action\n523:             sample_actions = []\n524:             for _ in range(100):\n525:                 sample_path = np.cumsum(np.random.normal(0, np.sqrt(hbar), 20))\n526:                 action = np.sum(np.diff(sample_path)**2) / hbar\n527:                 sample_actions.append(action)\n528:             \n529:             # S_eff = -log⟨exp(-S/ℏ)⟩\n530:             exp_actions = [np.exp(-S/hbar) for S in sample_actions]\n531:             S_eff = -hbar * np.log(np.mean(exp_actions))"
+        },
+        {
+          "start": 545,
+          "end": 558,
+          "numbered_text": "545:         # One-loop quantum corrections\n546:         # ΔΓ^(1) = 2ℏ_eff Σ_k log h_k\n547:         visit_counts = np.arange(1, 20)\n548:         hbar_eff_values = 1.0 / (1 + visit_counts * 0.1)\n549:         \n550:         quantum_corrections = []\n551:         for N, hbar in zip(visit_counts, hbar_eff_values):\n552:             # Hessian: h_k = 2κp_k N_tot / N_k^3\n553:             kappa = 1.0\n554:             p_k = 1.0 / len(visit_counts)  # Uniform prior\n555:             N_tot = np.sum(visit_counts[:N])\n556:             \n557:             h_k = 2 * kappa * p_k * N_tot / N**3\n558:             correction = 2 * hbar * np.log(h_k)"
+        }
+      ],
+      "direct_observation": "Q43: imposed dimensionless hbar schedules and synthetic paths; independent action unit absent"
+    },
+    {
+      "archive": "quantum.zip",
+      "member": "quantum/research/authentic_mcts_physics_extractor.py",
+      "sha256": "33b1264016c2ed8d5ec2ff9448fe2236ecbb9ad30542d1c0f2f3ee28624ba6ee",
+      "source_lines": 2429,
+      "spans": [
+        {
+          "start": 379,
+          "end": 397,
+          "numbered_text": "379:     def _snapshot_micro_energies(self, policy_probs: np.ndarray) -> float:\n380:         \"\"\"Record microscopic energies ⟨E⟩ for energy-exchange heat flux definition\n381:         \n382:         Energy-exchange view: Heat = change in microscopic energy E = -log(P_θ(s)) \n383:         that is not caused by explicit parameter work.\n384:         \n385:         Args:\n386:             policy_probs: Policy probability vector for each child action\n387:             \n388:         Returns:\n389:             Expected energy ⟨E⟩ = Σ P(a) * E(a) for this snapshot\n390:         \"\"\"\n391:         # Microscopic energies: E(a) = -log P_θ(a) \n392:         E_nodes = -np.log(policy_probs + 1e-12)  # energy in nats per action\n393:         \n394:         # Expected energy: ⟨E⟩ = Σ P(a) * E(a)\n395:         expected_energy = np.sum(policy_probs * E_nodes)\n396:         \n397:         return expected_energy"
+        },
+        {
+          "start": 607,
+          "end": 619,
+          "numbered_text": "607:     def extract_effective_hbar(self) -> np.ndarray:\n608:         \"\"\"Extract effective hbar from visit count distributions\n609:         \n610:         Higher visit counts indicate more classical behavior (lower hbar_eff)\n611:         \"\"\"\n612:         # Use visit count distribution to determine quantum-classical transition\n613:         visit_log = np.log(self.all_visit_counts + 1)\n614:         visit_normalized = visit_log / np.max(visit_log)\n615:         \n616:         # hbar_eff decreases as visit counts increase (more classical)\n617:         hbar_eff = 1.0 / (1.0 + visit_normalized)\n618:         \n619:         return hbar_eff"
+        },
+        {
+          "start": 1050,
+          "end": 1105,
+          "numbered_text": "1050:     def compute_work_protocol(self, parameter_schedule: Dict[str, np.ndarray], times: np.ndarray) -> Dict[str, np.ndarray]:\n1051:         \"\"\"Compute thermodynamic work as integral over parameter changes\n1052:         \n1053:         Work W = ∫_0^τ θ̇ · ∂_θ E dt where θ are control parameters\n1054:         \"\"\"\n1055:         energies = self.extract_proper_energies()\n1056:         \n1057:         work_distributions = []\n1058:         cumulative_work = np.zeros_like(times)\n1059:         \n1060:         # Extract parameter time series (e.g., c_puct, exploration parameters)\n1061:         if 'beta' in parameter_schedule:\n1062:             beta_schedule = parameter_schedule['beta']\n1063:         else:\n1064:             # Default temperature schedule\n1065:             T_schedule = np.linspace(2.0, 0.5, len(times))\n1066:             beta_schedule = 1.0 / T_schedule\n1067:             \n1068:         if 'c_puct' in parameter_schedule:\n1069:             c_puct_schedule = parameter_schedule['c_puct']\n1070:         else:\n1071:             # Default exploration parameter schedule\n1072:             c_puct_schedule = np.linspace(1.0, 2.0, len(times))\n1073:         \n1074:         # Compute work for each time step\n1075:         for i in range(1, len(times)):\n1076:             dt = times[i] - times[i-1]\n1077:             \n1078:             # Parameter derivatives\n1079:             dbeta_dt = (beta_schedule[i] - beta_schedule[i-1]) / dt\n1080:             dc_puct_dt = (c_puct_schedule[i] - c_puct_schedule[i-1]) / dt\n1081:             \n1082:             # Energy derivatives with respect to parameters\n1083:             # ∂E/∂β ≈ -log(policy_prob) (energy increases with inverse temperature)\n1084:             dE_dbeta = np.mean(energies)\n1085:             \n1086:             # ∂E/∂c_puct ≈ policy_entropy (exploration affects energy landscape)\n1087:             dE_dc_puct = np.mean(self.policy_entropies) if len(self.policy_entropies) > 0 else 1.0\n1088:             \n1089:             # Incremental work: dW = θ̇ · ∂_θ E dt\n1090:             dW = (dbeta_dt * dE_dbeta + dc_puct_dt * dE_dc_puct) * dt\n1091:             cumulative_work[i] = cumulative_work[i-1] + dW\n1092:             \n1093:             # Generate work distribution for this protocol step\n1094:             work_sample = np.random.normal(dW, abs(dW) * 0.1, 100)  # Add realistic fluctuations\n1095:             work_distributions.append(work_sample)\n1096:         \n1097:         return {\n1098:             'cumulative_work': cumulative_work,\n1099:             'work_distributions': work_distributions,\n1100:             'parameter_schedule': {\n1101:                 'beta': beta_schedule,\n1102:                 'c_puct': c_puct_schedule,\n1103:                 'times': times\n1104:             },\n1105:             'work_increments': np.diff(cumulative_work)"
+        },
+        {
+          "start": 2252,
+          "end": 2275,
+          "numbered_text": "2252: def _extract_thermodynamics_data(extractor: AuthenticMCTSPhysicsExtractor, method_name: str, base_data: Dict) -> Dict:\n2253:     \"\"\"Extract thermodynamics data\"\"\"\n2254:     \n2255:     temperatures = base_data['temperatures']\n2256:     thermo_data = extractor.extract_thermodynamic_quantities(temperatures)\n2257:     system_sizes = base_data['system_sizes']\n2258:     visit_counts = base_data['visit_counts']\n2259:     q_values = base_data['q_values']\n2260:     \n2261:     # Generate work distributions from Q-values\n2262:     work_dists = []\n2263:     for _ in range(3):\n2264:         if len(q_values) >= 100:\n2265:             work_dists.append(q_values[:100])\n2266:         else:\n2267:             work_dists.append(np.tile(q_values, (100//len(q_values)+1))[:100])\n2268:     \n2269:     result = {\n2270:         **base_data,\n2271:         **thermo_data,\n2272:         'cycle_efficiencies': 1 - 1/np.maximum(temperatures, 1.0),\n2273:         'work_distributions': work_dists,\n2274:         'heat_dissipated': thermo_data['entropy_production'],  # Add missing heat_dissipated\n2275:         'correlation_lengths': {},  # Add missing correlation_lengths"
+        }
+      ],
+      "direct_observation": "E explicitly nats/action; effective hbar is transformed visit count; work constructed from Q-values or noisy derivative proxy"
+    },
+    {
+      "archive": "omoknuni_quantum-main.zip",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/phenomena/thermodynamics.py",
+      "sha256": "424ca4fbcbf66593f29d875b89a75abb2aa18082cf1e8bd632d7ae74a43ee297",
+      "source_lines": 670,
+      "spans": [
+        {
+          "start": 149,
+          "end": 170,
+          "numbered_text": "149:     def compute_energy(self, q_values: torch.Tensor, visits: torch.Tensor) -> torch.Tensor:\n150:         \"\"\"\n151:         Compute energy E = -<Q>.\n152:         \n153:         Args:\n154:             q_values: Q-values for each action\n155:             visits: Visit counts\n156:             \n157:         Returns:\n158:             Energy\n159:         \"\"\"\n160:         # Convert to probabilities\n161:         total_visits = visits.sum()\n162:         if total_visits.item() == 0:\n163:             return torch.tensor(0.0, device=self.device)\n164:         \n165:         probs = visits / total_visits\n166:         \n167:         # Energy is negative average Q-value\n168:         energy = -torch.sum(probs * q_values)\n169:         \n170:         return energy"
+        },
+        {
+          "start": 211,
+          "end": 218,
+          "numbered_text": "211:     def compute_work_and_heat(self, snapshots: List[Any]) -> Dict[str, Any]:\n212:         \"\"\"\n213:         Compute work and heat following non-equilibrium thermodynamics from quantum_mcts_foundation.md\n214:         \n215:         Section 8.1-8.2 formulation:\n216:         - Work: W = G(k_final) - G(k_initial) (controlled change)\n217:         - Heat: Q = Σ v_i (stochastic input from simulations)\n218:         - Free Energy: G(k) = -(1/β(k)) log Z(k)"
+        },
+        {
+          "start": 240,
+          "end": 288,
+          "numbered_text": "240:             # Compute temperature\n241:             temperature = self._measure_temperature(torch.tensor(visits))\n242:             if temperature <= 0.0:\n243:                 continue\n244:                 \n245:             beta = 1.0 / temperature\n246:             \n247:             # Compute partition function Z = Σ exp(β * Q)\n248:             q_tensor = torch.tensor(q_values, device=self.device)\n249:             Z = torch.sum(torch.exp(beta * q_tensor))\n250:             \n251:             # Free energy G = -(1/β) log Z\n252:             free_energy = -temperature * torch.log(Z)\n253:             free_energies.append(float(free_energy))\n254:             \n255:             # Heat input (stochastic from simulations)\n256:             # Approximate as total simulation values added\n257:             if hasattr(snapshot, 'simulation_values'):\n258:                 heat_input = sum(snapshot.simulation_values)\n259:             else:\n260:                 # Fallback: use Q-values weighted by visits\n261:                 visits_tensor = torch.tensor(visits, device=self.device)\n262:                 heat_input = float(torch.sum(visits_tensor * q_tensor))\n263:             \n264:             heat_inputs.append(heat_input)\n265:         \n266:         if len(free_energies) < 2:\n267:             return {'error': 'Not enough valid snapshots for work calculation'}\n268:         \n269:         # Compute work W = ΔG\n270:         work = free_energies[-1] - free_energies[0]\n271:         \n272:         # Total heat input\n273:         total_heat = sum(heat_inputs)\n274:         \n275:         # First law check: ΔU = Q - W\n276:         # (Internal energy change = heat - work)\n277:         internal_energy_change = total_heat - work\n278:         \n279:         results = {\n280:             'work': work,\n281:             'heat': total_heat,\n282:             'internal_energy_change': internal_energy_change,\n283:             'free_energy_trajectory': free_energies,\n284:             'heat_trajectory': heat_inputs,\n285:             'first_law_check': {\n286:                 'delta_U': internal_energy_change,\n287:                 'Q_minus_W': total_heat - work,\n288:                 'consistent': abs(internal_energy_change - (total_heat - work)) < 1e-6"
+        },
+        {
+          "start": 398,
+          "end": 421,
+          "numbered_text": "398:     def _measure_temperature(self, visits: torch.Tensor) -> float:\n399:         \"\"\"\n400:         Estimate temperature from visit distribution.\n401:         \n402:         According to quantum_mcts_foundation.md, temperature scales as:\n403:         β ∝ √N where N is total visit count\n404:         Therefore: T = 1/β ∝ 1/√N\n405:         \n406:         This implements the theoretical scaling law from path integral formulation.\n407:         \"\"\"\n408:         total_visits = visits.sum()\n409:         \n410:         if total_visits.item() <= 0:\n411:             return 1.0  # Default temperature\n412:         \n413:         # Temperature scaling: T ∝ 1/√N\n414:         # Use normalization constant for practical scale\n415:         c_temp = 1.0  # Can be adjusted based on c_puct if available\n416:         temperature = c_temp / torch.sqrt(total_visits)\n417:         \n418:         # Ensure reasonable bounds\n419:         temperature = torch.clamp(temperature, min=0.01, max=10.0)\n420:         \n421:         return float(temperature)"
+        },
+        {
+          "start": 497,
+          "end": 521,
+          "numbered_text": "497:     def compute_work_distribution(self, trajectories: List[List]) -> List[float]:\n498:         \"\"\"\n499:         Compute work done along each trajectory.\n500:         \n501:         Work = ΔF = F_final - F_initial\n502:         \n503:         Args:\n504:             trajectories: List of snapshot sequences\n505:             \n506:         Returns:\n507:             Work values for each trajectory\n508:         \"\"\"\n509:         work_values = []\n510:         \n511:         for trajectory in trajectories:\n512:             if len(trajectory) < 2:\n513:                 work_values.append(0.0)\n514:                 continue\n515:             \n516:             # Compute free energy at start and end\n517:             thermo_start = self.measure_thermodynamics([trajectory[0]])[0]\n518:             thermo_end = self.measure_thermodynamics([trajectory[-1]])[0]\n519:             \n520:             work = thermo_end['free_energy'] - thermo_start['free_energy']\n521:             work_values.append(work)"
+        },
+        {
+          "start": 638,
+          "end": 670,
+          "numbered_text": "638:     def validate_crooks_theorem(self, forward_trajectories: List[List],\n639:                                reverse_trajectories: List[List]) -> Dict[str, Any]:\n640:         \"\"\"\n641:         Validate Crooks fluctuation theorem.\n642:         \n643:         P_F(W) / P_R(-W) = exp(βW)\n644:         \n645:         Args:\n646:             forward_trajectories: Forward protocol trajectories\n647:             reverse_trajectories: Reverse protocol trajectories\n648:             \n649:         Returns:\n650:             Validation results\n651:         \"\"\"\n652:         # Compute work distributions\n653:         work_forward = self.compute_work_distribution(forward_trajectories)\n654:         work_reverse = self.compute_work_distribution(reverse_trajectories)\n655:         \n656:         # For simplicity, compare average work\n657:         avg_work_F = np.mean(work_forward)\n658:         avg_work_R = np.mean(work_reverse)\n659:         \n660:         # In ideal case, <W_F> = -<W_R> for time-reversible dynamics\n661:         # For MCTS, there will be dissipation\n662:         \n663:         work_ratio = avg_work_F / (-avg_work_R) if avg_work_R != 0 else 1.0\n664:         \n665:         return {\n666:             'work_ratio': work_ratio,\n667:             'forward_work': avg_work_F,\n668:             'reverse_work': avg_work_R,\n669:             'theorem_satisfied': 0.5 < work_ratio < 2.0  # Rough check\n670:         }"
+        }
+      ],
+      "direct_observation": "E=-mean Q; T=count schedule; W=deltaF; Q=simulation values; deltaU defined as Q-W so first-law check is tautological; reverse API uses mean ratio only"
+    },
+    {
+      "archive": "omoknuni_quantum-main.zip",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/phenomena/thermodynamic_ops.py",
+      "sha256": "235c4bb0dcbd40ba5a4b9b248c3bf6f682994ffac4429e7e8375f8fdf0b1f7e6",
+      "source_lines": 911,
+      "spans": [
+        {
+          "start": 120,
+          "end": 139,
+          "numbered_text": "120:     def __init__(self, temperature: float = 1.0, boltzmann_constant: float = 1.0):\n121:         \"\"\"\n122:         Initialize thermodynamic tree operator.\n123:         \n124:         Args:\n125:             temperature: System temperature\n126:             boltzmann_constant: Boltzmann constant (natural units)\n127:         \"\"\"\n128:         self.temperature = temperature\n129:         self.kB = boltzmann_constant\n130:         self.landauer_unit = self.kB * temperature * np.log(2)  # Energy per bit\n131:         \n132:         # Track cumulative thermodynamic quantities\n133:         self.total_work = 0.0\n134:         self.total_heat = 0.0\n135:         self.total_entropy_produced = 0.0\n136:         self.total_landauer_cost = 0.0\n137:         \n138:         # Operation history\n139:         self.operation_history: List[ThermodynamicProcess] = []"
+        },
+        {
+          "start": 149,
+          "end": 199,
+          "numbered_text": "149:             Thermodynamic state\n150:         \"\"\"\n151:         # Extract node properties\n152:         visits = node_data.get('visits', 1)\n153:         value = node_data.get('value', 0.0)\n154:         children = node_data.get('children', [])\n155:         depth = node_data.get('depth', 0)\n156:         \n157:         # Internal energy: related to accumulated value\n158:         internal_energy = value * visits\n159:         \n160:         # Entropy: related to visit distribution uncertainty\n161:         if visits > 0:\n162:             # Use visit distribution to compute entropy\n163:             # Handle both cases: children as dicts or as IDs\n164:             if children:\n165:                 if isinstance(children[0], dict):\n166:                     # Children are node objects\n167:                     child_visits = [child.get('visits', 0) for child in children]\n168:                 else:\n169:                     # Children are node IDs - use uniform distribution\n170:                     child_visits = [1] * len(children)\n171:                 \n172:                 total_child_visits = sum(child_visits)\n173:                 \n174:                 if total_child_visits > 0:\n175:                     probs = [v / total_child_visits for v in child_visits if v > 0]\n176:                     entropy = -sum(p * np.log(p) for p in probs)\n177:                 else:\n178:                     entropy = 0.0\n179:             else:\n180:                 entropy = 0.0\n181:         else:\n182:             entropy = 0.0\n183:             \n184:         # Volume: effective size (number of descendants)\n185:         volume = len(children) + 1\n186:         \n187:         # Pressure: exploration pressure (related to UCB)\n188:         pressure = np.sqrt(2 * np.log(visits + 1) / (visits + 1))\n189:         \n190:         # Chemical potential: value potential\n191:         chemical_potential = value\n192:         \n193:         return ThermodynamicState(\n194:             internal_energy=internal_energy,\n195:             entropy=entropy,\n196:             temperature=self.temperature,\n197:             volume=volume,\n198:             pressure=pressure,\n199:             chemical_potential=chemical_potential"
+        },
+        {
+          "start": 225,
+          "end": 240,
+          "numbered_text": "225:         \n226:         # Add bits for structural information\n227:         structure_bits = len(children) * 8  # Assume pointer is 8 bits\n228:         bits_erased += structure_bits\n229:         \n230:         # All operations are irreversible for deletion\n231:         irreversible_operations = bits_erased\n232:         \n233:         # Minimum energy (Landauer limit)\n234:         minimum_energy = bits_erased * self.landauer_unit\n235:         \n236:         # Actual energy (assume perfect efficiency for now)\n237:         actual_energy = minimum_energy\n238:         \n239:         return LandauerCost(\n240:             bits_erased=bits_erased,"
+        },
+        {
+          "start": 280,
+          "end": 299,
+          "numbered_text": "280:             reversible_ops = 32  # Assume 32-bit value\n281:             irreversible_ops = 0\n282:         else:\n283:             # Less precise - irreversible compression\n284:             bits_erased = (old_precision - new_precision) * 4  # Rough estimate\n285:             reversible_ops = 0\n286:             irreversible_ops = 32\n287:         \n288:         minimum_energy = bits_erased * self.landauer_unit\n289:         actual_energy = minimum_energy  # Perfect efficiency assumption\n290:         \n291:         return LandauerCost(\n292:             bits_erased=bits_erased,\n293:             logical_operations=32,\n294:             reversible_operations=reversible_ops,\n295:             irreversible_operations=irreversible_ops,\n296:             minimum_energy=minimum_energy,\n297:             actual_energy=actual_energy,\n298:             efficiency=1.0 if minimum_energy == 0 else 1.0\n299:         )"
+        }
+      ],
+      "direct_observation": "Declared temperature/kB with value*visits energy; assumed Landauer minimum=actual cost, not a meter"
+    },
+    {
+      "archive": "mcts_study.zip",
+      "member": "mcts_study/thermodynamic-mcts-research-proposal_4.md",
+      "sha256": "9ab2ef483470accd2b6831fc622b788e266c2d18ee19d95840268249dba75c32",
+      "source_lines": 614,
+      "spans": [
+        {
+          "start": 404,
+          "end": 410,
+          "numbered_text": "404: ### 7.2 Thermodynamic Measurements\n405: \n406: Track actual physical quantities:\n407: - **Energy per Decision**: Using RAPL/power meters\n408: - **Time Complexity**: Wall-clock time to decision\n409: - **Memory Footprint**: Peak and average usage\n410: - **Information Measures**: Entropy, mutual information"
+        }
+      ],
+      "direct_observation": "Actual RAPL/power measurements proposed; no recorded measurements in this section"
+    },
+    {
+      "archive": "mcts_study.zip",
+      "member": "mcts_study/thermodynamic-mcts-guide_4.md",
+      "sha256": "9d034d48283166d71f299dceba75794e8c26ffcb82a7b353a09acfa0d58ad9bb",
+      "source_lines": 681,
+      "spans": [
+        {
+          "start": 439,
+          "end": 484,
+          "numbered_text": "439: ## 6. Validation Framework {#validation-framework}\n440: \n441: ### 6.1 Thermodynamic Metrics\n442: \n443: ```python\n444: class ThermodynamicMetrics:\n445:     \"\"\"Measure actual thermodynamic quantities\"\"\"\n446:     \n447:     def __init__(self):\n448:         self.measurements = defaultdict(list)\n449:         \n450:     def measure_search_efficiency(self, mcts, position):\n451:         \"\"\"Information gain per computation\"\"\"\n452:         \n453:         # Initial uncertainty\n454:         h_initial = self._measure_uncertainty(mcts, position)\n455:         \n456:         # Run search with energy tracking\n457:         start_energy = self._get_energy()\n458:         result = mcts.search(position, time_limit=5.0)\n459:         energy_used = self._get_energy() - start_energy\n460:         \n461:         # Final uncertainty\n462:         h_final = self._measure_uncertainty(mcts, position)\n463:         \n464:         # Information gained\n465:         info_gained = h_initial - h_final\n466:         \n467:         # Efficiency metrics\n468:         metrics = {\n469:             'info_per_joule': info_gained / (energy_used + 1e-10),\n470:             'info_per_second': info_gained / 5.0,\n471:             'entropy_production': mcts.entropy_tracker.compute_entropy_production()\n472:         }\n473:         \n474:         return metrics\n475:         \n476:     def _get_energy(self):\n477:         \"\"\"Platform-specific energy measurement\"\"\"\n478:         try:\n479:             # Linux with RAPL\n480:             return self._read_rapl_energy()\n481:         except:\n482:             # Fallback: use time as proxy\n483:             return time.perf_counter()\n484: ```"
+        }
+      ],
+      "direct_observation": "Energy tracking pseudocode calls unspecified _read_rapl_energy, falls back to wall-clock seconds while naming info_per_joule"
+    },
+    {
+      "archive": "mcts_study.zip",
+      "member": "mcts_study/qft-mcts-validation.md",
+      "sha256": "244b57b117ac20da5c0a07c576e4ce9670a6e132f06798cc65f5d6d61ff08387",
+      "source_lines": 947,
+      "spans": [
+        {
+          "start": 395,
+          "end": 435,
+          "numbered_text": "395: \n396: ### 4.3 GPU Utilization Analysis\n397: \n398: ```python\n399: class GPUUtilizationBenchmark:\n400:     \"\"\"Measure GPU efficiency\"\"\"\n401:     \n402:     def run_benchmark(self):\n403:         import nvidia_ml_py as nvml\n404:         nvml.nvmlInit()\n405:         \n406:         handle = nvml.nvmlDeviceGetHandleByIndex(0)\n407:         \n408:         # Monitor during search\n409:         utilizations = []\n410:         memory_usage = []\n411:         power_draw = []\n412:         \n413:         def monitor():\n414:             while self.monitoring:\n415:                 util = nvml.nvmlDeviceGetUtilizationRates(handle)\n416:                 mem = nvml.nvmlDeviceGetMemoryInfo(handle)\n417:                 power = nvml.nvmlDeviceGetPowerUsage(handle)\n418:                 \n419:                 utilizations.append(util.gpu)\n420:                 memory_usage.append(mem.used / mem.total)\n421:                 power_draw.append(power / 1000)  # Watts\n422:                 \n423:                 time.sleep(0.1)\n424:         \n425:         # Start monitoring\n426:         self.monitoring = True\n427:         monitor_thread = threading.Thread(target=monitor)\n428:         monitor_thread.start()\n429:         \n430:         # Run MCTS\n431:         mcts = QuantumMCTS()\n432:         for pos in self.get_test_positions():\n433:             mcts.search(pos, time_limit_ms=5000)\n434:             \n435:         # Stop monitoring"
+        }
+      ],
+      "direct_observation": "NVML monitoring code proposal, records total GPU watts for resource profiling; no bath mapping or microscopic reversal"
+    },
+    {
+      "archive": "mcts_study.zip",
+      "member": "mcts_study/v6.0/quantum_mcts_foundation.md",
+      "sha256": "fc8bb41be8b8ec43a924d17c41a9a7528bc185a7df96a0d7da1a059d065389c6",
+      "source_lines": 776,
+      "spans": [
+        {
+          "start": 480,
+          "end": 526,
+          "numbered_text": "480: ```\n481: \n482: ## 8. Non-Equilibrium Thermodynamics of MCTS\n483: \n484: ### 8.1 Thermodynamic Quantities in MCTS\n485: \n486: **Definition 8.1 (Free Energy)**:\n487: $G(k) = -\\frac{1}{\\beta(k)} \\log Z(k) = -\\frac{1}{\\beta(k)} \\log \\sum_a e^{\\beta(k) S_a(k)}$\n488: \n489: **Definition 8.2 (Work and Heat)**:\n490: - Work: $W = G(k_{final}) - G(k_{initial})$ (controlled change)\n491: - Heat: $Q = \\sum_{i=1}^{N_{sim}} v_i$ (stochastic input from simulations)\n492: \n493: **First Law**: $\\Delta U = Q - W$ where U is internal energy.\n494: \n495: ### 8.2 The Jarzynski Equality\n496: \n497: **Theorem 8.1 (Jarzynski Equality for MCTS)**:\n498: For an ensemble of search trajectories:\n499: $\\langle e^{-\\beta W} \\rangle = e^{-\\beta \\Delta G}$\n500: \n501: **Detailed Proof**:\n502: 1. Consider protocol: k = 0 → k = K simulations\n503: 2. Each trajectory τ has probability:\n504:    $P[\\tau] = \\prod_{i=1}^K P(a_i|s_i) \\propto \\exp\\left(-\\sum_i \\beta_i S_{a_i}\\right)$\n505: 3. Work along trajectory:\n506:    $W[\\tau] = G_K - G_0 + \\sum_i (\\beta_{i+1} - \\beta_i)S_{a_i}$\n507: 4. Average over trajectories:\n508:    $\\langle e^{-\\beta_K W} \\rangle = \\sum_{\\tau} P[\\tau] e^{-\\beta_K W[\\tau]}$\n509: 5. Telescoping sum yields:\n510:    $= \\frac{Z_0}{Z_K} = e^{-\\beta_K(G_K - G_0)}$ □\n511: \n512: **Physical Significance**: Even irreversible MCTS trajectories obey universal thermodynamic relations.\n513: \n514: ### 8.3 Crooks Fluctuation Theorem\n515: \n516: **Theorem 8.2 (Crooks Theorem)**:\n517: $\\frac{P_F(W)}{P_R(-W)} = e^{\\beta W}$\n518: where F/R denote forward/reverse protocols.\n519: \n520: **Challenge**: Reverse protocol requires \"un-searching\"—removing information.\n521: \n522: **Implementation**:\n523: 1. Forward: Add simulations\n524: 2. Reverse: Apply negative virtual losses\n525: 3. Measure work distributions\n526: 4. Verify exponential relation"
+        }
+      ],
+      "direct_observation": "Original thermodynamic hypotheses; negative virtual loss proposed as reverse without establishing physical microscopic reversal"
+    }
+  ],
+  "prior_sources": [
+    {
+      "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/ORIGINAL_SOURCE121.json",
+      "sha256": "01c39e08919bd498ebb13af68d155109ff52f5d6511d8b1153be5fde23689e00"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/REGISTRATION.json",
+      "sha256": "6c96c4799d93a59216dd731e91a16754a94ff49102d612439d037d1282201544"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/CALIBRATION121.json",
+      "sha256": "0d16601a869e016ac503a79a1db46b3641684036807ccb23d9a51c6484469997"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/NATIVE121.json",
+      "sha256": "ba73e82a9636076eff1f24e9e3307dbc074ee6173b08a28c7f459513539a689e"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/THEORY.md",
+      "sha256": "e885beab4ca415d006166d0ef5135216c601499ec2e25eacd423625cf12dcece"
+    },
+    {
+      "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/NEXT_DYNAMICS.md",
+      "sha256": "d582b444aadb6643948153f3e24f3dee60b3f6527b0c47c808605b3e005311e1"
+    }
+  ],
+  "registered_native_sample": {
+    "path": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore112_20261129/data/g0_b128/g0_b128_c00_r04.json.gz",
+    "sha256": "7aeb1d80ef3c7696833a699113ab06bd260315aba536b1107174d363a3e0aafa",
+    "top_keys": [
+      "input",
+      "trace"
+    ],
+    "trace_keys": [
+      "board",
+      "cuts",
+      "elapsed_ns",
+      "evaluations",
+      "events",
+      "job",
+      "schema",
+      "side",
+      "state_hash"
+    ],
+    "event0_keys": [
+      "actions",
+      "complete_seq",
+      "edge_priors",
+      "eval_id",
+      "leaf_hash",
+      "leaf_value",
+      "parent_hashes",
+      "phase",
+      "root_backup_clock",
+      "root_selection",
+      "root_value",
+      "select_seq",
+      "terminal",
+      "vl_value",
+      "vl_visit",
+      "worker"
+    ],
+    "observation": "Native state/events/logits, evaluator values, visits and elapsed_ns; no calibrated system energy, reservoir label/heat or physical reverse schedule in inspected schema sample. Schema observation is one representative, not reinspection of all histories."
+  },
+  "result": {
+    "status": "EXTERNAL_PHYSICAL_MEASUREMENT_BLOCKER_IN_REVIEWED_SOURCES",
+    "physical_metrology_found": false,
+    "software_metrology_found": true,
+    "proposal_for_hardware_energy_found": true,
+    "existing_instrument_availability": "NOT_ASSESSED",
+    "original_items_unchanged": [
+      "Q06",
+      "Q19",
+      "Q20",
+      "Q43"
+    ],
+    "hypothesis_status": "OPEN; external measurement required for physical interpretation",
+    "source_limited_inference": "No source-linked independent physical E/T, reservoir-resolved heat labels or implemented microscopic reverse data found in the inspected archives and R121 registered inputs. Archives are source/documentation, not a physical measurement record. This is not an impossibility theorem and does not rule out unreviewed external measurements.",
+    "physical_measurement_minimum": [
+      "Defined physical degrees of freedom and Hamiltonian H(x,lambda) with independent energy calibration and uncertainty, not a score transform alone.",
+      "Independently measured bath temperatures and reservoir/event labels or heat flux, system/controller energy accounting and time synchronization.",
+      "Physically implemented forward and reverse control, end ensembles and time-reversal convention, with raw metrology records; data reversal or negative virtual loss is insufficient by itself.",
+      "Q43 additionally needs independent time/energy or phase-action calibration and a specified coherent readout; a visit-derived dimensionless parameter cannot alone identify physical hbar."
+    ],
+    "bounded_positive_next_action": "Preserve R100/R104/R121 declared model results and thermal OPEN claims; pivot current cycle to a new native critical-scale limit discriminator as R121 NEXT_DYNAMICS requests. Do not repeat software Jarzynski solely to claim physical progress.",
+    "hardware_accounting_scope": "RAPL/NVML or power-meter energy can support computational resource efficiency. Total processor/GPU watts alone does not supply the Hamiltonian, bath-label law or microscopic reverse dynamics for an MCTS state-space fluctuation theorem."
+  },
+  "drift_watchdog": {
+    "object": "Original Q06/Q19/Q20/Q43 physical interpretations",
+    "observed_defect": "Proxy/synthetic work/temperature/action and a hardware energy proposal could be conflated with independent physical calibration.",
+    "impact": "Would falsely close original thermal/action obligations or divert into engine strength/energy optimization.",
+    "smallest_correction": "Keep physical claims OPEN, classify actual source values, retain valid declared reference models, and permit the already authorized critical-limit pivot."
+  },
+  "execution": {
+    "method": "Read-only Python zipfile/hashlib/json source inspection via remote start_process",
+    "device": "cosmosapjw",
+    "source_mutations": 0,
+    "instrument_runs": 0,
+    "new_native_searches": 0,
+    "recursive_delegations": 0,
+    "verification": "All three archive SHA256 match R121 source identities; selected member hashes stored; representative native receipt rehashed; JSON reread after write."
+  }
+}

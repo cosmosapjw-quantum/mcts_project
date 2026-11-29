@@ -1,0 +1,222 @@
+{
+  "artifact_reconstruction_sha256": "0fbc3d6fa284329ef25ce2eb4778f5006c33f7a1ac01b61da12247e4994cc4ab",
+  "claims": [
+    {
+      "claim": "Constant-positive-mark adaptive discovery: exact geometric holding times and frozen-wave finite recursion; B=floor(rho*n), r=n^alpha gives K_B/n^(1-alpha/2)->sqrt(2rho) for0<alpha<2, finite random pure-birth critical law at alpha2 and K_B->1 foralpha>2. Critical window theta=beta*q-2logn, survival exp(-rho*exp(-theta)); singleton startup and fixed wave width. Bounded diffuse prior/bonus has constructive discovery-count sandwich.279exact distributions,122880holding-time samples,8192bonus paths/2621440draws, zero coupling violations in registered producer run.",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY_REGISTERED122.md",
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/CONTROL122.json",
+        "mqft_restore122_20261130/CONTROL_CASES122.csv",
+        "mqft_restore122_20261130/CONTROL_DISTRIBUTIONS122.npz",
+        "mqft_restore122_20261130/GEOMETRIC_SAMPLES122.npz",
+        "mqft_restore122_20261130/BONUS122.json",
+        "mqft_restore122_20261130/BONUS_PATHS122.npz",
+        "mqft_restore122_20261130/REVIEW122.md",
+        "mqft_restore122_20261130/C9_AUDIT122.json"
+      ],
+      "id": "SCALE-ADAPTIVE-DISCOVERY-86",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Defined adaptive model and score units; threshold is budget-dependent, not native spatial or Ising universality. Diffuse bounded-prior sufficient condition is not satisfied automatically by actual native data. Finite bonus and size corrections retained; no whole-path TV or strong no-go claim.",
+      "stage": 122,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Exact conditional unseen-action novelty mean and variance, Jensen gap, martingale compensator and state-dependent effective-odds identity from actual frozen native waves. Replayed240native histories/66240events/17040waves with all raw receipts verified. Independent positive multinomial pair review on20waves/702391pairs; variance agreement1.69e-14. Native marks, prior concentration and finite bonus quantified against declared q=1,c=0 model without fitting effectiveq.",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/NATIVE122.json",
+        "mqft_restore122_20261130/NATIVE_WAVES122.csv",
+        "mqft_restore122_20261130/NATIVE_PATHS122.csv",
+        "mqft_restore122_20261130/NATIVE_PROVENANCE122.json",
+        "mqft_restore122_20261130/C9_AUDIT122.json",
+        "mqft_restore122_20261130/plots/native_discovery_transfer.png"
+      ],
+      "id": "SCALE-NATIVE-DISCOVERY-87",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Conditional finite-native identities and transfer diagnostics, not autonomous temporal prediction, native asymptotic critical law, reservoir calibration or physical certification.240reused histories are not new native searches.8geometry blocks with2replicas; pointwise uncertainties, no simultaneous or fully independent across-size inference.",
+      "stage": 122,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/SUMMARY122.json",
+        "mqft_restore122_20261130/NATIVE122.json"
+      ],
+      "figures": [
+        "adaptive_discovery_scaling",
+        "discovery_critical_window",
+        "diffuse_bonus_control",
+        "native_discovery_transfer"
+      ],
+      "id": "L07",
+      "method": "R122 exact adaptive-discovery control and finite-native novelty identities. Constant positive mark and diffuse-small-bonus transfer conditions checked, not assumed. Original native physical critical claims remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/SUMMARY122.json",
+        "mqft_restore122_20261130/NATIVE122.json"
+      ],
+      "figures": [
+        "discovery_critical_window",
+        "native_discovery_transfer"
+      ],
+      "id": "L17",
+      "method": "R122 exact adaptive-discovery control and finite-native novelty identities. Constant positive mark and diffuse-small-bonus transfer conditions checked, not assumed. Original native physical critical claims remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/SUMMARY122.json",
+        "mqft_restore122_20261130/NATIVE122.json"
+      ],
+      "figures": [
+        "adaptive_discovery_scaling",
+        "native_discovery_transfer"
+      ],
+      "id": "L28",
+      "method": "R122 exact adaptive-discovery control and finite-native novelty identities. Constant positive mark and diffuse-small-bonus transfer conditions checked, not assumed. Original native physical critical claims remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/SUMMARY122.json",
+        "mqft_restore122_20261130/NATIVE122.json"
+      ],
+      "figures": [
+        "adaptive_discovery_scaling",
+        "diffuse_bonus_control",
+        "native_discovery_transfer"
+      ],
+      "id": "Q14",
+      "method": "R122 exact adaptive-discovery control and finite-native novelty identities. Constant positive mark and diffuse-small-bonus transfer conditions checked, not assumed. Original native physical critical claims remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/SUMMARY122.json",
+        "mqft_restore122_20261130/NATIVE122.json"
+      ],
+      "figures": [
+        "discovery_critical_window",
+        "native_discovery_transfer"
+      ],
+      "id": "Q15",
+      "method": "R122 exact adaptive-discovery control and finite-native novelty identities. Constant positive mark and diffuse-small-bonus transfer conditions checked, not assumed. Original native physical critical claims remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THEORY.md",
+        "mqft_restore122_20261130/SUMMARY122.json",
+        "mqft_restore122_20261130/NATIVE122.json"
+      ],
+      "figures": [
+        "diffuse_bonus_control",
+        "native_discovery_transfer"
+      ],
+      "id": "Q31",
+      "method": "R122 exact adaptive-discovery control and finite-native novelty identities. Constant positive mark and diffuse-small-bonus transfer conditions checked, not assumed. Original native physical critical claims remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SOURCE_INTAKE_BLOCKER_RECORDED_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.md",
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.json"
+      ],
+      "figures": [],
+      "id": "Q06",
+      "method": "R122 bounded original-source intake: proposed power metrology exists, but independent physical energy/channel heat/reversal records absent in reviewed inputs; action/hbar calibration also unresolved. No universal impossibility.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SOURCE_INTAKE_BLOCKER_RECORDED_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.md",
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.json"
+      ],
+      "figures": [],
+      "id": "Q19",
+      "method": "R122 bounded original-source intake: proposed power metrology exists, but independent physical energy/channel heat/reversal records absent in reviewed inputs; action/hbar calibration also unresolved. No universal impossibility.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SOURCE_INTAKE_BLOCKER_RECORDED_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.md",
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.json"
+      ],
+      "figures": [],
+      "id": "Q20",
+      "method": "R122 bounded original-source intake: proposed power metrology exists, but independent physical energy/channel heat/reversal records absent in reviewed inputs; action/hbar calibration also unresolved. No universal impossibility.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SOURCE_INTAKE_BLOCKER_RECORDED_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.md",
+        "mqft_restore122_20261130/THERMAL_SOURCE_AUDIT122.json"
+      ],
+      "figures": [],
+      "id": "Q43",
+      "method": "R122 bounded original-source intake: proposed power metrology exists, but independent physical energy/channel heat/reversal records absent in reviewed inputs; action/hbar calibration also unresolved. No universal impossibility.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "6b6b5db38eb89038e6577f4c4eba70469afbadf79fbe8f58db143428aed4815b",
+  "parent_quality_matrix_sha256": "92458c64c4c5087edcaac85574f5a927c3acd3b0013d2405b6678a061510aa2c",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}
