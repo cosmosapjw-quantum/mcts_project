@@ -2,7 +2,7 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE109.json",
+  "convergence_ledger": "CONVERGENCE110.json",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -58,7 +58,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-05",
+  "entry": "X-MEMORY",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -151,9 +151,9 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R110 controlled marked-state finite-memory closure with explicit candidate sufficient state and heldout falsification",
-    "Use R109 atlas as integrated research deliverable; do not repeat administrative counts or unchanged finite grids",
-    "Six open scientific claims and 16 residual physical obligations; no optimizer drift"
+    "R111 continuous selector p and downstream marked law, new conditional state and falsifier",
+    "Keep R109 original atlas and R110 additive supplement; no repetition of unchanged finite bins",
+    "Six open claims,16 residual; no optimizer drift"
   ],
   "migration": {
     "data_generation": "NOT_RUN_USER_EXPLICITLY_DEFERRED",
@@ -172,7 +172,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE110-CONTROLLED-MARKED-STATE-CLOSURE",
+  "next_stage_id": "MQFT-RESTORE111-CONTINUOUS-SELECTOR-MARKED-CLOSURE",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -440,6 +440,15 @@
         ],
         "supplementary_claims": []
       },
+      "restore110_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [],
+        "original_items": [
+          "L16"
+        ],
+        "remaining": "Exact marked closure and physical clocks not established.",
+        "supplement": "mqft_restore110_20261129/ATLAS_SUPPLEMENT110.html"
+      },
       "restore38_followup": "Exact finite shifted PUCT functional and KKT gap, derived frozen-field reference; adaptive response and actual one-loop not established.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -638,6 +647,20 @@
           "Q13"
         ],
         "supplementary_claims": []
+      },
+      "restore110_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "MEM-MIXTURE-49",
+          "MEM-MARKED-PREDICT-50",
+          "MEM-COARSE-COLLISION-51"
+        ],
+        "original_items": [
+          "L37",
+          "L38"
+        ],
+        "remaining": "Exact marked closure and physical clocks not established.",
+        "supplement": "mqft_restore110_20261129/ATLAS_SUPPLEMENT110.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -1812,6 +1835,26 @@
         ],
         "supplementary_claims": []
       },
+      "restore110_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "MEM-MIXTURE-49",
+          "MEM-MARKED-PREDICT-50",
+          "MEM-COARSE-COLLISION-51"
+        ],
+        "original_items": [
+          "L39",
+          "L40",
+          "L41",
+          "L42",
+          "L43",
+          "L44",
+          "L48",
+          "L49"
+        ],
+        "remaining": "Exact marked closure and physical clocks not established.",
+        "supplement": "mqft_restore110_20261129/ATLAS_SUPPLEMENT110.html"
+      },
       "restore62_followup": {
         "artifact": "mqft_restore62_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,LEGENDRE62.json,AUDIT62.json,SYMMETRY62.json}",
         "evidence": "32/32 geometry train/test split: occupancy closure wins 6 of 8 strata; mark or count ridge each wins one, history not robust.",
@@ -2013,8 +2056,8 @@
     ],
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
-  "previous_entry": "X-MEMORY",
-  "quality_matrix": "QUALITY_MATRIX109.csv",
+  "previous_entry": "REPLAN-05",
+  "quality_matrix": "QUALITY_MATRIX110.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -2614,6 +2657,69 @@
     "remaining": "16 physical residual obligations; six open scientific claims. New constructive marked-state closure route next.",
     "retained_pairs": 831,
     "status": "integrated_scoped_deliverable_two_new_claims_no_acceptance_change"
+  },
+  "restore110": {
+    "ACQUISITION110.json_sha256": "e90ed8835c64b439e9f03ddaaa45330e52bdba22c83ded95a16c59b2d89164fb",
+    "ATLAS_SUPPLEMENT110.html_sha256": "cb745a69c28f3f6e01755a80f15b695688b1b1f0c3438086d69de33268571db0",
+    "ATLAS_SUPPLEMENT110.json_sha256": "7b2abad12e6522c51f8125d4b22ef8c0e107856d9a795e6797f2d6f7b1d71fc8",
+    "ATLAS_SUPPLEMENT_VERIFY110.json_sha256": "e6fc6df556a77219b122b9f4219bdda0b689f7e7e339db20565c3d165eddbec8",
+    "BUDGET110.json_sha256": "5f64769743cba36c12b74720d7f658a300c040d1f8d33273908994997e90402b",
+    "CLOSURE110.json_sha256": "2a74fbef3b6404ede7cfadb5240511a878469999e57136801e3a31cf9f0164a9",
+    "CONVERGENCE110.json_sha256": "f9ec1ff875a3feb6983b1b2a7a83a9c62ffbaefc2a130e303d1dc8a12af12534",
+    "DRIFT_WATCHDOG.md_sha256": "d7e086c38e2ab0909957a6ee372053f356c13dc28ec9b56b397cbff23ff43264",
+    "INDEPENDENT110.json_sha256": "2586ec9183bf1c4dabe64a23cad717a08509df4d9b975ff9f9d02c6af034d1de",
+    "ITEM_CONVERGENCE110.json_sha256": "d46c87a5d7bb0cffa749769e2b7b19cd2025c00ff2f8ce0611ab6604fc67763c",
+    "ITEM_RECONSTRUCTION110.json_sha256": "ba85fecbf846de0b480040d7ff76a9a2b6da60631faa4bc10850d243ac8c53e5",
+    "MODEL_FREEZE110.json_sha256": "563a7e79bcf13145817adda5531969e43ada63e28b4a7464072d1ae6499e42ff",
+    "NEXT_DYNAMICS.md_sha256": "9cbd671de2f00ce19fc4bb89f2b52742d0f982ae424a65635aed894005773512",
+    "ORIGINAL_OUTPUT_EVIDENCE110.csv_sha256": "96c3ab7c8fe658aee1a1710aabe83a559de7e3d18a94dfd6db35d1468df756c1",
+    "ORIGINAL_OUTPUT_PROGRESS110.csv_sha256": "f550745a30576f422f6c20b3d51f694b9a3c9a0168a3f8a6224fb92d1c4b4906",
+    "ORIGINAL_OUTPUT_REPORT110.md_sha256": "f6a8fa5b99fe188d6ce8bee1a924f6e3e8e9ecdaf3f40348ac7f5c5458990a5c",
+    "ORIGINAL_SOURCE110.json_sha256": "fe42e71d127265134222b745a72e625c770312b7c6743783767cd629b82c0773",
+    "PLOT_INVENTORY110.csv_sha256": "e6dcf7929545bcb2f8a5bea3723a8d75e7af2e1edb50dae13bb324f3147357ba",
+    "PLOT_MANIFEST110.json_sha256": "07640b01b1fb7f64bd651c8eeb5f5f9dd4378c6883d4a5ab4aa9f34c51f8d42a",
+    "PROGRESS110.json_sha256": "804fa8a143e604b05d0803e6a6ca06826310a4902c203fe52aede7ec097c3771",
+    "QUALITY_MATRIX110.csv_sha256": "3dc82d63ba1b3f3656def32b8dbcf03877a916eb9ce013ae6d934608ad77e11b",
+    "REGISTRATION.json_sha256": "1c1f694ec2363fe27100f8529c2fcd51cb22b978a575a9fc47a60d4602d68156",
+    "SUMMARY110.json_sha256": "37d47482b861f9a0388fe472ffb781ec2dd99cc9551b0f4fe803069db74963c0",
+    "THEORY.md_sha256": "377f9d4b861efd4fcf11ee78c6c6da3a00a03821fdd506734279421dc385fa55",
+    "THEORY_REGISTERED110.md_sha256": "1ee160a939528001b2661056b7ab99c343e648ef086b67e04268f6919acbd66c",
+    "accepted_corrected_subclaims": 75,
+    "animations": 0,
+    "compatibility_backups": 1536,
+    "compatibility_replays": 12,
+    "corrected_report_artifact_accepted": 105,
+    "counts": {
+      "all_endpoint_cases": 189504,
+      "all_wave_cases": 59904,
+      "compat_backups": 1536,
+      "compat_replays": 12,
+      "dev_paths": 4032,
+      "fresh_backups": 110592,
+      "fresh_endpoint_cases": 33984,
+      "fresh_paths": 1152,
+      "fresh_wave_cases": 11520,
+      "independent_uniforms": 73728,
+      "old_paths": 7488,
+      "raw_receipts": 8652,
+      "seed_streams": 768
+    },
+    "cumulative_fixed_root_histories": 94488,
+    "figures": 5,
+    "final_scientific_certified": 0,
+    "fresh_backups": 110592,
+    "fresh_fixed_root_histories": 1152,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 0,
+    "original_evidence_items": 11,
+    "original_evidence_union_R55_R110": 121,
+    "original_obligations": 121,
+    "parent_commit": "fecfb0033d3423639420fef5f1660b84420a6010",
+    "parent_dag_sha256": "cc7ff91ff3f52e6cb80582d44f9832a9da5e47af859048208153e055a3dbedbc",
+    "remaining": "MEM-CLOSURE-04 open; six open claims,16 physical residual. Next continuous selector and marked transition model.",
+    "retained_pairs": 836,
+    "status": "prospective_scoped_closure_three_new_claims_no_acceptance_change"
   },
   "restore41": {
     "common_backups": 10032,
@@ -6204,8 +6310,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE109_20261129",
-  "scope": "Convergence: integrated original research atlas; finite declared record coherence bridge",
+  "revision": "RESTORE110_20261129",
+  "scope": "Convergence: prospective marked-state finite-horizon closure and exact conditional count mixture",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE109-INTEGRATED-ORIGINAL-DELIVERABLE"
+  "supersedes_next": "MQFT-RESTORE110-CONTROLLED-MARKED-STATE-CLOSURE"
 }

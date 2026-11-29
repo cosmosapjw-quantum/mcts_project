@@ -1,0 +1,480 @@
+{
+  "artifact_reconstruction_sha256": "ba85fecbf846de0b480040d7ff76a9a2b6da60631faa4bc10850d243ac8c53e5",
+  "claims": [
+    {
+      "claim": "Frozen width-4 conditional count law under ideal independent uniforms is Bin(4,p); deterministic compressed state gives a mixture, variance 4*pbar*(1-pbar)+12 Var(p|S). Exact conditional KL projection identity separates within-cell information and model mismatch. 59904 heldout wave cases (11520 prospective); exact Fraction/Wolfram controls and direct PMF/variance/KL checks.",
+      "evidence": [
+        "mqft_restore110_20261129/THEORY.md",
+        "mqft_restore110_20261129/CONTROLS110.json",
+        "mqft_restore110_20261129/CLOSURE110.json",
+        "mqft_restore110_20261129/SUMMARY110.json",
+        "mqft_restore110_20261129/INDEPENDENT110.json"
+      ],
+      "id": "MEM-MIXTURE-49",
+      "items": [
+        "L41",
+        "L42",
+        "L43",
+        "L38"
+      ],
+      "limit": "Finite conditional count law, empirical mixture decomposition not unbiased population CMI; downstream marked law not determined by p alone; not physical fluctuations.",
+      "stage": 110,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Prospectively frozen development-only clock, lag2, P, V, PV kernels on 24 new D4-disjoint geometries, independently acquired B64/B128,1152 paths and110592 backups. 33984 prospective endpoint cases. PV autonomous NLL better than clock and lag2 in21/21 point comparisons, pointwise positive intervals21 and17 respectively. PV vs P15/21 point,0/21 intervals; direct endpoint forecasts can outperform autonomous composition. Joint count-mark PV vs clock NLL positive all6 intervals. R102 baseline and independent fits exactly reproduced.",
+      "evidence": [
+        "mqft_restore110_20261129/THEORY.md",
+        "mqft_restore110_20261129/MODEL_FREEZE110.json",
+        "mqft_restore110_20261129/ACQUISITION110.json",
+        "mqft_restore110_20261129/CLOSURE110.json",
+        "mqft_restore110_20261129/BUDGET110.json",
+        "mqft_restore110_20261129/SUMMARY110.json",
+        "mqft_restore110_20261129/INDEPENDENT110.json"
+      ],
+      "id": "MEM-MARKED-PREDICT-50",
+      "items": [
+        "L40",
+        "L41",
+        "L43",
+        "L48",
+        "L49",
+        "L38"
+      ],
+      "limit": "Finite heldout Y endpoint and joint wave predictions, geometry-block pointwise uncertainty, not exact Markov closure, independent trials across all paths, or stationary physical timescales.",
+      "stage": 110,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "20887 prospective same-root/clock/PV-state pairs with unequal exact sector probabilities; g3 B64 core22 h16 state51 witness p=.365856766668/.749256244576, Bin(4,p) TV=.594892522052. This refutes exact one-wave count sufficiency for the tested binned state. Exact abstract same-p different-mark counterexample distinguishes conditional count sufficiency from marked sufficiency.",
+      "evidence": [
+        "mqft_restore110_20261129/THEORY.md",
+        "mqft_restore110_20261129/CLOSURE110.json",
+        "mqft_restore110_20261129/CONTROLS110.json",
+        "mqft_restore110_20261129/SUMMARY110.json",
+        "mqft_restore110_20261129/INDEPENDENT110.json"
+      ],
+      "id": "MEM-COARSE-COLLISION-51",
+      "items": [
+        "L40",
+        "L41",
+        "L43",
+        "L44",
+        "L37"
+      ],
+      "limit": "Finite same-state collision in declared coarse bins, not exact full-NW or exact-p native collision, no universal impossibility; physical relaxation and autonomous corrected coupling flow remain open.",
+      "stage": 110,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [],
+      "figures": [],
+      "id": "L16",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_prospective_autonomous_marked_closure",
+          "ids": [
+            "L40",
+            "L43",
+            "L48",
+            "L49",
+            "L37",
+            "L38"
+          ],
+          "pdf_sha": "bef33b87106e6717e1116d6a5fdccee153b0d5cbbea79cce7bd15f005c800b0b",
+          "png_sha": "d1e4c9fb847c229e2cec3e4566c72b76862400590c853ad70206aae03dd0cd5a",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L43_prospective_autonomous_marked_closure"
+      ],
+      "id": "L37",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_prospective_autonomous_marked_closure",
+          "ids": [
+            "L40",
+            "L43",
+            "L48",
+            "L49",
+            "L37",
+            "L38"
+          ],
+          "pdf_sha": "bef33b87106e6717e1116d6a5fdccee153b0d5cbbea79cce7bd15f005c800b0b",
+          "png_sha": "d1e4c9fb847c229e2cec3e4566c72b76862400590c853ad70206aae03dd0cd5a",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_conditional_count_KL_decomposition",
+          "ids": [
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "ed95415fb3ca9f16c518cd3e475a26e161b8c1a5dc4abbad05f9f839dceda7ee",
+          "png_sha": "802e91976e57d79cf21c248f45330dd1e622f23e394b54e16d2060abcdd835f6",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L43_prospective_autonomous_marked_closure",
+        "L41_conditional_count_KL_decomposition"
+      ],
+      "id": "L38",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [],
+      "figures": [],
+      "id": "L39",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_prospective_autonomous_marked_closure",
+          "ids": [
+            "L40",
+            "L43",
+            "L48",
+            "L49",
+            "L37",
+            "L38"
+          ],
+          "pdf_sha": "bef33b87106e6717e1116d6a5fdccee153b0d5cbbea79cce7bd15f005c800b0b",
+          "png_sha": "d1e4c9fb847c229e2cec3e4566c72b76862400590c853ad70206aae03dd0cd5a",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L43_direct_and_autonomous_ablations",
+          "ids": [
+            "L40",
+            "L43",
+            "L48"
+          ],
+          "pdf_sha": "8fb8ceab9a410d8c9c97ca293ec695a3afe7510177a7bd07fda4e233ad2d47f2",
+          "png_sha": "ffba8ed5c96a4b8b55727edbc8e65a42ac58ec6b62dac5506b1e369d949cad43",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L40_L44_actual_same_state_collision_witnesses",
+          "ids": [
+            "L40",
+            "L41",
+            "L44",
+            "L49"
+          ],
+          "pdf_sha": "10fcbdb3877eeff8185f9ca27eebd579ee320f3bc3dcf1b4628279c0c8f1962a",
+          "png_sha": "a0e4d9566d212633c8a94ea71c31bfbf97b85f77ada31e6d0b87a4506dba8c28",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L43_prospective_autonomous_marked_closure",
+        "L43_direct_and_autonomous_ablations",
+        "L40_L44_actual_same_state_collision_witnesses"
+      ],
+      "id": "L40",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L41_conditional_count_KL_decomposition",
+          "ids": [
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "ed95415fb3ca9f16c518cd3e475a26e161b8c1a5dc4abbad05f9f839dceda7ee",
+          "png_sha": "802e91976e57d79cf21c248f45330dd1e622f23e394b54e16d2060abcdd835f6",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L40_L44_actual_same_state_collision_witnesses",
+          "ids": [
+            "L40",
+            "L41",
+            "L44",
+            "L49"
+          ],
+          "pdf_sha": "10fcbdb3877eeff8185f9ca27eebd579ee320f3bc3dcf1b4628279c0c8f1962a",
+          "png_sha": "a0e4d9566d212633c8a94ea71c31bfbf97b85f77ada31e6d0b87a4506dba8c28",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_L43_joint_mark_and_independent_budget",
+          "ids": [
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "afabd69e689d7e9d551d868ef1993e216a1452c73aa264804845f9579d2d30c2",
+          "png_sha": "abde89cca0c41476a6475e67bef391927d56b5e50ac015a00d8ecb80c444420f",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L41_conditional_count_KL_decomposition",
+        "L40_L44_actual_same_state_collision_witnesses",
+        "L41_L43_joint_mark_and_independent_budget"
+      ],
+      "id": "L41",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L41_conditional_count_KL_decomposition",
+          "ids": [
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "ed95415fb3ca9f16c518cd3e475a26e161b8c1a5dc4abbad05f9f839dceda7ee",
+          "png_sha": "802e91976e57d79cf21c248f45330dd1e622f23e394b54e16d2060abcdd835f6",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L41_conditional_count_KL_decomposition"
+      ],
+      "id": "L42",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_prospective_autonomous_marked_closure",
+          "ids": [
+            "L40",
+            "L43",
+            "L48",
+            "L49",
+            "L37",
+            "L38"
+          ],
+          "pdf_sha": "bef33b87106e6717e1116d6a5fdccee153b0d5cbbea79cce7bd15f005c800b0b",
+          "png_sha": "d1e4c9fb847c229e2cec3e4566c72b76862400590c853ad70206aae03dd0cd5a",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L43_direct_and_autonomous_ablations",
+          "ids": [
+            "L40",
+            "L43",
+            "L48"
+          ],
+          "pdf_sha": "8fb8ceab9a410d8c9c97ca293ec695a3afe7510177a7bd07fda4e233ad2d47f2",
+          "png_sha": "ffba8ed5c96a4b8b55727edbc8e65a42ac58ec6b62dac5506b1e369d949cad43",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_conditional_count_KL_decomposition",
+          "ids": [
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "ed95415fb3ca9f16c518cd3e475a26e161b8c1a5dc4abbad05f9f839dceda7ee",
+          "png_sha": "802e91976e57d79cf21c248f45330dd1e622f23e394b54e16d2060abcdd835f6",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_L43_joint_mark_and_independent_budget",
+          "ids": [
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "afabd69e689d7e9d551d868ef1993e216a1452c73aa264804845f9579d2d30c2",
+          "png_sha": "abde89cca0c41476a6475e67bef391927d56b5e50ac015a00d8ecb80c444420f",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L43_prospective_autonomous_marked_closure",
+        "L43_direct_and_autonomous_ablations",
+        "L41_conditional_count_KL_decomposition",
+        "L41_L43_joint_mark_and_independent_budget"
+      ],
+      "id": "L43",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L44_actual_same_state_collision_witnesses",
+          "ids": [
+            "L40",
+            "L41",
+            "L44",
+            "L49"
+          ],
+          "pdf_sha": "10fcbdb3877eeff8185f9ca27eebd579ee320f3bc3dcf1b4628279c0c8f1962a",
+          "png_sha": "a0e4d9566d212633c8a94ea71c31bfbf97b85f77ada31e6d0b87a4506dba8c28",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_L43_joint_mark_and_independent_budget",
+          "ids": [
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "afabd69e689d7e9d551d868ef1993e216a1452c73aa264804845f9579d2d30c2",
+          "png_sha": "abde89cca0c41476a6475e67bef391927d56b5e50ac015a00d8ecb80c444420f",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L44_actual_same_state_collision_witnesses",
+        "L41_L43_joint_mark_and_independent_budget"
+      ],
+      "id": "L44",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_prospective_autonomous_marked_closure",
+          "ids": [
+            "L40",
+            "L43",
+            "L48",
+            "L49",
+            "L37",
+            "L38"
+          ],
+          "pdf_sha": "bef33b87106e6717e1116d6a5fdccee153b0d5cbbea79cce7bd15f005c800b0b",
+          "png_sha": "d1e4c9fb847c229e2cec3e4566c72b76862400590c853ad70206aae03dd0cd5a",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L43_direct_and_autonomous_ablations",
+          "ids": [
+            "L40",
+            "L43",
+            "L48"
+          ],
+          "pdf_sha": "8fb8ceab9a410d8c9c97ca293ec695a3afe7510177a7bd07fda4e233ad2d47f2",
+          "png_sha": "ffba8ed5c96a4b8b55727edbc8e65a42ac58ec6b62dac5506b1e369d949cad43",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_L43_joint_mark_and_independent_budget",
+          "ids": [
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "afabd69e689d7e9d551d868ef1993e216a1452c73aa264804845f9579d2d30c2",
+          "png_sha": "abde89cca0c41476a6475e67bef391927d56b5e50ac015a00d8ecb80c444420f",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L43_prospective_autonomous_marked_closure",
+        "L43_direct_and_autonomous_ablations",
+        "L41_L43_joint_mark_and_independent_budget"
+      ],
+      "id": "L48",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_prospective_autonomous_marked_closure",
+          "ids": [
+            "L40",
+            "L43",
+            "L48",
+            "L49",
+            "L37",
+            "L38"
+          ],
+          "pdf_sha": "bef33b87106e6717e1116d6a5fdccee153b0d5cbbea79cce7bd15f005c800b0b",
+          "png_sha": "d1e4c9fb847c229e2cec3e4566c72b76862400590c853ad70206aae03dd0cd5a",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L40_L44_actual_same_state_collision_witnesses",
+          "ids": [
+            "L40",
+            "L41",
+            "L44",
+            "L49"
+          ],
+          "pdf_sha": "10fcbdb3877eeff8185f9ca27eebd579ee320f3bc3dcf1b4628279c0c8f1962a",
+          "png_sha": "a0e4d9566d212633c8a94ea71c31bfbf97b85f77ada31e6d0b87a4506dba8c28",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        },
+        {
+          "figure": "L41_L43_joint_mark_and_independent_budget",
+          "ids": [
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "afabd69e689d7e9d551d868ef1993e216a1452c73aa264804845f9579d2d30c2",
+          "png_sha": "abde89cca0c41476a6475e67bef391927d56b5e50ac015a00d8ecb80c444420f",
+          "scope": "R110 actual prospective fixed-root validation, root-block pointwise uncertainty. Finite horizon, not exact closure or physical relaxation."
+        }
+      ],
+      "figures": [
+        "L40_L43_prospective_autonomous_marked_closure",
+        "L40_L44_actual_same_state_collision_witnesses",
+        "L41_L43_joint_mark_and_independent_budget"
+      ],
+      "id": "L49",
+      "method": "Prospective finite marked-state closure and count-mixture diagnostics, exact count insufficiency for binned PV; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "f72ba0ae4dba90c11ae5f256692f2d147099f909f347766ccdaecf48cbfe5513",
+  "parent_quality_matrix_sha256": "3aafd2d3c9888c9d1a2676ea359501f4e13b8a760f127203d5ca557070e63dfe"
+}

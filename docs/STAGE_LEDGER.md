@@ -1,21 +1,21 @@
-# R109 R1–R10 and C1–C10
-R1: R69 authority/R108 parent; integrated 121 original item contract and bounded correlation bridge.
-R2: original archive spans and prior study core sections, Exa/SciSpace/Parallel correlation literature and R95/R97 states.
-R3: Layer A vs Q, conditioning subsystem vs endpoint maps, typed acceptance.
-R4: exact coherence budget and conditional map alternative, fixed-basis controls.
-R5: MI difference, CMI difference/bound via relative entropy contraction, endpoint DPI derivation.
-R6: GHZ and orthogonal-X conditioning counterexamples, preserve conditional success limits.
-R7: Wolfram controls and all declared state computations, direct conditional-block comparison.
-R8: actual cut/tripartition results and non-certification of physical closure.
-R9: revised eight-section study, per-ID exact source/claim/result/limit crosswalk.
-R10: scoped conclusions and integrated atlas, next discriminating science route.
-C1: registered exact inputs and no new native paths.
-C2: R95/R97 input hashes, 4184 raw receipt verification; three original archives.
-C3: independent partial-trace and dephasing algorithms, canonical item/figure selection.
-C4: 5760 states/19008 cuts/36288 triples,30 historical manifests and 121-item release design.
-C5: bridge109.py plot109.py integrate109.py render109.py package109.py and offline verifier.
-C6: executed calculations, 829 prior pair verification, all source spans, 30 manifest Git checks.
-C7: independent spectral/conditional block/bit-index checks and 52 unique external Git blob checks.
-C8: actual atlas full scratch extraction, 1340 content hashes,3529 local links,50 animation frames, Chrome index render.
-C9: same-agent scientific and index visual review, explicit limits, source/claim references and archive restoration checked.
-C10: scoped DAG/Git/Dropbox publication and exact duplicate archive cleanup.
+# R110 R1-R10 / C1-C10
+R1: R69/R109, exact MEM-CLOSURE scope.
+R2: Markov aggregation/predictive state literature,11 exact original spans and9 study docs, R86/R102/R105/R108/R109.
+R3: predictable score law, quiescent wave clock, exact versus compressed state.
+R4: Clock/Lag2/P/V/PV, binomial mixture and joint count-mark alternatives.
+R5: total variance, conditional KL projection identity, finite path KL chain and TV bounds.
+R6: exact same-p hidden-mark counterexample and actual same-state witnesses.
+R7: Wolfram exact mixture, independent Fraction and actual native calculations.
+R8: prospective heldout discrimination and residual closure verdict.
+R9: original item links and atlas supplement.
+R10: new claims and next genuine construction.
+C1: preregistered exact budget, geometry, model and tests.
+C2: prior raw7488 and original source identities, fixed binaries/evaluator.
+C3: raw replay, hierarchical finite-state kernels, count mixture, joint mark law.
+C4: frozen development models before1152 fresh acquisitions plus12 compatibility.
+C5: plan/extract/fit/generate/fresh/evaluate/verify/plot scripts.
+C6: all actual acquisitions, raw legal and independent RNG verification.
+C7: exact R102 and independent augmented fit/rollout, mixture and collision checks.
+C8: prospective paired geometry uncertainty and equal-clock budget comparison.
+C9: five plots and supplemental atlas linkage, same-agent review.
+C10: DAG/Git/Dropbox snapshot and exact duplicate cleanup.
