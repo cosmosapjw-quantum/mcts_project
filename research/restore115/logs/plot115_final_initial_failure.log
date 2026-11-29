@@ -1,0 +1,7 @@
+/home/cosmosapjw/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore115_20261129/plot115.py", line 42, in <module>
+    a=ax[1,1];q=[r for r in F if r['L']==32];z=a.scatter([r['K'] for r in q],[r['H'] for r in q],c=[r['obs']['m'] for r in q],cmap='coolwarm',vmin=-1,vmax=1,s=95,edgecolors='black',lw=.3);a.scatter([KC],[0],marker='x',s=70,color='black',label='Kc,H=0');a.set(xlabel='Independent K',ylabel='Independent H',title='Measured finite order field, L32');a.legend(fontsize=7);f.colorbar(z,ax=a,label='E m')
+                                                                                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'colorbar'

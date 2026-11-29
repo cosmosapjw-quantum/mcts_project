@@ -1,0 +1,4 @@
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore115_20261129/common_grid115.py", line 20
+    z=np.loadtxt(S/'COMMON_GRID_BLOCKS115.txt');assert z.shape==(len(jobs)*8,22) and np.array_equal(z[:,0].astype(int),np.repeat(np.arange(len(jobs)),8)) and np.array_equal(z[:,1].astype(int),np.tile(np.arange(8),len(jobs))
+                                                                                                                                                                            ^
+SyntaxError: '(' was never closed

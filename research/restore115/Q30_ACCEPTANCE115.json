@@ -1,0 +1,74 @@
+{
+  "canonical_page": "Q30_CANONICAL115.html",
+  "criteria": [
+    {
+      "evidence": "Explicit uniform periodic zero-field special case of declared spatial Gibbs family; exact Kc and critical exponents of that reference.",
+      "requirement": "Defined critical microscopic law"
+    },
+    {
+      "evidence": "Fit L8..48, predict L64/96; all observed collapse curves retained; known Kc is preregistered not blind discovery.",
+      "requirement": "Actual independent heldout sizes"
+    },
+    {
+      "evidence": "Fixed-width cubic and 7-knot spline with 1/L terms, holdout RMSE for order, susceptibility, Binder and xi/L; critical model wins all four.",
+      "requirement": "Competing noncritical models"
+    },
+    {
+      "evidence": "Native fixed-width exact TV asymptotic and actual p-field nonuniformity distinguish from reference; physical native universality remains open.",
+      "requirement": "No false native scaling"
+    }
+  ],
+  "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R115",
+  "figures": [
+    {
+      "figure": "critical_native_width4_contact_limit",
+      "ids": [
+        "L07",
+        "L17",
+        "L28",
+        "Q02",
+        "Q10",
+        "Q14",
+        "Q30",
+        "Q31"
+      ],
+      "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+      "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+      "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+    },
+    {
+      "figure": "Q30_heldout_controlled_critical_collapse",
+      "ids": [
+        "Q30",
+        "Q14",
+        "Q15",
+        "L07",
+        "L28"
+      ],
+      "pdf_sha": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+      "png_sha": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+      "scope": "Canonical Q30 corrected scoped report for declared uniform Gibbs special case, explicit noncritical competitors and held-out sizes. Not native critical collapse or 3D universality."
+    }
+  ],
+  "id": "Q30",
+  "original_acceptance": "Validate actual critical scaling collapse against null and heldout sizes; finite covariance rescaling is not critical collapse.",
+  "original_science": "NOT_CERTIFIED",
+  "remaining": "Native adaptive spatial critical limit, physical temperature and universality not established; reference results do not identify them.",
+  "scope": "Actual critical finite-size collapse of explicit uniform periodic Gibbs special case, pre-specified scaling variable, independent L64/96 holdout and two fixed-width competitors, exact native-field bridge and contrasting native fixed-width limit. No claim of native adaptive critical collapse.",
+  "source": {
+    "archive": "quantum.zip",
+    "archive_sha": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9",
+    "exact_source_span": "249:     def plot_data_collapse(self, save_plots: bool = True) -> Dict[str, Any]:\n250:         \"\"\"Plot finite-size scaling and data collapse analysis\"\"\"\n251:         \n252:         # Extract authentic scaling data\n253:         data = create_authentic_physics_data(self.mcts_data, 'plot_data_collapse')\n254:         \n255:         fig, axes = plt.subplots(2, 2, figsize=(15, 12))\n256:         fig.suptitle('Finite-Size Scaling and Data Collapse', fontsize=16, fontweight='bold')\n257:         \n258:         # 1. Raw data before scaling\n259:         ax1 = axes[0, 0]\n260:         system_sizes = list(data['scaling_data'].keys())\n261:         \n262:         for size in system_sizes:\n263:             size_data = data['scaling_data'][size]\n264:             kappa_values = size_data['kappa_values']\n265:             observable = size_data['observable']\n266:             \n267:             ax1.plot(kappa_values, observable, 'o-', label=f'L={size}', alpha=0.8, linewidth=2)\n268:         \n269:         ax1.set_xlabel('Control Parameter \u03ba')\n270:         ax1.set_ylabel('Observable M')\n271:         ax1.set_title('Raw Data (Before Collapse)')\n272:         ax1.legend()\n273:         ax1.grid(True, alpha=0.3)\n274:         \n275:         # 2. Scaling variable\n276:         ax2 = axes[0, 1]\n277:         \n278:         for size in system_sizes:\n279:             size_data = data['scaling_data'][size]\n280:             scaling_var = size_data['scaling_variable']\n281:             observable = size_data['observable']\n282:             \n283:             ax2.plot(scaling_var, observable, 's-', label=f'L={size}', alpha=0.8, linewidth=2)\n284:         \n285:         ax2.set_xlabel('Scaling Variable (\u03ba - \u03ba_c)L^{1/\u03bd}')\n286:         ax2.set_ylabel('Observable M')\n287:         ax2.set_title('Scaling Variable Transformation')\n288:         ax2.legend()\n289:         ax2.grid(True, alpha=0.3)\n290:         \n291:         # 3. Data collapse\n292:         ax3 = axes[1, 0]\n293:         \n294:         for size in system_sizes:\n295:             size_data = data['scaling_data'][size]\n296:             scaling_var = size_data['scaling_variable']\n297:             collapsed_obs = size_data['collapsed_observable']\n298:             \n299:             ax3.plot(scaling_var, collapsed_obs, 'o', label=f'L={size}', alpha=0.8, markersize=6)\n300:         \n301:         ax3.set_xlabel('Scaling Variable (\u03ba - \u03ba_c)L^{1/\u03bd}')\n302:         ax3.set_ylabel('Scaled Observable M\u00b7L^{-\u03b2/\u03bd}')\n303:         ax3.set_title('Data Collapse')\n304:         ax3.legend()\n305:         ax3.grid(True, alpha=0.3)\n306:         \n307:         # 4. Quality of collapse\n308:         ax4 = axes[1, 1]\n309:         \n310:         # Compute collapse quality metric\n311:         size_list = list(system_sizes)\n312:         collapse_quality = []\n313:         \n314:         for i in range(len(size_list) - 1):\n315:             size1, size2 = size_list[i], size_list[i+1]\n316:             data1 = data['scaling_data'][size1]['collapsed_observable']\n317:             data2 = data['scaling_data'][size2]['collapsed_observable']\n318:             \n319:             # Interpolate to common grid and compute RMS difference\n320:             min_len = min(len(data1), len(data2))\n321:             rms_diff = np.sqrt(np.mean((data1[:min_len] - data2[:min_len])**2))\n322:             collapse_quality.append(rms_diff)\n323:         \n324:         if collapse_quality:\n325:             size_pairs = [f'L{size_list[i]}/L{size_list[i+1]}' for i in range(len(collapse_quality))]\n326:             bars = ax4.bar(range(len(collapse_quality)), collapse_quality, alpha=0.7, color='coral')\n327:             ax4.set_xticks(range(len(collapse_quality)))\n328:             ax4.set_xticklabels(size_pairs, rotation=45)\n329:             ax4.set_xlabel('Size Pairs')\n330:             ax4.set_ylabel('RMS Difference')\n331:             ax4.set_title('Collapse Quality')\n332:             ax4.grid(True, alpha=0.3)\n333:             \n334:             # Add value labels on bars\n335:             for bar, quality in zip(bars, collapse_quality):\n336:                 height = bar.get_height()\n337:                 ax4.text(bar.get_x() + bar.get_width()/2., height + height*0.05,\n338:                         f'{quality:.3f}', ha='center', va='bottom', fontsize=9)\n339:         \n340:         plt.tight_layout()\n341:         \n342:         if save_plots:\n343:             plt.savefig(self.output_dir / 'data_collapse.png', dpi=300, bbox_inches='tight')\n344:             logger.info(\"Saved data collapse plot\")\n345:         \n346:         return {\n347:             'scaling_data': data,\n348:             'collapse_quality': collapse_quality if 'collapse_quality' in locals() else [],\n349:             'figure': fig\n350:         }\n",
+    "excerpt_path": "original_spans/Q30.txt",
+    "excerpt_sha": "248cf2408956d21b3bfbaee899c27a16ef3487c442d802693c66365e3a766470",
+    "id": "Q30",
+    "label": "plot_data_collapse",
+    "member": "quantum/research/visualization/plot_statistical_physics.py",
+    "member_sha": "10fdfb23327e32cade268bd4718170a60889ad6de077015dfeaf2eb330b61837",
+    "source_kind": "EXACT_FUNCTION_SPAN",
+    "source_lines": [
+      249,
+      350
+    ]
+  }
+}

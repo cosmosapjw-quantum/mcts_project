@@ -1,0 +1,565 @@
+{
+  "artifact_reconstruction_sha256": "f566e9ceef914038dea0fd50b5425e4f675d25db79f3719a0f7c52739eab0944",
+  "claims": [
+    {
+      "claim": "Exact width4 native-conditioned adjacency/sector tilt. Triangle-free graph homomorphism moments, finite coefficient inversion and source response; 800 actual h32 fields,14400 source cases, A64/X64 exact. TV(K,H vs0,H)<=min(1,(exp(4|K|)-1)6 dmax ||p_H||inf); uniform open grid fixed K TV=24|exp K-1|/L\u00b2+o(L^-2), L256 K1 scaled TV41.04769 vs41.23876. Actual beta0 L13->21 TV .17323->.08028, beta16 high pmax and nonmonotonic. Independent ordered enumeration and exact Wolfram.",
+      "evidence": [
+        "mqft_restore115_20261129/THEORY.md",
+        "mqft_restore115_20261129/WAVE115.json",
+        "mqft_restore115_20261129/SUMMARY115.json",
+        "mqft_restore115_20261129/INDEPENDENT115.json"
+      ],
+      "id": "SCALE-FIXED-WAVE-65",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q02",
+        "Q10",
+        "Q14",
+        "Q30",
+        "Q31"
+      ],
+      "limit": "Fixed-width ideal frozen marginal and bounded sources, not entire adaptive native joint L/B limit or no-go for all spatial criticality.",
+      "stage": 115,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Explicit extensive Poissonized frozen-native occupancy r_i=1-exp(-n log2 p_i), site h_i=.5logit(r_i), independent spatial K and H. At K=H0 exact product law. Jensen E m0<=0 equality uniform, distinguishes field bias from spontaneous symmetry breaking. SW cluster heat bath detailed balance, exact 16-state transition and 4x4 enumeration; 120 actual native fields, K0 controls, L21 at Kc native-field beta0/10/3/16 m -.00271/-.66230/-.86665 chi31.3686/2.9916/1.0140. Common field independent control; Q02 corrected declared model.",
+      "evidence": [
+        "mqft_restore115_20261129/THEORY.md",
+        "mqft_restore115_20261129/FIELDS115.json",
+        "mqft_restore115_20261129/MC_STATS115.json",
+        "mqft_restore115_20261129/NATIVE_FIELD115.json",
+        "mqft_restore115_20261129/Q02_ACCEPTANCE115.json",
+        "mqft_restore115_20261129/INDEPENDENT115.json"
+      ],
+      "id": "SCALE-GIBBS-BRIDGE-66",
+      "items": [
+        "Q02",
+        "Q10",
+        "L17",
+        "Q31"
+      ],
+      "limit": "Declared interacting spatial model not implemented in native adaptive MCTS; Poissonized count vs fixed budget; actual open inhomogeneous graph not uniform critical limit, no calibrated native T/bath/quantum phase.",
+      "stage": 115,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Explicit uniform periodic zero-field special case with actual finite MC. 836 total conditions3344 independent seeded chains3997696 measurements across main and common-grid/reference/native-field controls. Common K scan L12,24,48,96 excludes known Kc, all6 Binder/xiL crossings bracket [.435,.445] bootstrap .997..1. Independent size exponent fits with corrections; L64/96 heldout critical scaling beats cubic and 7-knot fixed-width competitors all4 observables. Q30 corrected scoped report. Native fields and fixed-width obstruction separately retained.",
+      "evidence": [
+        "mqft_restore115_20261129/THEORY.md",
+        "mqft_restore115_20261129/SCALING115.json",
+        "mqft_restore115_20261129/COMMON_GRID115.json",
+        "mqft_restore115_20261129/COMMON_GRID_CHECK115.json",
+        "mqft_restore115_20261129/SUMMARY115.json",
+        "mqft_restore115_20261129/Q30_ACCEPTANCE115.json",
+        "mqft_restore115_20261129/INDEPENDENT115.json"
+      ],
+      "id": "SCALE-REFERENCE-FSS-67",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q02",
+        "Q10",
+        "Q14",
+        "Q15",
+        "Q30",
+        "Q31"
+      ],
+      "limit": "Known exact reference critical point, finite MC and descriptive heldout RMSE, no native physical critical exponents, quantum gap, dynamic exponent, 3D collapse or autonomous RG. No exact IAT from saved blocks. Original SCALE-CRITICAL-03 stays open.",
+      "stage": 115,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q02_actual_spatial_control_phase_response",
+          "ids": [
+            "Q02",
+            "L17",
+            "Q10",
+            "L07"
+          ],
+          "pdf_sha": "097f5365d5e8c4a5816d28a0ebcb8eb7f0cf69332a473b1c8ac7418aa8d42c84",
+          "png_sha": "eee5b6b93bbd8e0c76ce14096c8d2818206a565792a4a72fb6c909cf590e6a27",
+          "scope": "Canonical Q02 corrected scoped model: actual Gibbs sampling with explicit native-derived K0 law and independent spatial coupling. Uniform periodic critical point known, not native physical transition."
+        },
+        {
+          "figure": "Q30_heldout_controlled_critical_collapse",
+          "ids": [
+            "Q30",
+            "Q14",
+            "Q15",
+            "L07",
+            "L28"
+          ],
+          "pdf_sha": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+          "png_sha": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+          "scope": "Canonical Q30 corrected scoped report for declared uniform Gibbs special case, explicit noncritical competitors and held-out sizes. Not native critical collapse or 3D universality."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q02_actual_spatial_control_phase_response",
+        "Q30_heldout_controlled_critical_collapse",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "L07",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q02_actual_spatial_control_phase_response",
+          "ids": [
+            "Q02",
+            "L17",
+            "Q10",
+            "L07"
+          ],
+          "pdf_sha": "097f5365d5e8c4a5816d28a0ebcb8eb7f0cf69332a473b1c8ac7418aa8d42c84",
+          "png_sha": "eee5b6b93bbd8e0c76ce14096c8d2818206a565792a4a72fb6c909cf590e6a27",
+          "scope": "Canonical Q02 corrected scoped model: actual Gibbs sampling with explicit native-derived K0 law and independent spatial coupling. Uniform periodic critical point known, not native physical transition."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q02_actual_spatial_control_phase_response",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "L17",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q30_heldout_controlled_critical_collapse",
+          "ids": [
+            "Q30",
+            "Q14",
+            "Q15",
+            "L07",
+            "L28"
+          ],
+          "pdf_sha": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+          "png_sha": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+          "scope": "Canonical Q30 corrected scoped report for declared uniform Gibbs special case, explicit noncritical competitors and held-out sizes. Not native critical collapse or 3D universality."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q30_heldout_controlled_critical_collapse",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "L28",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q02_actual_spatial_control_phase_response",
+          "ids": [
+            "Q02",
+            "L17",
+            "Q10",
+            "L07"
+          ],
+          "pdf_sha": "097f5365d5e8c4a5816d28a0ebcb8eb7f0cf69332a473b1c8ac7418aa8d42c84",
+          "png_sha": "eee5b6b93bbd8e0c76ce14096c8d2818206a565792a4a72fb6c909cf590e6a27",
+          "scope": "Canonical Q02 corrected scoped model: actual Gibbs sampling with explicit native-derived K0 law and independent spatial coupling. Uniform periodic critical point known, not native physical transition."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q02_actual_spatial_control_phase_response",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "Q02",
+      "method": "Actual independent spatial coupling/source and size controls, exact native frozen-wave tilt and Poissonized K0 bridge, declared spatial Gibbs order/response/capacity and periodic reference correlation length and peaks. Reference criticality is not native phase or calibrated physical temperature.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q02_actual_spatial_control_phase_response",
+          "ids": [
+            "Q02",
+            "L17",
+            "Q10",
+            "L07"
+          ],
+          "pdf_sha": "097f5365d5e8c4a5816d28a0ebcb8eb7f0cf69332a473b1c8ac7418aa8d42c84",
+          "png_sha": "eee5b6b93bbd8e0c76ce14096c8d2818206a565792a4a72fb6c909cf590e6a27",
+          "scope": "Canonical Q02 corrected scoped model: actual Gibbs sampling with explicit native-derived K0 law and independent spatial coupling. Uniform periodic critical point known, not native physical transition."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q02_actual_spatial_control_phase_response",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "Q10",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q30_heldout_controlled_critical_collapse",
+          "ids": [
+            "Q30",
+            "Q14",
+            "Q15",
+            "L07",
+            "L28"
+          ],
+          "pdf_sha": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+          "png_sha": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+          "scope": "Canonical Q30 corrected scoped report for declared uniform Gibbs special case, explicit noncritical competitors and held-out sizes. Not native critical collapse or 3D universality."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q30_heldout_controlled_critical_collapse",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "Q14",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q30_heldout_controlled_critical_collapse",
+          "ids": [
+            "Q30",
+            "Q14",
+            "Q15",
+            "L07",
+            "L28"
+          ],
+          "pdf_sha": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+          "png_sha": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+          "scope": "Canonical Q30 corrected scoped report for declared uniform Gibbs special case, explicit noncritical competitors and held-out sizes. Not native critical collapse or 3D universality."
+        }
+      ],
+      "figures": [
+        "Q30_heldout_controlled_critical_collapse"
+      ],
+      "id": "Q15",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "Q30_heldout_controlled_critical_collapse",
+          "ids": [
+            "Q30",
+            "Q14",
+            "Q15",
+            "L07",
+            "L28"
+          ],
+          "pdf_sha": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+          "png_sha": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+          "scope": "Canonical Q30 corrected scoped report for declared uniform Gibbs special case, explicit noncritical competitors and held-out sizes. Not native critical collapse or 3D universality."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "Q30_heldout_controlled_critical_collapse"
+      ],
+      "id": "Q30",
+      "method": "Actual critical finite-size collapse of explicit uniform periodic Gibbs special case, pre-specified scaling variable, independent L64/96 holdout and two fixed-width competitors, exact native-field bridge and contrasting native fixed-width limit. No claim of native adaptive critical collapse.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "critical_native_width4_contact_limit",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q30",
+            "Q31"
+          ],
+          "pdf_sha": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+          "png_sha": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+          "scope": "Exact native frozen-wave marginal tilt; local interaction disappears in diffuse fixed-width limit, not all adaptive joint L/B limits."
+        },
+        {
+          "figure": "critical_native_field_bias_and_exponent_controls",
+          "ids": [
+            "L07",
+            "L17",
+            "L28",
+            "Q02",
+            "Q10",
+            "Q14",
+            "Q31"
+          ],
+          "pdf_sha": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+          "png_sha": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+          "scope": "Native-derived conditional Gibbs extension on open legal graphs; explicit occupancy bias and no inferred spontaneous symmetry breaking. Exponents only in uniform periodic special case."
+        }
+      ],
+      "figures": [
+        "critical_native_width4_contact_limit",
+        "critical_native_field_bias_and_exponent_controls"
+      ],
+      "id": "Q31",
+      "method": "Scoped fixed-width or declared reference diagnostic; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "e912eef3281db3628c6b6cfbeec12c3ee4b5a4848d972e00edd0202665095e7d",
+  "parent_quality_matrix_sha256": "16e84d9864f7b24b3595430d651ff7608681a976a288f93cc2d4914f7d8e94e1",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}

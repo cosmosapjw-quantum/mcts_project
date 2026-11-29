@@ -1,0 +1,75 @@
+{
+  "bootstrap": [
+    {
+      "L": 12,
+      "L2": 24,
+      "central_bracket_fraction": 0.9985,
+      "conditional_crossing_CI": [
+        0.43926199405814226,
+        0.44063535602477544,
+        0.4427505761087261
+      ],
+      "observable": "binder"
+    },
+    {
+      "L": 12,
+      "L2": 24,
+      "central_bracket_fraction": 1.0,
+      "conditional_crossing_CI": [
+        0.4382317107139186,
+        0.4394363571989509,
+        0.4417567904474967
+      ],
+      "observable": "xiL"
+    },
+    {
+      "L": 24,
+      "L2": 48,
+      "central_bracket_fraction": 0.997,
+      "conditional_crossing_CI": [
+        0.4424994487947693,
+        0.4434839744050824,
+        0.44456950434321246
+      ],
+      "observable": "binder"
+    },
+    {
+      "L": 24,
+      "L2": 48,
+      "central_bracket_fraction": 1.0,
+      "conditional_crossing_CI": [
+        0.4389120593585557,
+        0.44023722514858005,
+        0.44246601346891545
+      ],
+      "observable": "xiL"
+    },
+    {
+      "L": 48,
+      "L2": 96,
+      "central_bracket_fraction": 1.0,
+      "conditional_crossing_CI": [
+        0.4432862551915228,
+        0.44373065833953185,
+        0.44414035246264655
+      ],
+      "observable": "binder"
+    },
+    {
+      "L": 48,
+      "L2": 96,
+      "central_bracket_fraction": 1.0,
+      "conditional_crossing_CI": [
+        0.4373379257910219,
+        0.43780922764268904,
+        0.4383576078509945
+      ],
+      "observable": "xiL"
+    }
+  ],
+  "checks": {
+    "common_grid_block_numeric": 0.0
+  },
+  "scope": "Independent chain bootstrap, central bracket conditional quantiles; bracket failure retained, not rigorous critical-point confidence interval.",
+  "status": "PASS_SCOPED"
+}
