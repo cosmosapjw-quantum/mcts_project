@@ -2,7 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE113.json",
+  "convergence_ledger": "CONVERGENCE114.json",
+  "current_atlas_overlay": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -58,7 +59,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "X-MEMORY",
+  "entry": "X-REP",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -151,9 +152,9 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R114 finite-horizon predictive equivalence of local multiplicity histories",
-    "Keep R109 original atlas and R110-R113 additive supplements; no repetition of unchanged finite bins",
-    "Six open claims,16 residual; no optimizer drift"
+    "R115 residual critical9: explicit microscopic family and independent conjugate control/limit, or independent phase/action calibration if justified",
+    "Park routine local memory quotient until it directly supplies remaining original acceptance",
+    "Four original OPEN claims, two negative dispositions with conditional research questions,15 residual; no optimizer drift"
   ],
   "migration": {
     "data_generation": "NOT_RUN_USER_EXPLICITLY_DEFERRED",
@@ -172,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE114-FINITE-HORIZON-LOCAL-EQUIVALENCE",
+  "next_stage_id": "MQFT-RESTORE115-RESIDUAL-CRITICAL-CONTROL",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -481,6 +482,20 @@
         ],
         "remaining": "Exact marked closure and physical clocks not established.",
         "supplement": "mqft_restore113_20261129/ATLAS_SUPPLEMENT113.html"
+      },
+      "restore114_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "STAT-TRANSFER-BOUND-63"
+        ],
+        "negative_dispositions": [
+          "STAT-TRANSFER-04"
+        ],
+        "original_items": [
+          "L16"
+        ],
+        "remaining": "Original physical identification not certified; see SCIENCE_OBLIGATIONS114.json.",
+        "supplement": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html"
       },
       "restore38_followup": "Exact finite shifted PUCT functional and KKT gap, derived frozen-field reference; adaptive response and actual one-loop not established.",
       "restore61_followup": {
@@ -916,6 +931,21 @@
         ],
         "supplementary_claims": []
       },
+      "restore114_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "STAT-TRANSFER-BOUND-63"
+        ],
+        "negative_dispositions": [
+          "STAT-TRANSFER-04"
+        ],
+        "original_items": [
+          "G07",
+          "Q32"
+        ],
+        "remaining": "Original physical identification not certified; see SCIENCE_OBLIGATIONS114.json.",
+        "supplement": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html"
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -1103,6 +1133,24 @@
           "Q-COHERENCE-BUDGET-47",
           "Q-CMI-CONDITIONING-48"
         ]
+      },
+      "restore114_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "Q-SPATIAL-FIXED-WAVE-61",
+          "Q-SPATIAL-GATE-LAW-62",
+          "Q-RECORD-NONID-64"
+        ],
+        "negative_dispositions": [
+          "Q-RECORD-03"
+        ],
+        "original_items": [
+          "L15",
+          "Q25",
+          "Q37"
+        ],
+        "remaining": "Original physical identification not certified; see SCIENCE_OBLIGATIONS114.json.",
+        "supplement": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore64_followup": {
@@ -1607,6 +1655,24 @@
           "Q-COHERENCE-BUDGET-47",
           "Q-CMI-CONDITIONING-48"
         ]
+      },
+      "restore114_followup": {
+        "acceptance_change": true,
+        "accepted_subclaims": [
+          "Q-SPATIAL-FIXED-WAVE-61",
+          "Q-SPATIAL-GATE-LAW-62",
+          "Q-RECORD-NONID-64"
+        ],
+        "negative_dispositions": [
+          "Q-RECORD-03"
+        ],
+        "original_items": [
+          "Q35",
+          "Q36",
+          "Q45"
+        ],
+        "remaining": "Original physical identification not certified; see SCIENCE_OBLIGATIONS114.json.",
+        "supplement": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html"
       },
       "restore63_followup": {
         "artifact": "mqft_restore63_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,KERNEL_RESULTS63.json,VERIFICATION63.json,RAPFI_TRANSFER63.json,ORIGINAL_QUANTUM_TARGET63.md}",
@@ -2189,7 +2255,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "X-MEMORY",
-  "quality_matrix": "QUALITY_MATRIX113.csv",
+  "quality_matrix": "QUALITY_MATRIX114.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -3048,6 +3114,75 @@
     "remaining": "MEM-CLOSURE-04 open; six open claims,16 physical residual. Next exact local finite-horizon response equivalence.",
     "retained_pairs": 849,
     "status": "exact_conditional_replay_three_new_claims_no_acceptance_change"
+  },
+  "restore114": {
+    "ATLAS_SUPPLEMENT114.html_sha256": "f3fed2efc30c1609d25909689cf682cf92f240e6197a206f08511df356f4a7bc",
+    "ATLAS_SUPPLEMENT114.json_sha256": "fef66c0122ba51fc52039ab436bd0c4f283acb1b6ab745fd7e109011f2df1726",
+    "ATLAS_SUPPLEMENT_VERIFY114.json_sha256": "c7a8b8400e4e099f26ac3c988b8dfc0d10632ed2b21dc9d60a96d4f01fe95ed8",
+    "BLOCKER_AUDIT114.json_sha256": "3d0bcb127f4fbc268b63983aee93303467949f3567012dbde7439e3fe7ed3772",
+    "CONTROLS114.json_sha256": "ec16724ac375312a8ac0350949a660cfa787072717ec7c4b0a1161e80858d785",
+    "CONVERGENCE114.json_sha256": "e912eef3281db3628c6b6cfbeec12c3ee4b5a4848d972e00edd0202665095e7d",
+    "DRIFT_WATCHDOG.md_sha256": "aee0d60271bbe71784bec64e0605ca17536d5ac27945d0a5757ce154f141784e",
+    "INDEPENDENT114.json_sha256": "e08e5993ecfcf9802a8b529b71875966c9eedfd7ad2214ee1eab8c1fec34d7d3",
+    "ITEM_CONVERGENCE114.json_sha256": "8fb4d3c4e9bd5cd667b487d3d8f77584850fa15a0fc407343152e51ba6d5574d",
+    "ITEM_RECONSTRUCTION114.json_sha256": "371f8d979fb8eeb841629da415fe42570f9cc80dfd440b4c91e2b898ee4abe68",
+    "NEXT_DYNAMICS.md_sha256": "e2a4181838a2bec9f30ca3541ffe7e0873f04b8e378d94d4236bd5ea37e40713",
+    "ORIGINAL_OUTPUT_EVIDENCE114.csv_sha256": "330d24a1404e32ce952d18c5cdfc76816579f0b5ee3a01d42142bd835277676a",
+    "ORIGINAL_OUTPUT_PROGRESS114.csv_sha256": "2fd193682b059c1ea238076c9da40fa21b1c431b42cc51160b8d3f06aa5df434",
+    "ORIGINAL_OUTPUT_REPORT114.md_sha256": "e66d9380fc509415d7f28a1ef16d3e554bd53c36c9ce24e02b872d061ba8628f",
+    "ORIGINAL_SOURCE114.json_sha256": "646a9f5353814d0f59e961ec89eae43e534d8ae900689cccd6c7ad02edae021e",
+    "PLOT_INVENTORY114.csv_sha256": "89ffdb3de00db5b5d8e4c07a9d7202ae990ccae50c7e205e0e05742e3cb23df4",
+    "PLOT_MANIFEST114.json_sha256": "96af2e791ebf30007f9a20ab8ad4630bced66175a0dfd7a0c05227dfae1624cb",
+    "PROGRESS114.json_sha256": "cd48ff0f25747d384096032b56105c92c07307b159b7c119564f812d7f2e74ad",
+    "Q36_ACCEPTANCE114.json_sha256": "c050729635fe846119b09e652f16805c3c28da920f02619683234fd102a8cfcb",
+    "Q36_CANONICAL114.html_sha256": "e040816a3d3b4f7d3179fee243d44d060deb042394b9cf0fb98a419bc1af6a1e",
+    "QUALITY_MATRIX114.csv_sha256": "16e84d9864f7b24b3595430d651ff7608681a976a288f93cc2d4914f7d8e94e1",
+    "RECORD114.json_sha256": "dd7e4efe8a66a93a4515adbbed8f6572f39bd725f9c2d3e0632969b62b7a5508",
+    "REGISTRATION.json_sha256": "d44c265ccfab4e4a21166d4219f1db48a7a9bd350c4c23fe0e4897552fd58f6e",
+    "SCIENCE_OBLIGATIONS114.json_sha256": "782326c3a3ff01447e9f60ddf714d658c80ba649320a3c0ca6bf96e07f1de81c",
+    "SPATIAL114.json_sha256": "6bd70a270405623c0717673bc3a64b4f66fcc79aa4e657e55272589903c4c4be",
+    "SUMMARY114.json_sha256": "44c3f5fc5c2b4caf98909a044c1a92ab3633e87f9693c8f2a8146d52ef593616",
+    "THEORY.md_sha256": "abfc6b8f68016764fd731d53bf307f00782c8517b2da41be012e6f54fab87bdb",
+    "THEORY_REGISTERED114.md_sha256": "3f665f7be6721c0ab7a5e3635e94a932baa503762e2003b0ea0b96bdd7c533a1",
+    "TRANSFER114.json_sha256": "651e6284f9bd2fcb8639fb9b0fad661def8def575bf8e715177b2393d25cc612",
+    "accepted_corrected_subclaims": 88,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 106,
+    "counts": {
+      "dense_fock_cuts": 14,
+      "dense_qubit_cuts": 62,
+      "historical_paths": 800,
+      "new_backups": 4096,
+      "new_paths": 32,
+      "record_blocks": 800,
+      "residual_source_spans": 16,
+      "spatial_cut_cases": 22400,
+      "spatial_preparations": 1600
+    },
+    "cumulative_fixed_root_histories": 95864,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 4096,
+    "fresh_fixed_root_histories": 32,
+    "native_subagent": "NOT_RUN",
+    "negative_dispositions": [
+      "STAT-TRANSFER-04",
+      "Q-RECORD-03"
+    ],
+    "new_accepted_subclaims": 4,
+    "new_corrected_artifacts": 1,
+    "open_claims": 4,
+    "original_evidence_items": 9,
+    "original_evidence_union_R55_R114": 121,
+    "original_obligations": 121,
+    "parent_commit": "81ec0d2b36095faaf910d882776260d98e799aad",
+    "parent_dag_sha256": "facbdeff193c6e2125c4dfa933f9a1f05f855f19cdaf284bac58bf0f0d0b6fb4",
+    "remaining": "15 residual; 4 original open claims, two negatively resolved exact statements with separate conditional research questions. Next residual critical-control route.",
+    "residual_original_items": 15,
+    "retained_pairs": 853,
+    "status": "blocker_directed_one_artifact_four_subclaims_two_negative_dispositions"
   },
   "restore41": {
     "common_backups": 10032,
@@ -6638,8 +6773,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE113_20261129",
-  "scope": "Convergence: exact local branch replay and finite conditional wave law",
+  "revision": "RESTORE114_20261129",
+  "scope": "Blocker-directed convergence: explicit spatial entanglement and negative identification/generalization",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE113-LOCAL-BRANCH-REPLAY"
+  "supersedes_next": "MQFT-RESTORE114-FINITE-HORIZON-LOCAL-EQUIVALENCE"
 }

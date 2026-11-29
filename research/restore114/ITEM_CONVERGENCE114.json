@@ -1,0 +1,368 @@
+{
+  "artifact_reconstruction_sha256": "371f8d979fb8eeb841629da415fe42570f9cc80dfd440b4c91e2b898ee4abe68",
+  "claims": [
+    {
+      "claim": "Declared site Fock coherent four-particle occupation lift has exact native frozen multinomial count diagonal; spatial cut Schmidt spectrum Bin(4,p_A), entropy <=log5 at fixed wave width. All800 actual R87 h32 fields reauthenticated, five native sizes; 14 dense four-mode cuts verify spectrum. Dephased same occupation diagonal separable. Fixed-wave lift cannot imply extensive entanglement.",
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/SUMMARY114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "id": "Q-SPATIAL-FIXED-WAVE-61",
+      "items": [
+        "Q36",
+        "Q35",
+        "Q37"
+      ],
+      "limit": "Declared pure coherent lift of projected occupation law, not identification of native ordered quantum dynamics or physical entanglement.",
+      "stage": 114,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Explicit Poissonized native-field site qubit state, controlled complex phase on disjoint local/distant matchings, same diagonal, exact pair spectra and crossing entropy sum. Local mean S<=boundary log2/4; uniform independent L8..48 half-strip exponents1 and2 for local/distant; 1600 actual field-phase configurations/22400 cut comparisons, L21 heldout unweighted area/volume wins10/10 each; local positive CI10, far negative CI6. Dense62 qubit cuts, pair PT/phase probe and independent free fermion reference. Original Q36 corrected scoped report fulfills unchanged declared subsystem acceptance.",
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/SUMMARY114.json",
+        "mqft_restore114_20261129/Q36_ACCEPTANCE114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "id": "Q-SPATIAL-GATE-LAW-62",
+      "items": [
+        "Q36",
+        "Q35",
+        "Q37",
+        "Q45"
+      ],
+      "limit": "Controlled declared spatial state; Poissonized reference not native fixed-budget law, average pure entropies not mixed entropy, no native critical exponent or physical coherence certification.",
+      "stage": 114,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Unrestricted fixed reference W exact/arbitrary accuracy impossible: valid 9x9 same side two vs four legal roots, source pair pinned, B128 clean wave4. W2(J,0)=J, W4<=J+4log((1+exp(-J/128))/2), any common W absolute worst error >=-2log((1+exp(-J/128))/2). At J4 .0310058693 nat. 32 actual paths4096 backups, initial uniform and RNG checked; empirical W4 g0 2.492939,g3 2.322201 vs4. R80 empirical root W descriptive.",
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "id": "STAT-TRANSFER-BOUND-63",
+      "items": [
+        "L16",
+        "Q32",
+        "G07"
+      ],
+      "limit": "Valid-root near-full counterexample outside prior regular training geometry; not rejection of bounded transfer or prediction with unspecified loose tolerance. Negative disposition of original unrestricted statement, no arbitrary population sufficiency.",
+      "stage": 114,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Causal coherent history-extension and record-copy isometries vs dephased copy produce identical complete native classical history law and all prefix marginals, but pure entangled vs separable record state. 800 actual h32 frozen law two-history blocks, same diagonal, conditional negativity positive vs0, fixed probe differs; mean success-weighted negativity .02799318 and probe .05598637. Native classical histories cannot identify off-diagonal record state.",
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/CONTROLS114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "id": "Q-RECORD-NONID-64",
+      "items": [
+        "L15",
+        "Q25",
+        "Q35",
+        "Q37",
+        "Q45"
+      ],
+      "limit": "Negative identification from diagonal observations, not universal no-go for genuine independent phase-sensitive measurement or physical coherent record objective. Block preparation declared, success weight explicit.",
+      "stage": 114,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q35_Q45_same_record_nonidentification",
+          "ids": [
+            "L15",
+            "Q25",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "6aca5e147b2d2c0b27fbf97b39b4e7aa0d84ed56fe9bca84a782241ea3f72edd",
+          "png_sha": "a674f86bbc1f577da871008d1033834e1789b2a87577a29d0f8327626ccaf907",
+          "scope": "Causal coherent/dephased history-copy alternatives under identical classical trajectory law; no native phase measurement."
+        }
+      ],
+      "figures": [
+        "Q35_Q45_same_record_nonidentification"
+      ],
+      "id": "L15",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_Q32_fixed_reference_transfer_obstruction",
+          "ids": [
+            "L16",
+            "Q32",
+            "G07"
+          ],
+          "pdf_sha": "0a06d2ff4e2aed966c9693695312c50740d8e524ddb7a5d27636310357ba20a3",
+          "png_sha": "71b17e315fc89a7f7965e62b6b5356a4488389afd1151639d0a63e37c4328ef4",
+          "scope": "Exact valid-root unrestricted transfer counterexample; near-full roots outside ordinary training domain. Native 32 actual histories descriptive, not population equality."
+        }
+      ],
+      "figures": [
+        "L16_Q32_fixed_reference_transfer_obstruction"
+      ],
+      "id": "L16",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q35_Q45_same_record_nonidentification",
+          "ids": [
+            "L15",
+            "Q25",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "6aca5e147b2d2c0b27fbf97b39b4e7aa0d84ed56fe9bca84a782241ea3f72edd",
+          "png_sha": "a674f86bbc1f577da871008d1033834e1789b2a87577a29d0f8327626ccaf907",
+          "scope": "Causal coherent/dephased history-copy alternatives under identical classical trajectory law; no native phase measurement."
+        }
+      ],
+      "figures": [
+        "Q35_Q45_same_record_nonidentification"
+      ],
+      "id": "Q25",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_Q32_fixed_reference_transfer_obstruction",
+          "ids": [
+            "L16",
+            "Q32",
+            "G07"
+          ],
+          "pdf_sha": "0a06d2ff4e2aed966c9693695312c50740d8e524ddb7a5d27636310357ba20a3",
+          "png_sha": "71b17e315fc89a7f7965e62b6b5356a4488389afd1151639d0a63e37c4328ef4",
+          "scope": "Exact valid-root unrestricted transfer counterexample; near-full roots outside ordinary training domain. Native 32 actual histories descriptive, not population equality."
+        }
+      ],
+      "figures": [
+        "L16_Q32_fixed_reference_transfer_obstruction"
+      ],
+      "id": "Q32",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q36_native_diagonal_and_spatial_cut_controls",
+          "ids": [
+            "Q36",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+          "png_sha": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+          "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification. Same-diagonal controls and fixed probe."
+        },
+        {
+          "figure": "Q35_Q45_same_record_nonidentification",
+          "ids": [
+            "L15",
+            "Q25",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "6aca5e147b2d2c0b27fbf97b39b4e7aa0d84ed56fe9bca84a782241ea3f72edd",
+          "png_sha": "a674f86bbc1f577da871008d1033834e1789b2a87577a29d0f8327626ccaf907",
+          "scope": "Causal coherent/dephased history-copy alternatives under identical classical trajectory law; no native phase measurement."
+        }
+      ],
+      "figures": [
+        "Q36_native_diagonal_and_spatial_cut_controls",
+        "Q35_Q45_same_record_nonidentification"
+      ],
+      "id": "Q35",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT",
+      "figure_hashes": [
+        {
+          "figure": "Q36_entropy_scaling_actual_spatial_states",
+          "ids": [
+            "Q36"
+          ],
+          "pdf_sha": "9aa3a29f4933e462bc8cb6d386d93eff605dd502e4b73e00159d4ccd09bf5a38",
+          "png_sha": "bf5839464f467eca0bfda0efaa6ec99a1f318beb329e6853f22b3464f554c6e8",
+          "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification."
+        },
+        {
+          "figure": "Q36_native_diagonal_and_spatial_cut_controls",
+          "ids": [
+            "Q36",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+          "png_sha": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+          "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification. Same-diagonal controls and fixed probe."
+        }
+      ],
+      "figures": [
+        "Q36_entropy_scaling_actual_spatial_states",
+        "Q36_native_diagonal_and_spatial_cut_controls"
+      ],
+      "id": "Q36",
+      "method": "Actual declared spatial entanglement scaling, exact fixed-wave multinomial lift, separately Poissonized coherent spatial qubit preparations, actual spectra and independent geometry; no native physical coherence certification.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q36_native_diagonal_and_spatial_cut_controls",
+          "ids": [
+            "Q36",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+          "png_sha": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+          "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification. Same-diagonal controls and fixed probe."
+        },
+        {
+          "figure": "Q35_Q45_same_record_nonidentification",
+          "ids": [
+            "L15",
+            "Q25",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "6aca5e147b2d2c0b27fbf97b39b4e7aa0d84ed56fe9bca84a782241ea3f72edd",
+          "png_sha": "a674f86bbc1f577da871008d1033834e1789b2a87577a29d0f8327626ccaf907",
+          "scope": "Causal coherent/dephased history-copy alternatives under identical classical trajectory law; no native phase measurement."
+        }
+      ],
+      "figures": [
+        "Q36_native_diagonal_and_spatial_cut_controls",
+        "Q35_Q45_same_record_nonidentification"
+      ],
+      "id": "Q37",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q36_native_diagonal_and_spatial_cut_controls",
+          "ids": [
+            "Q36",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+          "png_sha": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+          "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification. Same-diagonal controls and fixed probe."
+        },
+        {
+          "figure": "Q35_Q45_same_record_nonidentification",
+          "ids": [
+            "L15",
+            "Q25",
+            "Q35",
+            "Q37",
+            "Q45"
+          ],
+          "pdf_sha": "6aca5e147b2d2c0b27fbf97b39b4e7aa0d84ed56fe9bca84a782241ea3f72edd",
+          "png_sha": "a674f86bbc1f577da871008d1033834e1789b2a87577a29d0f8327626ccaf907",
+          "scope": "Causal coherent/dephased history-copy alternatives under identical classical trajectory law; no native phase measurement."
+        }
+      ],
+      "figures": [
+        "Q36_native_diagonal_and_spatial_cut_controls",
+        "Q35_Q45_same_record_nonidentification"
+      ],
+      "id": "Q45",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_Q32_fixed_reference_transfer_obstruction",
+          "ids": [
+            "L16",
+            "Q32",
+            "G07"
+          ],
+          "pdf_sha": "0a06d2ff4e2aed966c9693695312c50740d8e524ddb7a5d27636310357ba20a3",
+          "png_sha": "71b17e315fc89a7f7965e62b6b5356a4488389afd1151639d0a63e37c4328ef4",
+          "scope": "Exact valid-root unrestricted transfer counterexample; near-full roots outside ordinary training domain. Native 32 actual histories descriptive, not population equality."
+        }
+      ],
+      "figures": [
+        "L16_Q32_fixed_reference_transfer_obstruction"
+      ],
+      "id": "G07",
+      "method": "Scoped identifiability/transfer/spatial controls; no original acceptance change.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  },
+  "parent_convergence_sha256": "9f19ffff4da4d970042e753ca27c9fe12c1ff5a498009044cac34061327a1faa",
+  "parent_quality_matrix_sha256": "32313cc8ad1ab51bcde8772152138fffe840e32886b343e8ccbe3eed814a2013"
+}

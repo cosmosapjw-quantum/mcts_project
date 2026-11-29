@@ -1,21 +1,21 @@
-# R113 R1-R10 / C1-C10
-R1: R69/R112 and exact conditional replay contract.
-R2: isolated source and original archives/study, batch MCTS and lumpability literature.
-R3: fixed-VL float32 PUCT, exact state and evaluator definitions.
-R4: branch-local replay, multiplicity history and first-response comparator.
-R5: branch independence, induction, multinomial coefficient and coupling bound.
-R6: local summary actual collision, downstream ablations, scope restrictions.
-R7: Wolfram/Fraction, independent scalar and multiset enumeration.
-R8: 1344 replay and48 conditional laws, actual error and nonclosure.
-R9: original 11-item linkage and four plots.
-R10: three scoped claims and next bounded exact local equivalence.
-C1: registered historical cohort and law states, exact typed sort amendment before computation.
-C2: source/weights/binary and1344 raw receipts, original archives.
-C3: policy reconstruction and independent conditional replay implementation.
-C4: same-branch response/permutation/ablation and counterfactual law design.
-C5: actual sort, register, policies, replay, wave, local, verify, plot and supplement.
-C6: 97222 boards,145920 events,72960 permutations,1797 counterfactual leaf evaluations.
-C7: scalar replay4608, direct multiset2864555, independent moments, exact rational.
-C8: local state collisions, coupling and finite response error diagnostics.
-C9: four figures and original atlas supplement with link validation.
-C10: DAG/Git/verified Dropbox snapshot and byte-proven duplicate cleanup.
+# R114 R1-R10 / C1-C10
+R1: R69/R113 exact acceptance and user blocker-directed scope.
+R2: all16 residual source spans/9 study docs, previous convergence history, entanglement/correlation literature.
+R3: classify critical/calibration/closure/spatial/action blockers; distinguish original report from physical certification.
+R4: exact native-wave Fock lift, spatial controlled-phase preparations, valid-root transfer and causal history-copy alternatives.
+R5: Schmidt/binomial and pair cut laws, exact transfer minimax bound and observation nonidentifiability proof.
+R6: same diagonal/dephased and separate area/volume cuts; physical scope and prior bounded-transfer challenge.
+R7: Wolfram/Fraction, dense state SVD/PT, free fermion correlation checks.
+R8: actual 800 history fields,22400 spatial cut comparisons,32 new native histories and800 coherent blocks; verdict.
+R9: canonical Q36 six-panel replacement, current atlas overlay, original acceptance adjudication.
+R10: one corrected acceptance,4 new scoped claims,2 negative dispositions,15 residual/four open and next critical-directed route.
+C1: registered exact new scope and source/data identities.
+C2: pinned actual raw R87, frozen weights, original archives and prior ledger.
+C3: spatial gate/spectrum, transfer acquisition and record-copy computation.
+C4: independent size/cut and native comparison design, held L21 out.
+C5: implemented register/acquire/spatial/blockers/summarize/plot/atlas and publishing.
+C6: actual32 acquisitions, native replay and 1600 field-phase configurations.
+C7: 62 dense qubit/14 Fock cuts, pair SVD/PT, independent RNG and exact CAS.
+C8: heldout geometry fits, reference and exact lower bounds, same-diagonal weighted probe.
+C9: four scientific pairs and canonical Q36 page, source/links/visual check.
+C10: DAG/Git/verified snapshot and byte-proven duplicate cleanup.
