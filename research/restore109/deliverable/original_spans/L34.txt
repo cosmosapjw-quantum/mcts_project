@@ -1,0 +1,30 @@
+317:     def plot_measurement_quality(self, ax):
+318:         """Plot measurement quality summary"""
+319:         # Count valid measurements
+320:         temp_data = self.results.get('authentic_measurements', {}).get('temperatures', [])
+321:         valid_temps = sum(1 for t in temp_data if not np.isnan(t['temperature']))
+322:         
+323:         critical_points = self.results.get('summary', {}).get('n_critical_points', 0)
+324:         
+325:         # Create quality summary
+326:         quality_metrics = {
+327:             'Valid Temperatures': valid_temps,
+328:             'Critical Points': critical_points,
+329:             'Thermodynamic States': len(self.results.get('statistical_mechanics', {}).get('thermodynamics', [])),
+330:             'Decoherence Trajectories': len(self.results.get('quantum_phenomena', {}).get('decoherence', [])),
+331:             'Entanglement Measurements': len(self.results.get('quantum_phenomena', {}).get('entanglement', []))
+332:         }
+333:         
+334:         metrics = list(quality_metrics.keys())
+335:         values = list(quality_metrics.values())
+336:         
+337:         ax.barh(metrics, values, alpha=0.7)
+338:         ax.set_xlabel('Number of Measurements')
+339:         ax.set_title('MEASUREMENT QUALITY\n' + '='*20)
+340:         ax.grid(True, alpha=0.3, axis='x')
+341:         
+342:         # Add total count
+343:         total = sum(values)
+344:         ax.text(0.95, 0.95, f'Total: {total}', transform=ax.transAxes,
+345:                ha='right', va='top', fontsize=12, weight='bold',
+346:                bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.7))

@@ -1,0 +1,121 @@
+2392:     def _generate_phase_transition_plots(self) -> Dict[str, str]:
+2393:         """Generate honest phase transition detection and visualization"""
+2394:         fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+2395:         fig.suptitle('Phase Transition Analysis: MCTS Measurements vs Theory', fontsize=16)
+2396:         
+2397:         # Import honest plotter
+2398:         try:
+2399:             from .honest_plots import HonestPlotter
+2400:         except ImportError:
+2401:             from honest_plots import HonestPlotter
+2402:         honest_plotter = HonestPlotter(self.results, self.config.output_dir)
+2403:         
+2404:         # Plot 1: Order parameter evolution (MEASUREMENTS ONLY)
+2405:         ax = axes[0, 0]
+2406:         honest_plotter.plot_phase_transitions(ax)
+2407:         
+2408:         # Plot 2: Temperature extraction from MCTS data
+2409:         ax = axes[0, 1]
+2410:         honest_plotter.plot_temperature_extraction(ax)
+2411:         
+2412:         # Plot 3: Temperature scaling with simulations
+2413:         ax = axes[0, 2]
+2414:         honest_plotter.plot_temperature_scaling(ax)
+2415:         
+2416:         # Plot 4: Critical exponents (only if measured)
+2417:         ax = axes[1, 0]
+2418:         honest_plotter.plot_critical_exponents(ax)
+2419:         
+2420:         # Plot 5: Correlation length (measured if available)
+2421:         ax = axes[1, 1]
+2422:         correlation_data = self.results.get('statistical_mechanics', {}).get('correlation_length', [])
+2423:         
+2424:         if correlation_data and len(correlation_data) > 0:
+2425:             # Plot measured correlation length
+2426:             temps_corr = [c['temperature'] for c in correlation_data]
+2427:             xi_vals = [c['correlation_length'] for c in correlation_data]
+2428:             
+2429:             ax.scatter(temps_corr, xi_vals, c='green', s=50, alpha=0.7, label='Measured')
+2430:             
+2431:             # Fit power law if enough points
+2432:             if len(temps_corr) >= 5:
+2433:                 try:
+2434:                     # Try to find critical point by fitting divergence
+2435:                     from scipy.optimize import curve_fit
+2436:                     def power_law(T, Tc, nu, A):
+2437:                         return A * np.abs(T - Tc + 1e-10)**(-nu)
+2438:                     
+2439:                     popt, _ = curve_fit(power_law, temps_corr, xi_vals, 
+2440:                                       bounds=([0.5, 0.5, 0.1], [2.0, 2.0, 10.0]))
+2441:                     Tc_fit, nu_fit, A_fit = popt
+2442:                     
+2443:                     T_fit = np.linspace(min(temps_corr), max(temps_corr), 100)
+2444:                     xi_fit = power_law(T_fit, Tc_fit, nu_fit, A_fit)
+2445:                     ax.plot(T_fit, xi_fit, 'g-', alpha=0.5, 
+2446:                            label=f'Fitted: ξ ∝ |T-Tc|^{-nu_fit:.2f}')
+2447:                     ax.axvline(Tc_fit, color='red', linestyle='--', alpha=0.5, 
+2448:                              label=f'Tc = {Tc_fit:.2f}')
+2449:                 except:
+2450:                     pass
+2451:             
+2452:             ax.set_xlabel('Measured Temperature')
+2453:             ax.set_ylabel('Correlation Length ξ')
+2454:             ax.set_title('Correlation Length Measurements')
+2455:             ax.legend()
+2456:             ax.grid(True, alpha=0.3)
+2457:             honest_plotter.add_measurement_label(ax)
+2458:         else:
+2459:             # No measurements available
+2460:             honest_plotter.add_no_data_label(ax, 'No correlation measurements')
+2461:             ax.set_xlabel('Temperature')
+2462:             ax.set_ylabel('Correlation Length ξ')
+2463:             ax.set_title('Correlation Length Analysis')
+2464:         
+2465:         # Plot 6: Dynamic phase transitions (only if measured)
+2466:         ax = axes[1, 2]
+2467:         if 'statistical_mechanics' in self.results and 'entropy_production_analysis' in self.results['statistical_mechanics']:
+2468:             entropy_data = self.results['statistical_mechanics']['entropy_production_analysis']
+2469:             if 'phases' in entropy_data and entropy_data['phases']:
+2470:                 phases = entropy_data['phases']
+2471:                 
+2472:                 # Create phase timeline from measured data
+2473:                 phase_labels = ['Exploration\n(MaxEPP)', 'Transition', 'Exploitation\n(MEPP)']
+2474:                 phase_colors = ['red', 'yellow', 'blue']
+2475:                 
+2476:                 phases_plotted = 0
+2477:                 for i, (phase_name, phase_info) in enumerate([
+2478:                     ('exploration', phases.get('exploration', {})),
+2479:                     ('transition', phases.get('transition', {})),
+2480:                     ('exploitation', phases.get('exploitation', {}))
+2481:                 ]):
+2482:                     if 'range' in phase_info and phase_info['range']:
+2483:                         start, end = phase_info['range']
+2484:                         ax.barh(i, end - start, left=start, height=0.8,
+2485:                                color=phase_colors[i], alpha=0.7)
+2486:                         ax.text((start + end) / 2, i, phase_labels[i],
+2487:                                ha='center', va='center', fontsize=10)
+2488:                         phases_plotted += 1
+2489:                 
+2490:                 if phases_plotted > 0:
+2491:                     ax.set_xlabel('Simulation Step')
+2492:                     ax.set_ylabel('Phase')
+2493:                     ax.set_title('Dynamic Phase Transitions')
+2494:                     ax.set_ylim(-0.5, 2.5)
+2495:                     ax.set_yticks([])
+2496:                     honest_plotter.add_measurement_label(ax)
+2497:                 else:
+2498:                     honest_plotter.add_no_data_label(ax, 'No phase measurements')
+2499:                     ax.set_title('Dynamic Phase Analysis')
+2500:             else:
+2501:                 honest_plotter.add_no_data_label(ax, 'No entropy production data')
+2502:                 ax.set_title('Dynamic Phase Analysis')
+2503:         else:
+2504:             honest_plotter.add_no_data_label(ax, 'No statistical mechanics data')
+2505:             ax.set_title('Dynamic Phase Analysis')
+2506:         
+2507:         plt.tight_layout()
+2508:         phase_path = self.config.output_dir / 'phase_transition_analysis.png'
+2509:         fig.savefig(phase_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+2510:         plt.close(fig)
+2511:         
+2512:         return {'phase_transitions': str(phase_path)}

@@ -1,0 +1,104 @@
+548:     def plot_training_curves(self, save_path: Optional[Path] = None, show: bool = False):
+549:         """Plot training curves"""
+550:         try:
+551:             import matplotlib.pyplot as plt
+552:             import matplotlib.gridspec as gridspec
+553:         except ImportError:
+554:             logger.warning("matplotlib not installed, skipping visualization")
+555:             return
+556:             
+557:         data = self.recorder.export_for_plotting()
+558:         if not data:
+559:             logger.warning("No data to plot")
+560:             return
+561:             
+562:         # Create figure with subplots
+563:         fig = plt.figure(figsize=(15, 10))
+564:         gs = gridspec.GridSpec(3, 2, figure=fig)
+565:         
+566:         # Helper to extract iterations and values
+567:         def extract_data(metric_data):
+568:             if not metric_data:
+569:                 return [], []
+570:             iterations, values = zip(*metric_data)
+571:             return list(iterations), list(values)
+572:         
+573:         # Loss curves
+574:         ax1 = fig.add_subplot(gs[0, :])
+575:         if 'policy_loss' in data:
+576:             iters, vals = extract_data(data['policy_loss'])
+577:             ax1.plot(iters, vals, label='Policy Loss', alpha=0.7)
+578:         if 'value_loss' in data:
+579:             iters, vals = extract_data(data['value_loss'])
+580:             ax1.plot(iters, vals, label='Value Loss', alpha=0.7)
+581:         if 'total_loss' in data:
+582:             iters, vals = extract_data(data['total_loss'])
+583:             ax1.plot(iters, vals, label='Total Loss', linewidth=2)
+584:         ax1.set_xlabel('Iteration')
+585:         ax1.set_ylabel('Loss')
+586:         ax1.set_title('Training Losses')
+587:         ax1.legend()
+588:         ax1.grid(True, alpha=0.3)
+589:         
+590:         # Win rate
+591:         ax2 = fig.add_subplot(gs[1, 0])
+592:         if 'win_rate' in data:
+593:             iters, vals = extract_data(data['win_rate'])
+594:             if iters:
+595:                 ax2.plot(iters, vals, color='green', linewidth=2, marker='o')
+596:             ax2.axhline(y=0.5, color='red', linestyle='--', alpha=0.5)
+597:         ax2.set_xlabel('Iteration')
+598:         ax2.set_ylabel('Win Rate')
+599:         ax2.set_title('Win Rate vs Previous Best')
+600:         ax2.grid(True, alpha=0.3)
+601:         ax2.set_ylim([0, 1])
+602:         
+603:         # ELO rating
+604:         ax3 = fig.add_subplot(gs[1, 1])
+605:         if 'elo_rating' in data:
+606:             iters, vals = extract_data(data['elo_rating'])
+607:             if iters:
+608:                 ax3.plot(iters, vals, color='blue', linewidth=2, marker='o')
+609:         ax3.set_xlabel('Iteration')
+610:         ax3.set_ylabel('ELO Rating')
+611:         ax3.set_title('ELO Progression')
+612:         ax3.grid(True, alpha=0.3)
+613:         
+614:         # Learning rate
+615:         ax4 = fig.add_subplot(gs[2, 0])
+616:         if 'learning_rate' in data:
+617:             iters, vals = extract_data(data['learning_rate'])
+618:             if iters:
+619:                 ax4.semilogy(iters, vals, color='orange')
+620:         ax4.set_xlabel('Iteration')
+621:         ax4.set_ylabel('Learning Rate')
+622:         ax4.set_title('Learning Rate Schedule')
+623:         ax4.grid(True, alpha=0.3)
+624:         
+625:         # Game metrics
+626:         ax5 = fig.add_subplot(gs[2, 1])
+627:         if 'policy_entropy' in data:
+628:             iters, vals = extract_data(data['policy_entropy'])
+629:             if iters:
+630:                 ax5.plot(iters, vals, label='Policy Entropy', alpha=0.7)
+631:         if 'avg_game_length' in data:
+632:             iters, vals = extract_data(data['avg_game_length'])
+633:             if iters:
+634:                 ax5_twin = ax5.twinx()
+635:                 ax5_twin.plot(iters, vals, label='Avg Game Length', color='red', alpha=0.7)
+636:                 ax5_twin.set_ylabel('Game Length')
+637:         ax5.set_xlabel('Iteration')
+638:         ax5.set_ylabel('Entropy')
+639:         ax5.set_title('Game Statistics')
+640:         ax5.grid(True, alpha=0.3)
+641:         
+642:         plt.tight_layout()
+643:         
+644:         if save_path:
+645:             plt.savefig(save_path, dpi=150, bbox_inches='tight')
+646:             logger.info(f"Saved plot to {save_path}")
+647:             
+648:         if show:
+649:             plt.show()
+650:         else:
+651:             plt.close()

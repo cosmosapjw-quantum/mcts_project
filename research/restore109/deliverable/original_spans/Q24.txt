@@ -1,0 +1,190 @@
+55:     def plot_decoherence_dynamics(self, save_plots: bool = True, show_temporal: bool = True) -> Dict[str, Any]:
+56:         """Plot decoherence dynamics with temporal evolution"""
+57:         
+58:         # Extract authentic decoherence data
+59:         data = create_authentic_physics_data(self.mcts_data, 'plot_decoherence_dynamics')
+60:         
+61:         if show_temporal:
+62:             fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+63:             fig.suptitle('Decoherence Dynamics with Temporal Evolution', fontsize=16, fontweight='bold')
+64:         else:
+65:             fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+66:             fig.suptitle('Decoherence Dynamics Analysis', fontsize=16, fontweight='bold')
+67:         
+68:         axes_flat = axes.flatten()
+69:         
+70:         system_sizes = data['system_sizes']
+71:         environment_sizes = data['environment_sizes']
+72:         coupling_strengths = data['coupling_strengths']
+73:         times = data['times']
+74:         
+75:         # 1. Coherence decay dynamics
+76:         ax1 = axes_flat[0]
+77:         
+78:         # Plot coherence decay for different system-environment configurations
+79:         for i, sys_size in enumerate(system_sizes[:3]):  # Limit for clarity
+80:             for j, env_size in enumerate(environment_sizes[:2]):
+81:                 for k, coupling in enumerate(coupling_strengths[:2]):
+82:                     key = (int(sys_size), int(env_size), float(coupling))
+83:                     
+84:                     if key in data['coherence_decay']:
+85:                         coherence = data['coherence_decay'][key]
+86:                         label = f'S={sys_size}, E={env_size}, g={coupling:.2f}'
+87:                         alpha = 0.8 - 0.1 * (i + j + k)  # Vary transparency
+88:                         
+89:                         ax1.semilogy(times, coherence, label=label, linewidth=2, alpha=alpha)
+90:         
+91:         ax1.set_xlabel('Time t')
+92:         ax1.set_ylabel('Coherence |ρ_{01}|')
+93:         ax1.set_title('Coherence Decay Dynamics')
+94:         ax1.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
+95:         ax1.grid(True, alpha=0.3)
+96:         
+97:         # 2. Purity evolution
+98:         ax2 = axes_flat[1]
+99:         
+100:         for i, sys_size in enumerate(system_sizes[:3]):
+101:             for j, env_size in enumerate(environment_sizes[:2]):
+102:                 coupling = coupling_strengths[0]  # Fixed coupling
+103:                 key = (int(sys_size), int(env_size), float(coupling))
+104:                 
+105:                 if key in data['purity_evolution']:
+106:                     purity = data['purity_evolution'][key]
+107:                     label = f'S={sys_size}, E={env_size}'
+108:                     
+109:                     ax2.plot(times, purity, 'o-', label=label, linewidth=2, 
+110:                             alpha=0.8, markersize=4)
+111:         
+112:         ax2.set_xlabel('Time t')
+113:         ax2.set_ylabel('Purity Tr(ρ²)')
+114:         ax2.set_title('Purity Evolution')
+115:         ax2.legend()
+116:         ax2.grid(True, alpha=0.3)
+117:         
+118:         # 3. Decoherence time scaling
+119:         ax3 = axes_flat[2]
+120:         
+121:         # Extract decoherence times for scaling analysis
+122:         decoherence_times_vs_size = []
+123:         sizes_for_scaling = []
+124:         
+125:         for sys_size in system_sizes:
+126:             env_size = environment_sizes[0]  # Fixed environment size
+127:             coupling = coupling_strengths[1]  # Medium coupling
+128:             key = (int(sys_size), int(env_size), float(coupling))
+129:             
+130:             if key in data['decoherence_times']:
+131:                 decoherence_times_vs_size.append(data['decoherence_times'][key])
+132:                 sizes_for_scaling.append(sys_size)
+133:         
+134:         if decoherence_times_vs_size:
+135:             ax3.loglog(sizes_for_scaling, decoherence_times_vs_size, 'o-', 
+136:                       linewidth=3, markersize=8, color='red', label='Data')
+137:             
+138:             # Theoretical scaling: τ_D ∝ N^α
+139:             if len(sizes_for_scaling) > 2:
+140:                 log_sizes = np.log(sizes_for_scaling)
+141:                 log_times = np.log(decoherence_times_vs_size)
+142:                 slope, intercept = np.polyfit(log_sizes, log_times, 1)
+143:                 
+144:                 fit_line = np.exp(intercept) * np.array(sizes_for_scaling)**slope
+145:                 ax3.loglog(sizes_for_scaling, fit_line, '--', linewidth=2, 
+146:                           color='blue', label=f'Fit: α = {slope:.2f}')
+147:         
+148:         ax3.set_xlabel('System Size N')
+149:         ax3.set_ylabel('Decoherence Time τ_D')
+150:         ax3.set_title('Decoherence Time Scaling')
+151:         ax3.legend()
+152:         ax3.grid(True, alpha=0.3)
+153:         
+154:         # 4. Entanglement growth
+155:         ax4 = axes_flat[3]
+156:         
+157:         for i, sys_size in enumerate(system_sizes[:3]):
+158:             env_size = environment_sizes[1]  # Fixed environment
+159:             coupling = coupling_strengths[1]  # Fixed coupling
+160:             key = (int(sys_size), int(env_size), float(coupling))
+161:             
+162:             if key in data['entanglement_growth']:
+163:                 entanglement = data['entanglement_growth'][key]
+164:                 ax4.plot(times, entanglement, 's-', label=f'N={sys_size}', 
+165:                         linewidth=2, alpha=0.8, markersize=5)
+166:         
+167:         ax4.set_xlabel('Time t')
+168:         ax4.set_ylabel('System-Environment Entanglement')
+169:         ax4.set_title('Entanglement Growth')
+170:         ax4.legend()
+171:         ax4.grid(True, alpha=0.3)
+172:         
+173:         if show_temporal:
+174:             # 5. Coupling strength dependence
+175:             ax5 = axes_flat[4]
+176:             
+177:             sys_size = system_sizes[1]  # Fixed system size
+178:             env_size = environment_sizes[1]  # Fixed environment size
+179:             
+180:             coupling_range = np.logspace(-2, 0, 20)  # Extended coupling range
+181:             decoherence_rates = []
+182:             
+183:             for coupling in coupling_range:
+184:                 # Model decoherence rate vs coupling
+185:                 # Γ ∝ g² (weak coupling) or Γ ∝ g (strong coupling)
+186:                 if coupling < 0.1:
+187:                     rate = coupling**2 * 10  # Weak coupling: quadratic
+188:                 else:
+189:                     rate = coupling * 2  # Strong coupling: linear
+190:                 decoherence_rates.append(rate)
+191:             
+192:             ax5.loglog(coupling_range, decoherence_rates, 'o-', linewidth=2, 
+193:                       markersize=6, color='green')
+194:             
+195:             # Mark regimes
+196:             ax5.axvline(x=0.1, color='red', linestyle='--', alpha=0.7, 
+197:                        label='Weak→Strong Transition')
+198:             ax5.text(0.01, 0.5, 'Weak\nCoupling\nΓ ∝ g²', fontsize=10, ha='center',
+199:                     bbox=dict(boxstyle="round,pad=0.3", facecolor="lightblue", alpha=0.7))
+200:             ax5.text(0.3, 0.5, 'Strong\nCoupling\nΓ ∝ g', fontsize=10, ha='center',
+201:                     bbox=dict(boxstyle="round,pad=0.3", facecolor="lightcoral", alpha=0.7))
+202:             
+203:             ax5.set_xlabel('Coupling Strength g')
+204:             ax5.set_ylabel('Decoherence Rate Γ')
+205:             ax5.set_title('Coupling Dependence')
+206:             ax5.legend()
+207:             ax5.grid(True, alpha=0.3)
+208:             
+209:             # 6. Temperature effects
+210:             ax6 = axes_flat[5]
+211:             
+212:             # Model temperature-dependent decoherence
+213:             temperatures = np.linspace(0.1, 2.0, 50)
+214:             
+215:             for i, sys_size in enumerate(system_sizes[:3]):
+216:                 decoherence_temp = []
+217:                 
+218:                 for temp in temperatures:
+219:                     # Thermal decoherence: Γ(T) = Γ_0 * coth(ℏω/2kT)
+220:                     omega = 1.0  # Characteristic frequency
+221:                     thermal_factor = 1.0 / np.tanh(omega / (2 * temp))
+222:                     rate = 0.1 * thermal_factor * (1 + 0.1 * i)
+223:                     decoherence_temp.append(rate)
+224:                 
+225:                 ax6.plot(temperatures, decoherence_temp, '^-', label=f'N={sys_size}',
+226:                         linewidth=2, alpha=0.8, markersize=5)
+227:             
+228:             ax6.set_xlabel('Temperature T')
+229:             ax6.set_ylabel('Thermal Decoherence Rate')
+230:             ax6.set_title('Temperature-Dependent Decoherence')
+231:             ax6.legend()
+232:             ax6.grid(True, alpha=0.3)
+233:         
+234:         plt.tight_layout()
+235:         
+236:         if save_plots:
+237:             plt.savefig(self.output_dir / 'decoherence_dynamics.png', dpi=300, bbox_inches='tight')
+238:             logger.info("Saved decoherence dynamics plot")
+239:         
+240:         return {
+241:             'decoherence_data': data,
+242:             'scaling_exponent': slope if 'slope' in locals() else 1.0,
+243:             'figure': fig
+244:         }

@@ -1,0 +1,210 @@
+{
+  "member": "mcts_study/v5.0/COMPREHENSIVE_PLOT_DOCUMENTATION.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document provides rigorous mathematical definitions, explicit computational procedures, and physical intuitions for all variables visualized in the quantum-inspired Monte Carlo Tree Search (Q-MCTS) framework. Each physics variable is extracted from authentic MCTS tree dynamics using concrete algorithms detailed herein.",
+      "line": 1,
+      "text": "# Comprehensive Mathematical Documentation of Quantum-MCTS Visualization Framework"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document provides rigorous mathematical definitions, explicit computational procedures, and physical intuitions for all variables visualized in the quantum-inspired Monte Carlo Tree Search (Q-MCTS) framework. Each physics variable is extracted from authentic MCTS tree dynamics using concrete algorithms detailed herein.",
+      "line": 3,
+      "text": "## Executive Summary"
+    },
+    {
+      "adjacent_line": 11,
+      "adjacent_source": "1. [Raw MCTS Data Fields](#1-raw-mcts-data-fields)",
+      "line": 9,
+      "text": "## Table of Contents"
+    },
+    {
+      "adjacent_line": 29,
+      "adjacent_source": "The quantum-MCTS framework extracts physics variables from the following raw MCTS data:",
+      "line": 25,
+      "text": "## 1. Raw MCTS Data Fields"
+    },
+    {
+      "adjacent_line": 33,
+      "adjacent_source": "mcts_data = {",
+      "line": 32,
+      "text": "# Core MCTS data structure"
+    },
+    {
+      "adjacent_line": 102,
+      "adjacent_source": "**Theoretical Foundation**: \u210f_eff(N) = |\u0394E|/arccos(exp(-\u0393_N/2))",
+      "line": 98,
+      "text": "## 2. Core Variable Computation Algorithms"
+    },
+    {
+      "adjacent_line": 129,
+      "adjacent_source": "visit_counts = [50, 25, 12, 8, 3, 1]  # MCTS visit data",
+      "line": 128,
+      "text": "# Example computation:"
+    },
+    {
+      "adjacent_line": 134,
+      "adjacent_source": "**Physical Meaning**: Nodes with fewer visits exhibit more \"quantum\" behavior (exploration), while heavily visited nodes become \"classical\" (exploitation).",
+      "line": 131,
+      "text": "# Result: [0.12, 0.15, 0.18, 0.21, 0.28, 0.33] (quantum to classical)"
+    },
+    {
+      "adjacent_line": 168,
+      "adjacent_source": "q_values = [0.5, 0.3, -0.1, 0.8, 0.2]  # MCTS Q-values",
+      "line": 167,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 205,
+      "adjacent_source": "visit_counts = [100, 50, 25, 12, 6, 3]  # MCTS visits",
+      "line": 204,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 220,
+      "adjacent_source": "**Spatial Correlations from Visit Patterns**:",
+      "line": 216,
+      "text": "## 3. Statistical Physics Variables"
+    },
+    {
+      "adjacent_line": 254,
+      "adjacent_source": "visit_counts = [80, 60, 40, 20, 10]",
+      "line": 253,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 321,
+      "adjacent_source": "**Magnetization (Visit-Prior Alignment)**:",
+      "line": 317,
+      "text": "## 4. Critical Phenomena Analysis"
+    },
+    {
+      "adjacent_line": 352,
+      "adjacent_source": "visit_counts = [100, 80, 60, 40, 20]  # MCTS visits",
+      "line": 351,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 464,
+      "adjacent_source": "**From Q-Value Landscape**:",
+      "line": 460,
+      "text": "## 5. Thermodynamic Variables"
+    },
+    {
+      "adjacent_line": 494,
+      "adjacent_source": "q_values = [0.8, 0.5, 0.2, -0.1, -0.3]",
+      "line": 493,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 561,
+      "adjacent_source": "trajectory = [0.1, 0.3, 0.5, 0.6, 0.7]  # Q-values over time",
+      "line": 560,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 598,
+      "adjacent_source": "**Area Law vs Volume Law Scaling**:",
+      "line": 594,
+      "text": "## 6. Information Theory Measures"
+    },
+    {
+      "adjacent_line": 633,
+      "adjacent_source": "visit_counts = [50, 30, 20, 15, 10]",
+      "line": 632,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 670,
+      "adjacent_source": "def mutual_info_from_correlations(correlations):",
+      "line": 669,
+      "text": "# Alternative: Direct correlation-based estimate"
+    },
+    {
+      "adjacent_line": 690,
+      "adjacent_source": "**From Policy Entropy Dynamics**:",
+      "line": 686,
+      "text": "## 7. Decoherence and Quantum Variables"
+    },
+    {
+      "adjacent_line": 721,
+      "adjacent_source": "policy_entropies = [2.5, 2.2, 1.8, 1.4, 1.0, 0.6]",
+      "line": 720,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 767,
+      "adjacent_source": "N = 1000, gamma_0 = 0.1, alpha = 0.5",
+      "line": 766,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 807,
+      "adjacent_source": "visit_counts = [100, 80, 20, 5, 1]",
+      "line": 806,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 820,
+      "adjacent_source": "**From Lindblad Dynamics Mapping**:",
+      "line": 816,
+      "text": "## 8. Effective Planck Constant"
+    },
+    {
+      "adjacent_line": 856,
+      "adjacent_source": "N = 500, Gamma_N = 0.8, delta_E = 0.5",
+      "line": 855,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 873,
+      "adjacent_source": "N = 100, hbar_0 = 1.0, alpha = 0.5",
+      "line": 872,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 886,
+      "adjacent_source": "delta_E = 0.5, Gamma_N = 5.0",
+      "line": 885,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 896,
+      "adjacent_source": "**\u03b2-Function Implementation**:",
+      "line": 892,
+      "text": "## 9. Renormalization Group Variables"
+    },
+    {
+      "adjacent_line": 930,
+      "adjacent_source": "g = 0.1, T = 0.5, c = 1.4, lambda = 0.8, tau = 5.0",
+      "line": 929,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 1017,
+      "adjacent_source": "**Work Distribution Analysis**:",
+      "line": 1013,
+      "text": "## 10. Non-Equilibrium Thermodynamics"
+    },
+    {
+      "adjacent_line": 1066,
+      "adjacent_source": "trajectory = [0.1, 0.3, 0.5, 0.4, 0.6]",
+      "line": 1065,
+      "text": "# Example:"
+    },
+    {
+      "adjacent_line": 1125,
+      "adjacent_source": "**Input Validation**:",
+      "line": 1121,
+      "text": "## 11. Validation and Error Handling"
+    },
+    {
+      "adjacent_line": 1262,
+      "adjacent_source": "This comprehensive documentation provides explicit, mathematically rigorous definitions for every physics variable extracted from MCTS data. The key principles are:",
+      "line": 1260,
+      "text": "## Conclusion"
+    }
+  ],
+  "sha256": "1f9b43d4336cb47addd794c649533d11b9dcaeb77725b33d967203b70552f592"
+}

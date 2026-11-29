@@ -1,0 +1,139 @@
+352:     def plot_finite_size_scaling(self, save_plots: bool = True) -> Dict[str, Any]:
+353:         """Plot finite-size scaling analysis with temporal evolution"""
+354:         
+355:         # Extract authentic finite-size scaling data
+356:         data = create_authentic_physics_data(self.mcts_data, 'plot_finite_size_scaling')
+357:         
+358:         fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+359:         fig.suptitle('Finite-Size Scaling Analysis with Time Evolution', fontsize=16, fontweight='bold')
+360:         
+361:         system_sizes = data['system_sizes']
+362:         
+363:         # 1. Effective action scaling
+364:         ax1 = axes[0, 0]
+365:         effective_action = data['effective_action_scaling']
+366:         
+367:         # Plot scaling law
+368:         ax1.loglog(system_sizes, effective_action, 'o-', color='blue', linewidth=3, 
+369:                   markersize=8, label='Data')
+370:         
+371:         # Fit power law
+372:         if len(system_sizes) > 2:
+373:             log_sizes = np.log(system_sizes)
+374:             log_action = np.log(effective_action)
+375:             slope, intercept = np.polyfit(log_sizes, log_action, 1)
+376:             fit_line = np.exp(intercept) * system_sizes**slope
+377:             ax1.loglog(system_sizes, fit_line, '--', color='red', linewidth=2, 
+378:                       label=f'Fit: S ~ L^{{{slope:.2f}}}')
+379:         
+380:         ax1.set_xlabel('System Size L')
+381:         ax1.set_ylabel('Effective Action S_eff')
+382:         ax1.set_title('Effective Action Scaling')
+383:         ax1.legend()
+384:         ax1.grid(True, alpha=0.3)
+385:         
+386:         # 2. Entropy scaling
+387:         ax2 = axes[0, 1]
+388:         entropy_scaling = data['entropy_scaling']
+389:         
+390:         ax2.loglog(system_sizes, entropy_scaling, 's-', color='green', linewidth=3,
+391:                   markersize=8, label='Entropy')
+392:         
+393:         # Theoretical area law: S ~ L^{d-1}
+394:         if len(system_sizes) > 1:
+395:             area_law = entropy_scaling[0] * (system_sizes / system_sizes[0])**(1.0)  # d=2, so d-1=1
+396:             ax2.loglog(system_sizes, area_law, '--', color='orange', linewidth=2, 
+397:                       label='Area Law ~ L')
+398:         
+399:         ax2.set_xlabel('System Size L')
+400:         ax2.set_ylabel('Entanglement Entropy S')
+401:         ax2.set_title('Entropy Scaling')
+402:         ax2.legend()
+403:         ax2.grid(True, alpha=0.3)
+404:         
+405:         # 3. Gap scaling
+406:         ax3 = axes[0, 2]
+407:         gap_scaling = data['gap_scaling']
+408:         
+409:         ax3.loglog(system_sizes, gap_scaling, '^-', color='purple', linewidth=3,
+410:                   markersize=8, label='Energy Gap')
+411:         
+412:         # Theoretical gap scaling: Δ ~ 1/L
+413:         if len(system_sizes) > 1:
+414:             gap_theory = gap_scaling[0] * (system_sizes[0] / system_sizes)
+415:             ax3.loglog(system_sizes, gap_theory, '--', color='red', linewidth=2,
+416:                       label='Theory ~ 1/L')
+417:         
+418:         ax3.set_xlabel('System Size L')
+419:         ax3.set_ylabel('Energy Gap Δ')
+420:         ax3.set_title('Gap Scaling')
+421:         ax3.legend()
+422:         ax3.grid(True, alpha=0.3)
+423:         
+424:         # 4. Correlation length scaling
+425:         ax4 = axes[1, 0]
+426:         corr_length_scaling = data['correlation_length_scaling']
+427:         
+428:         ax4.plot(system_sizes, corr_length_scaling, 'd-', color='brown', linewidth=3,
+429:                 markersize=8, label='Correlation Length')
+430:         
+431:         # Linear fit
+432:         if len(system_sizes) > 2:
+433:             slope, intercept = np.polyfit(system_sizes, corr_length_scaling, 1)
+434:             fit_line = slope * system_sizes + intercept
+435:             ax4.plot(system_sizes, fit_line, '--', color='black', linewidth=2,
+436:                     label=f'Fit: ξ ~ {slope:.3f}L + {intercept:.2f}')
+437:         
+438:         ax4.set_xlabel('System Size L')
+439:         ax4.set_ylabel('Correlation Length ξ')
+440:         ax4.set_title('Correlation Length Scaling')
+441:         ax4.legend()
+442:         ax4.grid(True, alpha=0.3)
+443:         
+444:         # 5. Susceptibility scaling
+445:         ax5 = axes[1, 1]
+446:         susceptibility_scaling = data['susceptibility_scaling']
+447:         
+448:         ax5.plot(system_sizes, susceptibility_scaling, 'h-', color='teal', linewidth=3,
+449:                 markersize=8, label='Susceptibility')
+450:         
+451:         ax5.set_xlabel('System Size L')
+452:         ax5.set_ylabel('Susceptibility χ')
+453:         ax5.set_title('Susceptibility Scaling')
+454:         ax5.legend()
+455:         ax5.grid(True, alpha=0.3)
+456:         
+457:         # 6. Scaling exponents summary
+458:         ax6 = axes[1, 2]
+459:         
+460:         # Extract scaling exponents
+461:         scaling_exponents = data['scaling_exponents']
+462:         exponent_names = list(scaling_exponents.keys())
+463:         exponent_values = [scaling_exponents[name]['exponent'] for name in exponent_names]
+464:         
+465:         bars = ax6.bar(range(len(exponent_names)), exponent_values, alpha=0.7, 
+466:                        color=['red', 'blue', 'green', 'orange', 'purple'][:len(exponent_names)])
+467:         
+468:         ax6.set_xticks(range(len(exponent_names)))
+469:         ax6.set_xticklabels([name.replace('_', '\n') for name in exponent_names], fontsize=10)
+470:         ax6.set_ylabel('Scaling Exponent')
+471:         ax6.set_title('Extracted Scaling Exponents')
+472:         ax6.grid(True, alpha=0.3)
+473:         
+474:         # Add value labels
+475:         for bar, value in zip(bars, exponent_values):
+476:             height = bar.get_height()
+477:             ax6.text(bar.get_x() + bar.get_width()/2., height + 0.02,
+478:                     f'{value:.2f}', ha='center', va='bottom', fontweight='bold')
+479:         
+480:         plt.tight_layout()
+481:         
+482:         if save_plots:
+483:             plt.savefig(self.output_dir / 'finite_size_scaling.png', dpi=300, bbox_inches='tight')
+484:             logger.info("Saved finite-size scaling plot")
+485:         
+486:         return {
+487:             'scaling_data': data,
+488:             'scaling_exponents': scaling_exponents,
+489:             'figure': fig
+490:         }

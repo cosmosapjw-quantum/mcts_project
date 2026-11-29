@@ -1,0 +1,88 @@
+632:     def create_hbar_evolution_animation(self, save_animation: bool = True) -> Any:
+633:         """Create animation showing ℏ_eff evolution during MCTS"""
+634:         
+635:         # Generate ℏ_eff evolution during MCTS simulation
+636:         n_frames = 100
+637:         max_visits = 1000
+638:         
+639:         fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 10))
+640:         fig.suptitle('ℏ_eff Evolution During MCTS Simulation')
+641:         
+642:         # Parameters
+643:         gamma_0 = 0.1
+644:         alpha = 0.5
+645:         delta_E = 1.0
+646:         hbar_0 = 2.0
+647:         
+648:         def animate(frame):
+649:             # Current number of visits
+650:             N_current = int(1 + max_visits * (frame / n_frames)**2)
+651:             
+652:             # Clear axes
+653:             ax1.clear()
+654:             ax2.clear()
+655:             
+656:             # Plot 1: ℏ_eff evolution
+657:             N_range = np.arange(1, N_current + 1)
+658:             
+659:             # Exact formula
+660:             Gamma_N = gamma_0 * (1 + N_range)**alpha
+661:             hbar_exact = delta_E / np.arccos(np.exp(-Gamma_N / 2))
+662:             
+663:             # Approximation
+664:             hbar_approx = hbar_0 * (1 + N_range)**(-alpha/2)
+665:             
+666:             ax1.loglog(N_range, hbar_exact, 'r-', linewidth=3, label='Exact')
+667:             ax1.loglog(N_range, hbar_approx, 'b--', linewidth=2, label='Approximation')
+668:             
+669:             # Current point
+670:             if N_current > 1:
+671:                 ax1.loglog(N_current, hbar_exact[-1], 'ro', markersize=15, 
+672:                           markeredgecolor='black', markeredgewidth=2)
+673:             
+674:             ax1.set_xlim(1, max_visits)
+675:             ax1.set_ylim(0.1, 10)
+676:             ax1.set_xlabel('Visit Count N')
+677:             ax1.set_ylabel('ℏ_eff(N)')
+678:             ax1.set_title(f'ℏ_eff Evolution (N = {N_current})')
+679:             ax1.legend()
+680:             ax1.grid(True, alpha=0.3)
+681:             
+682:             # Plot 2: Quantum vs Classical regime
+683:             threshold = 0.5
+684:             quantum_mask = hbar_exact > threshold
+685:             classical_mask = hbar_exact <= threshold
+686:             
+687:             if np.any(quantum_mask):
+688:                 ax2.semilogy(N_range[quantum_mask], hbar_exact[quantum_mask], 
+689:                            'ro', markersize=6, alpha=0.8, label='Quantum')
+690:             if np.any(classical_mask):
+691:                 ax2.semilogy(N_range[classical_mask], hbar_exact[classical_mask], 
+692:                            'bs', markersize=6, alpha=0.8, label='Classical')
+693:             
+694:             ax2.axhline(y=threshold, color='gray', linestyle='--', 
+695:                        alpha=0.7, label='Threshold')
+696:             
+697:             ax2.set_xlim(1, max_visits)
+698:             ax2.set_ylim(0.1, 10)
+699:             ax2.set_xlabel('Visit Count N')
+700:             ax2.set_ylabel('ℏ_eff(N)')
+701:             ax2.set_title('Quantum-Classical Regime Classification')
+702:             ax2.legend()
+703:             ax2.grid(True, alpha=0.3)
+704:             
+705:             # Add regime text
+706:             if N_current > 1:
+707:                 current_hbar = hbar_exact[-1]
+708:                 regime = "Quantum" if current_hbar > threshold else "Classical"
+709:                 ax2.text(0.7, 0.9, f'Current Regime: {regime}\nℏ_eff = {current_hbar:.3f}', 
+710:                         transform=ax2.transAxes, fontsize=12, 
+711:                         bbox=dict(boxstyle="round,pad=0.3", facecolor="lightyellow"))
+712:         
+713:         anim = FuncAnimation(fig, animate, frames=n_frames, interval=100, repeat=True)
+714:         
+715:         if save_animation:
+716:             anim.save(self.output_dir / 'hbar_evolution.gif', writer='pillow', fps=10)
+717:             logger.info("Saved ℏ_eff evolution animation")
+718:         
+719:         return anim

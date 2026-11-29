@@ -1,0 +1,2132 @@
+{
+  "archives": {
+    "mcts_study.zip": "40057e44a49097a552933791a434afd075ac086d507a3af519e727af54ee61a4",
+    "omoknuni_quantum-main.zip": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+    "quantum.zip": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9"
+  },
+  "authority": "R69 archived source spans and record/ensemble study documents",
+  "helpers": [
+    {
+      "excerpt": [
+        "    def analyze_pointer_states(self, mcts_trajectory: List[Dict[str, Any]]) -> Dict[str, Any]:",
+        "        \"\"\"",
+        "        Analyze pointer states across MCTS trajectory.",
+        "        ",
+        "        Args:",
+        "            mcts_trajectory: List of MCTS snapshots over time",
+        "            ",
+        "        Returns:",
+        "            Dictionary with pointer state analysis",
+        "        \"\"\"",
+        "        results = {",
+        "            'pointer_states': [],",
+        "            'envariance_evolution': [],",
+        "            'einselection_rate': 0.0,",
+        "            'dominant_sequences': [],",
+        "            'stability_analysis': {}",
+        "        }",
+        "        ",
+        "        if len(mcts_trajectory) < 2:",
+        "            logger.warning(\"Need at least 2 snapshots for pointer state analysis\")",
+        "            return results",
+        "        ",
+        "        # Track action sequences across time",
+        "        sequence_history = []",
+        "        ",
+        "        for t, snapshot in enumerate(mcts_trajectory):",
+        "            sequences = self._extract_action_sequences(snapshot)",
+        "            sequence_history.append(sequences)",
+        "            ",
+        "            if t > 0:",
+        "                # Measure envariance at this timestep",
+        "                envariance = self._compute_envariance(sequences, sequence_history)",
+        "                results['envariance_evolution'].append({",
+        "                    'time': t,",
+        "                    'envariance': envariance['total'],",
+        "                    'robustness': envariance['avg_robustness'],",
+        "                    'concentration': envariance['avg_concentration'],",
+        "                    'n_pointer_states': envariance['n_pointer_states']",
+        "                })",
+        "        ",
+        "        # Identify persistent pointer states",
+        "        persistent_states = self._identify_persistent_states(sequence_history)",
+        "        ",
+        "        for seq, data in persistent_states.items():",
+        "            pointer_state = PointerState(",
+        "                action_sequence=seq,",
+        "                robustness=data['robustness'],",
+        "                concentration=data['concentration'],",
+        "                persistence_time=data['persistence'],",
+        "                envariance=data['robustness'] * data['concentration']",
+        "            )",
+        "            results['pointer_states'].append(pointer_state.to_dict())",
+        "        ",
+        "        # Calculate einselection rate",
+        "        if results['envariance_evolution']:",
+        "            envariances = [e['envariance'] for e in results['envariance_evolution']]",
+        "            if len(envariances) >= 2:",
+        "                # Fit exponential growth to measure selection rate",
+        "                times = np.arange(len(envariances))",
+        "                log_env = np.log(np.array(envariances) + 1e-10)",
+        "                ",
+        "                if not np.any(np.isnan(log_env)):",
+        "                    rate = np.polyfit(times, log_env, 1)[0]",
+        "                    results['einselection_rate'] = float(rate)",
+        "        ",
+        "        # Find dominant sequences",
+        "        if results['pointer_states']:",
+        "            sorted_states = sorted(results['pointer_states'], ",
+        "                                 key=lambda x: x['envariance'], ",
+        "                                 reverse=True)",
+        "            results['dominant_sequences'] = sorted_states[:5]  # Top 5",
+        "        ",
+        "        # Stability analysis",
+        "        results['stability_analysis'] = self._analyze_stability(sequence_history)",
+        "        ",
+        "        return results",
+        "    ",
+        "    def _extract_action_sequences(self, snapshot: Dict[str, Any]) -> Dict[Tuple[int, ...], float]:",
+        "        \"\"\"Extract action sequences and their visit frequencies\"\"\"",
+        "        sequences = defaultdict(float)",
+        "        ",
+        "        if 'tree_structure' in snapshot:",
+        "            self._extract_sequences_recursive(",
+        "                snapshot['tree_structure'], ",
+        "                tuple(), ",
+        "                sequences",
+        "            )",
+        "        else:",
+        "            # Try to reconstruct from action history if available",
+        "            if 'action_sequences' in snapshot:",
+        "                for seq_data in snapshot['action_sequences']:",
+        "                    seq = tuple(seq_data['actions'][:self.sequence_length])",
+        "                    sequences[seq] += seq_data.get('visits', 1)",
+        "        ",
+        "        # Normalize to probabilities",
+        "        total = sum(sequences.values())",
+        "        if total > 0:",
+        "            for seq in sequences:",
+        "                sequences[seq] /= total",
+        "        ",
+        "        return dict(sequences)",
+        "    ",
+        "    def _extract_sequences_recursive(self, node: Dict[str, Any], ",
+        "                                   current_seq: Tuple[int, ...],",
+        "                                   sequences: Dict[Tuple[int, ...], float],",
+        "                                   depth: int = 0):",
+        "        \"\"\"Recursively extract action sequences from tree\"\"\"",
+        "        if depth >= self.sequence_length:",
+        "            sequences[current_seq[:self.sequence_length]] += node.get('visits', 0)",
+        "            return",
+        "        ",
+        "        if 'children' not in node:",
+        "            if len(current_seq) > 0:",
+        "                sequences[current_seq] += node.get('visits', 0)",
+        "            return",
+        "        ",
+        "        for child in node['children']:",
+        "            action = child.get('action', 0)",
+        "            new_seq = current_seq + (action,)",
+        "            self._extract_sequences_recursive(child, new_seq, sequences, depth + 1)",
+        "    ",
+        "    def _compute_envariance(self, current_sequences: Dict[Tuple[int, ...], float],",
+        "                           history: List[Dict[Tuple[int, ...], float]]) -> Dict[str, float]:",
+        "        \"\"\"Compute envariance scores for current timestep\"\"\"",
+        "        results = {",
+        "            'total': 0.0,",
+        "            'avg_robustness': 0.0,",
+        "            'avg_concentration': 0.0,",
+        "            'n_pointer_states': 0",
+        "        }",
+        "        ",
+        "        if not current_sequences or not history:",
+        "            return results",
+        "        ",
+        "        pointer_threshold = 0.1  # Minimum concentration to be considered",
+        "        robustness_scores = []",
+        "        concentration_scores = []",
+        "        ",
+        "        for seq, concentration in current_sequences.items():",
+        "            if concentration < pointer_threshold:",
+        "                continue",
+        "            ",
+        "            # Robustness: how stable across history",
+        "            robustness = self._compute_robustness(seq, history)",
+        "            ",
+        "            # Envariance for this sequence",
+        "            envariance = robustness * concentration",
+        "            ",
+        "            results['total'] += envariance",
+        "            robustness_scores.append(robustness)",
+        "            concentration_scores.append(concentration)",
+        "            results['n_pointer_states'] += 1",
+        "        ",
+        "        if robustness_scores:",
+        "            results['avg_robustness'] = np.mean(robustness_scores)",
+        "            results['avg_concentration'] = np.mean(concentration_scores)",
+        "        ",
+        "        return results",
+        "    ",
+        "    def _compute_robustness(self, sequence: Tuple[int, ...], ",
+        "                           history: List[Dict[Tuple[int, ...], float]]) -> float:",
+        "        \"\"\"Compute robustness of a sequence across history\"\"\"",
+        "        if not history:",
+        "            return 0.0",
+        "        ",
+        "        # Track presence and stability",
+        "        presences = []",
+        "        concentrations = []",
+        "        ",
+        "        for past_sequences in history:",
+        "            if sequence in past_sequences:",
+        "                presences.append(1.0)",
+        "                concentrations.append(past_sequences[sequence])",
+        "            else:",
+        "                presences.append(0.0)",
+        "                concentrations.append(0.0)",
+        "        ",
+        "        if not presences:",
+        "            return 0.0",
+        "        ",
+        "        # Robustness combines persistence and stability",
+        "        persistence = np.mean(presences)",
+        "        ",
+        "        # Stability: low variance in concentration when present",
+        "        present_concentrations = [c for c, p in zip(concentrations, presences) if p > 0]",
+        "        if len(present_concentrations) >= 2:",
+        "            stability = 1.0 / (1.0 + np.std(present_concentrations))",
+        "        else:",
+        "            stability = 1.0 if present_concentrations else 0.0",
+        "        ",
+        "        robustness = persistence * stability",
+        "        ",
+        "        return float(robustness)",
+        "    ",
+        "    def _identify_persistent_states(self, ",
+        "                                   history: List[Dict[Tuple[int, ...], float]]) -> Dict[Tuple[int, ...], Dict]:",
+        "        \"\"\"Identify sequences that persist as pointer states\"\"\"",
+        "        persistent = {}",
+        "        ",
+        "        # Count persistence and average properties",
+        "        for sequences in history:",
+        "            for seq, conc in sequences.items():",
+        "                if seq not in persistent:",
+        "                    persistent[seq] = {",
+        "                        'count': 0,",
+        "                        'concentrations': [],",
+        "                        'first_seen': len(persistent)",
+        "                    }",
+        "                ",
+        "                persistent[seq]['count'] += 1",
+        "                persistent[seq]['concentrations'].append(conc)",
+        "        ",
+        "        # Filter and compute final properties",
+        "        min_persistence = max(2, len(history) // 4)  # At least 25% of time",
+        "        ",
+        "        pointer_states = {}",
+        "        for seq, data in persistent.items():",
+        "            if data['count'] >= min_persistence:",
+        "                avg_concentration = np.mean(data['concentrations'])",
+        "                ",
+        "                # Only keep if significant concentration",
+        "                if avg_concentration >= 0.05:",
+        "                    robustness = data['count'] / len(history)",
+        "                    ",
+        "                    pointer_states[seq] = {",
+        "                        'robustness': robustness,",
+        "                        'concentration': avg_concentration,",
+        "                        'persistence': data['count']",
+        "                    }",
+        "        ",
+        "        return pointer_states",
+        "    ",
+        "    def _analyze_stability(self, history: List[Dict[Tuple[int, ...], float]]) -> Dict[str, Any]:",
+        "        \"\"\"Analyze stability of the pointer state landscape\"\"\"",
+        "        if len(history) < 2:",
+        "            return {}",
+        "        ",
+        "        # Measure how distributions change over time",
+        "        js_divergences = []",
+        "        ",
+        "        for i in range(1, len(history)):",
+        "            js_div = self._js_divergence(history[i-1], history[i])",
+        "            js_divergences.append(js_div)",
+        "        ",
+        "        # Analyze convergence",
+        "        convergence_rate = 0.0",
+        "        if len(js_divergences) >= 3:",
+        "            # Fit exponential decay to divergences",
+        "            times = np.arange(len(js_divergences))",
+        "            log_divs = np.log(np.array(js_divergences) + 1e-10)",
+        "            ",
+        "            if not np.any(np.isnan(log_divs)):",
+        "                convergence_rate = -np.polyfit(times, log_divs, 1)[0]",
+        "        ",
+        "        return {",
+        "            'average_divergence': float(np.mean(js_divergences)) if js_divergences else 0.0,",
+        "            'final_divergence': float(js_divergences[-1]) if js_divergences else 0.0,",
+        "            'convergence_rate': float(convergence_rate),",
+        "            'is_converged': js_divergences[-1] < 0.01 if js_divergences else False",
+        "        }",
+        "    ",
+        "    def _js_divergence(self, dist1: Dict[Tuple[int, ...], float], ",
+        "                      dist2: Dict[Tuple[int, ...], float]) -> float:",
+        "        \"\"\"Compute Jensen-Shannon divergence between distributions\"\"\"",
+        "        # Get all sequences",
+        "        all_seqs = set(dist1.keys()) | set(dist2.keys())",
+        "        ",
+        "        if not all_seqs:",
+        "            return 0.0",
+        "        ",
+        "        # Create probability arrays",
+        "        p1 = np.array([dist1.get(seq, 0.0) for seq in all_seqs])",
+        "        p2 = np.array([dist2.get(seq, 0.0) for seq in all_seqs])",
+        "        ",
+        "        # Normalize (in case not already)",
+        "        p1 = p1 / (p1.sum() + 1e-10)",
+        "        p2 = p2 / (p2.sum() + 1e-10)",
+        "        ",
+        "        # JS divergence",
+        "        m = 0.5 * (p1 + p2)",
+        "        js_div = 0.5 * entropy(p1, m) + 0.5 * entropy(p2, m)",
+        "        ",
+        "        return float(js_div)"
+      ],
+      "member": "omoknuni_quantum-main/python/mcts/quantum/pointer_state_analyzer.py",
+      "sha256": "c8d57852d61a4453f97591cadf1d23adfbaee78cb3534ec9247639b8b621e38f",
+      "span": [
+        52,
+        334
+      ]
+    }
+  ],
+  "items": [
+    {
+      "acceptance": "All original comprehensive analyzer panel sources and sub-obligations must be satisfied or transparently marked corrected/blocked; no aggregate success flag.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L02",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_comprehensive_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate comprehensive visualization of all physics\"\"\"",
+        "        plots = {}",
+        "        ",
+        "        # Create main summary figure",
+        "        fig = plt.figure(figsize=(20, 16))",
+        "        gs = gridspec.GridSpec(4, 3, figure=fig, hspace=0.3, wspace=0.25)",
+        "        ",
+        "        fig.suptitle('Complete Physics Analysis: Statistical Mechanics + Quantum Phenomena', ",
+        "                     fontsize=18)",
+        "        ",
+        "        # Row 1: Authentic measurements",
+        "        self._plot_authentic_temperature(fig.add_subplot(gs[0, 0]))",
+        "        self._plot_scaling_discovery(fig.add_subplot(gs[0, 1]))",
+        "        self._plot_measurement_quality(fig.add_subplot(gs[0, 2]))",
+        "        ",
+        "        # Row 2: Statistical mechanics",
+        "        self._plot_thermodynamics(fig.add_subplot(gs[1, 0]))",
+        "        self._plot_critical_phenomena(fig.add_subplot(gs[1, 1]))",
+        "        self._plot_information_thermodynamics(fig.add_subplot(gs[1, 2]))",
+        "        ",
+        "        # Row 3: Quantum phenomena",
+        "        self._plot_decoherence(fig.add_subplot(gs[2, 0]))",
+        "        self._plot_tunneling(fig.add_subplot(gs[2, 1]))",
+        "        self._plot_entanglement(fig.add_subplot(gs[2, 2]))",
+        "        ",
+        "        # Row 4: Cross-validations and summary",
+        "        self._plot_cross_validations(fig.add_subplot(gs[3, :]))",
+        "        ",
+        "        # Save main summary",
+        "        summary_path = self.config.output_dir / f'complete_physics_summary.{self.config.figure_format}'",
+        "        fig.savefig(summary_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        plots['summary'] = str(summary_path)",
+        "        ",
+        "        # Generate detailed physics plots",
+        "        plots.update(self._generate_rg_flow_plots())",
+        "        plots.update(self._generate_critical_phenomena_plots())",
+        "        plots.update(self._generate_quantum_darwinism_plots())",
+        "        plots.update(self._generate_path_integral_plots())",
+        "        plots.update(self._generate_phase_transition_plots())",
+        "        plots.update(self._generate_non_equilibrium_plots())",
+        "        plots.update(self._generate_envariance_pointer_plots())",
+        "        plots.update(self._generate_advanced_quantum_plots())",
+        "        ",
+        "        return plots"
+      ],
+      "source_function": "_generate_comprehensive_plots",
+      "span": [
+        1574,
+        1619
+      ]
+    },
+    {
+      "acceptance": "Compare authentic same-evaluator matched independent cohorts; preserve temperature, barrier, critical counts and actual failures in each domain.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L12",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _plot_cross_validations(self, ax):",
+        "        \"\"\"Plot cross-validation summary\"\"\"",
+        "        ax.axis('off')",
+        "        ",
+        "        summary_text = \"COMPLETE PHYSICS ANALYSIS SUMMARY\\n\" + \"=\"*50 + \"\\n\\n\"",
+        "        ",
+        "        # Key findings",
+        "        if 'summary' in self.results:",
+        "            summary_text += \"Key Measurements:\\n\"",
+        "            ",
+        "            if 'temperature' in self.results['summary']:",
+        "                temp = self.results['summary']['temperature']",
+        "                summary_text += f\"  \u2022 Temperature: {temp['mean']:.3f} \u00b1 {temp['std']:.3f} \"",
+        "                summary_text += f\"({temp['n_measurements']} measurements)\\n\"",
+        "                ",
+        "            if 'n_critical_points' in self.results['summary']:",
+        "                summary_text += f\"  \u2022 Critical points: {self.results['summary']['n_critical_points']}\\n\"",
+        "                ",
+        "            if 'tunneling' in self.results['summary']:",
+        "                tunn = self.results['summary']['tunneling']",
+        "                summary_text += f\"  \u2022 Tunneling events: {tunn['n_events']} \"",
+        "                summary_text += f\"(avg barrier: {tunn['avg_barrier_height']:.2f})\\n\"",
+        "        ",
+        "        # Module coverage",
+        "        summary_text += \"\\nPhysics Modules Used:\\n\"",
+        "        summary_text += \"  Statistical Mechanics:\\n\"",
+        "        summary_text += \"    \u2713 Thermodynamics (Jarzynski, Crooks)\\n\"",
+        "        summary_text += \"    \u2713 Critical Phenomena (finite-size scaling)\\n\"",
+        "        summary_text += \"    \u2713 Fluctuation-Dissipation (Onsager)\\n\"",
+        "        summary_text += \"  Quantum Phenomena:\\n\"",
+        "        summary_text += \"    \u2713 Decoherence\\n\"",
+        "        summary_text += \"    \u2713 Tunneling\\n\"",
+        "        summary_text += \"    \u2713 Entanglement\\n\"",
+        "        ",
+        "        # Validation status",
+        "        if 'cross_validations' in self.results:",
+        "            summary_text += \"\\nCross-Validations:\\n\"",
+        "            for key, val in self.results['cross_validations'].items():",
+        "                if isinstance(val, dict) and 'consistent' in val:",
+        "                    status = '\u2713' if val['consistent'] else '\u2717'",
+        "                    summary_text += f\"  {status} {key}\\n\"",
+        "        ",
+        "        ax.text(0.05, 0.95, summary_text, transform=ax.transAxes,",
+        "               va='top', fontsize=11, family='monospace')"
+      ],
+      "source_function": "_plot_cross_validations",
+      "span": [
+        1814,
+        1857
+      ]
+    },
+    {
+      "acceptance": "Specify actual adaptive record instrument, disjoint fragments and pointer information plateau/packing; decision prediction is not redundancy.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L15",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_quantum_darwinism_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate honest quantum Darwinism plots from measurements\"\"\"",
+        "        fig, axes = plt.subplots(2, 2, figsize=(14, 12))",
+        "        fig.suptitle('Quantum Darwinism Analysis: Measurements vs Theory', fontsize=16)",
+        "        ",
+        "        # Import honest plotter",
+        "        try:",
+        "            from .honest_plots import HonestPlotter",
+        "        except ImportError:",
+        "            from honest_plots import HonestPlotter",
+        "        honest_plotter = HonestPlotter(self.results, self.config.output_dir)",
+        "        ",
+        "        # Plot 1: Information redundancy measurements",
+        "        ax = axes[0, 0]",
+        "        honest_plotter.plot_quantum_darwinism(ax)",
+        "        ",
+        "        # Plot 2: Mutual information between subtrees",
+        "        ax = axes[0, 1]",
+        "        mutual_info_data = self.results.get('quantum_phenomena', {}).get('mutual_information', [])",
+        "        ",
+        "        if mutual_info_data and len(mutual_info_data) > 0:",
+        "            # Plot measured mutual information between tree fragments",
+        "            fragment_sizes = [mi['fragment_size'] for mi in mutual_info_data]",
+        "            mi_values = [mi['mutual_information'] for mi in mutual_info_data]",
+        "            ",
+        "            ax.scatter(fragment_sizes, mi_values, c='blue', s=50, alpha=0.7)",
+        "            ",
+        "            # Fit trend if enough points",
+        "            if len(fragment_sizes) >= 5:",
+        "                sorted_data = sorted(zip(fragment_sizes, mi_values))",
+        "                sizes_sorted = [s for s, _ in sorted_data]",
+        "                mi_sorted = [m for _, m in sorted_data]",
+        "                ax.plot(sizes_sorted, mi_sorted, 'b-', alpha=0.5, label='Trend')",
+        "            ",
+        "            ax.set_xlabel('Subtree Fragment Size')",
+        "            ax.set_ylabel('Mutual Information I(S:E_f)')",
+        "            ax.set_title('Information Redundancy (Measured)')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            # Show theoretical expectation clearly labeled",
+        "            fragment_sizes = np.arange(1, 50)",
+        "            redundancy_theory = np.minimum(fragment_sizes * 0.1, 1.0)",
+        "            ",
+        "            ax.plot(fragment_sizes, redundancy_theory, 'k--', alpha=0.5, ",
+        "                   label='Quantum Darwinism theory')",
+        "            ax.axhline(y=1.0, color='r', linestyle=':', alpha=0.5, ",
+        "                      label='Full information')",
+        "            ",
+        "            ax.set_xlabel('Fragment Size |E_f|')",
+        "            ax.set_ylabel('Information Redundancy (Theory)')",
+        "            ax.set_title('Quantum Darwinism\\n(Theoretical Expectation)')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_theory_label(ax)",
+        "            honest_plotter.add_no_data_label(ax)",
+        "        ",
+        "        # Plot 3: Decoherence dynamics (measured)",
+        "        ax = axes[1, 0]",
+        "        decoherence_data = self.results.get('quantum_phenomena', {}).get('decoherence', [])",
+        "        ",
+        "        if decoherence_data and len(decoherence_data) > 0:",
+        "            # Plot measured decoherence trajectories",
+        "            for i, trajectory in enumerate(decoherence_data[:5]):  # First 5",
+        "                if isinstance(trajectory, dict) and 'times' in trajectory and 'coherence' in trajectory:",
+        "                    times = trajectory['times']",
+        "                    coherence = trajectory['coherence']",
+        "                    ax.plot(times, coherence, alpha=0.7, label=f'Path {i+1}')",
+        "            ",
+        "            ax.set_xlabel('Simulation Steps')",
+        "            ax.set_ylabel('Coherence Measure')",
+        "            ax.set_title('Decoherence Dynamics (Measured)')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No decoherence measurements')",
+        "            ax.set_xlabel('Time')",
+        "            ax.set_ylabel('Coherence')",
+        "            ax.set_title('Decoherence Dynamics')",
+        "        ",
+        "        # Plot 4: Information flow through tree (measured)",
+        "        ax = axes[1, 1]",
+        "        info_flow_data = self.results.get('quantum_phenomena', {}).get('information_flow', [])",
+        "        ",
+        "        if info_flow_data and len(info_flow_data) > 0:",
+        "            # Create heatmap of information flow",
+        "            depths = sorted(set(d['depth'] for d in info_flow_data))",
+        "            widths = sorted(set(d['width'] for d in info_flow_data))",
+        "            ",
+        "            flow_matrix = np.zeros((len(depths), len(widths)))",
+        "            for d in info_flow_data:",
+        "                i = depths.index(d['depth'])",
+        "                j = widths.index(d['width'])",
+        "                flow_matrix[i, j] = d['information_content']",
+        "            ",
+        "            im = ax.imshow(flow_matrix, aspect='auto', origin='lower', cmap='viridis')",
+        "            ax.set_xlabel('Tree Width')",
+        "            ax.set_ylabel('Tree Depth')",
+        "            ax.set_title('Information Flow (Measured)')",
+        "            plt.colorbar(im, ax=ax, label='Information Content')",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No information flow data')",
+        "            ax.set_xlabel('Tree Width')",
+        "            ax.set_ylabel('Tree Depth')",
+        "            ax.set_title('Information Flow Analysis')",
+        "        ",
+        "        plt.tight_layout()",
+        "        darwinism_path = self.config.output_dir / 'quantum_darwinism_analysis.png'",
+        "        fig.savefig(darwinism_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return {'quantum_darwinism': str(darwinism_path)}"
+      ],
+      "source_function": "_generate_quantum_darwinism_plots",
+      "span": [
+        2096,
+        2210
+      ]
+    },
+    {
+      "acceptance": "Specify Schmidt/pointer states, compensated swaps, robustness and selection convergence under actual instrument; original sequence behavior unresolved.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L19",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_envariance_pointer_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate envariance and pointer state visualization plots\"\"\"",
+        "        fig, axes = plt.subplots(2, 3, figsize=(16, 10))",
+        "        fig.suptitle('Pointer State Analysis: Action Sequence Robustness', fontsize=16)",
+        "        ",
+        "        # Use actual pointer state measurements",
+        "        try:",
+        "            from ..pointer_state_analyzer import PointerStateAnalyzer",
+        "        except ImportError:",
+        "            import sys",
+        "            from pathlib import Path",
+        "            parent_dir = Path(__file__).parent.parent",
+        "            sys.path.insert(0, str(parent_dir))",
+        "            from pointer_state_analyzer import PointerStateAnalyzer",
+        "        ",
+        "        # Get trajectory data",
+        "        trajectory = self.results.get('trajectory', [])",
+        "        ",
+        "        if trajectory:",
+        "            analyzer = PointerStateAnalyzer(sequence_length=3)",
+        "            pointer_results = analyzer.analyze_pointer_states(trajectory)",
+        "        else:",
+        "            pointer_results = {",
+        "                'envariance_evolution': [],",
+        "                'pointer_states': [],",
+        "                'stability_analysis': {}",
+        "            }",
+        "        ",
+        "        # Extract data",
+        "        envariance_data = pointer_results.get('envariance_evolution', [])",
+        "        pointer_states = pointer_results.get('pointer_states', [])",
+        "        ",
+        "        # Plot 1: Envariance evolution (MEASURED)",
+        "        ax = axes[0, 0]",
+        "        if envariance_data:",
+        "            times = [d['time'] for d in envariance_data]",
+        "            envariances = [d['envariance'] for d in envariance_data]",
+        "            ax.plot(times, envariances, 'b-', alpha=0.7, linewidth=2, label='Measured')",
+        "            ax.set_xlabel('MCTS Step')",
+        "            ax.set_ylabel('Envariance (Robustness \u00d7 Concentration)')",
+        "            ax.set_title('Envariance Evolution: Measured from Action Sequences')",
+        "            ",
+        "            if len(envariances) > 1:",
+        "                ax.axhline(y=np.mean(envariances), color='r', linestyle='--', ",
+        "                          label=f'Mean: {np.mean(envariances):.3f}')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED FROM MCTS', ",
+        "                   transform=ax.transAxes, va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "            ax.legend()",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No envariance data\\n(Need trajectory data)', ",
+        "                   ha='center', va='center')",
+        "            ax.set_title('Envariance Evolution')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 2: Robustness vs Concentration (MEASURED)",
+        "        ax = axes[0, 1]",
+        "        if envariance_data:",
+        "            robustness = [d['robustness'] for d in envariance_data]",
+        "            concentration = [d['concentration'] for d in envariance_data]",
+        "            times = [d['time'] for d in envariance_data]",
+        "            ",
+        "            scatter = ax.scatter(concentration, robustness, c=times, ",
+        "                               cmap='viridis', alpha=0.6, s=50)",
+        "            ax.set_xlabel('Average Concentration')",
+        "            ax.set_ylabel('Average Robustness')",
+        "            ax.set_title('Envariance Components: Action Sequence Properties')",
+        "            plt.colorbar(scatter, ax=ax, label='MCTS Step')",
+        "            ",
+        "            # Add envariance contours",
+        "            if len(concentration) > 3:",
+        "                c_range = np.linspace(min(concentration), max(concentration), 50)",
+        "                r_range = np.linspace(min(robustness), max(robustness), 50)",
+        "                C, R = np.meshgrid(c_range, r_range)",
+        "                E = C * R  # Envariance = concentration \u00d7 robustness",
+        "                ",
+        "                contours = ax.contour(C, R, E, levels=5, colors='gray', ",
+        "                                    alpha=0.3, linestyles='dashed')",
+        "                ax.clabel(contours, inline=True, fontsize=8, fmt='E=%.2f')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No envariance data', ha='center', va='center')",
+        "            ax.set_title('Envariance Components')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 3: Pointer state emergence (MEASURED)",
+        "        ax = axes[0, 2]",
+        "        if envariance_data:",
+        "            times = [d['time'] for d in envariance_data]",
+        "            n_pointer_states = [d['n_pointer_states'] for d in envariance_data]",
+        "            ",
+        "            ax.plot(times, n_pointer_states, 'b-', linewidth=2, marker='o', markersize=5)",
+        "            ax.set_xlabel('MCTS Step')",
+        "            ax.set_ylabel('Number of Robust Action Sequences')",
+        "            ax.set_title('Pointer State Emergence: Robust Sequences')",
+        "            ",
+        "            # Add einselection rate if computed",
+        "            einselection_rate = pointer_results.get('einselection_rate', 0)",
+        "            if einselection_rate != 0:",
+        "                ax.text(0.95, 0.05, f'Einselection rate: {einselection_rate:.3f}',",
+        "                       transform=ax.transAxes, ha='right', va='bottom',",
+        "                       bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No pointer state data', ha='center', va='center')",
+        "            ax.set_title('Pointer State Emergence')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 4: Top pointer states (MEASURED)",
+        "        ax = axes[1, 0]",
+        "        if pointer_states:",
+        "            # Sort by envariance and show top 10",
+        "            sorted_states = sorted(pointer_states, key=lambda x: x['envariance'], reverse=True)[:10]",
+        "            ",
+        "            if sorted_states:",
+        "                sequences = [str(s['action_sequence']) for s in sorted_states]",
+        "                envariances = [s['envariance'] for s in sorted_states]",
+        "                ",
+        "                bars = ax.barh(sequences, envariances, alpha=0.7)",
+        "                ",
+        "                # Color by robustness",
+        "                robustness_values = [s['robustness'] for s in sorted_states]",
+        "                colors = plt.cm.RdYlBu(robustness_values)",
+        "                for bar, color in zip(bars, colors):",
+        "                    bar.set_color(color)",
+        "                ",
+        "                ax.set_xlabel('Envariance Score')",
+        "                ax.set_ylabel('Action Sequence')",
+        "                ax.set_title('Top Pointer States: Most Robust Sequences')",
+        "                ",
+        "                # Add colorbar for robustness",
+        "                sm = plt.cm.ScalarMappable(cmap=plt.cm.RdYlBu, ",
+        "                                          norm=plt.Normalize(vmin=0, vmax=1))",
+        "                sm.set_array([])",
+        "                cbar = plt.colorbar(sm, ax=ax, pad=0.01)",
+        "                cbar.set_label('Robustness')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No pointer states found', ha='center', va='center')",
+        "            ax.set_title('Top Pointer States')",
+        "        ax.grid(True, alpha=0.3, axis='x')",
+        "        ",
+        "        # Plot 5: Stability analysis (MEASURED)",
+        "        ax = axes[1, 1]",
+        "        stability_analysis = pointer_results.get('stability_analysis', {})",
+        "        ",
+        "        if stability_analysis and 'average_divergence' in stability_analysis:",
+        "            # Create summary metrics",
+        "            metrics = [",
+        "                ('Average JS Divergence', stability_analysis['average_divergence']),",
+        "                ('Final JS Divergence', stability_analysis['final_divergence']),",
+        "                ('Convergence Rate', stability_analysis['convergence_rate']),",
+        "                ('Is Converged', 'Yes' if stability_analysis.get('is_converged', False) else 'No')",
+        "            ]",
+        "            ",
+        "            y_pos = np.arange(len(metrics))",
+        "            values = []",
+        "            labels = []",
+        "            ",
+        "            for label, value in metrics:",
+        "                labels.append(label)",
+        "                if isinstance(value, (int, float)):",
+        "                    values.append(value)",
+        "                else:",
+        "                    values.append(0)  # For boolean, handle separately",
+        "            ",
+        "            # Create horizontal bar chart",
+        "            bars = ax.barh(y_pos[:3], values[:3], alpha=0.7)  # Skip boolean",
+        "            ",
+        "            # Color code by value",
+        "            colors = ['green' if v < 0.1 else 'orange' if v < 0.5 else 'red' for v in values[:3]]",
+        "            for bar, color in zip(bars, colors):",
+        "                bar.set_color(color)",
+        "            ",
+        "            ax.set_yticks(y_pos)",
+        "            ax.set_yticklabels(labels)",
+        "            ax.set_xlabel('Value')",
+        "            ax.set_title('Pointer State Landscape Stability')",
+        "            ",
+        "            # Add convergence status",
+        "            conv_status = 'CONVERGED' if stability_analysis.get('is_converged', False) else 'NOT CONVERGED'",
+        "            ax.text(0.95, 0.05, conv_status, transform=ax.transAxes, ",
+        "                   ha='right', va='bottom', fontweight='bold',",
+        "                   color='green' if stability_analysis.get('is_converged', False) else 'red',",
+        "                   bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No stability analysis data', ha='center', va='center')",
+        "            ax.set_title('Stability Analysis')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 6: Dominant sequences over time (MEASURED)",
+        "        ax = axes[1, 2]",
+        "        dominant_sequences = pointer_results.get('dominant_sequences', [])",
+        "        ",
+        "        if dominant_sequences:",
+        "            # Show evolution of top 3 sequences",
+        "            top_sequences = dominant_sequences[:3]",
+        "            ",
+        "            # Create time series data for each sequence",
+        "            for i, seq_data in enumerate(top_sequences):",
+        "                seq_label = str(seq_data['action_sequence'])",
+        "                ax.axhline(y=i, color='gray', alpha=0.3)",
+        "                ",
+        "                # Plot envariance as horizontal position",
+        "                ax.scatter([seq_data['envariance']], [i], s=200, ",
+        "                          c=[seq_data['robustness']], cmap='RdYlBu',",
+        "                          vmin=0, vmax=1, edgecolors='black', linewidth=2)",
+        "                ",
+        "                ax.text(-0.1, i, seq_label, ha='right', va='center', fontsize=10)",
+        "            ",
+        "            ax.set_xlabel('Envariance Score')",
+        "            ax.set_ylabel('Action Sequence')",
+        "            ax.set_title('Dominant Pointer States')",
+        "            ax.set_ylim(-0.5, len(top_sequences) - 0.5)",
+        "            ax.set_yticks([])",
+        "            ",
+        "            # Add colorbar",
+        "            sm = plt.cm.ScalarMappable(cmap=plt.cm.RdYlBu, norm=plt.Normalize(vmin=0, vmax=1))",
+        "            sm.set_array([])",
+        "            cbar = plt.colorbar(sm, ax=ax, pad=0.01)",
+        "            cbar.set_label('Robustness')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No dominant sequences found', ha='center', va='center')",
+        "            ax.set_title('Dominant Sequences')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        plt.tight_layout()",
+        "        envariance_path = self.config.output_dir / 'envariance_pointer_analysis.png'",
+        "        fig.savefig(envariance_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return {'envariance_pointer': str(envariance_path)}"
+      ],
+      "source_function": "_generate_envariance_pointer_plots",
+      "span": [
+        2806,
+        3061
+      ]
+    },
+    {
+      "acceptance": "Defined fragment fraction and actual disjoint record redundancy plateau, packing and independent geometry controls; separate predictive decision gain.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L30",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "member_sha": "9bdf459942df73695220e6b4a427bfb4382dedb57aff8fd280c70e02ff15808a",
+      "source_excerpt": [
+        "    def plot_quantum_darwinism(self, ax):",
+        "        \"\"\"Plot quantum darwinism redundancy\"\"\"",
+        "        qd_data = self.results.get('quantum_darwinism', {})",
+        "        ",
+        "        if qd_data and 'redundancy_curve' in qd_data:",
+        "            # Plot measured redundancy",
+        "            curve = qd_data['redundancy_curve']",
+        "            fractions = [p['fraction'] for p in curve]",
+        "            redundancies = [p['redundancy'] for p in curve]",
+        "            ",
+        "            ax.semilogx(fractions, redundancies, 'bo-', alpha=0.7)",
+        "            ax.axhline(y=1.0, color='r', linestyle='--', alpha=0.5, label='Full redundancy')",
+        "            ",
+        "            ax.set_xlabel('Environment Fragment Size |E_f|')",
+        "            ax.set_ylabel('Information Redundancy')",
+        "            ax.set_title('Quantum Darwinism: Information Proliferation')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            self.add_measurement_label(ax)",
+        "        else:",
+        "            self.add_no_data_label(ax, 'No redundancy data')",
+        "            ax.set_title('Quantum Darwinism')"
+      ],
+      "source_function": "plot_quantum_darwinism",
+      "span": [
+        237,
+        258
+      ]
+    }
+  ],
+  "study_selected": [
+    {
+      "excerpts": [
+        [
+          15,
+          "- Rigorous convergence criteria via decoherence"
+        ],
+        [
+          448,
+          "            # Measure entropy before simulation"
+        ],
+        [
+          449,
+          "            entropy_before = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          454,
+          "            # Measure entropy after"
+        ],
+        [
+          455,
+          "            entropy_after = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          458,
+          "            info_gain = entropy_before - entropy_after"
+        ],
+        [
+          477,
+          "def compute_tree_entropy(node):"
+        ],
+        [
+          478,
+          "    \"\"\"Compute entropy of visit distribution in tree\"\"\""
+        ],
+        [
+          485,
+          "    # Shannon entropy"
+        ],
+        [
+          486,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))"
+        ],
+        [
+          490,
+          "        entropy += p * compute_tree_entropy(child)"
+        ],
+        [
+          492,
+          "    return entropy"
+        ]
+      ],
+      "lines": 602,
+      "member": "mcts_study/v3.0/qft-mcts-foundations.md",
+      "relevant_line_count": 12,
+      "sha256": "a0fc2fbda4a07e9b663a59e997e4a418c2f19aed04b071594b970d1f44c13ea3"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Open Quantum Systems in MCTS: Decoherence and Darwinism"
+        ],
+        [
+          5,
+          "We develop the open quantum system formulation of MCTS, showing how environmental interactions lead to decoherence and the emergence of classical objectivity. Starting from the continuous Lindblad master equation, we derive its discrete-time version appropriate for MCTS evolution. The formalism reconciles position basis states |s,a\u27e9 with path states |\u03c8\u27e9 through partial trace operations. We detail the MinHash projection operator P_h and show how Dirichlet noise and evaluation uncertainty act as thermal baths. Quantum Darwinism explains convergence through redundant information encoding I(S:F) = H(S) - H(S|F) across tree fragments, with scaling R_\u03b4 ~ N^(-1/2). The Schwinger-Keldysh formalism on the closed-time contour justifies the decay of \u210f_eff(N) and provides numerical methods to validate the fluctuation-dissipation theorem."
+        ],
+        [
+          15,
+          "- Parallel search interference (decoherence channel)"
+        ],
+        [
+          17,
+          "These environments cause decoherence, selecting pointer states that become effectively classical through einselection (environment-induced superselection)."
+        ],
+        [
+          21,
+          "This document provides a complete open quantum systems treatment of MCTS. We develop the density matrix formulation, derive the discrete Lindblad equation from first principles, explain quantum Darwinism in the tree context, and extend to non-equilibrium dynamics via the Schwinger-Keldysh formalism."
+        ],
+        [
+          55,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          57,
+          "**Definition 2.3** (Entropy)"
+        ],
+        [
+          75,
+          "- Dissipative part: Lindblad terms (environmental decoherence)"
+        ],
+        [
+          157,
+          "## 4. Pointer States and Einselection"
+        ],
+        [
+          161,
+          "**Definition 4.1** (Pointer States)"
+        ],
+        [
+          168,
+          "**Theorem 4.1** (MCTS Pointer States)"
+        ],
+        [
+          169,
+          "The pointer states are visit count eigenstates:"
+        ],
+        [
+          182,
+          "### 4.2 Decoherence Dynamics"
+        ],
+        [
+          184,
+          "**Theorem 4.2** (Power-Law Decoherence)"
+        ],
+        [
+          196,
+          "2. Effective decoherence rate:"
+        ],
+        [
+          211,
+          "## 5. Quantum Darwinism in MCTS"
+        ],
+        [
+          220,
+          "where H(\u00b7) is von Neumann entropy."
+        ],
+        [
+          222,
+          "**Definition 5.2** (Redundancy Function)"
+        ],
+        [
+          230,
+          "**Definition 5.3** (Quantum Redundancy)"
+        ],
+        [
+          240,
+          "**Theorem 5.1** (Darwinism Scaling)"
+        ],
+        [
+          252,
+          "4. Fragments need k > \u03b4N_plateau for redundancy"
+        ],
+        [
+          258,
+          "7. Branching factor b enters through entropy H(S) ~ log b \u25a1"
+        ],
+        [
+          502,
+          "        # Decoherence parameters"
+        ],
+        [
+          594,
+          "    def measure_decoherence(self):"
+        ],
+        [
+          595,
+          "        \"\"\"Compute decoherence measures\"\"\""
+        ],
+        [
+          596,
+          "        # Von Neumann entropy"
+        ],
+        [
+          599,
+          "        entropy = -np.sum(eigenvals * np.log(eigenvals))"
+        ],
+        [
+          609,
+          "            'entropy': entropy,"
+        ],
+        [
+          612,
+          "            'max_entropy': np.log(self.dim),"
+        ],
+        [
+          613,
+          "            'decoherence_measure': 1 - purity"
+        ],
+        [
+          617,
+          "### 7.2 Quantum Darwinism Analysis"
+        ],
+        [
+          620,
+          "def analyze_quantum_darwinism(tree, N, num_fragments=100):"
+        ],
+        [
+          621,
+          "    \"\"\"Measure information redundancy in MCTS tree\"\"\""
+        ],
+        [
+          627,
+          "    # Compute system entropy"
+        ],
+        [
+          631,
+          "    # Sample fragments and compute redundancy"
+        ],
+        [
+          650,
+          "        redundancy = informative_count / num_fragments"
+        ],
+        [
+          651,
+          "        redundancies.append(redundancy)"
+        ],
+        [
+          671,
+          "        'system_entropy': H_system,"
+        ],
+        [
+          691,
+          "    # Estimate conditional entropy H(S|F)"
+        ],
+        [
+          711,
+          "    # Look for where redundancy stops increasing"
+        ],
+        [
+          723,
+          "def validate_pointer_states(mcts, num_trials=50):"
+        ],
+        [
+          724,
+          "    \"\"\"Verify pointer states are visit eigenstates\"\"\""
+        ],
+        [
+          806,
+          "### 8.1 Decoherence Dynamics"
+        ],
+        [
+          809,
+          "def measure_decoherence_dynamics(game, config, max_N=2000):"
+        ],
+        [
+          810,
+          "    \"\"\"Track decoherence in real MCTS runs\"\"\""
+        ]
+      ],
+      "lines": 965,
+      "member": "mcts_study/v3.0/qft-mcts-decoherence.md",
+      "relevant_line_count": 73,
+      "sha256": "64a0c6eb98c1f8695b4230cda9121f7f5adc463f217e412670808bf9408358e5"
+    },
+    {
+      "excerpts": [
+        [
+          512,
+          "        # Entropy before and after expansion"
+        ],
+        [
+          513,
+          "        S_before = compute_tree_entropy(step.tree_before_expansion)"
+        ],
+        [
+          514,
+          "        S_after = compute_tree_entropy(step.tree_after_expansion)"
+        ],
+        [
+          535,
+          "            'entropy_change': S_after - S_before,"
+        ],
+        [
+          545,
+          "def compute_tree_entropy(tree_root):"
+        ],
+        [
+          546,
+          "    \"\"\"Compute total entropy of tree from visit distribution\"\"\""
+        ],
+        [
+          548,
+          "    total_entropy = 0"
+        ],
+        [
+          551,
+          "        nonlocal total_entropy"
+        ],
+        [
+          556,
+          "        # Local entropy at this node"
+        ],
+        [
+          561,
+          "        # Shannon entropy"
+        ],
+        [
+          563,
+          "        total_entropy += H"
+        ],
+        [
+          570,
+          "    return total_entropy"
+        ],
+        [
+          598,
+          "3. Work extraction: Reduction in decision entropy"
+        ],
+        [
+          609,
+          "    S_initial = np.log(game.branching_factor)  # Maximum entropy"
+        ],
+        [
+          629,
+          "    S_final = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          631,
+          "    # Total work extracted (entropy reduction)"
+        ],
+        [
+          648,
+          "        S_before = compute_tree_entropy(step['state_before'])"
+        ],
+        [
+          649,
+          "        S_after = compute_tree_entropy(step['state_after'])"
+        ],
+        [
+          678,
+          "### 5.4 Entropy Production"
+        ],
+        [
+          681,
+          "Total entropy never decreases:"
+        ],
+        [
+          697,
+          "            # Tree entropy change"
+        ],
+        [
+          698,
+          "            S_tree_before = compute_tree_entropy(trajectory[i].tree)"
+        ],
+        [
+          699,
+          "            S_tree_after = compute_tree_entropy(trajectory[i+1].tree)"
+        ],
+        [
+          702,
+          "            # Environment entropy change (information discarded)"
+        ],
+        [
+          707,
+          "            # Total entropy change"
+        ],
+        [
+          898,
+          "            # Record state before simulation"
+        ],
+        [
+          904,
+          "            # Record state after"
+        ],
+        [
+          926,
+          "        S_before = compute_tree_entropy(state_before)"
+        ],
+        [
+          927,
+          "        S_after = compute_tree_entropy(state_after)"
+        ],
+        [
+          943,
+          "            'entropy': S_after,"
+        ],
+        [
+          944,
+          "            'entropy_change': S_after - S_before,"
+        ],
+        [
+          1041,
+          "            dS = self.trajectory[i]['entropy_change']"
+        ]
+      ],
+      "lines": 1308,
+      "member": "mcts_study/v3.0/qft-mcts-statistical.md",
+      "relevant_line_count": 32,
+      "sha256": "a6dabad21d3e47a037e5db9eaa81d4e3fe52a63ca0bf1994095ecce02b236499"
+    },
+    {
+      "excerpts": [
+        [
+          152,
+          "- D[\u03c1] is the decoherence superoperator"
+        ],
+        [
+          155,
+          "**Theorem 3.1 (Lindblad Form).** The decoherence term has the form:"
+        ],
+        [
+          163,
+          "### 3.2 Decoherence Dynamics"
+        ],
+        [
+          165,
+          "**Definition 3.2 (Decoherence Rate).** For paths with visit counts N\u2081, N\u2082:"
+        ],
+        [
+          173,
+          "**Theorem 3.2 (Pointer States).** The pointer states that survive decoherence are eigenstates of the visit count operator:"
+        ],
+        [
+          176,
+          "N\u0302|\u03c0_pointer\u27e9 = N_\u03c0|\u03c0_pointer\u27e9"
+        ],
+        [
+          180,
+          "Pointer states minimize entanglement growth:"
+        ],
+        [
+          184,
+          "This requires [H_int, \u03a0_pointer] = 0. For H_int = \u2211 g_\u03b1 N\u0302_\u03b1 \u2297 \u00ca_\u03b1, this gives N\u0302|\u03c0\u27e9 = N_\u03c0|\u03c0\u27e9. \u25a1"
+        ],
+        [
+          186,
+          "### 3.3 Decoherence-Modified Effective Action"
+        ],
+        [
+          188,
+          "**Theorem 3.3 (Complex Effective Action).** Including decoherence:"
+        ],
+        [
+          209,
+          "## 4. Envariance Theory"
+        ],
+        [
+          211,
+          "### 4.1 Entanglement Structure"
+        ],
+        [
+          227,
+          "For envariance: \u27e8e_\u03b1|V\u0302_i - V\u0302_j|e_\u03b1\u27e9 \u2248 0."
+        ],
+        [
+          236,
+          "**Theorem 4.2 (Envariance Advantage).** The channel capacity is:"
+        ],
+        [
+          249,
+          "For envariant channel, output entropy is constrained by:"
+        ],
+        [
+          257,
+          "## 5. Quantum Darwinism"
+        ],
+        [
+          261,
+          "**Definition 5.1 (Redundancy).** The redundancy of information about optimal move m*:"
+        ],
+        [
+          289,
+          "**Definition 5.2 (Discord).** Quantum correlations beyond entanglement:"
+        ],
+        [
+          365,
+          "   - Decoherence: Pointer states are N\u0302 eigenstates"
+        ],
+        [
+          381,
+          "Decoherence: Coherence ~ exp(-\u0393t) ~ exp(-N) gives same order. \u25a1"
+        ],
+        [
+          389,
+          "**Theorem 8.1 (Envariance Speedup).** Sample complexity:"
+        ],
+        [
+          393,
+          "With envariance: O(b^d log(1/\u03b4)/(|E|\u03b5\u00b2))"
+        ],
+        [
+          451,
+          "   - Pointer observable for decoherence"
+        ],
+        [
+          455,
+          "   - Environmental monitoring (decoherence)"
+        ],
+        [
+          460,
+          "   - \u0393 \u2192 \u221e (complete decoherence)"
+        ],
+        [
+          464,
+          "   - Envariance: Exponential speedup"
+        ],
+        [
+          465,
+          "   - Darwinism: Square root sampling"
+        ]
+      ],
+      "lines": 468,
+      "member": "mcts_study/qft-mcts-math-foundations.md",
+      "relevant_line_count": 27,
+      "sha256": "3c981ef5bd36b04cd2e0c323d690d96c158b8f08b38e78f0cea68e30d2ffd374"
+    },
+    {
+      "excerpts": [
+        [
+          9,
+          "5. [Decoherence and Classical Emergence](#decoherence-and-classical-emergence)"
+        ],
+        [
+          19,
+          "- Visit counts play dual role: classical action and decoherence pointer observable"
+        ],
+        [
+          21,
+          "- Power-law decoherence replaces exponential decay, matching algorithmic structure"
+        ],
+        [
+          36,
+          "- Total information ~ log N (Shannon entropy scaling)"
+        ],
+        [
+          151,
+          "## Decoherence and Classical Emergence"
+        ],
+        [
+          153,
+          "### Power-Law Decoherence"
+        ],
+        [
+          155,
+          "Unlike exponential decay in physical systems, MCTS exhibits power-law decoherence:"
+        ],
+        [
+          168,
+          "### Pointer States"
+        ],
+        [
+          170,
+          "Visit counts N(s,a) serve as pointer states:"
+        ],
+        [
+          171,
+          "- Robust to decoherence"
+        ],
+        [
+          175,
+          "### Envariance"
+        ],
+        [
+          177,
+          "The system exhibits envariance when:"
+        ],
+        [
+          244,
+          "2. **Pointer Observable**: Robust to environmental monitoring"
+        ],
+        [
+          248,
+          "- Decoherence approach (\u0393 \u2192 \u221e limit)"
+        ],
+        [
+          255,
+          "3. **Exploitation**: Decoherence selects robust strategies"
+        ],
+        [
+          266,
+          "The power comes from recognizing that tree search naturally exhibits quantum-like interference and decoherence when viewed through information time, allowing us to apply powerful mathematical tools from quantum theory to optimize classical computation."
+        ]
+      ],
+      "lines": 266,
+      "member": "mcts_study/v2.0/quantum-theory-foundations-v2.md",
+      "relevant_line_count": 16,
+      "sha256": "9d884f6052227def6dee3736fb2094c31dd9081d47c9d6c8db0120eedd16b3d3"
+    },
+    {
+      "excerpts": [
+        [
+          11,
+          "7. [Decoherence and Classical Limit](#decoherence-and-classical-limit)"
+        ],
+        [
+          72,
+          "Temperature controls the exploration-exploitation tradeoff. High temperature (early in search) means high entropy and broad exploration. As information accumulates (\u03c4 increases), temperature decreases, leading to focused exploitation of promising regions."
+        ],
+        [
+          487,
+          "### 7.4 Quantum Darwinism"
+        ],
+        [
+          489,
+          "**Definition 7.2** (Redundancy Function):"
+        ],
+        [
+          490,
+          "The redundancy of information about optimal action a* is:"
+        ],
+        [
+          498,
+          "- H(a*): Entropy of optimal action distribution"
+        ],
+        [
+          502,
+          "Quantum Darwinism explains how classical objectivity emerges from quantum superposition:"
+        ],
+        [
+          506,
+          "- This redundancy creates objective, classical reality"
+        ],
+        [
+          508,
+          "**Theorem 7.5** (Redundancy Scaling):"
+        ],
+        [
+          525,
+          "- Early (small N): High redundancy, few fragments needed"
+        ],
+        [
+          526,
+          "- Late (large N): Lower redundancy, information more distributed"
+        ],
+        [
+          527,
+          "- Always enough redundancy for robust decision making"
+        ],
+        [
+          567,
+          "## 7. Decoherence and Classical Limit"
+        ],
+        [
+          569,
+          "### 7.1 Power-Law Decoherence"
+        ],
+        [
+          571,
+          "**Theorem 7.1** (Decoherence Scaling):"
+        ],
+        [
+          581,
+          "2. Decoherence term: L[\u03c1]\u1d62\u2c7c = -\u03b3(N)\u03c1\u1d62\u2c7c for i\u2260j"
+        ],
+        [
+          589,
+          "Unlike continuous quantum systems with exponential decay, discrete MCTS exhibits power-law decoherence:"
+        ],
+        [
+          595,
+          "### 7.2 Pointer States"
+        ],
+        [
+          597,
+          "**Definition 7.1** (Pointer Basis):"
+        ],
+        [
+          598,
+          "States |n\u27e9 with definite visit count N(s,a) = n are pointer states."
+        ],
+        [
+          601,
+          "Pointer states are robust to environmental monitoring:"
+        ],
+        [
+          607,
+          "**Theorem 7.2** (Pointer State Selection):"
+        ],
+        [
+          608,
+          "Pointer states minimize:"
+        ],
+        [
+          614,
+          "1. Pointer states are eigenstates of the observable monitored by environment"
+        ],
+        [
+          618,
+          "5. First equation gives the pointer state condition \u25a1"
+        ],
+        [
+          621,
+          "The equation says pointer states balance two forces:"
+        ],
+        [
+          643,
+          "**Proof Outline** (Decoherence):"
+        ],
+        [
+          644,
+          "1. As N\u2192\u221e: Decoherence rate \u0393\u2080 log N \u2192 \u221e"
+        ],
+        [
+          646,
+          "3. Density matrix becomes diagonal in pointer basis"
+        ],
+        [
+          652,
+          "2. **Decoherence mechanism**: Environment selects pointer states"
+        ],
+        [
+          655,
+          "**Theorem 7.4** (Decoherence Time):"
+        ],
+        [
+          656,
+          "The decoherence time scale is:"
+        ],
+        [
+          662,
+          "- Early (small N): Slow decoherence, quantum effects persist"
+        ],
+        [
+          663,
+          "- Late (large N): Fast decoherence, rapid classicalization"
+        ],
+        [
+          665,
+          "- Higher temperature T\u2080 speeds up decoherence"
+        ],
+        [
+          683,
+          "- **Dissipative evolution** (L[\u03c1]): Decoherence from environment interaction"
+        ],
+        [
+          762,
+          "| \u0393\u2080 | 2c_puct \u03c3\u00b2_eval T\u2080 | \u03c3 > 0 | Decoherence strength |"
+        ],
+        [
+          773,
+          "**Theorem 8.4** (Envariance Convergence):"
+        ],
+        [
+          782,
+          "1. Define envariance: Environment cannot distinguish quantum/classical"
+        ],
+        [
+          784,
+          "3. Classical average: \u27e8O\u27e9_cl from pointer state distribution"
+        ],
+        [
+          787,
+          "6. For N > N_c2: Decoherence complete, |\u0394\u27e8O\u27e9| < \u03b5/N \u25a1"
+        ],
+        [
+          790,
+          "Envariance provides a rigorous convergence criterion:"
+        ],
+        [
+          796,
+          "### 8.6 Quantum Darwinism and Complete Picture"
+        ],
+        [
+          801,
+          "2. **Decoherence**: Selects pointer states (visit counts) robust to noise"
+        ],
+        [
+          802,
+          "3. **Quantum Darwinism**: Creates redundant encoding across tree fragments"
+        ]
+      ],
+      "lines": 821,
+      "member": "mcts_study/v2.0/qft-mcts-math-foundations-v2.md",
+      "relevant_line_count": 48,
+      "sha256": "8d3e75ea26d73364dd902e51230b4633f0fba4575238a1ca592d646e6d4df307"
+    },
+    {
+      "excerpts": [
+        [
+          19,
+          "**Final Framework**: MCTS as a non-equilibrium open quantum system undergoing decoherence"
+        ],
+        [
+          26,
+          "4. A Quantum Darwinism process where classical decisions emerge through information redundancy"
+        ],
+        [
+          392,
+          "## 7. Quantum Darwinism and Classical Emergence"
+        ],
+        [
+          398,
+          "**Answer**: Through Quantum Darwinism\u2014the environment (simulations) redundantly encodes information about pointer states (best moves)."
+        ],
+        [
+          410,
+          "**Definition 7.3 (Redundancy)**:"
+        ],
+        [
+          412,
+          "where I is mutual information and H is entropy."
+        ],
+        [
+          414,
+          "**Theorem 7.1 (Information Redundancy in MCTS)**:"
+        ],
+        [
+          424,
+          "### 7.3 Decoherence Dynamics"
+        ],
+        [
+          427,
+          "The von Neumann entropy quantifies superposition:"
+        ],
+        [
+          430,
+          "**Theorem 7.2 (Decoherence Law)**:"
+        ],
+        [
+          431,
+          "The entropy follows:"
+        ],
+        [
+          435,
+          "- $S_0$: Initial entropy"
+        ],
+        [
+          436,
+          "- $k_{dec}$: Decoherence time"
+        ],
+        [
+          437,
+          "- $S_{\\infty}$: Residual entropy"
+        ],
+        [
+          442,
+          "3. Pointer states (good moves) create redundant records"
+        ],
+        [
+          446,
+          "### 7.4 Einselection and Pointer States"
+        ],
+        [
+          448,
+          "**Definition 7.5 (MCTS Pointer States)**:"
+        ],
+        [
+          455,
+          "An action a is a pointer state iff:"
+        ],
+        [
+          458,
+          "**Interpretation**: Pointer states are attractors under the search dynamics."
+        ],
+        [
+          463,
+          "A sudden drop in policy entropy:"
+        ],
+        [
+          472,
+          "4. Entropy drops discontinuously"
+        ],
+        [
+          476,
+          "def detect_phase_transitions(entropy_trajectory):"
+        ],
+        [
+          477,
+          "    d2S = np.gradient(np.gradient(entropy_trajectory))"
+        ],
+        [
+          498,
+          "For an ensemble of search trajectories:"
+        ],
+        [
+          528,
+          "### 8.4 Entropy Production"
+        ],
+        [
+          530,
+          "**Definition 8.3 (Entropy Production)**:"
+        ],
+        [
+          534,
+          "- $\\Delta S_{system} = -\\Delta S_{vN}$ (policy entropy decrease)"
+        ],
+        [
+          649,
+          "- Resolution: Maps to quantum control theory, not natural decoherence"
+        ],
+        [
+          673,
+          "   - Information theory (Quantum Darwinism)"
+        ],
+        [
+          678,
+          "   - Decoherence from information redundancy"
+        ],
+        [
+          732,
+          "   - Optimal \u03b2(k) from maximum entropy"
+        ],
+        [
+          760,
+          "   - Role of decoherence vs measurement"
+        ],
+        [
+          769,
+          "3. **Robust Information Processing**: Quantum Darwinism ensuring objective decisions"
+        ]
+      ],
+      "lines": 776,
+      "member": "mcts_study/v6.0/quantum_mcts_foundation.md",
+      "relevant_line_count": 33,
+      "sha256": "fc8bb41be8b8ec43a924d17c41a9a7528bc185a7df96a0d7da1a059d065389c6"
+    },
+    {
+      "excerpts": [
+        [
+          427,
+          "                temp_data['entropy'] = compute_policy_entropy(root)"
+        ],
+        [
+          523,
+          "   - Correlated with entropy drops"
+        ],
+        [
+          863,
+          "            # Record results"
+        ],
+        [
+          937,
+          "            'entropy': [],"
+        ],
+        [
+          968,
+          "        # Policy entropy"
+        ],
+        [
+          974,
+          "            entropy = -np.sum(probs * np.log(probs))"
+        ],
+        [
+          976,
+          "            entropy = np.log(len(root.children))"
+        ],
+        [
+          997,
+          "            'entropy': entropy,"
+        ],
+        [
+          1327,
+          "## 5. Quantum Darwinism and Information Redundancy"
+        ],
+        [
+          1330,
+          "**Physical Quantity**: Redundancy of classical information in environment"
+        ],
+        [
+          1336,
+          "### 5.2 Information Redundancy Algorithm"
+        ],
+        [
+          1339,
+          "def measure_quantum_darwinism(simulation_records: List[SimulationRecord],"
+        ],
+        [
+          1344,
+          "    Measure information redundancy across simulation fragments"
+        ],
+        [
+          1347,
+          "        simulation_records: Complete list of simulations"
+        ],
+        [
+          1355,
+          "            - redundancy: I(fragment; decision) / H(decision)"
+        ],
+        [
+          1362,
+          "    total_sims = len(simulation_records)"
+        ],
+        [
+          1365,
+          "    # Compute decision entropy"
+        ],
+        [
+          1366,
+          "    # For a deterministic decision, H = 0, so we use action space entropy"
+        ],
+        [
+          1367,
+          "    n_actions = len(set(rec.path[0][1] for rec in simulation_records "
+        ],
+        [
+          1369,
+          "    h_decision = np.log(n_actions)  # Maximum entropy baseline"
+        ],
+        [
+          1377,
+          "            fragment = random.sample(simulation_records, n_sample)"
+        ],
+        [
+          1423,
+          "        redundancy = avg_mi / h_decision if h_decision > 0 else 0"
+        ],
+        [
+          1427,
+          "            'redundancy': redundancy,"
+        ],
+        [
+          1435,
+          "def analyze_decoherence_dynamics(snapshots: Dict[int, MCTSNode]) -> pd.DataFrame:"
+        ],
+        [
+          1437,
+          "    Track decoherence through policy entropy evolution"
+        ],
+        [
+          1441,
+          "        - entropy: Policy entropy H(\u03c0)"
+        ],
+        [
+          1456,
+          "            # Shannon entropy"
+        ],
+        [
+          1458,
+          "            entropy = -np.sum(policy_nonzero * np.log(policy_nonzero))"
+        ],
+        [
+          1464,
+          "            n_effective = np.exp(entropy)"
+        ],
+        [
+          1474,
+          "            entropy = np.log(n_actions)"
+        ],
+        [
+          1481,
+          "            'entropy': entropy,"
+        ],
+        [
+          1489,
+          "def detect_phase_transitions(decoherence_df: pd.DataFrame,"
+        ],
+        [
+          1492,
+          "    Detect sudden drops in entropy indicating phase transitions"
+        ],
+        [
+          1497,
+          "    entropy = decoherence_df['entropy'].values"
+        ],
+        [
+          1498,
+          "    k_values = decoherence_df['k'].values"
+        ],
+        [
+          1501,
+          "    if len(entropy) < 3:"
+        ],
+        [
+          1504,
+          "    d2_entropy = np.gradient(np.gradient(entropy))"
+        ],
+        [
+          1508,
+          "    peaks, properties = find_peaks(-d2_entropy, prominence=0.1)"
+        ],
+        [
+          1518,
+          "def run_quantum_darwinism_experiment(game_position: GamePosition,"
+        ],
+        [
+          1522,
+          "    Complete experimental protocol for quantum Darwinism validation"
+        ],
+        [
+          1527,
+          "        'redundancy_curves': [],"
+        ],
+        [
+          1528,
+          "        'decoherence_curves': [],"
+        ],
+        [
+          1538,
+          "        # Take snapshots for decoherence analysis"
+        ],
+        [
+          1559,
+          "        # Measure redundancy"
+        ],
+        [
+          1560,
+          "        redundancy_df = measure_quantum_darwinism("
+        ]
+      ],
+      "lines": 2497,
+      "member": "mcts_study/v6.0/quantum_mcts_validation.md",
+      "relevant_line_count": 82,
+      "sha256": "8f7a2ac7217fb661dbce199ff9de2f7bdb29e98d0d3eee1beabbcdb018766205"
+    },
+    {
+      "excerpts": [
+        [
+          17,
+          "7. [Decoherence and Quantum Variables](#7-decoherence-and-quantum-variables)"
+        ],
+        [
+          40,
+          "            'policy_entropy': 2.45,                 # Policy distribution entropy"
+        ],
+        [
+          174,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          180,
+          "def compute_von_neumann_entropy(visit_counts):"
+        ],
+        [
+          182,
+          "    Compute quantum information entropy from visit distribution"
+        ],
+        [
+          185,
+          "    - Uniform visits \u2192 high entropy (exploration)"
+        ],
+        [
+          186,
+          "    - Concentrated visits \u2192 low entropy (exploitation)"
+        ],
+        [
+          195,
+          "    # Step 3: Compute Shannon entropy (quantum analog)"
+        ],
+        [
+          196,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))  # Regularization"
+        ],
+        [
+          198,
+          "    # Step 4: Normalize by maximum possible entropy"
+        ],
+        [
+          199,
+          "    max_entropy = np.log(len(probs))"
+        ],
+        [
+          200,
+          "    normalized_entropy = entropy / max_entropy if max_entropy > 0 else 0"
+        ],
+        [
+          202,
+          "    return entropy, normalized_entropy"
+        ],
+        [
+          207,
+          "entropy = -sum(p * log(p)) = 1.58 bits"
+        ],
+        [
+          208,
+          "max_entropy = log(6) = 1.79 bits"
+        ],
+        [
+          209,
+          "normalized = 1.58/1.79 = 0.88 (88% of maximum entropy)"
+        ],
+        [
+          212,
+          "**Physical Meaning**: High entropy indicates diverse exploration, low entropy indicates focused exploitation."
+        ],
+        [
+          531,
+          "### 5.3 Work and Entropy Production"
+        ],
+        [
+          566,
+          "**Entropy Production Rate**:"
+        ],
+        [
+          568,
+          "def compute_entropy_production(tree_sizes, temperatures):"
+        ],
+        [
+          570,
+          "    Measure irreversible entropy production during search"
+        ],
+        [
+          573,
+          "    - Entropy production = departure from equilibrium"
+        ],
+        [
+          583,
+          "    # Step 2: Entropy production \u221d growth \u00d7 temperature"
+        ],
+        [
+          584,
+          "    entropy_production = []"
+        ],
+        [
+          587,
+          "        entropy_production.append(sigma)"
+        ],
+        [
+          589,
+          "    return entropy_production"
+        ],
+        [
+          596,
+          "### 6.1 Entanglement Entropy"
+        ],
+        [
+          600,
+          "def compute_entanglement_entropy(visit_counts, system_sizes):"
+        ],
+        [
+          602,
+          "    Extract entanglement entropy from visit correlations"
+        ],
+        [
+          608,
+          "    # Step 1: Base entanglement from visit correlations"
+        ],
+        [
+          611,
+          "        entanglement_base = abs(corr_matrix[0, 1])"
+        ],
+        [
+          613,
+          "        entanglement_base = 0.0"
+        ],
+        [
+          615,
+          "    # Step 2: Von Neumann entropy contribution"
+        ],
+        [
+          616,
+          "    von_neumann_entropy = compute_von_neumann_entropy(visit_counts)[0]"
+        ],
+        [
+          617,
+          "    entanglement_base *= von_neumann_entropy"
+        ],
+        [
+          620,
+          "    entanglement_entropies = []"
+        ],
+        [
+          623,
+          "        area_scaling = entanglement_base * (L**(0.5))  # d-1 for d=1.5"
+        ],
+        [
+          624,
+          "        volume_scaling = entanglement_base * np.log(L + 1)  # Log volume"
+        ],
+        [
+          628,
+          "        entanglement_entropies.append(S_ent)"
+        ],
+        [
+          630,
+          "    return entanglement_entropies"
+        ],
+        [
+          635,
+          "entanglement_base = 0.7 * 1.58 = 1.11"
+        ],
+        [
+          656,
+          "    H_A = compute_von_neumann_entropy(region_A)[0]"
+        ],
+        [
+          657,
+          "    H_B = compute_von_neumann_entropy(region_B)[0]"
+        ],
+        [
+          659,
+          "    # Step 3: Joint entropy (approximate)"
+        ],
+        [
+          686,
+          "## 7. Decoherence and Quantum Variables"
+        ]
+      ],
+      "lines": 1278,
+      "member": "mcts_study/v5.0/COMPREHENSIVE_PLOT_DOCUMENTATION.md",
+      "relevant_line_count": 81,
+      "sha256": "1f9b43d4336cb47addd794c649533d11b9dcaeb77725b33d967203b70552f592"
+    }
+  ]
+}

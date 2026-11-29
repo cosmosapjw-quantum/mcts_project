@@ -1,0 +1,9 @@
+307:     def plot_thermodynamic_evolution(self, ax):
+308:         """Plot thermodynamic evolution"""
+309:         # This would need actual measurements from the system
+310:         # For now, show that it's not implemented
+311:         ax.text(0.5, 0.5, 'Thermodynamic Evolution\nNot yet implemented', 
+312:                transform=ax.transAxes, ha='center', va='center',
+313:                bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.7),
+314:                fontsize=12, weight='bold')
+315:         ax.set_title('Thermodynamic Evolution')

@@ -1,0 +1,84 @@
+{
+  "member": "mcts_study/v4.0/exact_hbar_eff_derivation.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document presents the complete, rigorous derivation of the effective Planck constant \u210f_eff(N) for Quantum-Inspired Monte Carlo Tree Search (MCTS). This replaces all previous approximate formulations with the mathematically exact solution derived from first principles using the Lindblad master equation and observable-matching convention.",
+      "line": 1,
+      "text": "# Exact Effective Planck Constant: Rigorous Derivation and Implementation"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document presents the complete, rigorous derivation of the effective Planck constant \u210f_eff(N) for Quantum-Inspired Monte Carlo Tree Search (MCTS). This replaces all previous approximate formulations with the mathematically exact solution derived from first principles using the Lindblad master equation and observable-matching convention.",
+      "line": 3,
+      "text": "## Overview"
+    },
+    {
+      "adjacent_line": 9,
+      "adjacent_source": "1. [Theoretical Foundation](#theoretical-foundation)",
+      "line": 7,
+      "text": "## Table of Contents"
+    },
+    {
+      "adjacent_line": 22,
+      "adjacent_source": "In Quantum MCTS, we need to determine how the effective \"quantumness\" of the search evolves as more information is gathered. The effective Planck constant \u210f_eff(N) quantifies this: large values correspond to high exploration (quantum regime), while small values correspond to exploitation (classical regime).",
+      "line": 18,
+      "text": "## Theoretical Foundation"
+    },
+    {
+      "adjacent_line": 36,
+      "adjacent_source": "We begin with the **exact** Lindblad master equation:",
+      "line": 32,
+      "text": "## Exact Mathematical Derivation"
+    },
+    {
+      "adjacent_line": 98,
+      "adjacent_source": "To define an effective \u210f_eff, we must relate the irreversible decay to a reversible unitary process. This requires choosing an observable-matching convention.",
+      "line": 94,
+      "text": "## Observable-Matching Convention"
+    },
+    {
+      "adjacent_line": 121,
+      "adjacent_source": "Solving the observable-matching equation for \u210f_eff:",
+      "line": 117,
+      "text": "## Non-Perturbative Solution"
+    },
+    {
+      "adjacent_line": 153,
+      "adjacent_source": "**Critical Point**: Instead of using separate derived formulas, the \u210f_eff should be computed by **actually evolving the Lindblad equation** and extracting the decay rate from the real quantum dynamics. This ensures complete consistency between theory and implementation.",
+      "line": 149,
+      "text": "## Unified Implementation"
+    },
+    {
+      "adjacent_line": 169,
+      "adjacent_source": "import torch",
+      "line": 164,
+      "text": "## Implementation Guidelines"
+    },
+    {
+      "adjacent_line": 293,
+      "adjacent_source": "def validate_exact_formula():",
+      "line": 288,
+      "text": "## Validation and Testing"
+    },
+    {
+      "adjacent_line": 344,
+      "adjacent_source": "1. **Leading-order**: `\u210f_eff \u2248 1/\u221a\u0393_N`",
+      "line": 340,
+      "text": "## Comparison with Approximations"
+    },
+    {
+      "adjacent_line": 383,
+      "adjacent_source": "The exact effective Planck constant formula:",
+      "line": 381,
+      "text": "## Summary"
+    },
+    {
+      "adjacent_line": 401,
+      "adjacent_source": "- Lindblad, G. \"On the generators of quantum dynamical semigroups\" (1976)",
+      "line": 399,
+      "text": "## References"
+    }
+  ],
+  "sha256": "e9c2fdd422cc15809bed245244b1751bdfc8767b75a83fa8779e81ae30b4f67d"
+}

@@ -1,0 +1,51 @@
+3846:     def _plot_topological_analysis(self, ax1, ax2, ax3):
+3847:         """Plot topological analysis results"""
+3848:         if 'topological_analysis' in self.results.get('advanced_quantum', {}):
+3849:             topo_data = self.results['advanced_quantum']['topological_analysis']
+3850:             measurements = topo_data.get('measurements', [])
+3851:             
+3852:             if measurements:
+3853:                 # Plot 1: Critical points distribution
+3854:                 critical_points = [m['n_critical_points'] for m in measurements if 'n_critical_points' in m]
+3855:                 if critical_points:
+3856:                     ax1.hist(critical_points, bins=20, alpha=0.7, edgecolor='black')
+3857:                     ax1.set_xlabel('Number of Critical Points')
+3858:                     ax1.set_ylabel('Count')
+3859:                     ax1.set_title('Critical Points in Value Landscape')
+3860:                     ax1.axvline(np.mean(critical_points), color='red', linestyle='--',
+3861:                                label=f'Mean: {np.mean(critical_points):.1f}')
+3862:                     ax1.legend()
+3863:                 
+3864:                 # Plot 2: Stability analysis
+3865:                 stable = [m['n_stable_points'] for m in measurements if 'n_stable_points' in m]
+3866:                 unstable = [m['n_unstable_points'] for m in measurements if 'n_unstable_points' in m]
+3867:                 if stable and unstable:
+3868:                     labels = ['Stable', 'Unstable']
+3869:                     values = [sum(stable), sum(unstable)]
+3870:                     ax2.pie(values, labels=labels, autopct='%1.1f%%', startangle=90)
+3871:                     ax2.set_title('Critical Point Stability')
+3872:                 
+3873:                 # Plot 3: Topological complexity vs persistence
+3874:                 complexity = [m['topological_complexity'] for m in measurements if 'topological_complexity' in m]
+3875:                 persistence = [m['avg_persistence'] for m in measurements if 'avg_persistence' in m]
+3876:                 if complexity and persistence and len(complexity) == len(persistence):
+3877:                     ax3.scatter(complexity, persistence, alpha=0.6)
+3878:                     ax3.set_xlabel('Topological Complexity')
+3879:                     ax3.set_ylabel('Average Persistence')
+3880:                     ax3.set_title('Complexity vs Feature Persistence')
+3881:                     
+3882:                     # Add trend line if enough data
+3883:                     if len(complexity) > 5:
+3884:                         z = np.polyfit(complexity, persistence, 1)
+3885:                         p = np.poly1d(z)
+3886:                         x_trend = np.linspace(min(complexity), max(complexity), 100)
+3887:                         ax3.plot(x_trend, p(x_trend), "r--", alpha=0.8, label=f'Trend: {z[0]:.3f}x + {z[1]:.3f}')
+3888:                         ax3.legend()
+3889:             else:
+3890:                 ax1.text(0.5, 0.5, 'No topological data', ha='center', va='center')
+3891:                 ax2.text(0.5, 0.5, 'No topological data', ha='center', va='center')
+3892:                 ax3.text(0.5, 0.5, 'No topological data', ha='center', va='center')
+3893:         else:
+3894:             ax1.text(0.5, 0.5, 'No topological data', ha='center', va='center')
+3895:             ax2.text(0.5, 0.5, 'No topological data', ha='center', va='center')
+3896:             ax3.text(0.5, 0.5, 'No topological data', ha='center', va='center')

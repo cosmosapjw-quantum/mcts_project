@@ -1,0 +1,200 @@
+261:     def plot_phase_diagrams(self, save_plots: bool = True, show_temporal: bool = True) -> Dict[str, Any]:
+262:         """Plot phase diagrams with temporal evolution and quantum corrections"""
+263:         
+264:         # Extract authentic phase diagram data
+265:         data = create_authentic_physics_data(self.mcts_data, 'plot_phase_diagrams')
+266:         
+267:         if show_temporal:
+268:             fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+269:             fig.suptitle('Quantum MCTS Phase Diagrams with Temporal Evolution', fontsize=16, fontweight='bold')
+270:         else:
+271:             fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+272:             fig.suptitle('Quantum MCTS Phase Diagrams', fontsize=16, fontweight='bold')
+273:         
+274:         axes_flat = axes.flatten()
+275:         
+276:         lambda_grid = data['lambda_grid']
+277:         beta_grid = data['beta_grid']
+278:         temperature_range = data['temperature_range']
+279:         coupling_range = data['coupling_range']
+280:         phases = data['phases']
+281:         order_parameter_field = data['order_parameter_field']
+282:         
+283:         # 1. Phase classification
+284:         ax1 = axes_flat[0]
+285:         Lambda, Beta = np.meshgrid(lambda_grid, beta_grid)
+286:         
+287:         # Create discrete phase regions
+288:         phase_plot = ax1.contourf(Lambda, Beta, phases, levels=[0, 0.5, 1], 
+289:                                  colors=['lightblue', 'lightcoral'], alpha=0.8)
+290:         
+291:         # Phase boundaries
+292:         ax1.contour(Lambda, Beta, phases, levels=[0.5], colors='black', linewidths=3)
+293:         
+294:         # Mark phase regions
+295:         ax1.text(0.3, 0.3, 'Classical\nPhase', fontsize=12, ha='center', 
+296:                 bbox=dict(boxstyle="round,pad=0.3", facecolor="lightblue", alpha=0.7))
+297:         ax1.text(1.5, 1.5, 'Quantum\nPhase', fontsize=12, ha='center',
+298:                 bbox=dict(boxstyle="round,pad=0.3", facecolor="lightcoral", alpha=0.7))
+299:         
+300:         ax1.set_xlabel('λ (coupling strength)')
+301:         ax1.set_ylabel('β (inverse temperature)')
+302:         ax1.set_title('Phase Classification')
+303:         ax1.grid(True, alpha=0.3)
+304:         
+305:         # 2. Order parameter field
+306:         ax2 = axes_flat[1]
+307:         contour_order = ax2.contourf(Lambda, Beta, order_parameter_field, levels=20, 
+308:                                     cmap='viridis', alpha=0.8)
+309:         ax2.contour(Lambda, Beta, order_parameter_field, levels=10, colors='white', 
+310:                    alpha=0.6, linewidths=0.8)
+311:         
+312:         ax2.set_xlabel('λ (coupling strength)')
+313:         ax2.set_ylabel('β (inverse temperature)')
+314:         ax2.set_title('Order Parameter Field')
+315:         plt.colorbar(contour_order, ax=ax2, label='Order Parameter')
+316:         ax2.grid(True, alpha=0.3)
+317:         
+318:         # 3. Temperature-coupling phase diagram
+319:         ax3 = axes_flat[2]
+320:         
+321:         # Convert β to temperature for physical interpretation
+322:         temperatures = 1.0 / (beta_grid + 0.1)
+323:         Temp, Coupling = np.meshgrid(temperatures, coupling_range)
+324:         
+325:         # Interpolate phase data to temperature grid
+326:         phase_temp = np.zeros_like(Temp)
+327:         for i, coup in enumerate(coupling_range):
+328:             for j, temp in enumerate(temperatures):
+329:                 # Find closest point in original grid
+330:                 lam_idx = np.argmin(np.abs(lambda_grid - coup))
+331:                 bet_idx = np.argmin(np.abs(beta_grid - 1.0/temp))
+332:                 if 0 <= lam_idx < len(lambda_grid) and 0 <= bet_idx < len(beta_grid):
+333:                     phase_temp[i, j] = phases[bet_idx, lam_idx]
+334:         
+335:         phase_temp_plot = ax3.contourf(Temp, Coupling, phase_temp, levels=[0, 0.5, 1],
+336:                                       colors=['lightgreen', 'orange'], alpha=0.8)
+337:         ax3.contour(Temp, Coupling, phase_temp, levels=[0.5], colors='red', linewidths=3)
+338:         
+339:         ax3.set_xlabel('Temperature T')
+340:         ax3.set_ylabel('Coupling Strength g')
+341:         ax3.set_title('T-g Phase Diagram')
+342:         ax3.grid(True, alpha=0.3)
+343:         
+344:         # Add phase labels
+345:         ax3.text(temperatures[len(temperatures)//4], coupling_range[len(coupling_range)//4], 
+346:                 'High T\nClassical', fontsize=10, ha='center',
+347:                 bbox=dict(boxstyle="round,pad=0.2", facecolor="lightgreen", alpha=0.7))
+348:         ax3.text(temperatures[3*len(temperatures)//4], coupling_range[3*len(coupling_range)//4],
+349:                 'Low T\nQuantum', fontsize=10, ha='center',
+350:                 bbox=dict(boxstyle="round,pad=0.2", facecolor="orange", alpha=0.7))
+351:         
+352:         # 4. Quantum strength analysis
+353:         ax4 = axes_flat[3]
+354:         quantum_strength = data['quantum_strength']
+355:         
+356:         contour_quantum = ax4.contourf(Lambda, Beta, quantum_strength, levels=15, 
+357:                                       cmap='plasma', alpha=0.8)
+358:         ax4.contour(Lambda, Beta, quantum_strength, levels=8, colors='white', 
+359:                    alpha=0.6, linewidths=0.8)
+360:         
+361:         ax4.set_xlabel('λ (coupling strength)')
+362:         ax4.set_ylabel('β (inverse temperature)')
+363:         ax4.set_title('Quantum Strength Field')
+364:         plt.colorbar(contour_quantum, ax=ax4, label='Quantum Strength')
+365:         ax4.grid(True, alpha=0.3)
+366:         
+367:         if show_temporal:
+368:             # 5. C_PUCT values evolution
+369:             ax5 = axes_flat[4]
+370:             c_puct_values = data['c_puct_values']
+371:             
+372:             contour_cpuct = ax5.contourf(Lambda, Beta, c_puct_values, levels=20, 
+373:                                         cmap='coolwarm', alpha=0.8)
+374:             
+375:             # Optimal PUCT regions
+376:             ax5.contour(Lambda, Beta, c_puct_values, levels=[1.0, 1.4, 2.0], 
+377:                        colors=['blue', 'green', 'red'], linewidths=2,
+378:                        linestyles=['--', '-', '--'])
+379:             
+380:             ax5.set_xlabel('λ (coupling strength)')
+381:             ax5.set_ylabel('β (inverse temperature)')
+382:             ax5.set_title('C_PUCT Parameter Field')
+383:             plt.colorbar(contour_cpuct, ax=ax5, label='C_PUCT')
+384:             ax5.grid(True, alpha=0.3)
+385:             
+386:             # Add optimal region annotation
+387:             ax5.text(1.0, 1.0, 'Optimal\nC_PUCT ≈ 1.4', fontsize=10, ha='center',
+388:                     bbox=dict(boxstyle="round,pad=0.3", facecolor="lightgreen", alpha=0.8))
+389:             
+390:             # 6. Phase boundary evolution
+391:             ax6 = axes_flat[5]
+392:             
+393:             # Show how phase boundary moves with different quantum parameters
+394:             hbar_values = [0.5, 1.0, 1.5, 2.0]
+395:             
+396:             for i, hbar in enumerate(hbar_values):
+397:                 # Modify phase boundary based on quantum parameter
+398:                 modified_phases = phases * (1 + 0.1 * (hbar - 1.0))
+399:                 
+400:                 # Extract boundary curve
+401:                 boundary_contour = ax6.contour(Lambda, Beta, modified_phases, levels=[0.5], 
+402:                                               alpha=0.8, linewidths=2)
+403:                 
+404:                 # Label each curve - compatible with different matplotlib versions
+405:                 try:
+406:                     # Try new matplotlib API first
+407:                     collections = getattr(boundary_contour, 'collections', None)
+408:                     if collections is None:
+409:                         # Fallback for newer versions
+410:                         collections = []
+411:                         for line_collection in boundary_contour.allsegs:
+412:                             if line_collection:
+413:                                 collections.append(line_collection)
+414:                     
+415:                     if collections and len(collections) > 0:
+416:                         # Get the first collection/segment
+417:                         if hasattr(collections[0], 'get_paths'):
+418:                             paths = collections[0].get_paths()
+419:                         else:
+420:                             # Handle raw coordinate arrays
+421:                             paths = collections[0] if isinstance(collections[0], list) else [collections[0]]
+422:                         
+423:                         for path in paths:
+424:                             if hasattr(path, 'vertices'):
+425:                                 vertices = path.vertices
+426:                             else:
+427:                                 # Handle coordinate arrays directly
+428:                                 vertices = path if len(path) > 0 else []
+429:                             
+430:                             if len(vertices) > 0:
+431:                                 mid_idx = len(vertices) // 2
+432:                                 x_pos = vertices[mid_idx][0] if len(vertices[mid_idx]) > 0 else Lambda.mean()
+433:                                 y_pos = vertices[mid_idx][1] if len(vertices[mid_idx]) > 1 else Beta.mean()
+434:                                 ax6.text(x_pos, y_pos, f'ℏ={hbar}', fontsize=8, ha='center',
+435:                                         bbox=dict(boxstyle="round,pad=0.1", 
+436:                                                 facecolor="white", alpha=0.8))
+437:                                 break
+438:                             break
+439:                 except (AttributeError, IndexError):
+440:                     # If all else fails, just place label at center
+441:                     ax6.text(Lambda.mean(), Beta.mean(), f'ℏ={hbar}', fontsize=8, ha='center',
+442:                             bbox=dict(boxstyle="round,pad=0.1", facecolor="white", alpha=0.8))
+443:             
+444:             ax6.set_xlabel('λ (coupling strength)')
+445:             ax6.set_ylabel('β (inverse temperature)')
+446:             ax6.set_title('Phase Boundary Evolution with ℏ_eff')
+447:             ax6.grid(True, alpha=0.3)
+448:         
+449:         plt.tight_layout()
+450:         
+451:         if save_plots:
+452:             plt.savefig(self.output_dir / 'phase_diagrams.png', dpi=300, bbox_inches='tight')
+453:             logger.info("Saved phase diagrams plot")
+454:         
+455:         return {
+456:             'phase_data': data,
+457:             'phase_boundaries': data.get('phase_boundaries', []),
+458:             'critical_points': [],  # Could be extracted from phase boundaries
+459:             'figure': fig
+460:         }

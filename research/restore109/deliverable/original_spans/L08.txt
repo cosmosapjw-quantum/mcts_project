@@ -1,0 +1,20 @@
+1737:     def _plot_information_thermodynamics(self, ax):
+1738:         """Plot Sagawa-Ueda information thermodynamics results"""
+1739:         if 'sagawa_ueda' not in self.results['statistical_mechanics']:
+1740:             ax.text(0.5, 0.5, 'No Sagawa-Ueda data', ha='center', va='center')
+1741:             ax.set_title('Information Thermodynamics')
+1742:             return
+1743:             
+1744:         su_results = self.results['statistical_mechanics']['sagawa_ueda']
+1745:         if su_results:
+1746:             # Plot feedback efficiency distribution
+1747:             efficiencies = [r['feedback_efficiency'] for r in su_results]
+1748:             mutual_infos = [r['mutual_information'] for r in su_results]
+1749:             
+1750:             # Scatter plot of efficiency vs information
+1751:             scatter = ax.scatter(mutual_infos, efficiencies, alpha=0.6, c='blue')
+1752:             ax.set_xlabel('Mutual Information (nats)')
+1753:             ax.set_ylabel('Feedback Efficiency')
+1754:             ax.set_title('Information-to-Work Conversion')
+1755:             ax.axhline(y=0, color='gray', linestyle='--', alpha=0.5)
+1756:             ax.grid(True, alpha=0.3)

@@ -1,0 +1,9 @@
+297:     def plot_information_work_conversion(self, ax):
+298:         """Plot information-to-work conversion"""
+299:         # This would need actual measurements from the system
+300:         # For now, show that it's not implemented
+301:         ax.text(0.5, 0.5, 'Information-Work Conversion\nNot yet implemented', 
+302:                transform=ax.transAxes, ha='center', va='center',
+303:                bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.7),
+304:                fontsize=12, weight='bold')
+305:         ax.set_title('Information-Work Conversion')

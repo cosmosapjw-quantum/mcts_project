@@ -1,0 +1,22 @@
+237:     def plot_quantum_darwinism(self, ax):
+238:         """Plot quantum darwinism redundancy"""
+239:         qd_data = self.results.get('quantum_darwinism', {})
+240:         
+241:         if qd_data and 'redundancy_curve' in qd_data:
+242:             # Plot measured redundancy
+243:             curve = qd_data['redundancy_curve']
+244:             fractions = [p['fraction'] for p in curve]
+245:             redundancies = [p['redundancy'] for p in curve]
+246:             
+247:             ax.semilogx(fractions, redundancies, 'bo-', alpha=0.7)
+248:             ax.axhline(y=1.0, color='r', linestyle='--', alpha=0.5, label='Full redundancy')
+249:             
+250:             ax.set_xlabel('Environment Fragment Size |E_f|')
+251:             ax.set_ylabel('Information Redundancy')
+252:             ax.set_title('Quantum Darwinism: Information Proliferation')
+253:             ax.legend()
+254:             ax.grid(True, alpha=0.3)
+255:             self.add_measurement_label(ax)
+256:         else:
+257:             self.add_no_data_label(ax, 'No redundancy data')
+258:             ax.set_title('Quantum Darwinism')

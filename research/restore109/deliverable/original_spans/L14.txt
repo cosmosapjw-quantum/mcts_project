@@ -1,0 +1,177 @@
+1918:     def _generate_critical_phenomena_plots(self) -> Dict[str, str]:
+1919:         """Generate honest critical phenomena plots from actual measurements"""
+1920:         fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+1921:         fig.suptitle('Critical Phenomena Analysis: Measurements Only', fontsize=16)
+1922:         
+1923:         # Import honest plotter
+1924:         try:
+1925:             from .honest_plots import HonestPlotter
+1926:         except ImportError:
+1927:             from honest_plots import HonestPlotter
+1928:         honest_plotter = HonestPlotter(self.results, self.config.output_dir)
+1929:         
+1930:         # Plot 1: Finite-size scaling from subtrees (if available)
+1931:         ax = axes[0, 0]
+1932:         finite_size_data = self.results.get('statistical_mechanics', {}).get('finite_size_scaling', [])
+1933:         
+1934:         if finite_size_data and len(finite_size_data) > 0:
+1935:             # Plot actual finite-size measurements from subtree analysis
+1936:             sizes = [d['size'] for d in finite_size_data if 'size' in d]
+1937:             order_params = [d.get('order_parameter', d.get('order_param', 0)) for d in finite_size_data]
+1938:             
+1939:             if sizes and order_params and len(sizes) == len(order_params):
+1940:                 ax.scatter(sizes, order_params, c='blue', s=50, alpha=0.7, label='Measured')
+1941:             
+1942:             # Try to fit power law if enough points
+1943:             if len(sizes) >= 4:
+1944:                 try:
+1945:                     # Fit m ~ L^(-β/ν)
+1946:                     log_sizes = np.log(sizes)
+1947:                     log_order = np.log(order_params)
+1948:                     p = np.polyfit(log_sizes, log_order, 1)
+1949:                     beta_over_nu = -p[0]
+1950:                     
+1951:                     # Plot fit
+1952:                     size_fit = np.logspace(np.log10(min(sizes)), np.log10(max(sizes)), 50)
+1953:                     order_fit = np.exp(p[1]) * size_fit**p[0]
+1954:                     ax.plot(size_fit, order_fit, 'b-', alpha=0.5, 
+1955:                            label=f'Fit: β/ν = {beta_over_nu:.3f}')
+1956:                 except:
+1957:                     pass
+1958:             
+1959:             ax.set_xscale('log')
+1960:             ax.set_yscale('log')
+1961:             ax.set_xlabel('Subtree Size L')
+1962:             ax.set_ylabel('Order Parameter m')
+1963:             ax.set_title('Finite-Size Scaling (Subtree Analysis)')
+1964:             ax.legend()
+1965:             ax.grid(True, alpha=0.3, which='both')
+1966:             honest_plotter.add_measurement_label(ax)
+1967:         else:
+1968:             honest_plotter.add_no_data_label(ax, 'No finite-size data\n(Need trajectory with depth info)')
+1969:             ax.set_xlabel('System Size L')
+1970:             ax.set_ylabel('Order Parameter m')
+1971:             ax.set_title('Finite-Size Scaling')
+1972:         
+1973:         # Plot 2: Critical exponents (measured vs theory)
+1974:         ax = axes[0, 1]
+1975:         honest_plotter.plot_critical_exponents(ax)
+1976:         
+1977:         # Plot 3: Critical point measurements
+1978:         ax = axes[0, 2]
+1979:         critical_points = self.results.get('statistical_mechanics', {}).get('critical_points', [])
+1980:         
+1981:         if critical_points and len(critical_points) > 0:
+1982:             # Plot measured critical points
+1983:             positions = [cp['position'] for cp in critical_points]
+1984:             temps = [cp.get('temperature', np.nan) for cp in critical_points]
+1985:             
+1986:             # Remove NaN values
+1987:             valid_data = [(p, t) for p, t in zip(positions, temps) if not np.isnan(t)]
+1988:             
+1989:             if valid_data:
+1990:                 positions, temps = zip(*valid_data)
+1991:                 ax.scatter(positions, temps, c='red', s=50, alpha=0.7)
+1992:                 
+1993:                 # Add mean line
+1994:                 mean_temp = np.mean(temps)
+1995:                 ax.axhline(mean_temp, color='red', linestyle='--', alpha=0.5,
+1996:                           label=f'Mean Tc = {mean_temp:.3f}')
+1997:                 
+1998:                 ax.set_xlabel('Simulation Step')
+1999:                 ax.set_ylabel('Critical Temperature')
+2000:                 ax.set_title('Critical Points Found')
+2001:                 ax.legend()
+2002:                 ax.grid(True, alpha=0.3)
+2003:                 honest_plotter.add_measurement_label(ax)
+2004:             else:
+2005:                 honest_plotter.add_no_data_label(ax, 'No valid critical points')
+2006:                 ax.set_title('Critical Point Detection')
+2007:         else:
+2008:             honest_plotter.add_no_data_label(ax, 'No critical points detected')
+2009:             ax.set_title('Critical Point Detection')
+2010:         
+2011:         # Plot 4: Scaling collapse (only if measured)
+2012:         ax = axes[1, 0]
+2013:         scaling_data = self.results.get('statistical_mechanics', {}).get('scaling_collapse', [])
+2014:         
+2015:         if scaling_data and len(scaling_data) > 0:
+2016:             # Plot actual scaling collapse from measurements
+2017:             for dataset in scaling_data:
+2018:                 L = dataset['size']
+2019:                 x_scaled = dataset['scaled_variable']
+2020:                 y_scaled = dataset['scaled_observable']
+2021:                 ax.plot(x_scaled, y_scaled, 'o-', alpha=0.7, label=f'L={L}')
+2022:             
+2023:             ax.set_xlabel('Scaled Variable τL^(1/ν)')
+2024:             ax.set_ylabel('Scaled Observable')
+2025:             ax.set_title('Scaling Collapse (Measured)')
+2026:             ax.legend()
+2027:             ax.grid(True, alpha=0.3)
+2028:             honest_plotter.add_measurement_label(ax)
+2029:         else:
+2030:             honest_plotter.add_no_data_label(ax, 'No scaling collapse data')
+2031:             ax.set_xlabel('Scaled Variable')
+2032:             ax.set_ylabel('Scaled Observable')
+2033:             ax.set_title('Scaling Collapse')
+2034:         
+2035:         # Plot 5: Correlation function decay (if measured)
+2036:         ax = axes[1, 1]
+2037:         correlation_data = self.results.get('statistical_mechanics', {}).get('correlation_functions', [])
+2038:         
+2039:         if correlation_data and len(correlation_data) > 0:
+2040:             # Plot measured correlation functions
+2041:             for corr in correlation_data[:5]:  # Show first 5
+2042:                 distances = corr['distances']
+2043:                 correlations = corr['correlations']
+2044:                 temp = corr.get('temperature', 'unknown')
+2045:                 ax.semilogy(distances, np.abs(correlations), 'o-', alpha=0.7,
+2046:                            label=f'T={temp}')
+2047:             
+2048:             ax.set_xlabel('Distance r')
+2049:             ax.set_ylabel('|C(r)|')
+2050:             ax.set_title('Correlation Function Decay')
+2051:             ax.legend()
+2052:             ax.grid(True, alpha=0.3)
+2053:             honest_plotter.add_measurement_label(ax)
+2054:         else:
+2055:             honest_plotter.add_no_data_label(ax, 'No correlation measurements')
+2056:             ax.set_xlabel('Distance r')
+2057:             ax.set_ylabel('Correlation C(r)')
+2058:             ax.set_title('Correlation Functions')
+2059:         
+2060:         # Plot 6: Susceptibility measurements
+2061:         ax = axes[1, 2]
+2062:         susceptibility_data = self.results.get('statistical_mechanics', {}).get('susceptibility', [])
+2063:         
+2064:         if susceptibility_data and len(susceptibility_data) > 0:
+2065:             # Plot measured susceptibility
+2066:             temps = [s['temperature'] for s in susceptibility_data]
+2067:             chi_vals = [s['susceptibility'] for s in susceptibility_data]
+2068:             
+2069:             ax.scatter(temps, chi_vals, c='green', s=50, alpha=0.7)
+2070:             
+2071:             # Find peak (critical point)
+2072:             if len(chi_vals) >= 5:
+2073:                 max_idx = np.argmax(chi_vals)
+2074:                 ax.axvline(temps[max_idx], color='red', linestyle='--', alpha=0.5,
+2075:                           label=f'Peak at T={temps[max_idx]:.3f}')
+2076:             
+2077:             ax.set_xlabel('Temperature')
+2078:             ax.set_ylabel('Susceptibility χ')
+2079:             ax.set_title('Susceptibility Measurements')
+2080:             ax.legend()
+2081:             ax.grid(True, alpha=0.3)
+2082:             honest_plotter.add_measurement_label(ax)
+2083:         else:
+2084:             honest_plotter.add_no_data_label(ax, 'No susceptibility data')
+2085:             ax.set_xlabel('Temperature')
+2086:             ax.set_ylabel('Susceptibility χ')
+2087:             ax.set_title('Susceptibility Analysis')
+2088:         
+2089:         plt.tight_layout()
+2090:         critical_path = self.config.output_dir / 'critical_phenomena_analysis.png'
+2091:         fig.savefig(critical_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+2092:         plt.close(fig)
+2093:         
+2094:         return {'critical_phenomena': str(critical_path)}

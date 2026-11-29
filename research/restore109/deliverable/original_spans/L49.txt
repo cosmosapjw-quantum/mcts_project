@@ -1,0 +1,90 @@
+607:     def _generate_summary_figure(self, results: Dict[str, Any],
+608:                                output_dir: str) -> Optional[str]:
+609:         """Generate summary figure with key results"""
+610:         fig = plt.figure(figsize=(16, 10))
+611:         gs = gridspec.GridSpec(3, 3, figure=fig)
+612:         
+613:         fig.suptitle('Markovian Validation Summary Report', fontsize=20)
+614:         
+615:         # Main autocorrelation plot
+616:         ax1 = fig.add_subplot(gs[0, :2])
+617:         autocorr = results['autocorrelation']
+618:         lags = autocorr.get('lags', np.arange(11))
+619:         corr_func = autocorr.get('correlation_function', np.zeros_like(lags))
+620:         
+621:         ax1.plot(lags, corr_func, 'o-', color=self.colors['primary'], 
+622:                 markersize=8, linewidth=2)
+623:         ax1.axhline(y=0, color='k', linestyle='-', linewidth=0.5)
+624:         ax1.set_xlabel('Lag τ')
+625:         ax1.set_ylabel('C(τ)')
+626:         ax1.set_title('Autocorrelation Function')
+627:         ax1.grid(True, alpha=0.3)
+628:         
+629:         # Key metrics panel
+630:         ax2 = fig.add_subplot(gs[0, 2])
+631:         ax2.axis('off')
+632:         
+633:         metrics_text = (
+634:             f"KEY RESULTS\n\n"
+635:             f"C(1) = {autocorr['c1']:.4f}\n"
+636:             f"τ_c = {autocorr['tau_c']:.2f}\n"
+637:             f"Markovian: {'YES' if results['markov_test']['markovian'] else 'NO'}\n"
+638:             f"JS(2) = {results['markov_test']['js_divergences'].get(2, 0):.4f}\n"
+639:             f"C(1) ratio = {results['analytical_comparison']['c1_ratio']:.2f}"
+640:         )
+641:         
+642:         ax2.text(0.1, 0.5, metrics_text,
+643:                 transform=ax2.transAxes,
+644:                 fontsize=14,
+645:                 verticalalignment='center',
+646:                 bbox=dict(boxstyle="round,pad=0.5", 
+647:                          facecolor='lightgray',
+648:                          alpha=0.8))
+649:         
+650:         # Markov test visualization
+651:         ax3 = fig.add_subplot(gs[1, 0])
+652:         js_divs = results['markov_test']['js_divergences']
+653:         orders = sorted(js_divs.keys())
+654:         divergences = [js_divs[o] for o in orders]
+655:         
+656:         bars = ax3.bar(orders, divergences, color=self.colors['primary'])
+657:         ax3.axhline(y=0.01, color='k', linestyle='--', alpha=0.5)
+658:         ax3.set_xlabel('Order')
+659:         ax3.set_ylabel('JS Divergence')
+660:         ax3.set_title('Markov Property Test')
+661:         ax3.grid(True, alpha=0.3)
+662:         
+663:         # Analytical comparison
+664:         ax4 = fig.add_subplot(gs[1, 1])
+665:         comparison = results['analytical_comparison']
+666:         labels = ['Measured', 'Predicted']
+667:         values = [abs(comparison['c1_measured']), comparison['c1_predicted']]
+668:         
+669:         ax4.bar(labels, values, color=[self.colors['primary'], self.colors['secondary']])
+670:         ax4.set_ylabel('|C(1)|')
+671:         ax4.set_title('Theory vs Experiment')
+672:         ax4.grid(True, alpha=0.3, axis='y')
+673:         
+674:         # Interpretation text
+675:         ax5 = fig.add_subplot(gs[2, :])
+676:         ax5.axis('off')
+677:         
+678:         # Generate interpretation
+679:         interpretation = self._generate_interpretation(results)
+680:         
+681:         ax5.text(0.5, 0.5, interpretation,
+682:                 transform=ax5.transAxes,
+683:                 fontsize=12,
+684:                 ha='center',
+685:                 va='center',
+686:                 bbox=dict(boxstyle="round,pad=1", 
+687:                          facecolor='lightblue',
+688:                          alpha=0.8))
+689:         
+690:         plt.tight_layout()
+691:         
+692:         save_path = os.path.join(output_dir, 'markovian_summary.png')
+693:         plt.savefig(save_path, dpi=300, bbox_inches='tight')
+694:         plt.close()
+695:         
+696:         return save_path

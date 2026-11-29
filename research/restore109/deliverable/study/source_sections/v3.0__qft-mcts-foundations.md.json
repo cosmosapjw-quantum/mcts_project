@@ -1,0 +1,72 @@
+{
+  "member": "mcts_study/v3.0/qft-mcts-foundations.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "We present a rigorous quantum field theory formulation of Monte Carlo Tree Search (MCTS) based on discrete information time \u03c4(N) = log(N+2). Starting from the classical UCB formula, we derive the PUCT action S[\u03b3] = -\u03a3[log N(s,a) + \u03bb log P(a|s)] through variational principles. The framework maps tree search onto a path integral formalism with an effective Planck constant \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)). Tree-level analysis recovers classical MCTS, while one-loop quantum corrections yield enhanced UCB formulas with measurable performance improvements. The discrete tree structure provides natural UV regularization, connecting to renormalization group flow. All results are implementable on classical hardware with controlled overhead.",
+      "line": 1,
+      "text": "# Quantum Field Theory of MCTS: Foundations and Implementation"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "We present a rigorous quantum field theory formulation of Monte Carlo Tree Search (MCTS) based on discrete information time \u03c4(N) = log(N+2). Starting from the classical UCB formula, we derive the PUCT action S[\u03b3] = -\u03a3[log N(s,a) + \u03bb log P(a|s)] through variational principles. The framework maps tree search onto a path integral formalism with an effective Planck constant \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)). Tree-level analysis recovers classical MCTS, while one-loop quantum corrections yield enhanced UCB formulas with measurable performance improvements. The discrete tree structure provides natural UV regularization, connecting to renormalization group flow. All results are implementable on classical hardware with controlled overhead.",
+      "line": 3,
+      "text": "## Abstract"
+    },
+    {
+      "adjacent_line": 11,
+      "adjacent_source": "MCTS faces fundamental challenges in balancing exploration and exploitation. Classical approaches rely on empirical parameter tuning without theoretical foundation. We show that viewing MCTS through quantum field theory provides:",
+      "line": 7,
+      "text": "## 1. Introduction"
+    },
+    {
+      "adjacent_line": 25,
+      "adjacent_source": "**Definition 2.1** (Upper Confidence Bound)",
+      "line": 21,
+      "text": "## 2. From UCB to PUCT Action"
+    },
+    {
+      "adjacent_line": 96,
+      "adjacent_source": "**Definition 3.1** (Path Space)",
+      "line": 92,
+      "text": "## 3. Path Integral Formulation"
+    },
+    {
+      "adjacent_line": 148,
+      "adjacent_source": "**Definition 4.1** (Field Representation)",
+      "line": 144,
+      "text": "## 4. Tree-Level vs One-Loop Analysis"
+    },
+    {
+      "adjacent_line": 216,
+      "adjacent_source": "**Definition 5.1** (Tree as Lattice)",
+      "line": 212,
+      "text": "## 5. UV Regularization and Tree Structure"
+    },
+    {
+      "adjacent_line": 249,
+      "adjacent_source": "**Definition 6.1** (Discrete Time Evolution)",
+      "line": 245,
+      "text": "## 6. Discrete Evolution Framework"
+    },
+    {
+      "adjacent_line": 272,
+      "adjacent_source": "import numpy as np",
+      "line": 267,
+      "text": "## 7. Implementation"
+    },
+    {
+      "adjacent_line": 433,
+      "adjacent_source": "def validate_information_scaling(game, num_trials=100):",
+      "line": 428,
+      "text": "## 8. Experimental Validation"
+    },
+    {
+      "adjacent_line": 592,
+      "adjacent_source": "The quantum field theory formulation of MCTS provides:",
+      "line": 590,
+      "text": "## 9. Summary"
+    }
+  ],
+  "sha256": "a0fc2fbda4a07e9b663a59e997e4a418c2f19aed04b071594b970d1f44c13ea3"
+}

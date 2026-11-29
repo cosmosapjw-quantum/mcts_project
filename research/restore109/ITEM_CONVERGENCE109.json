@@ -1,0 +1,165 @@
+{
+  "artifact_reconstruction_sha256": "18631686fc736537c8c7a9537064731a57d96f6b435cb65794c2bc1f2aacf232",
+  "claims": [
+    {
+      "claim": "Fixed product-basis MI loss equals joint minus marginal relative entropy coherence; nonnegative. 19008 full cuts in5760 declared states,16537 positive above1e-10, max1.726179 nat. Conditional success weighting retained.",
+      "evidence": [
+        "mqft_restore109_20261129/THEORY.md",
+        "mqft_restore109_20261129/BRIDGE109.json",
+        "mqft_restore109_20261129/BRIDGE109.npz",
+        "mqft_restore109_20261129/INDEPENDENT109.json"
+      ],
+      "id": "Q-COHERENCE-BUDGET-47",
+      "items": [
+        "Q35",
+        "G23",
+        "Q40"
+      ],
+      "limit": "Declared finite state and fixed basis, not optimized discord or native physical quantum coherence.",
+      "stage": 109,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Conditioning-only dephasing CMI change may have either sign, bounded by C_B(ABC)-C_B(B); endpoint dephasing cannot increase CMI at fixed B. 36288 declared tripartitions:7550 increase,16108 decrease,12630 near zero; exact GHZ and orthogonal-X conditioning controls, independent block CMI checks.",
+      "evidence": [
+        "mqft_restore109_20261129/THEORY.md",
+        "mqft_restore109_20261129/BRIDGE109.json",
+        "mqft_restore109_20261129/BRIDGE109.npz",
+        "mqft_restore109_20261129/INDEPENDENT109.json"
+      ],
+      "id": "Q-CMI-CONDITIONING-48",
+      "items": [
+        "Q37",
+        "Q40",
+        "G23"
+      ],
+      "limit": "Declared finite state and fixed basis; no identification of native Markov closure or physical quantum record.",
+      "stage": 109,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q35_G23_correlated_coherence_budget",
+          "ids": [
+            "Q35",
+            "G23",
+            "Q40"
+          ],
+          "pdf_sha": "9f703728f0c747bfa337e27cdff55dfd7d3f80ea98bb7f183a51c422b47ead2b",
+          "png_sha": "05349c2978c4898b4f5f69707bd636793ff61a9f076283e6f7003e58d00372ad",
+          "scope": "R109 supplementary declared record state coherence accounting; not new native physical identification or replacement acceptance."
+        },
+        {
+          "figure": "Q37_Q40_conditioning_dephasing_CMI",
+          "ids": [
+            "Q37",
+            "Q40",
+            "G23"
+          ],
+          "pdf_sha": "bd2d970ab2f7b65e7e6bfa2da31b5f0bca6072b6fb2c2cb3760f37232024fa2e",
+          "png_sha": "790e9e7932e30d925935075d9247a6cf856d5a9a634bb8c5e64f0905bb16e1a0",
+          "scope": "R109 supplementary declared record state coherence accounting; not new native physical identification or replacement acceptance."
+        }
+      ],
+      "figures": [
+        "Q35_G23_correlated_coherence_budget",
+        "Q37_Q40_conditioning_dephasing_CMI"
+      ],
+      "id": "G23",
+      "method": "Declared finite-state relative entropy coherence accounting and conditioning dephasing CMI; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED",
+      "pdf_sha": "9f703728f0c747bfa337e27cdff55dfd7d3f80ea98bb7f183a51c422b47ead2b",
+      "png_sha": "05349c2978c4898b4f5f69707bd636793ff61a9f076283e6f7003e58d00372ad"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q35_G23_correlated_coherence_budget",
+          "ids": [
+            "Q35",
+            "G23",
+            "Q40"
+          ],
+          "pdf_sha": "9f703728f0c747bfa337e27cdff55dfd7d3f80ea98bb7f183a51c422b47ead2b",
+          "png_sha": "05349c2978c4898b4f5f69707bd636793ff61a9f076283e6f7003e58d00372ad",
+          "scope": "R109 supplementary declared record state coherence accounting; not new native physical identification or replacement acceptance."
+        }
+      ],
+      "figures": [
+        "Q35_G23_correlated_coherence_budget"
+      ],
+      "id": "Q35",
+      "method": "Declared finite-state relative entropy coherence accounting and conditioning dephasing CMI; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED",
+      "pdf_sha": "9f703728f0c747bfa337e27cdff55dfd7d3f80ea98bb7f183a51c422b47ead2b",
+      "png_sha": "05349c2978c4898b4f5f69707bd636793ff61a9f076283e6f7003e58d00372ad"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q37_Q40_conditioning_dephasing_CMI",
+          "ids": [
+            "Q37",
+            "Q40",
+            "G23"
+          ],
+          "pdf_sha": "bd2d970ab2f7b65e7e6bfa2da31b5f0bca6072b6fb2c2cb3760f37232024fa2e",
+          "png_sha": "790e9e7932e30d925935075d9247a6cf856d5a9a634bb8c5e64f0905bb16e1a0",
+          "scope": "R109 supplementary declared record state coherence accounting; not new native physical identification or replacement acceptance."
+        }
+      ],
+      "figures": [
+        "Q37_Q40_conditioning_dephasing_CMI"
+      ],
+      "id": "Q37",
+      "method": "Declared finite-state relative entropy coherence accounting and conditioning dephasing CMI; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED",
+      "pdf_sha": "bd2d970ab2f7b65e7e6bfa2da31b5f0bca6072b6fb2c2cb3760f37232024fa2e",
+      "png_sha": "790e9e7932e30d925935075d9247a6cf856d5a9a634bb8c5e64f0905bb16e1a0"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "Q35_G23_correlated_coherence_budget",
+          "ids": [
+            "Q35",
+            "G23",
+            "Q40"
+          ],
+          "pdf_sha": "9f703728f0c747bfa337e27cdff55dfd7d3f80ea98bb7f183a51c422b47ead2b",
+          "png_sha": "05349c2978c4898b4f5f69707bd636793ff61a9f076283e6f7003e58d00372ad",
+          "scope": "R109 supplementary declared record state coherence accounting; not new native physical identification or replacement acceptance."
+        },
+        {
+          "figure": "Q37_Q40_conditioning_dephasing_CMI",
+          "ids": [
+            "Q37",
+            "Q40",
+            "G23"
+          ],
+          "pdf_sha": "bd2d970ab2f7b65e7e6bfa2da31b5f0bca6072b6fb2c2cb3760f37232024fa2e",
+          "png_sha": "790e9e7932e30d925935075d9247a6cf856d5a9a634bb8c5e64f0905bb16e1a0",
+          "scope": "R109 supplementary declared record state coherence accounting; not new native physical identification or replacement acceptance."
+        }
+      ],
+      "figures": [
+        "Q35_G23_correlated_coherence_budget",
+        "Q37_Q40_conditioning_dephasing_CMI"
+      ],
+      "id": "Q40",
+      "method": "Declared finite-state relative entropy coherence accounting and conditioning dephasing CMI; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED",
+      "pdf_sha": "9f703728f0c747bfa337e27cdff55dfd7d3f80ea98bb7f183a51c422b47ead2b",
+      "png_sha": "05349c2978c4898b4f5f69707bd636793ff61a9f076283e6f7003e58d00372ad"
+    }
+  ],
+  "parent_convergence_sha256": "058ffb675365df1feb5b9bbf15980a3e2828d739e3bf84d006358ce8a48f8f22",
+  "parent_quality_matrix_sha256": "7ac1e12bd03b54c2c5f0d84d4fab7fcc5a2bef0ea949b18d29cc49739e7da00a"
+}

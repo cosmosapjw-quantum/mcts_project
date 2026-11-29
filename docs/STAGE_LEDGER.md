@@ -1,21 +1,21 @@
-# R108 R1-R10 / C1-C10
-R1: R69 authority, R107 parent; L46/L47 plus16 physical obligations.
-R2: exact18 original spans, R60/R23 evidence, primary learning/proper score/moment references.
-R3: fixed validation target vs dataset change, declared finite clock/physical calibration distinction.
-R4: fixed cohort and D4 mixture alternatives, positive relaxation mixture construction.
-R5: CE/KL and Jensen identities, interpolation moment equality and unbounded integrated time.
-R6: adversarial positivity check, exact counterexample, nonmonotonic heldout results.
-R7: Wolfram exact weights/moments/residue and independent NumPy/Fraction checks.
-R8: actual fixed cohort, paired arena and relaxation scope; no new physical admission.
-R9: original metric export and16 residual acceptance contracts with concrete prerequisites.
-R10: scoped claims, DAG and integrated original-deliverable handoff.
-C1: registered input, scope, finite check and tolerance.
-C2: R60 archive,1592 raw receipts, all source identity, original archives.
-C3: actual rule/root/target replay and D4/inference algorithms.
-C4: 4x3 fixed cohorts,35968 orientation inputs,384 initial roots,4 exact cases.
-C5: source108.py audit108.py eval108.py verify108.py plot108.py.
-C6: executed raw audit, corrected initial filename mismatch and retained log, successful runs.
-C7: independent NumPy conv, actual tensors/lineage, matched root and Fraction checks.
-C8: root/game uncertainty, pointwise comparisons and recorded cost, physical bounds.
-C9: six distinct PNG/PDF and source/format checks, same-agent review.
-C10: DAG/Git/verified Dropbox snapshot, remove exact standalone duplicates.
+# R109 R1–R10 and C1–C10
+R1: R69 authority/R108 parent; integrated 121 original item contract and bounded correlation bridge.
+R2: original archive spans and prior study core sections, Exa/SciSpace/Parallel correlation literature and R95/R97 states.
+R3: Layer A vs Q, conditioning subsystem vs endpoint maps, typed acceptance.
+R4: exact coherence budget and conditional map alternative, fixed-basis controls.
+R5: MI difference, CMI difference/bound via relative entropy contraction, endpoint DPI derivation.
+R6: GHZ and orthogonal-X conditioning counterexamples, preserve conditional success limits.
+R7: Wolfram controls and all declared state computations, direct conditional-block comparison.
+R8: actual cut/tripartition results and non-certification of physical closure.
+R9: revised eight-section study, per-ID exact source/claim/result/limit crosswalk.
+R10: scoped conclusions and integrated atlas, next discriminating science route.
+C1: registered exact inputs and no new native paths.
+C2: R95/R97 input hashes, 4184 raw receipt verification; three original archives.
+C3: independent partial-trace and dephasing algorithms, canonical item/figure selection.
+C4: 5760 states/19008 cuts/36288 triples,30 historical manifests and 121-item release design.
+C5: bridge109.py plot109.py integrate109.py render109.py package109.py and offline verifier.
+C6: executed calculations, 829 prior pair verification, all source spans, 30 manifest Git checks.
+C7: independent spectral/conditional block/bit-index checks and 52 unique external Git blob checks.
+C8: actual atlas full scratch extraction, 1340 content hashes,3529 local links,50 animation frames, Chrome index render.
+C9: same-agent scientific and index visual review, explicit limits, source/claim references and archive restoration checked.
+C10: scoped DAG/Git/Dropbox publication and exact duplicate archive cleanup.

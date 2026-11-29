@@ -1,0 +1,86 @@
+126:     def plot_markov_property_test(self, results: Dict[str, Any],
+127:                                  save_path: Optional[str] = None,
+128:                                  show: bool = True) -> Optional[str]:
+129:         """
+130:         Visualize Markov property test results.
+131:         
+132:         Args:
+133:             results: Validation results dictionary
+134:             save_path: Path to save figure
+135:             show: Whether to display the plot
+136:             
+137:         Returns:
+138:             Path to saved figure or Figure object
+139:         """
+140:         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+141:         fig.suptitle('Markov Property Test Results', fontsize=16)
+142:         
+143:         # Extract data
+144:         markov_test = results['markov_test']
+145:         js_divs = markov_test['js_divergences']
+146:         
+147:         # Plot 1: JS divergence by order
+148:         orders = sorted(js_divs.keys())
+149:         divergences = [js_divs[o] for o in orders]
+150:         
+151:         bars = ax1.bar(orders, divergences, color=self.colors['primary'])
+152:         
+153:         # Color bars based on threshold
+154:         threshold = 0.01
+155:         for i, (order, div) in enumerate(zip(orders, divergences)):
+156:             if div < threshold:
+157:                 bars[i].set_color(self.colors['success'])
+158:             else:
+159:                 bars[i].set_color(self.colors['warning'])
+160:         
+161:         ax1.axhline(y=threshold, color='k', linestyle='--', 
+162:                    label=f'Markovian threshold ({threshold})')
+163:         ax1.set_xlabel('Markov Order')
+164:         ax1.set_ylabel('JS Divergence')
+165:         ax1.set_title('Jensen-Shannon Divergence Test')
+166:         ax1.legend()
+167:         ax1.grid(True, alpha=0.3)
+168:         
+169:         # Plot 2: Transition matrix heatmap (if available)
+170:         if 'transition_matrices' in markov_test:
+171:             matrices = markov_test['transition_matrices']
+172:             if 1 in matrices:
+173:                 trans_matrix = matrices[1]
+174:                 
+175:                 im = ax2.imshow(trans_matrix, cmap='YlOrRd', aspect='auto')
+176:                 ax2.set_xlabel('Next State')
+177:                 ax2.set_ylabel('Current State')
+178:                 ax2.set_title('First-Order Transition Matrix')
+179:                 
+180:                 # Add colorbar
+181:                 cbar = plt.colorbar(im, ax=ax2)
+182:                 cbar.set_label('Transition Probability')
+183:         else:
+184:             # Alternative visualization
+185:             ax2.text(0.5, 0.5, 
+186:                     f"Markovian: {'YES' if markov_test['markovian'] else 'NO'}\n" +
+187:                     f"JS(2): {js_divs.get(2, 0):.6f}\n" +
+188:                     f"JS(3): {js_divs.get(3, 0):.6f}",
+189:                     transform=ax2.transAxes,
+190:                     fontsize=14,
+191:                     ha='center',
+192:                     va='center',
+193:                     bbox=dict(boxstyle="round,pad=0.5", 
+194:                              facecolor=self.colors['success'] if markov_test['markovian'] 
+195:                                       else self.colors['warning'],
+196:                              alpha=0.8))
+197:             ax2.axis('off')
+198:         
+199:         plt.tight_layout()
+200:         
+201:         if save_path:
+202:             plt.savefig(save_path, dpi=300, bbox_inches='tight')
+203:             logger.info(f"Saved Markov test plot to {save_path}")
+204:             if show:
+205:                 plt.show()
+206:             plt.close()
+207:             return save_path
+208:         else:
+209:             if show:
+210:                 plt.show()
+211:             return fig

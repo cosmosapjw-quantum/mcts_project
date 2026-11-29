@@ -1,0 +1,16 @@
+1797:     def _plot_entanglement(self, ax):
+1798:         """Plot entanglement measures"""
+1799:         if 'entanglement' not in self.results['quantum_phenomena']:
+1800:             ax.text(0.5, 0.5, 'No entanglement data', ha='center', va='center')
+1801:             ax.set_title('Entanglement')
+1802:             return
+1803:             
+1804:         ent_results = self.results['quantum_phenomena']['entanglement']
+1805:         if ent_results:
+1806:             entropies = [r['entanglement_entropy'] for r in ent_results]
+1807:             
+1808:             ax.hist(entropies, bins=30, alpha=0.7, edgecolor='black')
+1809:             ax.set_xlabel('Von Neumann Entropy')
+1810:             ax.set_ylabel('Count')
+1811:             ax.set_title('Action Entanglement')
+1812:             ax.grid(True, alpha=0.3)

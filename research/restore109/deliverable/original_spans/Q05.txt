@@ -1,0 +1,144 @@
+1037:     def validate_entropy_production_consistency(self, save_plots: bool = True) -> Dict[str, Any]:
+1038:         """Validate consistency between entropy production formula and temporal entropy change
+1039:         
+1040:         This method:
+1041:         1. Extracts entropy production σ from flux-force thermodynamic formula
+1042:         2. Computes dS/dt from temporal entropy evolution
+1043:         3. Validates that σ ≈ dS/dt (within physical tolerances)
+1044:         4. Creates visualization plots showing the comparison
+1045:         """
+1046:         
+1047:         logger.info("Validating entropy production consistency between formula and temporal data...")
+1048:         
+1049:         # Extract temporal thermodynamic data
+1050:         temporal_data = self.extract_temporal_thermodynamic_data()
+1051:         times = temporal_data['timestamps']
+1052:         
+1053:         # Get extractor for validation
+1054:         try:
+1055:             import sys
+1056:             from pathlib import Path
+1057:             sys.path.insert(0, str(Path(__file__).parent.parent))
+1058:             from authentic_mcts_physics_extractor import AuthenticMCTSPhysicsExtractor
+1059:             extractor = AuthenticMCTSPhysicsExtractor(self.mcts_data)
+1060:             
+1061:             # Get temperatures from extractor
+1062:             temperatures = extractor.extract_temperatures()
+1063:             
+1064:             # Perform validation
+1065:             validation_results = extractor.validate_entropy_production_consistency(times, temperatures)
+1066:             
+1067:         except Exception as e:
+1068:             logger.error(f"Failed to perform entropy production validation: {e}")
+1069:             return {'validation_passed': False, 'error': str(e)}
+1070:         
+1071:         # Create validation plots
+1072:         if save_plots:
+1073:             fig, axes = plt.subplots(2, 2, figsize=(15, 12))
+1074:             fig.suptitle('Entropy Production Consistency Validation', fontsize=16, fontweight='bold')
+1075:             
+1076:             # Plot 1: Entropy production from formula vs temperature
+1077:             ax1 = axes[0, 0]
+1078:             entropy_production = validation_results['entropy_production_formula']
+1079:             ax1.plot(temperatures, entropy_production, 'o-', linewidth=2, 
+1080:                     label='σ (flux-force formula)', color='red')
+1081:             ax1.set_xlabel('Temperature T')
+1082:             ax1.set_ylabel('Entropy Production σ')
+1083:             ax1.set_title('Entropy Production from Thermodynamic Formula')
+1084:             ax1.legend()
+1085:             ax1.grid(True, alpha=0.3)
+1086:             
+1087:             # Plot 2: Temporal entropy evolution
+1088:             ax2 = axes[0, 1]
+1089:             temporal_entropy = validation_results['temporal_entropy']
+1090:             ax2.plot(times, temporal_entropy['von_neumann_entropy'], '-', 
+1091:                     label='Von Neumann S', linewidth=2)
+1092:             ax2.plot(times, temporal_entropy['policy_entropy'], '-', 
+1093:                     label='Policy S', linewidth=2)
+1094:             ax2.plot(times, temporal_entropy['total_entropy'], '-', 
+1095:                     label='Total S', linewidth=2)
+1096:             ax2.set_xlabel('Time t')
+1097:             ax2.set_ylabel('Entropy S(t)')
+1098:             ax2.set_title('Temporal Entropy Evolution')
+1099:             ax2.legend()
+1100:             ax2.grid(True, alpha=0.3)
+1101:             
+1102:             # Plot 3: dS/dt comparison
+1103:             ax3 = axes[1, 0]
+1104:             derivatives = validation_results['temporal_derivatives']
+1105:             ax3.plot(times, derivatives['dS_dt_von_neumann'], '-', 
+1106:                     label='dS/dt (Von Neumann)', linewidth=2)
+1107:             ax3.plot(times, derivatives['dS_dt_policy'], '-', 
+1108:                     label='dS/dt (Policy)', linewidth=2) 
+1109:             ax3.plot(times, derivatives['dS_dt_total'], '-', 
+1110:                     label='dS/dt (Total)', linewidth=2)
+1111:             
+1112:             # Add horizontal line for average σ
+1113:             T_index = len(temperatures) // 2
+1114:             sigma_avg = entropy_production[T_index]
+1115:             ax3.axhline(y=sigma_avg, color='red', linestyle='--', linewidth=2,
+1116:                        label=f'σ (avg) = {sigma_avg:.6f}')
+1117:             
+1118:             ax3.set_xlabel('Time t')
+1119:             ax3.set_ylabel('dS/dt')
+1120:             ax3.set_title('Temporal Entropy Derivatives vs σ')
+1121:             ax3.legend()
+1122:             ax3.grid(True, alpha=0.3)
+1123:             
+1124:             # Plot 4: Consistency check summary
+1125:             ax4 = axes[1, 1]
+1126:             checks = validation_results['consistency_checks']
+1127:             
+1128:             # Bar chart of relative errors
+1129:             entropy_types = ['Von Neumann', 'Policy', 'Total']
+1130:             errors = [checks['von_neumann']['relative_error'], 
+1131:                      checks['policy']['relative_error'],
+1132:                      checks['total']['relative_error']]
+1133:             colors = ['green' if checks[key]['consistent'] else 'red' 
+1134:                      for key in ['von_neumann', 'policy', 'total']]
+1135:             
+1136:             bars = ax4.bar(entropy_types, errors, color=colors, alpha=0.7)
+1137:             ax4.axhline(y=0.5, color='orange', linestyle='--', linewidth=2,
+1138:                        label='50% tolerance')
+1139:             ax4.set_ylabel('Relative Error |σ - dS/dt|/|dS/dt|')
+1140:             ax4.set_title('Consistency Check Results')
+1141:             ax4.legend()
+1142:             ax4.grid(True, alpha=0.3)
+1143:             
+1144:             # Add value labels on bars
+1145:             for bar, error in zip(bars, errors):
+1146:                 height = bar.get_height()
+1147:                 ax4.text(bar.get_x() + bar.get_width()/2., height + 0.01,
+1148:                         f'{error:.1%}', ha='center', va='bottom', fontweight='bold')
+1149:             
+1150:             plt.tight_layout()
+1151:             
+1152:             if save_plots:
+1153:                 plt.savefig(self.output_dir / 'entropy_production_validation.png', 
+1154:                            dpi=300, bbox_inches='tight')
+1155:                 logger.info("Saved entropy production validation plot")
+1156:         
+1157:         # Summary results
+1158:         overall_passed = validation_results['validation_passed']
+1159:         consistency_summary = {
+1160:             'validation_passed': overall_passed,
+1161:             'consistency_checks': validation_results['consistency_checks'],
+1162:             'second_law_satisfied': all(validation_results['second_law_check'].values()),
+1163:             'overall_consistent': validation_results['overall_consistent']
+1164:         }
+1165:         
+1166:         # Log summary
+1167:         logger.info(f"Entropy production validation summary:")
+1168:         logger.info(f"  Overall validation passed: {overall_passed}")
+1169:         logger.info(f"  Second Law satisfied: {consistency_summary['second_law_satisfied']}")
+1170:         logger.info(f"  At least one entropy measure consistent: {consistency_summary['overall_consistent']}")
+1171:         
+1172:         for entropy_type, results in validation_results['consistency_checks'].items():
+1173:             status = "✓" if results['consistent'] else "✗"
+1174:             logger.info(f"  {entropy_type.title()}: {status} (error: {results['relative_error']:.1%})")
+1175:         
+1176:         return {
+1177:             **consistency_summary,
+1178:             'full_validation_results': validation_results,
+1179:             'figure': fig if save_plots else None
+1180:         }

@@ -1,0 +1,16 @@
+1621:     def _plot_authentic_temperature(self, ax):
+1622:         """Plot authentic temperature measurements"""
+1623:         if 'temperatures' not in self.results['authentic_measurements']:
+1624:             ax.text(0.5, 0.5, 'No temperature data', ha='center', va='center')
+1625:             ax.set_title('Authentic Temperature')
+1626:             return
+1627:             
+1628:         temps = [t['temperature'] for t in self.results['authentic_measurements']['temperatures']]
+1629:         ax.hist(temps, bins=30, alpha=0.7, edgecolor='black')
+1630:         ax.axvline(np.mean(temps), color='red', linestyle='--', 
+1631:                   label=f'Mean: {np.mean(temps):.3f}')
+1632:         ax.set_xlabel('Temperature (measured from π ∝ exp(β·Q))')
+1633:         ax.set_ylabel('Count')
+1634:         ax.set_title('Authentic Temperature Measurements')
+1635:         ax.legend()
+1636:         ax.grid(True, alpha=0.3)

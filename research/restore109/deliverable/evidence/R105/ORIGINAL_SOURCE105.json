@@ -1,0 +1,1742 @@
+{
+  "archives": {
+    "mcts_study.zip": "40057e44a49097a552933791a434afd075ac086d507a3af519e727af54ee61a4",
+    "omoknuni_quantum-main.zip": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+    "quantum.zip": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9"
+  },
+  "authority": "R69 archived source spans and RG study documents",
+  "items": [
+    {
+      "acceptance": "Define scale transformation and normalized state/kernel, test semigroup/closure against heldout; fixed points only on defined map.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L13",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_rg_flow_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate honest RG flow visualization from measurements\"\"\"",
+        "        # Use the new RG flow analysis",
+        "        try:",
+        "            from .authentic_physics_extractor import AuthenticPhysicsExtractor",
+        "        except ImportError:",
+        "            from authentic_physics_extractor import AuthenticPhysicsExtractor",
+        "        try:",
+        "            from .rg_flow_visualizer import RGFlowVisualizer",
+        "        except ImportError:",
+        "            from rg_flow_visualizer import RGFlowVisualizer",
+        "        ",
+        "        physics_extractor = AuthenticPhysicsExtractor()",
+        "        visualizer = RGFlowVisualizer(str(self.config.output_dir))",
+        "        ",
+        "        # Check if we have RG flow results already",
+        "        if 'rg_flow' in self.results.get('quantum_phenomena', {}):",
+        "            rg_results = self.results['quantum_phenomena']['rg_flow']",
+        "        else:",
+        "            return {}  # No RG flow data available",
+        "        ",
+        "        # Store in results",
+        "        self.results['rg_flow_analysis'] = rg_results",
+        "        ",
+        "        # Generate visualizations",
+        "        plot_paths = {}",
+        "        ",
+        "        if rg_results and 'trajectories' in rg_results and rg_results['trajectories']:",
+        "            # Main RG flow plot",
+        "            path1 = visualizer.plot_rg_flow_trajectories(rg_results)",
+        "            plot_paths['rg_flow_trajectories'] = path1",
+        "            ",
+        "            # Fixed point analysis",
+        "            if rg_results.get('fixed_points'):",
+        "                path2 = visualizer.plot_fixed_point_analysis(rg_results)",
+        "                plot_paths['rg_fixed_points'] = path2",
+        "            ",
+        "            # Scale-dependent observables",
+        "            if rg_results.get('ensemble_analysis', {}).get('ensemble_flow'):",
+        "                path3 = visualizer.plot_scale_dependent_observables(rg_results)",
+        "                plot_paths['rg_scale_observables'] = path3",
+        "            ",
+        "            return plot_paths",
+        "        else:",
+        "            # No RG data - create placeholder plot",
+        "            fig, ax = plt.subplots(1, 1, figsize=(8, 6))",
+        "            ax.text(0.5, 0.5, 'No RG Flow Data\\n(Insufficient depth-wise information)', ",
+        "                   transform=ax.transAxes, ha='center', va='center',",
+        "                   bbox=dict(boxstyle='round', facecolor='lightcoral', alpha=0.7),",
+        "                   fontsize=14, weight='bold')",
+        "            ax.set_title('RG Flow Analysis')",
+        "            ax.axis('off')",
+        "            ",
+        "            rg_path = self.config.output_dir / 'rg_flow_analysis.png'",
+        "            fig.savefig(rg_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "            plt.close(fig)",
+        "            ",
+        "            return {'rg_flow': str(rg_path)}"
+      ],
+      "source_function": "_generate_rg_flow_plots",
+      "span": [
+        1859,
+        1916
+      ]
+    },
+    {
+      "acceptance": "Specified map on probability laws or couplings; autonomous closure and multiscale predictive validation; time decimation distinct.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L29",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "member_sha": "9bdf459942df73695220e6b4a427bfb4382dedb57aff8fd280c70e02ff15808a",
+      "source_excerpt": [
+        "    def plot_rg_flow(self, ax):",
+        "        \"\"\"Plot RG flow if measured\"\"\"",
+        "        rg_data = self.results.get('rg_flow', {})",
+        "        ",
+        "        if rg_data and 'flow_trajectories' in rg_data:",
+        "            # Plot measured RG flow",
+        "            trajectories = rg_data['flow_trajectories']",
+        "            ",
+        "            for i, traj in enumerate(trajectories[:5]):  # Show first 5",
+        "                scales = [p['scale'] for p in traj]",
+        "                q_means = [p['q_mean'] for p in traj]",
+        "                ",
+        "                ax.plot(scales, q_means, alpha=0.6, label=f'Trajectory {i+1}')",
+        "                ",
+        "                # Add flow arrows",
+        "                for j in range(len(scales)-1):",
+        "                    ax.annotate('', xy=(scales[j+1], q_means[j+1]), ",
+        "                               xytext=(scales[j], q_means[j]),",
+        "                               arrowprops=dict(arrowstyle='->', alpha=0.3))",
+        "            ",
+        "            ax.set_xlabel('RG Scale log\u2082(k)')",
+        "            ax.set_ylabel('Mean Q-value')",
+        "            ax.set_title('RG Flow Trajectories')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            self.add_measurement_label(ax)",
+        "        else:",
+        "            self.add_no_data_label(ax, 'No RG flow data')",
+        "            ax.set_title('RG Flow Analysis')"
+      ],
+      "source_function": "plot_rg_flow",
+      "span": [
+        207,
+        235
+      ]
+    },
+    {
+      "acceptance": "Derive normalized transformation and flow trajectories with coupling coordinates and actual coarse measure, verify composition and fixed points.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L35",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/rg_flow_visualizer.py",
+      "member_sha": "e8155b8391697f7bd851689596869accb1758f385d300a48b10e58a65707a8b5",
+      "source_excerpt": [
+        "    def plot_rg_flow_trajectories(self, flow_data: Dict[str, Any], ",
+        "                                 save_path: Optional[str] = None) -> str:",
+        "        \"\"\"",
+        "        Plot RG flow trajectories in parameter space.",
+        "        ",
+        "        Args:",
+        "            flow_data: RG flow analysis results",
+        "            save_path: Optional path to save figure",
+        "            ",
+        "        Returns:",
+        "            Path to saved figure",
+        "        \"\"\"",
+        "        fig, axes = plt.subplots(2, 2, figsize=(12, 10))",
+        "        fig.suptitle('Renormalization Group Flow in MCTS', fontsize=16)",
+        "        ",
+        "        # Plot 1: Q-value evolution along RG flow",
+        "        ax = axes[0, 0]",
+        "        trajectories = flow_data.get('trajectories', [])",
+        "        ",
+        "        for i, traj in enumerate(trajectories[:10]):  # Show first 10",
+        "            flow_points = traj.get('flow_points', [])",
+        "            if flow_points:",
+        "                scales = [p['scale'] for p in flow_points]",
+        "                q_means = [p['q_mean'] for p in flow_points]",
+        "                ax.plot(scales, q_means, 'o-', alpha=0.6, label=f'Game {i+1}')",
+        "        ",
+        "        ax.set_xlabel('RG Scale (tree depth)')",
+        "        ax.set_ylabel('Mean Q-value')",
+        "        ax.set_title('Q-value Evolution Under RG Flow')",
+        "        ax.grid(True, alpha=0.3)",
+        "        if len(trajectories) <= 5:",
+        "            ax.legend()",
+        "        ",
+        "        # Plot 2: Variance flow (running coupling)",
+        "        ax = axes[0, 1]",
+        "        for i, traj in enumerate(trajectories[:10]):",
+        "            flow_points = traj.get('flow_points', [])",
+        "            if flow_points:",
+        "                scales = [p['scale'] for p in flow_points]",
+        "                variances = [p['q_variance'] for p in flow_points]",
+        "                ax.semilogy(scales, variances, 'o-', alpha=0.6)",
+        "        ",
+        "        ax.set_xlabel('RG Scale (tree depth)')",
+        "        ax.set_ylabel('Q-value Variance (log scale)')",
+        "        ax.set_title('Running Coupling Evolution')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 3: Beta function",
+        "        ax = axes[1, 0]",
+        "        ensemble = flow_data.get('ensemble_analysis', {})",
+        "        ensemble_flow = ensemble.get('ensemble_flow', [])",
+        "        ",
+        "        if len(ensemble_flow) >= 2:",
+        "            # Calculate beta function from ensemble average",
+        "            scales = [p['scale'] for p in ensemble_flow]",
+        "            variances = [p['q_variance'] for p in ensemble_flow]",
+        "            ",
+        "            beta_function = []",
+        "            for i in range(1, len(scales)):",
+        "                if scales[i] != scales[i-1]:",
+        "                    beta = (variances[i] - variances[i-1]) / (scales[i] - scales[i-1])",
+        "                    beta_function.append(beta)",
+        "                ",
+        "            if beta_function:",
+        "                ax.plot(scales[1:], beta_function, 'ro-', markersize=8, linewidth=2)",
+        "                ax.axhline(0, color='k', linestyle='--', alpha=0.5)",
+        "                ax.set_xlabel('RG Scale')",
+        "                ax.set_ylabel('\u03b2(g) = dg/d(scale)')",
+        "                ax.set_title('RG Beta Function')",
+        "                ax.grid(True, alpha=0.3)",
+        "                ",
+        "                # Mark fixed points",
+        "                fixed_points = flow_data.get('fixed_points', [])",
+        "                for fp in fixed_points:",
+        "                    ax.axvline(fp['scale'], color='red', linestyle=':', alpha=0.7)",
+        "                    ax.text(fp['scale'], ax.get_ylim()[1]*0.9, ",
+        "                           f\"{fp['type']}\", rotation=90, va='top')",
+        "        ",
+        "        # Plot 4: Flow diagram in 2D parameter space",
+        "        ax = axes[1, 1]",
+        "        self._plot_2d_flow_diagram(ax, trajectories)",
+        "        ",
+        "        plt.tight_layout()",
+        "        ",
+        "        if save_path is None:",
+        "            save_path = f\"{self.output_dir}/rg_flow_analysis.png\"",
+        "        ",
+        "        fig.savefig(save_path, dpi=150, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return save_path"
+      ],
+      "source_function": "plot_rg_flow_trajectories",
+      "span": [
+        25,
+        115
+      ]
+    },
+    {
+      "acceptance": "Define 2D projected flow and full-state closure/residual; reference stationarity not native physical fixed point.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L36",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/rg_flow_visualizer.py",
+      "member_sha": "e8155b8391697f7bd851689596869accb1758f385d300a48b10e58a65707a8b5",
+      "source_excerpt": [
+        "    def _plot_2d_flow_diagram(self, ax, trajectories: List[Dict[str, Any]]):",
+        "        \"\"\"Create 2D flow diagram in (variance, entropy) space\"\"\"",
+        "        # Extract flow in 2D parameter space",
+        "        for traj in trajectories[:5]:  # Show first 5 clearly",
+        "            flow_points = traj.get('flow_points', [])",
+        "            if len(flow_points) >= 2:",
+        "                variances = [p['q_variance'] for p in flow_points]",
+        "                entropies = [p['visit_entropy'] for p in flow_points]",
+        "                ",
+        "                # Plot trajectory",
+        "                ax.plot(variances, entropies, 'o-', alpha=0.5, markersize=4)",
+        "                ",
+        "                # Add flow arrows",
+        "                for i in range(len(variances)-1):",
+        "                    dx = variances[i+1] - variances[i]",
+        "                    dy = entropies[i+1] - entropies[i]",
+        "                    ",
+        "                    if abs(dx) + abs(dy) > 0.01:  # Skip tiny movements",
+        "                        arrow = FancyArrowPatch(",
+        "                            (variances[i], entropies[i]),",
+        "                            (variances[i] + 0.8*dx, entropies[i] + 0.8*dy),",
+        "                            arrowstyle='->', mutation_scale=15,",
+        "                            alpha=0.3, color='black'",
+        "                        )",
+        "                        ax.add_patch(arrow)",
+        "        ",
+        "        ax.set_xlabel('Q-value Variance')",
+        "        ax.set_ylabel('Visit Entropy')",
+        "        ax.set_title('RG Flow in Parameter Space')",
+        "        ax.grid(True, alpha=0.3)"
+      ],
+      "source_function": "_plot_2d_flow_diagram",
+      "span": [
+        117,
+        146
+      ]
+    },
+    {
+      "acceptance": "Original WF candidate fails beta_g; frozen-tau solution unstable; derive autonomous corrected coupling flow before physical fixed-point claim.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L37",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/rg_flow_visualizer.py",
+      "member_sha": "e8155b8391697f7bd851689596869accb1758f385d300a48b10e58a65707a8b5",
+      "source_excerpt": [
+        "    def plot_fixed_point_analysis(self, flow_data: Dict[str, Any],",
+        "                                 save_path: Optional[str] = None) -> str:",
+        "        \"\"\"",
+        "        Detailed analysis of RG fixed points.",
+        "        ",
+        "        Args:",
+        "            flow_data: RG flow analysis results",
+        "            save_path: Optional path to save figure",
+        "            ",
+        "        Returns:",
+        "            Path to saved figure",
+        "        \"\"\"",
+        "        fig, axes = plt.subplots(1, 2, figsize=(12, 5))",
+        "        fig.suptitle('RG Fixed Point Analysis', fontsize=16)",
+        "        ",
+        "        # Plot 1: Fixed point distribution",
+        "        ax = axes[0]",
+        "        fixed_points = flow_data.get('fixed_points', [])",
+        "        ",
+        "        if fixed_points:",
+        "            scales = [fp['mean_scale'] for fp in fixed_points]",
+        "            couplings = [fp['mean_coupling'] for fp in fixed_points]",
+        "            counts = [fp['count'] for fp in fixed_points]",
+        "            stabilities = [fp['stability'] for fp in fixed_points]",
+        "            ",
+        "            # Size by count, color by stability",
+        "            scatter = ax.scatter(scales, couplings, s=np.array(counts)*50,",
+        "                               c=stabilities, cmap='RdYlBu', alpha=0.7,",
+        "                               edgecolors='black', linewidth=1)",
+        "            ",
+        "            ax.set_xlabel('RG Scale')",
+        "            ax.set_ylabel('Coupling (Q-variance)')",
+        "            ax.set_title('Fixed Point Locations')",
+        "            ax.grid(True, alpha=0.3)",
+        "            ",
+        "            # Add colorbar",
+        "            cbar = plt.colorbar(scatter, ax=ax)",
+        "            cbar.set_label('Stability (fraction stable)')",
+        "        ",
+        "        # Plot 2: Universality analysis",
+        "        ax = axes[1]",
+        "        universality = flow_data.get('ensemble_analysis', {}).get('universality_measure', {})",
+        "        ",
+        "        if universality and 'mean_scaling_exponent' in universality:",
+        "            # Show distribution of scaling exponents",
+        "            exponent = universality['mean_scaling_exponent']",
+        "            std = universality['std_scaling_exponent']",
+        "            n_traj = universality['n_valid_trajectories']",
+        "            ",
+        "            if not np.isnan(exponent):",
+        "                # Create gaussian distribution visualization",
+        "                x = np.linspace(exponent - 3*std, exponent + 3*std, 100)",
+        "                y = np.exp(-(x - exponent)**2 / (2*std**2)) / (std * np.sqrt(2*np.pi))",
+        "                ",
+        "                ax.fill_between(x, y, alpha=0.5, label=f'n={n_traj} trajectories')",
+        "                ax.axvline(exponent, color='red', linestyle='--', ",
+        "                          label=f'Mean = {exponent:.3f}')",
+        "                ",
+        "                # Compare to known universality classes",
+        "                known_exponents = {",
+        "                    'Mean Field': -0.5,",
+        "                    '2D Ising': -1.0,",
+        "                    'Gaussian': 0.0",
+        "                }",
+        "                ",
+        "                for name, value in known_exponents.items():",
+        "                    ax.axvline(value, color='gray', linestyle=':', alpha=0.5)",
+        "                    ax.text(value, ax.get_ylim()[1]*0.9, name, ",
+        "                           rotation=90, va='top', ha='right')",
+        "                ",
+        "                ax.set_xlabel('Scaling Exponent')",
+        "                ax.set_ylabel('Probability Density')",
+        "                ax.set_title('Universality Class Analysis')",
+        "                ax.legend()",
+        "                ax.grid(True, alpha=0.3)",
+        "        ",
+        "        plt.tight_layout()",
+        "        ",
+        "        if save_path is None:",
+        "            save_path = f\"{self.output_dir}/rg_fixed_points.png\"",
+        "        ",
+        "        fig.savefig(save_path, dpi=150, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return save_path"
+      ],
+      "source_function": "plot_fixed_point_analysis",
+      "span": [
+        148,
+        232
+      ]
+    },
+    {
+      "acceptance": "Scale-dependent entropy/Q/participation and cumulants with fixed normalization, joint adjacent-block law and uncertainty; controlled limit.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L38",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/rg_flow_visualizer.py",
+      "member_sha": "e8155b8391697f7bd851689596869accb1758f385d300a48b10e58a65707a8b5",
+      "source_excerpt": [
+        "    def plot_scale_dependent_observables(self, flow_data: Dict[str, Any],",
+        "                                       save_path: Optional[str] = None) -> str:",
+        "        \"\"\"",
+        "        Plot how various observables change with RG scale.",
+        "        ",
+        "        Args:",
+        "            flow_data: RG flow analysis results",
+        "            save_path: Optional path to save figure",
+        "            ",
+        "        Returns:",
+        "            Path to saved figure",
+        "        \"\"\"",
+        "        ensemble = flow_data.get('ensemble_analysis', {})",
+        "        ensemble_flow = ensemble.get('ensemble_flow', [])",
+        "        ",
+        "        if not ensemble_flow:",
+        "            logger.warning(\"No ensemble flow data to plot\")",
+        "            return \"\"",
+        "        ",
+        "        fig, axes = plt.subplots(2, 2, figsize=(12, 10))",
+        "        fig.suptitle('Scale-Dependent Observables', fontsize=16)",
+        "        ",
+        "        scales = [p['scale'] for p in ensemble_flow]",
+        "        ",
+        "        # Plot 1: Mean Q-value with error bars",
+        "        ax = axes[0, 0]",
+        "        q_means = [p['q_mean'] for p in ensemble_flow]",
+        "        q_stds = [p['q_mean_std'] for p in ensemble_flow]",
+        "        ",
+        "        ax.errorbar(scales, q_means, yerr=q_stds, fmt='o-', capsize=5)",
+        "        ax.set_xlabel('RG Scale')",
+        "        ax.set_ylabel('Mean Q-value')",
+        "        ax.set_title('Q-value Renormalization')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 2: Variance (running coupling)",
+        "        ax = axes[0, 1]",
+        "        variances = [p['q_variance'] for p in ensemble_flow]",
+        "        var_stds = [p['q_variance_std'] for p in ensemble_flow]",
+        "        ",
+        "        ax.errorbar(scales, variances, yerr=var_stds, fmt='o-', capsize=5, color='red')",
+        "        ax.set_xlabel('RG Scale')",
+        "        ax.set_ylabel('Q-value Variance')",
+        "        ax.set_title('Running Coupling g(scale)')",
+        "        ax.set_yscale('log')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 3: Entropy evolution",
+        "        ax = axes[1, 0]",
+        "        entropies = [p['entropy'] for p in ensemble_flow]",
+        "        ent_stds = [p['entropy_std'] for p in ensemble_flow]",
+        "        ",
+        "        ax.errorbar(scales, entropies, yerr=ent_stds, fmt='o-', capsize=5, color='green')",
+        "        ax.set_xlabel('RG Scale')",
+        "        ax.set_ylabel('Visit Entropy')",
+        "        ax.set_title('Information Loss Under RG')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 4: Participation ratio",
+        "        ax = axes[1, 1]",
+        "        participation = [p['participation_ratio'] for p in ensemble_flow]",
+        "        ",
+        "        ax.plot(scales, participation, 'o-', color='purple')",
+        "        ax.set_xlabel('RG Scale')",
+        "        ax.set_ylabel('Participation Ratio')",
+        "        ax.set_title('Effective Degrees of Freedom')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        plt.tight_layout()",
+        "        ",
+        "        if save_path is None:",
+        "            save_path = f\"{self.output_dir}/rg_scale_observables.png\"",
+        "        ",
+        "        fig.savefig(save_path, dpi=150, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return save_path"
+      ],
+      "source_function": "plot_scale_dependent_observables",
+      "span": [
+        234,
+        310
+      ]
+    }
+  ],
+  "study_selected": [
+    {
+      "excerpts": [
+        [
+          5,
+          "We present a rigorous quantum field theory formulation of Monte Carlo Tree Search (MCTS) based on discrete information time \u03c4(N) = log(N+2). Starting from the classical UCB formula, we derive the PUCT action S[\u03b3] = -\u03a3[log N(s,a) + \u03bb log P(a|s)] through variational principles. The framework maps tree search onto a path integral formalism with an effective Planck constant \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)). Tree-level analysis recovers classical MCTS, while one-loop quantum corrections yield enhanced UCB formulas with measurable performance improvements. The discrete tree structure provides natural UV regularization, connecting to renormalization group flow. All results are implementable on classical hardware with controlled overhead."
+        ],
+        [
+          67,
+          "**Key Result**: The coupling constant relates to exploration strength:"
+        ],
+        [
+          230,
+          "### 5.3 Connection to Renormalization"
+        ],
+        [
+          237,
+          "where g = 1/\u221aN is the quantum coupling."
+        ],
+        [
+          241,
+          "2. Integrating out high-momentum modes \u2192 coarse-graining"
+        ],
+        [
+          430,
+          "### 8.1 Information Scaling Test"
+        ],
+        [
+          433,
+          "def validate_information_scaling(game, num_trials=100):"
+        ],
+        [
+          434,
+          "    \"\"\"Test \u03c4(N) = log(N+2) scaling law\"\"\""
+        ],
+        [
+          448,
+          "            # Measure entropy before simulation"
+        ],
+        [
+          449,
+          "            entropy_before = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          454,
+          "            # Measure entropy after"
+        ],
+        [
+          455,
+          "            entropy_after = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          458,
+          "            info_gain = entropy_before - entropy_after"
+        ],
+        [
+          462,
+          "        # Fit 1/N scaling for information gain"
+        ],
+        [
+          477,
+          "def compute_tree_entropy(node):"
+        ],
+        [
+          478,
+          "    \"\"\"Compute entropy of visit distribution in tree\"\"\""
+        ],
+        [
+          485,
+          "    # Shannon entropy"
+        ],
+        [
+          486,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))"
+        ],
+        [
+          490,
+          "        entropy += p * compute_tree_entropy(child)"
+        ],
+        [
+          492,
+          "    return entropy"
+        ],
+        [
+          545,
+          "def measure_coupling_flow(game, N_values):"
+        ],
+        [
+          546,
+          "    \"\"\"Measure effective coupling constant evolution\"\"\""
+        ],
+        [
+          551,
+          "    couplings = []"
+        ],
+        [
+          558,
+          "        # Measure effective coupling"
+        ],
+        [
+          565,
+          "        couplings.append({"
+        ],
+        [
+          572,
+          "    return couplings"
+        ],
+        [
+          599,
+          "6. **Connection to RG flow** through coarse-graining of tree layers"
+        ]
+      ],
+      "lines": 602,
+      "member": "mcts_study/v3.0/qft-mcts-foundations.md",
+      "relevant_line_count": 27,
+      "sha256": "a0fc2fbda4a07e9b663a59e997e4a418c2f19aed04b071594b970d1f44c13ea3"
+    },
+    {
+      "excerpts": [
+        [
+          5,
+          "We develop the open quantum system formulation of MCTS, showing how environmental interactions lead to decoherence and the emergence of classical objectivity. Starting from the continuous Lindblad master equation, we derive its discrete-time version appropriate for MCTS evolution. The formalism reconciles position basis states |s,a\u27e9 with path states |\u03c8\u27e9 through partial trace operations. We detail the MinHash projection operator P_h and show how Dirichlet noise and evaluation uncertainty act as thermal baths. Quantum Darwinism explains convergence through redundant information encoding I(S:F) = H(S) - H(S|F) across tree fragments, with scaling R_\u03b4 ~ N^(-1/2). The Schwinger-Keldysh formalism on the closed-time contour justifies the decay of \u210f_eff(N) and provides numerical methods to validate the fluctuation-dissipation theorem."
+        ],
+        [
+          55,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          57,
+          "**Definition 2.3** (Entropy)"
+        ],
+        [
+          220,
+          "where H(\u00b7) is von Neumann entropy."
+        ],
+        [
+          240,
+          "**Theorem 5.1** (Darwinism Scaling)"
+        ],
+        [
+          258,
+          "7. Branching factor b enters through entropy H(S) ~ log b \u25a1"
+        ],
+        [
+          326,
+          "Classical objectivity emerges when variance across fragments becomes small:"
+        ],
+        [
+          372,
+          "- \u03b3_k(\u03c4) are time-dependent coupling constants"
+        ],
+        [
+          596,
+          "        # Von Neumann entropy"
+        ],
+        [
+          599,
+          "        entropy = -np.sum(eigenvals * np.log(eigenvals))"
+        ],
+        [
+          609,
+          "            'entropy': entropy,"
+        ],
+        [
+          612,
+          "            'max_entropy': np.log(self.dim),"
+        ],
+        [
+          627,
+          "    # Compute system entropy"
+        ],
+        [
+          668,
+          "        'scaling_exponent': alpha,"
+        ],
+        [
+          671,
+          "        'system_entropy': H_system,"
+        ],
+        [
+          691,
+          "    # Estimate conditional entropy H(S|F)"
+        ],
+        [
+          820,
+          "        'entropy': [],"
+        ],
+        [
+          831,
+          "        metrics['entropy'].append(measures['entropy'])"
+        ],
+        [
+          841,
+          "    # Analyze scaling"
+        ],
+        [
+          842,
+          "    return analyze_decoherence_scaling(metrics)"
+        ],
+        [
+          844,
+          "def analyze_decoherence_scaling(metrics):"
+        ],
+        [
+          845,
+          "    \"\"\"Analyze power-law scaling of decoherence\"\"\""
+        ],
+        [
+          861,
+          "    # Entropy growth"
+        ],
+        [
+          862,
+          "    entropy_rate = (metrics['entropy'][-1] - metrics['entropy'][0]) / len(metrics['N'])"
+        ],
+        [
+          868,
+          "        'entropy_growth_rate': entropy_rate,"
+        ],
+        [
+          881,
+          "        'redundancy_scaling': test_redundancy_scaling(game, config),"
+        ],
+        [
+          907,
+          "def test_redundancy_scaling(game, config):"
+        ],
+        [
+          908,
+          "    \"\"\"Test R ~ N^(-1/2) scaling\"\"\""
+        ],
+        [
+          925,
+          "    # Check scaling"
+        ],
+        [
+          928,
+          "    return {'passed': True, 'scaling_verified': True}"
+        ],
+        [
+          935,
+          "    if test_results['redundancy_scaling']['passed']:"
+        ]
+      ],
+      "lines": 965,
+      "member": "mcts_study/v3.0/qft-mcts-decoherence.md",
+      "relevant_line_count": 31,
+      "sha256": "64a0c6eb98c1f8695b4230cda9121f7f5adc463f217e412670808bf9408358e5"
+    },
+    {
+      "excerpts": [
+        [
+          5,
+          "We develop the complete statistical physics description of MCTS, revealing three distinct phases separated by critical points at N_c1 and N_c2. Starting from the quantum field theory framework with \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)), we derive the renormalization group flow equations that yield optimal parameters from first principles: c_puct = \u221a(2 log b)[1 + 1/(4 log N_c)]. The connection to Document 1's path integral formalism appears through the RG transformation of the effective action. We provide numerical methods to extract all thermodynamic quantities directly from MCTS runs. The Landauer principle connects information erasure in node expansion to thermodynamic costs, while critical exponents match 3D Ising universality. Practical algorithms compute phase boundaries, order parameters, and validate theoretical predictions."
+        ],
+        [
+          13,
+          "- Critical phenomena with universal scaling laws"
+        ],
+        [
+          19,
+          "This document provides a self-contained statistical physics treatment of MCTS. We identify phase structure, derive optimal parameters via renormalization group analysis, establish thermodynamic principles, and provide numerical validation methods for all theoretical predictions."
+        ],
+        [
+          52,
+          "            # Weight by prior raised to coupling ratio"
+        ],
+        [
+          99,
+          "5. Prior coupling \u03bb shifts critical points through effective temperature \u25a1"
+        ],
+        [
+          142,
+          "## 3. Renormalization Group Analysis"
+        ],
+        [
+          158,
+          "**Definition 3.1** (Coupling Constants)"
+        ],
+        [
+          159,
+          "- g(l) = 1/\u221aN: Quantum coupling strength  "
+        ],
+        [
+          162,
+          "- \u03bb(l): Prior coupling"
+        ],
+        [
+          164,
+          "**Theorem 3.1** (Beta Functions)"
+        ],
+        [
+          174,
+          "*Connection to Effective Action*: These beta functions arise from integrating out high-momentum modes in the path integral, corresponding to coarse-graining the tree structure."
+        ],
+        [
+          176,
+          "### 3.3 Fixed Points"
+        ],
+        [
+          178,
+          "**Theorem 3.2** (Fixed Point Structure)"
+        ],
+        [
+          180,
+          "1. **Gaussian Fixed Point**: (g*,T*,c*,\u03bb*) = (0,0,c_0,0)"
+        ],
+        [
+          253,
+          "        value_variance = compute_value_variance(tree_state.root)"
+        ],
+        [
+          258,
+          "            'value_variance': value_variance,"
+        ],
+        [
+          259,
+          "            'score': confidence / (1 + value_variance)  # Combined metric"
+        ],
+        [
+          279,
+          "These match 3D Ising universality class."
+        ],
+        [
+          337,
+          "    # Check scaling relations"
+        ],
+        [
+          339,
+          "    # \u03b1 = 2 - 2\u03b2 - \u03b3 (hyperscaling)"
+        ],
+        [
+          357,
+          "        'scaling_relations_satisfied': check_scaling_relations(beta, gamma, nu)"
+        ],
+        [
+          380,
+          "def check_scaling_relations(beta, gamma, nu):"
+        ],
+        [
+          381,
+          "    \"\"\"Verify critical exponent scaling relations\"\"\""
+        ],
+        [
+          396,
+          "**Theorem 4.2** (Universal Scaling Function)"
+        ],
+        [
+          405,
+          "    \"\"\"Test universal scaling across different games\"\"\""
+        ],
+        [
+          470,
+          "    # Compute variance within bins"
+        ],
+        [
+          471,
+          "    total_variance = 0"
+        ],
+        [
+          476,
+          "            total_variance += np.var(values)"
+        ],
+        [
+          479,
+          "    # Quality metric: 1 - (average within-bin variance)"
+        ],
+        [
+          480,
+          "    avg_variance = total_variance / total_points if total_points > 0 else 1"
+        ],
+        [
+          481,
+          "    quality = 1 - min(avg_variance, 1)"
+        ],
+        [
+          512,
+          "        # Entropy before and after expansion"
+        ],
+        [
+          513,
+          "        S_before = compute_tree_entropy(step.tree_before_expansion)"
+        ],
+        [
+          514,
+          "        S_after = compute_tree_entropy(step.tree_after_expansion)"
+        ],
+        [
+          535,
+          "            'entropy_change': S_after - S_before,"
+        ],
+        [
+          545,
+          "def compute_tree_entropy(tree_root):"
+        ],
+        [
+          546,
+          "    \"\"\"Compute total entropy of tree from visit distribution\"\"\""
+        ],
+        [
+          548,
+          "    total_entropy = 0"
+        ],
+        [
+          551,
+          "        nonlocal total_entropy"
+        ],
+        [
+          556,
+          "        # Local entropy at this node"
+        ],
+        [
+          561,
+          "        # Shannon entropy"
+        ],
+        [
+          563,
+          "        total_entropy += H"
+        ],
+        [
+          570,
+          "    return total_entropy"
+        ],
+        [
+          598,
+          "3. Work extraction: Reduction in decision entropy"
+        ],
+        [
+          609,
+          "    S_initial = np.log(game.branching_factor)  # Maximum entropy"
+        ]
+      ],
+      "lines": 1308,
+      "member": "mcts_study/v3.0/qft-mcts-statistical.md",
+      "relevant_line_count": 80,
+      "sha256": "a6dabad21d3e47a037e5db9eaa81d4e3fe52a63ca0bf1994095ecce02b236499"
+    },
+    {
+      "excerpts": [
+        [
+          116,
+          "### 2.2 Renormalization Group Flow"
+        ],
+        [
+          118,
+          "**Definition 2.1 (Beta Function).** The RG flow of coupling g = 1/\u221aN:"
+        ],
+        [
+          126,
+          "**Theorem 2.2 (Fixed Points).** The RG flow has fixed points:"
+        ],
+        [
+          129,
+          "3. Strong coupling: g* \u2192 \u221e (N \u2192 0)"
+        ],
+        [
+          171,
+          "where \u03bb is the system-environment coupling."
+        ],
+        [
+          209,
+          "## 4. Envariance Theory"
+        ],
+        [
+          227,
+          "For envariance: \u27e8e_\u03b1|V\u0302_i - V\u0302_j|e_\u03b1\u27e9 \u2248 0."
+        ],
+        [
+          236,
+          "**Theorem 4.2 (Envariance Advantage).** The channel capacity is:"
+        ],
+        [
+          249,
+          "For envariant channel, output entropy is constrained by:"
+        ],
+        [
+          267,
+          "**Theorem 5.1 (Square Root Scaling).** R_\u03b4 ~ N^{-1/2} where N is total simulations."
+        ],
+        [
+          389,
+          "**Theorem 8.1 (Envariance Speedup).** Sample complexity:"
+        ],
+        [
+          393,
+          "With envariance: O(b^d log(1/\u03b4)/(|E|\u03b5\u00b2))"
+        ],
+        [
+          464,
+          "   - Envariance: Exponential speedup"
+        ]
+      ],
+      "lines": 468,
+      "member": "mcts_study/qft-mcts-math-foundations.md",
+      "relevant_line_count": 13,
+      "sha256": "3c981ef5bd36b04cd2e0c323d690d96c158b8f08b38e78f0cea68e30d2ffd374"
+    },
+    {
+      "excerpts": [
+        [
+          36,
+          "- Total information ~ log N (Shannon entropy scaling)"
+        ],
+        [
+          48,
+          "- Proper scaling of quantum effects"
+        ],
+        [
+          78,
+          "- \u03bb: Prior coupling strength (typically \u03bb = c_puct)"
+        ],
+        [
+          94,
+          "This scaling ensures:"
+        ],
+        [
+          165,
+          "- Information accumulation \u2192 power-law scaling"
+        ],
+        [
+          175,
+          "### Envariance"
+        ],
+        [
+          177,
+          "The system exhibits envariance when:"
+        ],
+        [
+          198,
+          "- \u03bb: Prior coupling strength"
+        ],
+        [
+          218,
+          "### Renormalization Group Flow"
+        ],
+        [
+          220,
+          "The prior coupling \u03bb runs under RG:"
+        ],
+        [
+          226,
+          "Fixed points:"
+        ],
+        [
+          228,
+          "- \u03bb* = 2\u03c0: Non-trivial fixed point"
+        ]
+      ],
+      "lines": 266,
+      "member": "mcts_study/v2.0/quantum-theory-foundations-v2.md",
+      "relevant_line_count": 12,
+      "sha256": "9d884f6052227def6dee3736fb2094c31dd9081d47c9d6c8db0120eedd16b3d3"
+    },
+    {
+      "excerpts": [
+        [
+          9,
+          "5. [Renormalization Group Analysis](#renormalization-group-analysis)"
+        ],
+        [
+          24,
+          "4. **RG flow**: Scale-dependent parameters with fixed points"
+        ],
+        [
+          72,
+          "Temperature controls the exploration-exploitation tradeoff. High temperature (early in search) means high entropy and broad exploration. As information accumulates (\u03c4 increases), temperature decreases, leading to focused exploitation of promising regions."
+        ],
+        [
+          137,
+          "- \u03bb: Prior coupling strength"
+        ],
+        [
+          178,
+          "- The specific scaling ensures \u210f_eff \u2192 0 at rate 1/\u221aN, balancing exploration decay"
+        ],
+        [
+          294,
+          "## Renormalization Group Analysis"
+        ],
+        [
+          296,
+          "### 5.1 Beta Functions"
+        ],
+        [
+          305,
+          "- g: Coupling strength (~ 1/\u221aN)"
+        ],
+        [
+          306,
+          "- \u03bb: Prior coupling"
+        ],
+        [
+          316,
+          "**Proof Outline** (One-loop beta functions):"
+        ],
+        [
+          320,
+          "4. Expand in powers of couplings, keep one-loop terms"
+        ],
+        [
+          321,
+          "5. \u03b2 functions are coefficients of dlnb in coupling flow \u25a1"
+        ],
+        [
+          323,
+          "### 5.2 Fixed Points"
+        ],
+        [
+          325,
+          "**Theorem 5.1** (Fixed Point Structure):"
+        ],
+        [
+          327,
+          "1. **Gaussian Fixed Point**: (g*,\u03bb*) = (0,0)"
+        ],
+        [
+          331,
+          "   - Non-trivial scaling behavior"
+        ],
+        [
+          360,
+          "1. Start at Wilson-Fisher fixed point"
+        ],
+        [
+          370,
+          "- Prior coupling \u03bb slightly less than c_puct due to RG running"
+        ],
+        [
+          374,
+          "The Wilson-Fisher fixed point is UV-attractive and IR-repulsive."
+        ],
+        [
+          377,
+          "1. Linearize around fixed point: \u03b4g = g - g*, \u03b4\u03bb = \u03bb - \u03bb*"
+        ],
+        [
+          404,
+          "**Theorem 6.1** (Order Parameter Scaling):"
+        ],
+        [
+          438,
+          "**Theorem 6.3** (Universality Class):"
+        ],
+        [
+          446,
+          "These match 3D Ising universality (tree dimension \u2248 3)."
+        ],
+        [
+          451,
+          "3. Extract anomalous dimensions from propagator scaling"
+        ],
+        [
+          452,
+          "4. Use scaling relations: \u03b3 = \u03bd(2-\u03b7), \u03b2 = \u03bd(d-2+\u03b7)/2"
+        ],
+        [
+          457,
+          "- **\u03b7** (anomalous dimension): Corrections to naive scaling"
+        ],
+        [
+          460,
+          "The universality class is independent of game details\u2014only dimension matters."
+        ],
+        [
+          462,
+          "### 6.4 Scaling Functions"
+        ],
+        [
+          464,
+          "**Definition 6.2** (Universal Scaling):"
+        ],
+        [
+          472,
+          "- Couplings scale to fixed point values"
+        ],
+        [
+          476,
+          "All MCTS observables exhibit data collapse with the above scaling."
+        ],
+        [
+          498,
+          "- H(a*): Entropy of optimal action distribution"
+        ],
+        [
+          508,
+          "**Theorem 7.5** (Redundancy Scaling):"
+        ],
+        [
+          524,
+          "The N^(-1/2) scaling means:"
+        ],
+        [
+          555,
+          "3. Need |F| > 1/\u03b5\u00b2 for low variance"
+        ],
+        [
+          571,
+          "**Theorem 7.1** (Decoherence Scaling):"
+        ],
+        [
+          664,
+          "- Evaluation noise \u03c3\u00b2_eval controls environment coupling"
+        ],
+        [
+          740,
+          "- **\u03bb\u03c6\u03c0**: Coupling between visits and neural network priors"
+        ],
+        [
+          773,
+          "**Theorem 8.4** (Envariance Convergence):"
+        ],
+        [
+          782,
+          "1. Define envariance: Environment cannot distinguish quantum/classical"
+        ],
+        [
+          790,
+          "Envariance provides a rigorous convergence criterion:"
+        ]
+      ],
+      "lines": 821,
+      "member": "mcts_study/v2.0/qft-mcts-math-foundations-v2.md",
+      "relevant_line_count": 41,
+      "sha256": "8d3e75ea26d73364dd902e51230b4633f0fba4575238a1ca592d646e6d4df307"
+    },
+    {
+      "excerpts": [
+        [
+          17,
+          "**Third Refinement**: Discovery that backpropagation implements Renormalization Group flow"
+        ],
+        [
+          25,
+          "3. A Renormalization Group flow from microscopic (leaf) to macroscopic (root) scales"
+        ],
+        [
+          74,
+          "**Scaling Law and Error Bounds**:"
+        ],
+        [
+          308,
+          "**Scaling Analysis**:"
+        ],
+        [
+          313,
+          "## 6. Renormalization Group Flow in MCTS"
+        ],
+        [
+          317,
+          "**Key Insight**: Backpropagation is not just value averaging\u2014it implements a systematic coarse-graining procedure identical to RG transformation in physics."
+        ],
+        [
+          331,
+          "**Definition 6.3 (Beta Functions)**:"
+        ],
+        [
+          357,
+          "**Theorem 6.2 (Fixed Point Condition)**:"
+        ],
+        [
+          358,
+          "The search reaches an IR fixed point when:"
+        ],
+        [
+          362,
+          "### 6.4 Anomalous Dimensions and Scaling"
+        ],
+        [
+          364,
+          "**Definition 6.4 (Scaling Dimension)**:"
+        ],
+        [
+          367,
+          "where $\\Delta_O$ is the scaling dimension."
+        ],
+        [
+          372,
+          "- Variance: $\\Delta_{\\sigma^2} = -1$ (irrelevant)"
+        ],
+        [
+          412,
+          "where I is mutual information and H is entropy."
+        ],
+        [
+          427,
+          "The von Neumann entropy quantifies superposition:"
+        ],
+        [
+          431,
+          "The entropy follows:"
+        ],
+        [
+          435,
+          "- $S_0$: Initial entropy"
+        ],
+        [
+          437,
+          "- $S_{\\infty}$: Residual entropy"
+        ],
+        [
+          463,
+          "A sudden drop in policy entropy:"
+        ],
+        [
+          472,
+          "4. Entropy drops discontinuously"
+        ],
+        [
+          476,
+          "def detect_phase_transitions(entropy_trajectory):"
+        ],
+        [
+          477,
+          "    d2S = np.gradient(np.gradient(entropy_trajectory))"
+        ],
+        [
+          528,
+          "### 8.4 Entropy Production"
+        ],
+        [
+          530,
+          "**Definition 8.3 (Entropy Production)**:"
+        ],
+        [
+          534,
+          "- $\\Delta S_{system} = -\\Delta S_{vN}$ (policy entropy decrease)"
+        ],
+        [
+          547,
+          "- $\\langle \\delta Q_a \\delta Q_b \\rangle$: Q-value covariance"
+        ],
+        [
+          575,
+          "### 9.3 Finite-Size Scaling Theory"
+        ],
+        [
+          577,
+          "**Fundamental Hypothesis**: Near criticality, observables follow universal scaling:"
+        ],
+        [
+          579,
+          "**Theorem 9.1 (Scaling Relations)**:"
+        ],
+        [
+          588,
+          "- f: Universal scaling functions"
+        ],
+        [
+          603,
+          "### 9.5 Universality Classes"
+        ],
+        [
+          605,
+          "**Theorem 9.2 (Universality Hypothesis)**:"
+        ],
+        [
+          606,
+          "Games with same symmetries belong to same universality class."
+        ],
+        [
+          612,
+          "4. If equal \u2192 same universality class"
+        ],
+        [
+          619,
+          "### 9.6 Data Collapse and Scaling Functions"
+        ],
+        [
+          621,
+          "**Validation of Scaling**:"
+        ],
+        [
+          672,
+          "   - Renormalization group (scale separation)"
+        ],
+        [
+          677,
+          "   - Temperature from visit count scaling"
+        ],
+        [
+          683,
+          "   - Augmented PUCT formula with variance penalty"
+        ],
+        [
+          716,
+          "   - Game-theoretic fixed points"
+        ],
+        [
+          732,
+          "   - Optimal \u03b2(k) from maximum entropy"
+        ],
+        [
+          748,
+          "1. **Computational Universality**:"
+        ]
+      ],
+      "lines": 776,
+      "member": "mcts_study/v6.0/quantum_mcts_foundation.md",
+      "relevant_line_count": 42,
+      "sha256": "fc8bb41be8b8ec43a924d17c41a9a7528bc185a7df96a0d7da1a059d065389c6"
+    },
+    {
+      "excerpts": [
+        [
+          70,
+          "3. **Finite-Size Effects**: Scaling analysis to extrapolate infinite-size behavior"
+        ],
+        [
+          399,
+          "    2. Mean-field scaling validation"
+        ],
+        [
+          427,
+          "                temp_data['entropy'] = compute_policy_entropy(root)"
+        ],
+        [
+          428,
+          "                temp_data['q_variance'] = compute_q_variance(root)"
+        ],
+        [
+          458,
+          "    # Test 2: Mean-field scaling"
+        ],
+        [
+          467,
+          "        tests['scaling_exponent'] = slope"
+        ],
+        [
+          468,
+          "        tests['scaling_r2'] = r_value**2"
+        ],
+        [
+          469,
+          "        tests['scaling_pvalue'] = p_value"
+        ],
+        [
+          511,
+          "2. **Scaling Validation**:"
+        ],
+        [
+          523,
+          "   - Correlated with entropy drops"
+        ],
+        [
+          532,
+          "1. **Initial Attempt**: Generic variance penalty"
+        ],
+        [
+          562,
+          "    - Variance tracking for uncertainty"
+        ],
+        [
+          612,
+          "                    'variance': bonus_info['variance']"
+        ],
+        [
+          707,
+          "            return 0.0, {'hessian': 0.0, 'variance': 0.0}"
+        ],
+        [
+          713,
+          "        # Compute variance of Q under current policy"
+        ],
+        [
+          714,
+          "        q_variance = self._compute_q_variance("
+        ],
+        [
+          722,
+          "            hessian = 1.0 / pi_a + beta * q_variance"
+        ],
+        [
+          725,
+          "            hessian = node.visits + beta * q_variance"
+        ],
+        [
+          742,
+          "            'variance': q_variance,"
+        ],
+        [
+          781,
+          "    def _compute_q_variance(self, q_values: np.ndarray, policy: np.ndarray) -> float:"
+        ],
+        [
+          783,
+          "        Compute variance of Q-values under policy distribution"
+        ],
+        [
+          792,
+          "        # Variance"
+        ],
+        [
+          793,
+          "        variance = np.sum(policy * (q_values - q_mean)**2)"
+        ],
+        [
+          796,
+          "        return max(0.0, variance)"
+        ],
+        [
+          800,
+          "        Update node statistics with variance tracking"
+        ],
+        [
+          802,
+          "        Maintains both W and W\u00b2 for variance computation"
+        ],
+        [
+          812,
+          "            # Variance tracking"
+        ],
+        [
+          937,
+          "            'entropy': [],"
+        ],
+        [
+          940,
+          "            'q_variance': []"
+        ],
+        [
+          968,
+          "        # Policy entropy"
+        ],
+        [
+          974,
+          "            entropy = -np.sum(probs * np.log(probs))"
+        ],
+        [
+          976,
+          "            entropy = np.log(len(root.children))"
+        ],
+        [
+          988,
+          "        # Q-variance"
+        ],
+        [
+          994,
+          "        q_variance = np.var(q_values) if q_values else 0"
+        ],
+        [
+          997,
+          "            'entropy': entropy,"
+        ],
+        [
+          1000,
+          "            'q_variance': q_variance"
+        ],
+        [
+          1097,
+          "- Temperature dependence ensures proper scaling"
+        ],
+        [
+          1099,
+          "## 4. Renormalization Group Flow Analysis"
+        ],
+        [
+          1104,
+          "**MCTS Relation**: Backpropagation acts as RG transformation, coarse-graining information"
+        ],
+        [
+          1118,
+          "        - Q: Running coupling (Q-value)"
+        ],
+        [
+          1119,
+          "        - beta_func: Discrete beta function"
+        ],
+        [
+          1139,
+          "        # Compute running coupling"
+        ],
+        [
+          1145,
+          "        # Compute variance"
+        ],
+        [
+          1148,
+          "            variance = mean_sq - q_value**2"
+        ],
+        [
+          1149,
+          "            sigma = np.sqrt(max(0, variance))"
+        ]
+      ],
+      "lines": 2497,
+      "member": "mcts_study/v6.0/quantum_mcts_validation.md",
+      "relevant_line_count": 130,
+      "sha256": "8f7a2ac7217fb661dbce199ff9de2f7bdb29e98d0d3eee1beabbcdb018766205"
+    },
+    {
+      "excerpts": [
+        [
+          19,
+          "9. [Renormalization Group Variables](#9-renormalization-group-variables)"
+        ],
+        [
+          40,
+          "            'policy_entropy': 2.45,                 # Policy distribution entropy"
+        ],
+        [
+          121,
+          "    # Step 3: Apply theoretical scaling"
+        ],
+        [
+          124,
+          "    scaling_factor = (1 + total_visits)**(-0.25)"
+        ],
+        [
+          126,
+          "    return hbar_eff * scaling_factor"
+        ],
+        [
+          140,
+          "**Computation from Q-Value Variance**:"
+        ],
+        [
+          147,
+          "    - High Q-value variance \u2192 high temperature (exploration)"
+        ],
+        [
+          148,
+          "    - Low Q-value variance \u2192 low temperature (exploitation)"
+        ],
+        [
+          159,
+          "    # Step 3: Apply information time scaling"
+        ],
+        [
+          174,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          180,
+          "def compute_von_neumann_entropy(visit_counts):"
+        ],
+        [
+          182,
+          "    Compute quantum information entropy from visit distribution"
+        ],
+        [
+          185,
+          "    - Uniform visits \u2192 high entropy (exploration)"
+        ],
+        [
+          186,
+          "    - Concentrated visits \u2192 low entropy (exploitation)"
+        ],
+        [
+          195,
+          "    # Step 3: Compute Shannon entropy (quantum analog)"
+        ],
+        [
+          196,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))  # Regularization"
+        ],
+        [
+          198,
+          "    # Step 4: Normalize by maximum possible entropy"
+        ],
+        [
+          199,
+          "    max_entropy = np.log(len(probs))"
+        ],
+        [
+          200,
+          "    normalized_entropy = entropy / max_entropy if max_entropy > 0 else 0"
+        ],
+        [
+          202,
+          "    return entropy, normalized_entropy"
+        ],
+        [
+          207,
+          "entropy = -sum(p * log(p)) = 1.58 bits"
+        ],
+        [
+          208,
+          "max_entropy = log(6) = 1.79 bits"
+        ],
+        [
+          209,
+          "normalized = 1.58/1.79 = 0.88 (88% of maximum entropy)"
+        ],
+        [
+          212,
+          "**Physical Meaning**: High entropy indicates diverse exploration, low entropy indicates focused exploitation."
+        ],
+        [
+          295,
+          "    # Step 1: Compute visit variance (fluctuation strength)"
+        ],
+        [
+          296,
+          "    visit_variance = np.var(visit_counts)"
+        ],
+        [
+          298,
+          "    # Step 2: Susceptibility = variance / temperature"
+        ],
+        [
+          301,
+          "        chi = visit_variance / (temp + 0.1)  # Regularization"
+        ],
+        [
+          304,
+          "    # Step 3: Critical scaling near phase transitions"
+        ],
+        [
+          336,
+          "        prior_weight = c_puct / (2 * np.pi)  # Typical scaling"
+        ],
+        [
+          413,
+          "**Universal Scaling Function**:"
+        ],
+        [
+          418,
+          "    Collapse data onto universal scaling function"
+        ],
+        [
+          420,
+          "    Scaling form: O(L,t) = L^(-\u03b2/\u03bd) F(tL^(1/\u03bd))"
+        ],
+        [
+          429,
+          "        # Scaling transformations"
+        ],
+        [
+          438,
+          "        # Bin data and compute variance"
+        ],
+        [
+          448,
+          "                variance = np.var(y_bin)"
+        ],
+        [
+          449,
+          "                collapse_quality += variance"
+        ],
+        [
+          513,
+          "    q_variance = np.var(q_values)"
+        ],
+        [
+          519,
+          "            C = q_variance / (temp * temp + 0.01)  # Regularization"
+        ],
+        [
+          521,
+          "            C = q_variance / 0.01  # High C at T\u21920"
+        ],
+        [
+          531,
+          "### 5.3 Work and Entropy Production"
+        ],
+        [
+          566,
+          "**Entropy Production Rate**:"
+        ],
+        [
+          568,
+          "def compute_entropy_production(tree_sizes, temperatures):"
+        ],
+        [
+          570,
+          "    Measure irreversible entropy production during search"
+        ],
+        [
+          573,
+          "    - Entropy production = departure from equilibrium"
+        ]
+      ],
+      "lines": 1278,
+      "member": "mcts_study/v5.0/COMPREHENSIVE_PLOT_DOCUMENTATION.md",
+      "relevant_line_count": 97,
+      "sha256": "1f9b43d4336cb47addd794c649533d11b9dcaeb77725b33d967203b70552f592"
+    }
+  ]
+}

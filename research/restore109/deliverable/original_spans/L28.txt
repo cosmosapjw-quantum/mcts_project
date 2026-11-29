@@ -1,0 +1,47 @@
+159:     def plot_critical_exponents(self, ax):
+160:         """Plot critical exponents"""
+161:         exponents = self.results.get('statistical_mechanics', {}).get('critical_exponents', {})
+162:         
+163:         if exponents and not all(np.isnan(v) for v in exponents.values() if isinstance(v, (int, float))):
+164:             # Plot measured exponents vs theoretical values
+165:             theoretical = {
+166:                 '2D Ising': {'β/ν': 0.125, 'γ/ν': 1.75},
+167:                 '3D Ising': {'β/ν': 0.518, 'γ/ν': 1.963},
+168:                 'Mean Field': {'β/ν': 0.5, 'γ/ν': 1.0}
+169:             }
+170:             
+171:             classes = list(theoretical.keys())
+172:             if 'beta_over_nu' in exponents and 'gamma_over_nu' in exponents:
+173:                 classes.append('MCTS (measured)')
+174:                 theoretical['MCTS (measured)'] = {
+175:                     'β/ν': exponents['beta_over_nu'],
+176:                     'γ/ν': exponents['gamma_over_nu']
+177:                 }
+178:             
+179:             x = np.arange(len(classes))
+180:             beta_vals = [theoretical[c]['β/ν'] for c in classes]
+181:             gamma_vals = [theoretical[c]['γ/ν'] for c in classes]
+182:             
+183:             width = 0.35
+184:             ax.bar(x - width/2, beta_vals, width, label='β/ν', alpha=0.7)
+185:             ax.bar(x + width/2, gamma_vals, width, label='γ/ν', alpha=0.7)
+186:             
+187:             ax.set_xlabel('Universality Class')
+188:             ax.set_ylabel('Critical Exponent Value')
+189:             ax.set_title('Critical Exponents')
+190:             ax.set_xticks(x)
+191:             ax.set_xticklabels(classes, rotation=45)
+192:             ax.legend()
+193:             ax.grid(True, alpha=0.3, axis='y')
+194:             
+195:             # Mark measured values
+196:             if 'MCTS (measured)' in classes:
+197:                 self.add_measurement_label(ax)
+198:             else:
+199:                 self.add_theory_label(ax)
+200:         else:
+201:             ax.text(0.5, 0.5, 'Critical exponents: NaN\n(Need multiple system sizes)', 
+202:                    transform=ax.transAxes, ha='center', va='center',
+203:                    bbox=dict(boxstyle='round', facecolor='orange', alpha=0.7),
+204:                    fontsize=12, weight='bold')
+205:             ax.set_title('Critical Exponents')

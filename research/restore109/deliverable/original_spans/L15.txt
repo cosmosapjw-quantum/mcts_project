@@ -1,0 +1,115 @@
+2096:     def _generate_quantum_darwinism_plots(self) -> Dict[str, str]:
+2097:         """Generate honest quantum Darwinism plots from measurements"""
+2098:         fig, axes = plt.subplots(2, 2, figsize=(14, 12))
+2099:         fig.suptitle('Quantum Darwinism Analysis: Measurements vs Theory', fontsize=16)
+2100:         
+2101:         # Import honest plotter
+2102:         try:
+2103:             from .honest_plots import HonestPlotter
+2104:         except ImportError:
+2105:             from honest_plots import HonestPlotter
+2106:         honest_plotter = HonestPlotter(self.results, self.config.output_dir)
+2107:         
+2108:         # Plot 1: Information redundancy measurements
+2109:         ax = axes[0, 0]
+2110:         honest_plotter.plot_quantum_darwinism(ax)
+2111:         
+2112:         # Plot 2: Mutual information between subtrees
+2113:         ax = axes[0, 1]
+2114:         mutual_info_data = self.results.get('quantum_phenomena', {}).get('mutual_information', [])
+2115:         
+2116:         if mutual_info_data and len(mutual_info_data) > 0:
+2117:             # Plot measured mutual information between tree fragments
+2118:             fragment_sizes = [mi['fragment_size'] for mi in mutual_info_data]
+2119:             mi_values = [mi['mutual_information'] for mi in mutual_info_data]
+2120:             
+2121:             ax.scatter(fragment_sizes, mi_values, c='blue', s=50, alpha=0.7)
+2122:             
+2123:             # Fit trend if enough points
+2124:             if len(fragment_sizes) >= 5:
+2125:                 sorted_data = sorted(zip(fragment_sizes, mi_values))
+2126:                 sizes_sorted = [s for s, _ in sorted_data]
+2127:                 mi_sorted = [m for _, m in sorted_data]
+2128:                 ax.plot(sizes_sorted, mi_sorted, 'b-', alpha=0.5, label='Trend')
+2129:             
+2130:             ax.set_xlabel('Subtree Fragment Size')
+2131:             ax.set_ylabel('Mutual Information I(S:E_f)')
+2132:             ax.set_title('Information Redundancy (Measured)')
+2133:             ax.legend()
+2134:             ax.grid(True, alpha=0.3)
+2135:             honest_plotter.add_measurement_label(ax)
+2136:         else:
+2137:             # Show theoretical expectation clearly labeled
+2138:             fragment_sizes = np.arange(1, 50)
+2139:             redundancy_theory = np.minimum(fragment_sizes * 0.1, 1.0)
+2140:             
+2141:             ax.plot(fragment_sizes, redundancy_theory, 'k--', alpha=0.5, 
+2142:                    label='Quantum Darwinism theory')
+2143:             ax.axhline(y=1.0, color='r', linestyle=':', alpha=0.5, 
+2144:                       label='Full information')
+2145:             
+2146:             ax.set_xlabel('Fragment Size |E_f|')
+2147:             ax.set_ylabel('Information Redundancy (Theory)')
+2148:             ax.set_title('Quantum Darwinism\n(Theoretical Expectation)')
+2149:             ax.legend()
+2150:             ax.grid(True, alpha=0.3)
+2151:             honest_plotter.add_theory_label(ax)
+2152:             honest_plotter.add_no_data_label(ax)
+2153:         
+2154:         # Plot 3: Decoherence dynamics (measured)
+2155:         ax = axes[1, 0]
+2156:         decoherence_data = self.results.get('quantum_phenomena', {}).get('decoherence', [])
+2157:         
+2158:         if decoherence_data and len(decoherence_data) > 0:
+2159:             # Plot measured decoherence trajectories
+2160:             for i, trajectory in enumerate(decoherence_data[:5]):  # First 5
+2161:                 if isinstance(trajectory, dict) and 'times' in trajectory and 'coherence' in trajectory:
+2162:                     times = trajectory['times']
+2163:                     coherence = trajectory['coherence']
+2164:                     ax.plot(times, coherence, alpha=0.7, label=f'Path {i+1}')
+2165:             
+2166:             ax.set_xlabel('Simulation Steps')
+2167:             ax.set_ylabel('Coherence Measure')
+2168:             ax.set_title('Decoherence Dynamics (Measured)')
+2169:             ax.legend()
+2170:             ax.grid(True, alpha=0.3)
+2171:             honest_plotter.add_measurement_label(ax)
+2172:         else:
+2173:             honest_plotter.add_no_data_label(ax, 'No decoherence measurements')
+2174:             ax.set_xlabel('Time')
+2175:             ax.set_ylabel('Coherence')
+2176:             ax.set_title('Decoherence Dynamics')
+2177:         
+2178:         # Plot 4: Information flow through tree (measured)
+2179:         ax = axes[1, 1]
+2180:         info_flow_data = self.results.get('quantum_phenomena', {}).get('information_flow', [])
+2181:         
+2182:         if info_flow_data and len(info_flow_data) > 0:
+2183:             # Create heatmap of information flow
+2184:             depths = sorted(set(d['depth'] for d in info_flow_data))
+2185:             widths = sorted(set(d['width'] for d in info_flow_data))
+2186:             
+2187:             flow_matrix = np.zeros((len(depths), len(widths)))
+2188:             for d in info_flow_data:
+2189:                 i = depths.index(d['depth'])
+2190:                 j = widths.index(d['width'])
+2191:                 flow_matrix[i, j] = d['information_content']
+2192:             
+2193:             im = ax.imshow(flow_matrix, aspect='auto', origin='lower', cmap='viridis')
+2194:             ax.set_xlabel('Tree Width')
+2195:             ax.set_ylabel('Tree Depth')
+2196:             ax.set_title('Information Flow (Measured)')
+2197:             plt.colorbar(im, ax=ax, label='Information Content')
+2198:             honest_plotter.add_measurement_label(ax)
+2199:         else:
+2200:             honest_plotter.add_no_data_label(ax, 'No information flow data')
+2201:             ax.set_xlabel('Tree Width')
+2202:             ax.set_ylabel('Tree Depth')
+2203:             ax.set_title('Information Flow Analysis')
+2204:         
+2205:         plt.tight_layout()
+2206:         darwinism_path = self.config.output_dir / 'quantum_darwinism_analysis.png'
+2207:         fig.savefig(darwinism_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+2208:         plt.close(fig)
+2209:         
+2210:         return {'quantum_darwinism': str(darwinism_path)}

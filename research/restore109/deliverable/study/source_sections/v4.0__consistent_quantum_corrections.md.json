@@ -1,0 +1,72 @@
+{
+  "member": "mcts_study/v4.0/consistent_quantum_corrections.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "When we change the classical action to use KL divergence, all quantum corrections must be updated consistently to maintain the mathematical framework's coherence.",
+      "line": 1,
+      "text": "# Consistent Quantum Corrections with KL Divergence Action"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "When we change the classical action to use KL divergence, all quantum corrections must be updated consistently to maintain the mathematical framework's coherence.",
+      "line": 3,
+      "text": "## Overview"
+    },
+    {
+      "adjacent_line": 9,
+      "adjacent_source": "The corrected classical action based on KL divergence from uniform prior:",
+      "line": 7,
+      "text": "## Classical Action (KL Divergence)"
+    },
+    {
+      "adjacent_line": 17,
+      "adjacent_source": "The Hessian is the second derivative of the action with respect to visit counts:",
+      "line": 15,
+      "text": "## Hessian Matrix"
+    },
+    {
+      "adjacent_line": 33,
+      "adjacent_source": "The one-loop correction involves the determinant of the Hessian:",
+      "line": 31,
+      "text": "## One-Loop Corrections"
+    },
+    {
+      "adjacent_line": 45,
+      "adjacent_source": "For computational efficiency in large systems, we can use a diagonal approximation that preserves the key physics:",
+      "line": 43,
+      "text": "## Diagonal Approximation"
+    },
+    {
+      "adjacent_line": 57,
+      "adjacent_source": "The path integral weight must use the corrected action:",
+      "line": 55,
+      "text": "## Path Integral Weights"
+    },
+    {
+      "adjacent_line": 65,
+      "adjacent_source": "1. **Keep diagonal approximation for efficiency** but modify the diagonal elements to account for global coupling:",
+      "line": 63,
+      "text": "## Implementation Strategy"
+    },
+    {
+      "adjacent_line": 88,
+      "adjacent_source": "\u2705 **FULLY IMPLEMENTED** across multiple research modules:",
+      "line": 84,
+      "text": "## Implementation Status"
+    },
+    {
+      "adjacent_line": 136,
+      "adjacent_source": "The non-diagonal Hessian structure reveals important physics:",
+      "line": 134,
+      "text": "## Physical Interpretation"
+    },
+    {
+      "adjacent_line": 145,
+      "adjacent_source": "The consistent treatment requires:",
+      "line": 143,
+      "text": "## Summary"
+    }
+  ],
+  "sha256": "8938ed436fa5867e79293d4ad90a86e72184f464c3464ce9a19bc3fe37e649fa"
+}

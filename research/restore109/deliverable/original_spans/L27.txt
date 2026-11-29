@@ -1,0 +1,41 @@
+117:     def plot_phase_transitions(self, ax):
+118:         """Plot phase transition measurements"""
+119:         transition_data = self.results.get('statistical_mechanics', {}).get('phase_transitions', [])
+120:         
+121:         if transition_data and len(transition_data) > 0:
+122:             # Plot measured phase transitions
+123:             temps = [t['temperature'] for t in transition_data]
+124:             order_params = [t['order_parameter'] for t in transition_data]
+125:             
+126:             ax.scatter(temps, order_params, c='blue', s=50, alpha=0.7, label='Measured')
+127:             
+128:             # Fit if enough points
+129:             if len(temps) >= 5:
+130:                 sorted_data = sorted(zip(temps, order_params))
+131:                 temps_sorted = [t for t, _ in sorted_data]
+132:                 order_sorted = [o for _, o in sorted_data]
+133:                 ax.plot(temps_sorted, order_sorted, 'b-', alpha=0.5, label='Fitted')
+134:             
+135:             ax.set_xlabel('Temperature')
+136:             ax.set_ylabel('Order Parameter')
+137:             ax.set_title('Phase Transitions')
+138:             ax.legend()
+139:             ax.grid(True, alpha=0.3)
+140:             self.add_measurement_label(ax)
+141:         else:
+142:             # Show theoretical reference but clearly labeled
+143:             temps = np.linspace(0.5, 2.0, 100)
+144:             Tc = 1.0
+145:             beta = 0.125
+146:             order_param = np.where(temps < Tc, np.abs(Tc - temps)**beta, 0)
+147:             
+148:             ax.plot(temps, order_param, 'k--', linewidth=1, alpha=0.5, label='2D Ising theory')
+149:             ax.axvline(x=Tc, color='r', linestyle=':', alpha=0.5, label=f'Tc = {Tc}')
+150:             
+151:             ax.set_xlabel('Temperature')
+152:             ax.set_ylabel('Order Parameter')
+153:             ax.set_title('Phase Transitions\n(Theoretical Reference Only)')
+154:             ax.legend()
+155:             ax.grid(True, alpha=0.3)
+156:             self.add_theory_label(ax)
+157:             self.add_no_data_label(ax)

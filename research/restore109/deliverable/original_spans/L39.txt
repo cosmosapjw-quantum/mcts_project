@@ -1,0 +1,75 @@
+50:     def plot_autocorrelation_function(self, results: Dict[str, Any], 
+51:                                     save_path: Optional[str] = None,
+52:                                     show: bool = True) -> Optional[str]:
+53:         """
+54:         Plot autocorrelation function with exponential fit.
+55:         
+56:         Args:
+57:             results: Validation results dictionary
+58:             save_path: Path to save figure
+59:             show: Whether to display the plot
+60:             
+61:         Returns:
+62:             Path to saved figure or Figure object if save_path is None
+63:         """
+64:         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+65:         fig.suptitle('Autocorrelation Analysis', fontsize=16)
+66:         
+67:         # Extract data
+68:         autocorr = results['autocorrelation']
+69:         lags = autocorr.get('lags', np.arange(11))
+70:         corr_func = autocorr.get('correlation_function', np.zeros_like(lags))
+71:         tau_c = autocorr['tau_c']
+72:         r_squared = autocorr['fit_quality']
+73:         
+74:         # Plot 1: Autocorrelation function
+75:         ax1.plot(lags, corr_func, 'o-', color=self.colors['primary'], 
+76:                 label='Measured C(τ)', markersize=8)
+77:         
+78:         # Add exponential fit
+79:         if tau_c > 0:
+80:             fit_lags = np.linspace(0, max(lags), 100)
+81:             fit_corr = np.exp(-fit_lags / tau_c)
+82:             ax1.plot(fit_lags, fit_corr, '--', color=self.colors['secondary'],
+83:                     label=f'Exp fit: τ_c = {tau_c:.2f}', linewidth=2)
+84:         
+85:         # Add confidence interval for C(1)
+86:         c1_ci = autocorr['c1_ci']
+87:         ax1.axhspan(c1_ci[0], c1_ci[1], alpha=0.2, color=self.colors['primary'],
+88:                    label=f'95% CI for C(1)')
+89:         
+90:         ax1.axhline(y=0, color='k', linestyle='-', linewidth=0.5)
+91:         ax1.set_xlabel('Lag τ')
+92:         ax1.set_ylabel('Autocorrelation C(τ)')
+93:         ax1.set_title(f'Autocorrelation Function (R² = {r_squared:.3f})')
+94:         ax1.legend()
+95:         ax1.grid(True, alpha=0.3)
+96:         
+97:         # Plot 2: Log-scale for exponential decay verification
+98:         positive_mask = corr_func > 0
+99:         if np.any(positive_mask):
+100:             ax2.semilogy(lags[positive_mask], corr_func[positive_mask], 
+101:                         'o', color=self.colors['primary'], markersize=8)
+102:             
+103:             if tau_c > 0:
+104:                 ax2.semilogy(fit_lags, fit_corr, '--', 
+105:                             color=self.colors['secondary'], linewidth=2)
+106:             
+107:             ax2.set_xlabel('Lag τ')
+108:             ax2.set_ylabel('log C(τ)')
+109:             ax2.set_title('Exponential Decay Verification')
+110:             ax2.grid(True, alpha=0.3)
+111:         
+112:         plt.tight_layout()
+113:         
+114:         if save_path:
+115:             plt.savefig(save_path, dpi=300, bbox_inches='tight')
+116:             logger.info(f"Saved autocorrelation plot to {save_path}")
+117:             if show:
+118:                 plt.show()
+119:             plt.close()
+120:             return save_path
+121:         else:
+122:             if show:
+123:                 plt.show()
+124:             return fig

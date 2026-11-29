@@ -1,0 +1,30 @@
+117:     def _plot_2d_flow_diagram(self, ax, trajectories: List[Dict[str, Any]]):
+118:         """Create 2D flow diagram in (variance, entropy) space"""
+119:         # Extract flow in 2D parameter space
+120:         for traj in trajectories[:5]:  # Show first 5 clearly
+121:             flow_points = traj.get('flow_points', [])
+122:             if len(flow_points) >= 2:
+123:                 variances = [p['q_variance'] for p in flow_points]
+124:                 entropies = [p['visit_entropy'] for p in flow_points]
+125:                 
+126:                 # Plot trajectory
+127:                 ax.plot(variances, entropies, 'o-', alpha=0.5, markersize=4)
+128:                 
+129:                 # Add flow arrows
+130:                 for i in range(len(variances)-1):
+131:                     dx = variances[i+1] - variances[i]
+132:                     dy = entropies[i+1] - entropies[i]
+133:                     
+134:                     if abs(dx) + abs(dy) > 0.01:  # Skip tiny movements
+135:                         arrow = FancyArrowPatch(
+136:                             (variances[i], entropies[i]),
+137:                             (variances[i] + 0.8*dx, entropies[i] + 0.8*dy),
+138:                             arrowstyle='->', mutation_scale=15,
+139:                             alpha=0.3, color='black'
+140:                         )
+141:                         ax.add_patch(arrow)
+142:         
+143:         ax.set_xlabel('Q-value Variance')
+144:         ax.set_ylabel('Visit Entropy')
+145:         ax.set_title('RG Flow in Parameter Space')
+146:         ax.grid(True, alpha=0.3)

@@ -1,0 +1,51 @@
+634:     def create_decoherence_animation(self, animation_type: str = 'coherence_decay', 
+635:                                    save_animation: bool = True) -> Any:
+636:         """Create animation showing decoherence evolution"""
+637:         
+638:         # Generate time-dependent data
+639:         time_steps = np.linspace(0, 10, 100)
+640:         system_sizes = [5, 10, 20]
+641:         
+642:         fig, ax = plt.subplots(figsize=(10, 8))
+643:         ax.set_xlim(0, 10)
+644:         ax.set_ylim(0, 1.2)
+645:         ax.set_xlabel('Time t')
+646:         ax.set_ylabel('Coherence Measure')
+647:         ax.set_title(f'Decoherence Evolution: {animation_type.replace("_", " ").title()}')
+648:         ax.grid(True, alpha=0.3)
+649:         
+650:         lines = []
+651:         for i, size in enumerate(system_sizes):
+652:             line, = ax.plot([], [], 'o-', linewidth=2, alpha=0.8, label=f'N={size}')
+653:             lines.append(line)
+654:         
+655:         ax.legend()
+656:         
+657:         def animate(frame):
+658:             current_time = time_steps[frame]
+659:             times_up_to_current = time_steps[:frame+1]
+660:             
+661:             for i, (line, size) in enumerate(zip(lines, system_sizes)):
+662:                 if animation_type == 'coherence_decay':
+663:                     # Exponential decay with oscillations
+664:                     values = np.exp(-times_up_to_current / (2 + i)) * (1 + 0.1 * np.sin(times_up_to_current * 3))
+665:                 elif animation_type == 'purity_evolution':
+666:                     # Purity decay to mixed state
+667:                     values = np.exp(-times_up_to_current / (3 + i)) * 0.5 + 0.5 / size
+668:                 else:  # entanglement_growth
+669:                     # Growing entanglement
+670:                     values = 1 - np.exp(-times_up_to_current / (1 + 0.2 * i))
+671:                 
+672:                 line.set_data(times_up_to_current, values)
+673:             
+674:             ax.set_title(f'Decoherence Evolution: {animation_type.replace("_", " ").title()} (t = {current_time:.1f})')
+675:             return lines
+676:         
+677:         anim = FuncAnimation(fig, animate, frames=len(time_steps), interval=50, blit=False)
+678:         
+679:         if save_animation:
+680:             anim.save(self.output_dir / f'{animation_type}_evolution.gif', 
+681:                      writer='pillow', fps=20)
+682:             logger.info(f"Saved {animation_type} evolution animation")
+683:         
+684:         return anim

@@ -1,0 +1,46 @@
+70:     def plot_temperature_scaling(self, ax):
+71:         """Plot temperature vs visits scaling"""
+72:         temp_data = self.results.get('authentic_measurements', {}).get('temperatures', [])
+73:         
+74:         if temp_data and len(temp_data) > 0:
+75:             # Extract valid temperature measurements
+76:             valid_data = [(t['temperature'], t['n_visits']) 
+77:                          for t in temp_data 
+78:                          if not np.isnan(t['temperature']) and 'n_visits' in t]
+79:             
+80:             if len(valid_data) > 3:
+81:                 temps, visits = zip(*valid_data)
+82:                 ax.scatter(visits, temps, alpha=0.6, s=30)
+83:                 
+84:                 # Try to fit scaling relation
+85:                 log_visits = np.log(visits)
+86:                 log_temps = np.log(temps)
+87:                 
+88:                 try:
+89:                     p = np.polyfit(log_visits, log_temps, 1)
+90:                     r_squared = np.corrcoef(log_visits, log_temps)[0, 1]**2
+91:                     
+92:                     if r_squared > 0.1:  # Only show if some correlation
+93:                         x_fit = np.linspace(min(visits), max(visits), 100)
+94:                         y_fit = np.exp(p[1]) * (x_fit ** p[0])
+95:                         ax.plot(x_fit, y_fit, 'r--', alpha=0.5, 
+96:                                label=f'T ∝ N^{p[0]:.3f} (R² = {r_squared:.3f})')
+97:                     
+98:                     ax.set_xlabel('N (visits)')
+99:                     ax.set_ylabel('Temperature')
+100:                     ax.set_title(f'Temperature Scaling (R² = {r_squared:.3f})')
+101:                     ax.legend()
+102:                     ax.set_xscale('log')
+103:                     ax.set_yscale('log')
+104:                     self.add_measurement_label(ax)
+105:                 except:
+106:                     ax.set_xlabel('N (visits)')
+107:                     ax.set_ylabel('Temperature')
+108:                     ax.set_title('Temperature Scaling (Fit failed)')
+109:                     self.add_measurement_label(ax)
+110:             else:
+111:                 self.add_no_data_label(ax, 'Insufficient valid data')
+112:                 ax.set_title('Temperature Scaling')
+113:         else:
+114:             self.add_no_data_label(ax)
+115:             ax.set_title('Temperature Scaling')

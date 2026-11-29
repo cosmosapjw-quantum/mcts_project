@@ -1,0 +1,125 @@
+748:     def create_thermodynamic_animation(self, cycle_type: str = 'otto', 
+749:                                      save_animation: bool = True) -> Any:
+750:         """Create animation showing thermodynamic cycle evolution"""
+751:         
+752:         # Generate cycle animation data
+753:         n_steps = 100
+754:         
+755:         if cycle_type == 'otto':
+756:             # Otto cycle: 4 processes
+757:             fig, ax = plt.subplots(figsize=(10, 8))
+758:             ax.set_xlim(0.5, 4)
+759:             ax.set_ylim(0.5, 4)
+760:             ax.set_xlabel('Volume V')
+761:             ax.set_ylabel('Pressure P')
+762:             ax.set_title('Otto Cycle Animation')
+763:             ax.grid(True, alpha=0.3)
+764:             
+765:             # Define Otto cycle points
+766:             V1, P1 = 1.0, 3.0  # Compression start
+767:             V2, P2 = 1.5, 2.0  # Compression end / heating start
+768:             V3, P3 = 1.5, 3.5  # Heating end / expansion start
+769:             V4, P4 = 1.0, 2.5  # Expansion end / cooling start
+770:             
+771:             cycle_V = [V1, V2, V3, V4, V1]
+772:             cycle_P = [P1, P2, P3, P4, P1]
+773:             
+774:             line, = ax.plot([], [], 'o-', linewidth=3, markersize=8)
+775:             point, = ax.plot([], [], 'ro', markersize=12)
+776:             
+777:             def animate(frame):
+778:                 step = frame % (4 * 25)  # 25 steps per process
+779:                 process = step // 25
+780:                 substep = step % 25
+781:                 
+782:                 if process == 0:  # Adiabatic compression
+783:                     V = V1 + (V2 - V1) * substep / 25
+784:                     P = P1 + (P2 - P1) * substep / 25
+785:                     current_V = cycle_V[:1] + [V]
+786:                     current_P = cycle_P[:1] + [P]
+787:                 elif process == 1:  # Isochoric heating
+788:                     V = V2
+789:                     P = P2 + (P3 - P2) * substep / 25
+790:                     current_V = cycle_V[:2] + [V]
+791:                     current_P = cycle_P[:2] + [P]
+792:                 elif process == 2:  # Adiabatic expansion
+793:                     V = V3 + (V4 - V3) * substep / 25
+794:                     P = P3 + (P4 - P3) * substep / 25
+795:                     current_V = cycle_V[:3] + [V]
+796:                     current_P = cycle_P[:3] + [P]
+797:                 else:  # Isochoric cooling
+798:                     V = V4
+799:                     P = P4 + (P1 - P4) * substep / 25
+800:                     current_V = cycle_V[:4] + [V]
+801:                     current_P = cycle_P[:4] + [P]
+802:                 
+803:                 line.set_data(current_V, current_P)
+804:                 point.set_data([V], [P])
+805:                 
+806:                 ax.set_title(f'Otto Cycle Animation - Process {process + 1}/4')
+807:                 return line, point
+808:                 
+809:         else:  # Carnot cycle
+810:             fig, ax = plt.subplots(figsize=(10, 8))
+811:             ax.set_xlim(0, 4)
+812:             ax.set_ylim(0.5, 3)
+813:             ax.set_xlabel('Entropy S')
+814:             ax.set_ylabel('Temperature T')
+815:             ax.set_title('Carnot Cycle Animation')
+816:             ax.grid(True, alpha=0.3)
+817:             
+818:             # Carnot cycle in T-S space (rectangle)
+819:             S1, T1 = 1.0, 2.5  # Isothermal expansion start
+820:             S2, T2 = 3.0, 2.5  # Isothermal expansion end
+821:             S3, T3 = 3.0, 1.0  # Isothermal compression start
+822:             S4, T4 = 1.0, 1.0  # Isothermal compression end
+823:             
+824:             line, = ax.plot([], [], 'o-', linewidth=3, markersize=8)
+825:             point, = ax.plot([], [], 'ro', markersize=12)
+826:             
+827:             def animate(frame):
+828:                 step = frame % n_steps
+829:                 progress = step / n_steps
+830:                 
+831:                 if progress < 0.25:  # Isothermal expansion
+832:                     t = progress * 4
+833:                     S = S1 + (S2 - S1) * t
+834:                     T = T1
+835:                     current_S = [S1, S]
+836:                     current_T = [T1, T]
+837:                 elif progress < 0.5:  # Adiabatic expansion
+838:                     t = (progress - 0.25) * 4
+839:                     S = S2
+840:                     T = T2 + (T3 - T2) * t
+841:                     current_S = [S1, S2, S]
+842:                     current_T = [T1, T2, T]
+843:                 elif progress < 0.75:  # Isothermal compression
+844:                     t = (progress - 0.5) * 4
+845:                     S = S3 + (S4 - S3) * t
+846:                     T = T3
+847:                     current_S = [S1, S2, S3, S]
+848:                     current_T = [T1, T2, T3, T]
+849:                 else:  # Adiabatic compression
+850:                     t = (progress - 0.75) * 4
+851:                     S = S4
+852:                     T = T4 + (T1 - T4) * t
+853:                     current_S = [S1, S2, S3, S4, S]
+854:                     current_T = [T1, T2, T3, T4, T]
+855:                 
+856:                 line.set_data(current_S, current_T)
+857:                 point.set_data([S], [T])
+858:                 
+859:                 process_names = ['Isothermal Expansion', 'Adiabatic Expansion', 
+860:                                'Isothermal Compression', 'Adiabatic Compression']
+861:                 process_idx = int(progress * 4)
+862:                 ax.set_title(f'Carnot Cycle Animation - {process_names[process_idx]}')
+863:                 return line, point
+864:         
+865:         anim = FuncAnimation(fig, animate, frames=n_steps, interval=100, blit=False, repeat=True)
+866:         
+867:         if save_animation:
+868:             anim.save(self.output_dir / f'{cycle_type}_cycle_animation.gif', 
+869:                      writer='pillow', fps=10)
+870:             logger.info(f"Saved {cycle_type} cycle animation")
+871:         
+872:         return anim
