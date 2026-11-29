@@ -1,0 +1,8 @@
+TESTS {'synthetic_ordered_cases': 100, 'max_scaled_moment_error': 2.81966921381535e-15, 'wolfram_rational_control': 'PASS', 'singleton': 'PASS', 'clipping': 'PASS'}
+STATES 8 multisets 6515080 seconds 2.24
+STATES 16 multisets 14745400 seconds 4.56
+STATES 24 multisets 25009200 seconds 7.57
+STATES 32 multisets 35273000 seconds 9.54
+STATES 40 multisets 45536800 seconds 11.5
+STATES 48 multisets 58189440 seconds 14.48
+SUMMARY {"status": "PASS_BOUNDED", "states": 48, "raw_histories": 24, "new_native_searches": 0, "multisets": 58189440, "wave_scale_rows": 240, "checks": {"pre_score": 0.0, "pre_tv": 1.4468677991819057e-16, "post_tv": 4.128641872824801e-16, "norm": 1.3322676295501878e-15, "predict_norm": 9.103828801926284e-15, "mean_weight": 4.3298697960381105e-15, "cov_weight_total": 2.858824288409778e-15, "var_partition": 1.3461454173580023e-15, "block_mean": 3.552713678800501e-15, "block_cov": 7.771561172376096e-16, "block_cv": 8.326672684688674e-17, "annealed_tower": 3.1170812458958252e-16, "signed_corrected_tower": 3.1517757154153614e-16, "annealed_bound_excess": 0.0, "corrected_bound_excess": 0.0, "clipping_excess": 1.7054500173196985e-16, "iid_annealed_bound_excess": 0.0, "exact_nested_projection": 1.6653345369377348e-16}, "tests": {"synthetic_ordered_cases": 100, "max_scaled_moment_error": 2.81966921381535e-15, "wolfram_rational_control": "PASS", "singleton": "PASS", "clipping": "PASS"}, "corrected_better_fine": 48, "certified_001_fine": 33, "certified_005_fine": 45, "max_chosen_tv_fine": 0.014821343664736383, "max_chosen_bound_fine": 0.08682557713422404, "max_cv2": 0.08682557713422404, "negative_raw_rows": 0, "array_sha": "eb4de7f58bf5700ff6f468f64bf7a76192c7d94e0cbb78d2a215e07a1f7c03c7", "seconds": 14.591789615922607}

@@ -1,0 +1,134 @@
+{
+  "stage": "mqft_r116_l37_cumulant_sidecar_20261129",
+  "parent_dag_sha256": "91dad512abbb9263bfd55a1a40c5bd9c186925c3a866baa9510a23c7c9509c33",
+  "parent_snapshot_manifest_sha256": "a64f722ca10aef0444ad872f41c91fe2d225a11eecd19ae2c5759c180cf9c622",
+  "files": {
+    "DAG_OVERLAY.json": {
+      "sha256": "de9467c69d0165f1b3447907266545d6827c4c9d0f0c6ab9e9258167d34d8344",
+      "bytes": 429260
+    },
+    "DAG_PATCH.json": {
+      "sha256": "c734bd1006aaa040f1d0f17d8484af5feb67c4dfbe58adb6c23384e4ae1869b2",
+      "bytes": 1169
+    },
+    "DRIFT_WATCHDOG.md": {
+      "sha256": "cd92c828cd881af2a98276663dec50c1b873f832ae389da03e6763bd90d8b21b",
+      "bytes": 1021
+    },
+    "INDEPENDENT.json": {
+      "sha256": "b86c880f19ce73f38695033a2bd28016a9896a27fcad8e780cc01cf7ef378383",
+      "bytes": 311
+    },
+    "L37_SOURCE.txt": {
+      "sha256": "0013291bcb9892bef46b3bdcb913c94961d052b522ba09ed6e5788741faadd01",
+      "bytes": 3972
+    },
+    "PLOT_INVENTORY_OVERLAY.csv": {
+      "sha256": "e6df49ebcae9e54f898e316f44892de974288c7435e8c0b9eec66a4b24eebdbd",
+      "bytes": 172235
+    },
+    "PLOT_MANIFEST.json": {
+      "sha256": "2c1f54ddec0c97a9264e0023ffa94b52aaa3126c30b71968056f728235bddcc8",
+      "bytes": 1026
+    },
+    "RAW_RECEIPTS.json": {
+      "sha256": "81f7c85f0c458bf495949767a9f60fb49b7922a0a749b066ab8080a6e2a3151d",
+      "bytes": 29378
+    },
+    "REGISTRATION.json": {
+      "sha256": "9b566a2e067ae2252c9c0ffc24f2357f3859279ce24b841ebe1f2a45cf78acc2",
+      "bytes": 2246
+    },
+    "RESTORE.md": {
+      "sha256": "2934b95256897a15ce07b099493ecf0db4487475a347ce773a228ff56319f6b0",
+      "bytes": 658
+    },
+    "RESULTS_KO.md": {
+      "sha256": "42e9d811acad56e0efbad5a2434f1a59edf01bdbc1e128b730080606d74b008e",
+      "bytes": 1717
+    },
+    "ROWS.csv": {
+      "sha256": "dbee3d75f2031938cf5e5c8876a8992bad38683c1d86016e18b2c6f79243f269",
+      "bytes": 1185598
+    },
+    "STAGE_LEDGER.md": {
+      "sha256": "c06cd7a82d60771d5cb5af9e642fdf4ab4ea7b3dbd1f2aa25f299d4c41cb77dc",
+      "bytes": 1973
+    },
+    "SUMMARY.json": {
+      "sha256": "cdd859f0905b60429d27745763fd6e7a8db2e5d76b151901203a595e416be742",
+      "bytes": 10867
+    },
+    "THEORY_PROOF.md": {
+      "sha256": "cac3afa71163e890a88c409d6125896fdbf6c9acc6eb7ddbc188cdcfd3982a0c",
+      "bytes": 1919
+    },
+    "THEORY_REGISTERED.md": {
+      "sha256": "42d4888e7761d2d9d8b624c6a825833b61f915dffda092a479ec665bd9b17fbb",
+      "bytes": 2778
+    },
+    "finalize_sidecar.py": {
+      "sha256": "69a037955ac3b5753570a2c6d0556997a1a0c55d1a122534b7f22ecfd6d5e5c1",
+      "bytes": 13207
+    },
+    "independent.log": {
+      "sha256": "227cbbea9428c98732e1187b03b148020dba953cac95d89623e1cbd6462928c1",
+      "bytes": 298
+    },
+    "independent.py": {
+      "sha256": "2452efae05291f2a99c43b5e61e9d7ecd9c4bff064ae0830f46626ad06e8c566",
+      "bytes": 2865
+    },
+    "plot.log": {
+      "sha256": "55db772ccecf91045aeaa03c8bf66fae5dfa8ce2a75a4c3e77d53dc7f2b03852",
+      "bytes": 379
+    },
+    "plot.py": {
+      "sha256": "ca204f5835a259e5f42e7d78d94034e5b6717d50284bf45187bc3c8529c8cacc",
+      "bytes": 1920
+    },
+    "plots/fallback_fraction.pdf": {
+      "sha256": "601640d3b0169fbb82ba07ef14f09a950238c789d47ed728364271e4cb7800b3",
+      "bytes": 18145
+    },
+    "plots/fallback_fraction.png": {
+      "sha256": "cb3f0c12df8b71daf0be777563edde1f66c98a90630483ed0fa92b409bcb2367",
+      "bytes": 97574
+    },
+    "plots/fixed_order_L13.pdf": {
+      "sha256": "7bcb1c3335426145ac39dfb5db909effe06b81a5af69ee8960b318eb9d995ba3",
+      "bytes": 17671
+    },
+    "plots/fixed_order_L13.png": {
+      "sha256": "cbde08fe32b873619538fb88c4d97bf9054da03c21645723ff64faea2274e531",
+      "bytes": 106899
+    },
+    "plots/fixed_order_L21.pdf": {
+      "sha256": "39243227f2c2477fc49f9fd3f2dc31af932b48ec7657524b55530b1faa939512",
+      "bytes": 17677
+    },
+    "plots/fixed_order_L21.png": {
+      "sha256": "3b998454825100d75526394c45e7b622ffdb497569add3c1f67e86b223adcac5",
+      "bytes": 91434
+    },
+    "plots/hybrid_error_ecdf.pdf": {
+      "sha256": "2c41810856d0c86c3668d7b936e5d7601237144dded8c41ccc08848ae4cebb38",
+      "bytes": 25829
+    },
+    "plots/hybrid_error_ecdf.png": {
+      "sha256": "e63ccb89a2a091502e21bd84aafb6e8899d55f4fa2d50b127bbe219cd349f1a4",
+      "bytes": 55873
+    },
+    "run.log": {
+      "sha256": "d7f6ee4aa4608b9ab25a4f02a244775a283584c68aa5c7d845b6119d3d7ee411",
+      "bytes": 730
+    },
+    "run.py": {
+      "sha256": "dd100bacfc6cf7a7302a75a61df8f9c00231f89e9bd07fc65b40e985d6b2068b",
+      "bytes": 7500
+    }
+  },
+  "plot_pairs_overlay": 865,
+  "canonical_merge": "deferred",
+  "original_acceptance_change": false
+}

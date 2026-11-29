@@ -1,0 +1,39 @@
+{
+  "authority_hashes": {
+    "CORE_POLICY.md": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
+    "QUANTUM_DYNAMICS_POLICY.md": "c0cd99ceb637a4bfa758bb9a9cb2e12d5fd8e9d1bae3f0007a536b4ce4744345",
+    "QUANTUM_REPRESENTATION_POLICY.md": "6a958a83567aaf337e6515eb441bffb3190459988c903a824e185cfc39f0c44c",
+    "RESEARCH_CHARTER.md": "021aa2604dd6c71ee906e94d7c18be0201786a739ef66954a84b8378e1394708",
+    "ORIGINAL_TARGET_CATALOG.csv": "d5d58c6f48e1fb95a3b3a11f355a5260ce95744aa86bcfc988b65d9985155696",
+    "PLOT_GROUP_CROSSWALK.csv": "5b930e681f7faa7f8229639e2c870f5200ab3d6f5b18bbca6916ef9bdfb3d6bb",
+    "PLOT_GROUPS.json": "75f08bb66fa336c13161421973cd5de493cfcc88fe163791780a1ae589c3415f"
+  },
+  "parent_dag_sha": "91dad512abbb9263bfd55a1a40c5bd9c186925c3a866baa9510a23c7c9509c33",
+  "theory_sha": "42d4888e7761d2d9d8b624c6a825833b61f915dffda092a479ec665bd9b17fbb",
+  "original_receipt_sha": "50621f80063055c36cb0ea1cc94a07081a4ad1cb8ff6d26d11b1b5f1858d4d96",
+  "original_archives_from_R116_receipt": {
+    "mcts_study.zip": "40057e44a49097a552933791a434afd075ac086d507a3af519e727af54ee61a4",
+    "omoknuni_quantum-main.zip": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+    "quantum.zip": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9"
+  },
+  "L37": {
+    "archive": "omoknuni_quantum-main.zip",
+    "archive_sha": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+    "excerpt_path": "original_spans/L37.txt",
+    "excerpt_sha": "0013291bcb9892bef46b3bdcb913c94961d052b522ba09ed6e5788741faadd01",
+    "id": "L37",
+    "label": "plot_fixed_point_analysis",
+    "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/rg_flow_visualizer.py",
+    "member_sha": "e8155b8391697f7bd851689596869accb1758f385d300a48b10e58a65707a8b5",
+    "source_kind": "EXACT_FUNCTION_SPAN",
+    "source_lines": [
+      148,
+      232
+    ]
+  },
+  "audits": {
+    "13": "5ff96afe95876877971610f270e6427532397e853524e6334ba8b91fcf73120c",
+    "21": "78bf16bba274376b498e75a792872397076c01c8894311dcbb28b6bb662b0300"
+  },
+  "note": "R116 archive provenance reused, not independently rehashing original ZIPs in this sidecar; L37 source span copied from authenticated receipt."
+}

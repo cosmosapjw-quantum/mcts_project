@@ -1,0 +1,118 @@
+{
+  "artifact_reconstruction_sha256": "815fc0620ce156d6062cc646b7b2b2b43484b8728b97be8c79f0ce4371144144",
+  "claims": [
+    {
+      "claim": "Finite legal-block log-MGF Taylor remainder and sharp TV certificate; R116 sidecar 80 reused histories,872 waves,3488 scale rows and960 scalar comparisons, max hybrid TV .002745643 at eps .01. R118 weighted occupancy bridge 240 rows, max annealed TV .000945263, exact fallback and combined normalization bound.",
+      "evidence": [
+        "mqft_r116_l37_cumulant_sidecar_20261129/THEORY_PROOF.md",
+        "mqft_r116_l37_cumulant_sidecar_20261129/SUMMARY.json",
+        "mqft_r116_l37_cumulant_sidecar_20261129/INDEPENDENT.json",
+        "mqft_r116_l37_cumulant_sidecar_20261129/MANIFEST.json",
+        "mqft_restore118_20261129/THEORY.md",
+        "mqft_restore118_20261129/CUMULANT118.csv",
+        "mqft_restore118_20261129/INDEPENDENT118.json"
+      ],
+      "id": "RG-COARSE-CUMULANT-74",
+      "items": [
+        "L37"
+      ],
+      "limit": "Conditional spatial and annealed representation; no autonomous temporal update, physical RG or cost improvement.",
+      "stage": 118,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Given source-matched full rank-mark response table, conditional multinomial splitting yields exact coarse weight mean/covariance and associative spatial conditional moment-table merge. 48 R113 native prewave states,24 raw histories,58189440 multisets,240 scale rows,192 nested merges; max block covariance discrepancy7.772e-16, table mean3.553e-15.",
+      "evidence": [
+        "mqft_restore118_20261129/THEORY.md",
+        "mqft_restore118_20261129/SUMMARY118.json",
+        "mqft_restore118_20261129/TABLES118.npz",
+        "mqft_restore118_20261129/INDEPENDENT118.json"
+      ],
+      "id": "RG-WAVE-MOMENTS-75",
+      "items": [
+        "L37",
+        "Q10"
+      ],
+      "limit": "One-wave conditional on microstate, not temporal table closure or physical fixed point.",
+      "stage": 118,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Positive random weight normalization TV error <=CV/2 for ratio of means; normalized clipped covariance correction <=CV^2. Exact finite mean reference, 48/48 fine-scale improvements vs ratio of means, mean .006332397->.000838626; 33/48 certified .01,45/48 certified .05. Eight alternative Laplace quadratures TV<=4.017e-15 and Wolfram rational control.",
+      "evidence": [
+        "mqft_restore118_20261129/THEORY.md",
+        "mqft_restore118_20261129/SUMMARY118.json",
+        "mqft_restore118_20261129/ROWS118.csv",
+        "mqft_restore118_20261129/INDEPENDENT118.json"
+      ],
+      "id": "RG-NORMALIZATION-CORRECTION-76",
+      "items": [
+        "L37",
+        "Q10"
+      ],
+      "limit": "Conditional mean approximation, not guaranteed realized TV improvement; realized mean exact .085706 vs frozen .082493, no strength/physics claim.",
+      "stage": 118,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "forecast_tv_by_scale",
+        "normalization_certificates",
+        "realized_forecast_risk",
+        "block_moment_compression"
+      ],
+      "id": "L37",
+      "method": "R118 finite prospective conditional wave mean, exact spatial moment tower and normalization certificate; no autonomous temporal closure or physical fixed point. R116 sidecar integrated.",
+      "original_science": "NOT_CERTIFIED",
+      "prior_sidecar_figures": [
+        "plots/fallback_fraction.png",
+        "plots/fixed_order_L13.png",
+        "plots/fixed_order_L21.png",
+        "plots/hybrid_error_ecdf.png"
+      ]
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "forecast_tv_by_scale",
+        "normalization_certificates",
+        "realized_forecast_risk",
+        "block_moment_compression"
+      ],
+      "id": "Q10",
+      "method": "R118 finite prospective conditional wave mean, exact spatial moment tower and normalization certificate; no autonomous temporal closure or physical fixed point. R116 sidecar integrated.",
+      "original_science": "NOT_CERTIFIED",
+      "prior_sidecar_figures": []
+    }
+  ],
+  "parent_convergence_sha256": "ccb02827075ad81557c9ee035f0d5672760befc14ad1bca24047397055071fbd",
+  "parent_quality_matrix_sha256": "ce076fa54f53904948fc9ae8ea5adffb56ba6970eed74bb6f4207f95426e7aa5",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}

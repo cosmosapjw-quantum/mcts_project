@@ -1,3 +1,23 @@
-# R117 theory R1–R10 and coding C1–C10
-R1 exact R69/R116 and Q43/L44 acceptance. R2 original13 spans,9 study docs, R81/R101/R108 evidence, Ramsey/reset literature. R3 typed actual/declared/software physical distinction. R4 coherent Kraus histories and separate regenerative clock construction. R5 path Gram, ratio gauge, scalar Laplace and stationary/eigenmode derivation. R6 same-diagonal/real/dephase, exact clock degeneracy and geometry sensitivity. R7 independent CAS/matrix/sparse/FFT/quadrature controls. R8 144 actual phase paths,32 native clock paths, software heldout, 36 replay streams and limits. R9 original Q43 partial report/L44 scoped corrected report and four plots. R10 adjudication and next L37/thermo route.
-C1 registration and source identity. C2 176 raw historical receipts and source spans. C3 finite Kraus/action and clock replay algorithms. C4 independent Ramsey shots/holdout, q/r and geometry controls. C5 actual calibration/phase/clock/verify/plot/atlas code. C6 actual software computation and independent stochastic replay. C7 independent checks and exact degeneracy. C8 uncertainty, negative controls, tail bound and heldout library. C9 four static pairs and canonical L44, linked source. C10 DAG/Git/verified Dropbox snapshot and duplicate cleanup.
+# R1–R10, C1–C10 scoped convergence
+| Stage | Executed artifact/evidence | Decision |
+|---|---|---|
+| R1 | THEORY_REGISTERED118.md, REGISTRATION.json | L37 residual, R69/R117 fixed |
+| R2 | ORIGINAL_SOURCE118.json, R113 manifest, prior sidecar, primary literature | authenticated |
+| R3 | source-matched score, mark, clock and multinomial assumptions | checked |
+| R4 | exact conditional law, annealed, corrected, plug-in, iid-first, cumulant | constructed |
+| R5 | normalization remainder and conditional table merge theorem | derived |
+| R6 | limiting cases, signed clip, actual realized-risk distinction | same-agent self-audit |
+| R7 | Wolfram exact rational, 100 synthetic controls | checked |
+| R8 | 48 actual states, no autonomous closure promotion | bounded result |
+| R9 | positive partition, moments, exact sums and certificates | computational form |
+| R10 | THEORY.md, RESULTS_KO.md, NEXT_DYNAMICS.md | preserved |
+| C1 | R113 actual root law, exact finite conditional mean | registered |
+| C2 | 24 raw hashes, mark/path/actual post-wave match | checked |
+| C3 | multiset sparse updates, pair moments, table tower, quadrature | implemented |
+| C4 | 48 states, 5 widths, fixed controls | no fit |
+| C5 | wave118.py, independent118.py, plot118.py | runnable |
+| C6 | actual successful execution; synthetic cancellation and serialization repairs | PASS bounded |
+| C7 | actual source score and probability, block covariance | PASS bounded |
+| C8 | 58,189,440 multiset outcomes, 240 rows, bound tests | PASS bounded |
+| C9 | 8 alternative quadratures, 192 merges, 240 weighted cumulant checks | same-agent, PASS bounded |
+| C10 | four new figure pairs, atlas, additive DAG/sidecar integration, verified Git and backup receipts | scoped closeout; see receipts |

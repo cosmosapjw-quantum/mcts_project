@@ -1,0 +1,26 @@
+{
+  "base_dag_sha256": "91dad512abbb9263bfd55a1a40c5bd9c186925c3a866baa9510a23c7c9509c33",
+  "node_id": "REPLAN-04.R",
+  "add_field": "r116_l37_cumulant_sidecar",
+  "value": {
+    "artifact": "mqft_r116_l37_cumulant_sidecar_20261129/{THEORY_PROOF.md,RESULTS_KO.md,SUMMARY.json,INDEPENDENT.json,PLOT_MANIFEST.json,STAGE_LEDGER.md,DRIFT_WATCHDOG.md}",
+    "original_items": [
+      "L37"
+    ],
+    "acceptance_change": false,
+    "status": "PASS_BOUNDED_CONDITIONAL_COARSE_LAW_ONLY",
+    "evidence": {
+      "histories": 80,
+      "distinct_seed_streams": 16,
+      "reused_backups": 17440,
+      "new_native_searches": 0,
+      "waves": 872,
+      "scale_rows": 3488,
+      "scalar_comparisons": 960,
+      "new_plot_pairs": 4
+    },
+    "remaining": "Autonomous marked-state kernel, predictive closure and physical RG fixed point unresolved. Independent agent review not performed."
+  },
+  "precondition_execution_status": "scoped_native_tree_coarse_map_and_exact_effective_action_verified",
+  "canonical_application": "DEFERRED_CONCURRENT_RESTORE117; rebase add-only patch onto verified successor; reject conflicting key; do not replace successor DAG with overlay"
+}
