@@ -1,23 +1,23 @@
-# R1–R10, C1–C10 scoped convergence
-| Stage | Executed artifact/evidence | Decision |
+# R1-R10 and C1-C10
+| Stage | Executed work / evidence | Decision |
 |---|---|---|
-| R1 | THEORY_REGISTERED118.md, REGISTRATION.json | L37 residual, R69/R117 fixed |
-| R2 | ORIGINAL_SOURCE118.json, R113 manifest, prior sidecar, primary literature | authenticated |
-| R3 | source-matched score, mark, clock and multinomial assumptions | checked |
-| R4 | exact conditional law, annealed, corrected, plug-in, iid-first, cumulant | constructed |
-| R5 | normalization remainder and conditional table merge theorem | derived |
-| R6 | limiting cases, signed clip, actual realized-risk distinction | same-agent self-audit |
-| R7 | Wolfram exact rational, 100 synthetic controls | checked |
-| R8 | 48 actual states, no autonomous closure promotion | bounded result |
-| R9 | positive partition, moments, exact sums and certificates | computational form |
-| R10 | THEORY.md, RESULTS_KO.md, NEXT_DYNAMICS.md | preserved |
-| C1 | R113 actual root law, exact finite conditional mean | registered |
-| C2 | 24 raw hashes, mark/path/actual post-wave match | checked |
-| C3 | multiset sparse updates, pair moments, table tower, quadrature | implemented |
-| C4 | 48 states, 5 widths, fixed controls | no fit |
-| C5 | wave118.py, independent118.py, plot118.py | runnable |
-| C6 | actual successful execution; synthetic cancellation and serialization repairs | PASS bounded |
-| C7 | actual source score and probability, block covariance | PASS bounded |
-| C8 | 58,189,440 multiset outcomes, 240 rows, bound tests | PASS bounded |
-| C9 | 8 alternative quadratures, 192 merges, 240 weighted cumulant checks | same-agent, PASS bounded |
-| C10 | four new figure pairs, atlas, additive DAG/sidecar integration, verified Git and backup receipts | scoped closeout; see receipts |
+| R1 | R69 charter, R118 exact parent and original L37/Q10 acceptance; THEORY_REGISTERED119 | fixed |
+| R2 | R113 source/trace policy, original 3 ZIPs/9 docs/12 spans; literature | authenticated |
+| R3 | exact source branch/clock constraints, dev/test geometry | aligned |
+| R4 | exact refresh, freeze, shift, local profile and memory residual candidates | constructed |
+| R5 | local transition, count polynomial, TV support bound | derived |
+| R6 | limitations, no exact fiber collision, sampled vs population bounds | self-audited |
+| R7 | Wolfram and Fraction rational coefficient; 100 ordered controls | checked |
+| R8 | two-wave model comparison, negative transfer result | scoped result |
+| R9 | root recurrence and conditional successor moment tables | computational form |
+| R10 | THEORY.md / RESULTS_KO.md / NEXT_DYNAMICS.md | preserved |
+| C1 | R113 exact full-branch counterfactual reference | registered |
+| C2 | 48 raw hashes, frozen binary/weights/policies | verified |
+| C3 | prepare/commit local counterfactual refresh, paired draws, moment tables | implemented |
+| C4 | disjoint dev/test, fixed alpha/MC seed/counts | executed |
+| C5 | acquire119.py, evaluate119.py, independent119.py | runnable |
+| C6 | full rerun after broadcast repair; compile | PASS bounded |
+| C7 | 4032 actual events, cut/selector match, exact locality | PASS bounded |
+| C8 | 8192 paired count paths,2048 table scale comparisons | checked |
+| C9 |1280 scalar checks, exact coefficient and 100 ordered enumeration controls | same-agent PASS |
+| C10 | four distinct PNG/PDF pairs, canonical DAG, publication/backup receipts | scoped |

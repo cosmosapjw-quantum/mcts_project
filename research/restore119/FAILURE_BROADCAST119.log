@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore119_20261129/evaluate119.py", line 195, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore119_20261129/evaluate119.py", line 140, in main
+    first=rng.multinomial(4,p,size=256);n1,w1=rootupdate(n[None,:],w[None,:],m[None,:,:],first)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore119_20261129/evaluate119.py", line 29, in rootupdate
+    for j in range(4):w+=np.where(mask[...,j],m[...,j],0.)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: non-broadcastable output operand with shape (1,73) doesn't match the broadcast shape (256,73)

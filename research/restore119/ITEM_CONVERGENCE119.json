@@ -1,0 +1,111 @@
+{
+  "artifact_reconstruction_sha256": "b6969bab15d04055f69362f97dbce6e55aa6c6fd6ac74cefb6dc8447b5be9cb0",
+  "claims": [
+    {
+      "claim": "Given the full source-matched branch state, independent wave preparations and commits imply exact unchanged branch rank paths and marks when k=0; at most four branches need refresh. 48 histories,480 states,384 consecutive transitions,26183 untouched exact,1337 touched,1207 changed; 11680 local k variants over 32 heldout states and 2352 new evaluator queries. Exact realized variants matched.",
+      "evidence": [
+        "mqft_restore119_20261129/THEORY.md",
+        "mqft_restore119_20261129/ACQUISITION119.json",
+        "mqft_restore119_20261129/STATES119.json.gz",
+        "mqft_restore119_20261129/COUNTERFACTUAL119.json.gz"
+      ],
+      "id": "RG-LOCAL-RANK-REFRESH-77",
+      "items": [
+        "L37",
+        "Q10"
+      ],
+      "limit": "Full branch-state reference; global clock still changes scores; no autonomy of compressed rank state or cost proof.",
+      "stage": 119,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Exact finite multinomial rank-discrepancy event polynomial; no error outside reselected branches. TV bounded by min of local perturbed probability mass and logit oscillation. 100 synthetic ordered controls, Wolfram/Fraction 25/81,1280 scalar checks TV<=2.286e-16, no bound violation.",
+      "evidence": [
+        "mqft_restore119_20261129/THEORY.md",
+        "mqft_restore119_20261129/INDEPENDENT119.json",
+        "mqft_restore119_20261129/LOCAL_BOUNDS119.csv"
+      ],
+      "id": "RG-LOCAL-COUPLED-ERROR-78",
+      "items": [
+        "L37",
+        "Q10"
+      ],
+      "limit": "Conditional and ex-post bounds, not global reduced-state certificate or multi-wave contraction.",
+      "stage": 119,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Disjoint D4 geometry/seed holdout, 8192 matched two-wave conditional draws. Freeze/shift mean TV .00043295/.00029687 max .0438795/.0438782 pass finite gates; local-profile and memory ridge fail mean .01113346/.01684794 max .14846/.17828. 2048 successor table-scale cases,64 direct references; no exact feature collisions. Negative model-transfer result retained.",
+      "evidence": [
+        "mqft_restore119_20261129/THEORY.md",
+        "mqft_restore119_20261129/SUMMARY119.json",
+        "mqft_restore119_20261129/STATE_RESULTS119.csv",
+        "mqft_restore119_20261129/FIBERS119.csv",
+        "mqft_restore119_20261129/MODEL119.json",
+        "mqft_restore119_20261129/OBSERVED119.csv",
+        "mqft_restore119_20261129/MC119.csv"
+      ],
+      "id": "RG-TWO-WAVE-TRANSFER-79",
+      "items": [
+        "L37",
+        "Q10"
+      ],
+      "limit": "Exact initial rank table and first-wave root statistics given; not free recursive coarse state or physical RG fixed point.",
+      "stage": 119,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "two_wave_model_comparison",
+        "conditional_error_cdf",
+        "localized_error_mechanism",
+        "conditional_fiber_diagnostics"
+      ],
+      "id": "L37",
+      "method": "R119 exact local rank refresh and conditional two-wave finite holdout; freeze/shift pass sample gates, ridge candidates fail; free temporal coarse closure and physical fixed point unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "two_wave_model_comparison",
+        "conditional_error_cdf",
+        "localized_error_mechanism",
+        "conditional_fiber_diagnostics"
+      ],
+      "id": "Q10",
+      "method": "R119 exact local rank refresh and conditional two-wave finite holdout; freeze/shift pass sample gates, ridge candidates fail; free temporal coarse closure and physical fixed point unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "96919d145a2db4ece63f7d0c087317a717f34aee16722fc0d56aab7e3df4380b",
+  "parent_quality_matrix_sha256": "a308d434fb5fd3c3b3a4e7ad90c62747da4db113650330c9794352bfbf6b7862",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}
