@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE119.json",
-  "current_atlas_overlay": "mqft_restore119_20261129/ATLAS_SUPPLEMENT119.html",
+  "convergence_ledger": "CONVERGENCE120.json",
+  "current_atlas_overlay": "mqft_restore120_20261129/ATLAS_SUPPLEMENT120.html",
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
   "edges": [
     {
@@ -59,7 +59,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-04.R",
+  "entry": "REPLAN-06",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -152,7 +152,7 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R120 free recursive temporal composition then explicit spatial coarse state",
+    "R121 Q06/Q19/Q20 independent thermodynamic calibration; preserve failed closure and resume only with new structure",
     "L37/Q10 still partial; no physical fixed point",
     "12 residual,4 original OPEN,2 prior negative; no optimizer drift"
   ],
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE120-FREE-TEMPORAL-COMPOSITION",
+  "next_stage_id": "MQFT-RESTORE121-INDEPENDENT-THERMODYNAMIC-PROTOCOL",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -832,6 +832,20 @@
         ],
         "remaining": "Free temporal composition, autonomous coarse map and physical fixed point unresolved.",
         "supplement": "mqft_restore119_20261129/ATLAS_SUPPLEMENT119.html"
+      },
+      "restore120_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "RG-FREE-TEMPORAL-80",
+          "RG-ORDERED-COUPLING-81",
+          "RG-FIXED-LIFT-COMMUTATOR-82"
+        ],
+        "original_items": [
+          "L37",
+          "Q10"
+        ],
+        "remaining": "Tested free temporal candidates failed. New structural bounded state and physical RG fixed point unresolved.",
+        "supplement": "mqft_restore120_20261129/ATLAS_SUPPLEMENT120.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2421,7 +2435,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-04.R",
-  "quality_matrix": "QUALITY_MATRIX119.csv",
+  "quality_matrix": "QUALITY_MATRIX120.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -3720,6 +3734,78 @@
     "residual_original_items": 12,
     "retained_pairs": 877,
     "status": "PASS_BOUNDED_CONDITIONAL_TEMPORAL_REFRESH"
+  },
+  "restore120": {
+    "ATLAS_SUPPLEMENT120.html_sha256": "15473c3797bd7adcbec01834676d5bf3b8a4f298effa36cbc45f71337a6bbabf",
+    "AUDIT120.json_sha256": "0a0833a1fadb564fd9a8dc8a45e1ce8ce20440d57c527d5f3eedc2e5847c86f8",
+    "CHECKPOINTS120.json.gz_sha256": "08c50ba88bb84225b5964041817a2d48fe7544facc45e912f2aa635e18feb45e",
+    "CONVERGENCE120.json_sha256": "1ab44efb79f9b1b6346722d6b038a9f994ba04bc5c1d5c2b7aacd5149310d4c1",
+    "DRIFT_WATCHDOG.md_sha256": "244ced013774008569c67abcd4e6e8e11ee1c3648cbe65486d1df5889289560a",
+    "ITEM_CONVERGENCE120.json_sha256": "59489dfa6e37dfa560bb85bf778911eaa325fae49a776848efde7b418b3cdccf",
+    "ITEM_RECONSTRUCTION120.json_sha256": "6ccaad350b67753b4619d57dc28cd2edbe45ad8e051283ce48ce33f5b6cf3a6a",
+    "NEW_EVAL120_0.json.gz_sha256": "81b68ac9da65cfbf03ebe07982e532af5d98d20a5a78e6d0187ddddc1a57b5ce",
+    "NEW_EVAL120_1.json.gz_sha256": "6cd2c90e92216338b20a590dcd976ea165beeeb34d5100d55ea3811c22ac494a",
+    "NEXT_DYNAMICS.md_sha256": "68732f58df9e26a828529b9f140f34caf7cc7e4e6869db8c9ab4033eb74bb65f",
+    "ORIGINAL_OUTPUT_EVIDENCE120.csv_sha256": "84a96f343d8b3baf5476ee4d6614808bddccdf54e2f74d6c2f814d059728ce13",
+    "ORIGINAL_OUTPUT_PROGRESS120.csv_sha256": "2d135bbfad658b73ce294cf4120cb46253f450f3a2fad0c5a2c964570dc37ab3",
+    "ORIGINAL_OUTPUT_REPORT120.md_sha256": "cbad419b11a3ee49d0a99aad62311984f134721016c938347af66df082012e81",
+    "ORIGINAL_SOURCE120.json_sha256": "01c39e08919bd498ebb13af68d155109ff52f5d6511d8b1153be5fde23689e00",
+    "PLOT_INVENTORY120.csv_sha256": "9715056891613d8dca669b806ba75e359ac2d56f29a92a7a5a029f37ded2323f",
+    "PLOT_MANIFEST120.json_sha256": "53b6f9901b19fc306c02f2bff8e8a8df5d0ecc90b16aed54f0b732701c4a5f7f",
+    "PROGRESS120.json_sha256": "8578b53715bc31a5ff8b084e0fc858ced53a45c9762f97e5302d0acb7d224ad9",
+    "QUALITY_MATRIX120.csv_sha256": "0590ebb2fbe6bc6d39e4041341c16b0c0e04a675a32f70c002d877aab19e7cab",
+    "REGISTRATION.json_sha256": "bdfc5d4bf0e3d30b0443d36e14b5eed84e1e3beb6bb8542b650d0f3cefcb8451",
+    "SCIENCE_OBLIGATIONS120.json_sha256": "61f27da5dbde28f1a2892fe9ea4822b2741ac2a31d9e488a8e16ab0ce2e27474",
+    "SPATIAL120.csv_sha256": "f47d73dbda73fe65598100e2a53846a739fc780fc24060039fc851c5606705a2",
+    "SPATIAL120.json_sha256": "48892aae6b959c028a8fdecd21a2308c465f3a70d0306f2721b4968ef6814195",
+    "STATE_RESULTS120.csv_sha256": "3043d16081f946689b1f90ec4b256990a5fe1a9aaff3e44d86cf7bb5b59a17db",
+    "SUMMARY120.json_sha256": "177697def7b06fb853c3a512a0a01676b3aa6e866d065fcfa7c1503e675bb170",
+    "TABLE_DIAGNOSTIC120.csv_sha256": "23bf7aa73917ff36cc5b2ef5f9076b0bcd8dd03e58bb851de29529d31e3e8c8f",
+    "THEORY.md_sha256": "0e1b4fe9d65800ffac9f88371c189102788de0271d6fb54673b4c5ecd0bab14f",
+    "THEORY_REGISTERED120.md_sha256": "c4ebc617a64e68b43ed26bcfd3fb56adc11612025a9eb90c7cf9922be79386ec",
+    "TRAJECTORIES120.json.gz_sha256": "bff2e4b2e798aee4dde8e93b6b6f562ce24dc1d77a03f3d9302eaa58a51dc47a",
+    "accepted_corrected_subclaims": 106,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 109,
+    "counts": {
+      "direct_enumerations": 12,
+      "grouped_tree_steps": 1024,
+      "historical_traces": 8,
+      "initial_states": 16,
+      "model_wave_rows": 32768,
+      "native_events_replayed": 1024,
+      "new_evaluator_boards": 1380,
+      "particles": 512,
+      "quadratures": 192,
+      "reference_waves": 8192,
+      "scalar_checks": 2048,
+      "spatial_lifts": 128,
+      "table_cases": 384
+    },
+    "cumulative_fixed_root_histories": 96664,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 2,
+    "original_evidence_union_R55_R120": 121,
+    "original_obligations": 121,
+    "parent_commit": "fa036c6f35518ca5f8100dae87f1db969b66d49b",
+    "parent_dag_sha256": "d410969a1d6062cea1f32351e3012f85116b94ee6939b3f9cb414a129bf5c5f4",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "L37 and Q10 partial; tested recursive closure failed; next Q06/Q19/Q20 independently calibrated thermal protocol.",
+    "residual_original_items": 12,
+    "retained_pairs": 881,
+    "status": "PASS_BOUNDED_FREE_RECURSION_NEGATIVE_CLOSURE"
   },
   "restore41": {
     "common_backups": 10032,
@@ -7310,8 +7396,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE119_20261129",
-  "scope": "Local branch rank refresh and conditional two-wave prediction; finite heldout diagnostic",
+  "revision": "RESTORE120_20261129",
+  "scope": "Free recursive temporal composition and specified spatial lift; long-horizon candidates fail",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE119-TEMPORAL-TABLE-CLOSURE"
+  "supersedes_next": "MQFT-RESTORE120-FREE-TEMPORAL-COMPOSITION"
 }

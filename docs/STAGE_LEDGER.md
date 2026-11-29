@@ -1,23 +1,23 @@
-# R1-R10 and C1-C10
-| Stage | Executed work / evidence | Decision |
+# R1–R10 / C1–C10
+| Stage | Actual artifact | Outcome |
 |---|---|---|
-| R1 | R69 charter, R118 exact parent and original L37/Q10 acceptance; THEORY_REGISTERED119 | fixed |
-| R2 | R113 source/trace policy, original 3 ZIPs/9 docs/12 spans; literature | authenticated |
-| R3 | exact source branch/clock constraints, dev/test geometry | aligned |
-| R4 | exact refresh, freeze, shift, local profile and memory residual candidates | constructed |
-| R5 | local transition, count polynomial, TV support bound | derived |
-| R6 | limitations, no exact fiber collision, sampled vs population bounds | self-audited |
-| R7 | Wolfram and Fraction rational coefficient; 100 ordered controls | checked |
-| R8 | two-wave model comparison, negative transfer result | scoped result |
-| R9 | root recurrence and conditional successor moment tables | computational form |
-| R10 | THEORY.md / RESULTS_KO.md / NEXT_DYNAMICS.md | preserved |
-| C1 | R113 exact full-branch counterfactual reference | registered |
-| C2 | 48 raw hashes, frozen binary/weights/policies | verified |
-| C3 | prepare/commit local counterfactual refresh, paired draws, moment tables | implemented |
-| C4 | disjoint dev/test, fixed alpha/MC seed/counts | executed |
-| C5 | acquire119.py, evaluate119.py, independent119.py | runnable |
-| C6 | full rerun after broadcast repair; compile | PASS bounded |
-| C7 | 4032 actual events, cut/selector match, exact locality | PASS bounded |
-| C8 | 8192 paired count paths,2048 table scale comparisons | checked |
-| C9 |1280 scalar checks, exact coefficient and 100 ordered enumeration controls | same-agent PASS |
-| C10 | four distinct PNG/PDF pairs, canonical DAG, publication/backup receipts | scoped |
+| R1 | THEORY_REGISTERED120.md / REGISTRATION.json | R69 authority, R119 parent, L37/Q10 fixed |
+| R2 | original 3 ZIP/9 docs/12 spans; R113, R118/119 and literature | authenticated |
+| R3 | native branch state, root clock, explicit free recursion | formulated |
+| R4 | exact, freeze, shift, H2; fixed block lift | constructed |
+| R5 | CDF interval hazard and product-coupling projection bound | derived |
+| R6 | rational nonmaximal coupling; distinguish sampled gate, state/sequence equality | self-audit |
+| R7 | Wolfram and Fraction exact control,100 interval sweeps | checked |
+| R8 | free-recursion and lift experiments, stop tested approximation route | negative bounded result |
+| R9 | native source-matched computational recurrence, moment tables | executable |
+| R10 | THEORY.md, RESULTS_KO.md, NEXT_DYNAMICS.md | pivot to thermal |
+| C1 | exact reference and raw history replay | registered |
+| C2 | 8 raw hashes/weights/binary and 1024 actual events | verified |
+| C3 | recursive120.py and spatial120.py | implemented |
+| C4 | independent seed,16 states x32 particles x16 waves | executed |
+| C5 | own-state recursive paths and evaluator cache | implemented |
+| C6 | complete execution and compilation | PASS bounded |
+| C7 | 32768 count checks,2048 scalar,1024 grouped shadow steps | PASS bounded |
+| C8 | 128 lifts,192 quadratures,12 direct enumerations,384 moment table cases | checked |
+| C9 | independent audit120.py, exact rational and numerical controls | same-agent PASS |
+| C10 | four figure pairs, canonical DAG/atlas, Git and backup receipts | scoped closeout |
