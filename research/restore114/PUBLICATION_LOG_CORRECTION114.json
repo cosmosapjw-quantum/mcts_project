@@ -1,0 +1,25 @@
+{
+  "dag_sha256": "14aef519f9e781a6e04778001ee2114c3d9b063371e42987093d67d9744be3f5",
+  "final_retry_log": "logs/publication_attempt114.log",
+  "final_retry_log_sha256": "7f93dbad6415aa781f882761ef427546901a5d93800d30b773c0b07dfb143a11",
+  "first_archive_reproduced_byte_exact": true,
+  "first_bundle_refs": [
+    "f9cbd651573606622bb6eb77d9e9a26722a33a50 refs/heads/main",
+    "ede118256934bbe9947bceb4be60dc332eb44252 refs/heads/research/restore40-final-audit",
+    "f9cbd651573606622bb6eb77d9e9a26722a33a50 refs/remotes/origin/HEAD",
+    "f9cbd651573606622bb6eb77d9e9a26722a33a50 refs/remotes/origin/main",
+    "f9cbd651573606622bb6eb77d9e9a26722a33a50 HEAD"
+  ],
+  "first_commit": "f9cbd651573606622bb6eb77d9e9a26722a33a50",
+  "first_git_bundle_sha256": "d1078ac643780e75f7f4ba0f312a852203994561336be8bd8386718af56a2b53",
+  "first_source_zip_sha256": "5a13afbb96f2e1002e15761957d7bb2a7e99131d0d9282004aa6c6856328e09b",
+  "mismatched_files": [
+    "publish114_retry.log"
+  ],
+  "original_manifest_sha256": "e958677ed58fe147b9408852ab4724a9937446aac1d7a55ea9ba99a2b8d7edbf",
+  "original_retry_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "progress_sha256": "cd48ff0f25747d384096032b56105c92c07307b159b7c119564f812d7f2e74ad",
+  "scientific_results_unchanged": true,
+  "scope": "One running publication retry log had been hashed before completion. Preserve original receipts and complete log; no scientific output changed. Supersede temporary archives only after regenerated final archives and ancestor/ref coverage verified.",
+  "status": "PROVENANCE_CORRECTION_ONLY"
+}
