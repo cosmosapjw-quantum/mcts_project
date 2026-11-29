@@ -1,21 +1,21 @@
-# RESTORE112 R1-R10 / C1-C10
-R1: R69 authority/R111 execution parent and source-scoped marked closure contract.
-R2: actual isolated build source, original ZIP spans, batch MCTS/virtual loss literature.
-R3: tree frontier, no-TT and wave chronology premises, deterministic clean evaluator.
-R4: S necessary support projection, T exact unvisited duplicate, J rare visited mixture.
-R5: inductive frontier theorem, NLL projection/copy identities and shared-symbol KL.
-R6: tactical versus random stratification, visited-repeat rarity and no complete support claim.
-R7: exact Wolfram control, source/trie/chronological independent checks.
-R8: actual prospective path likelihood and autonomous forecast discrimination.
-R9: original eleven-item linkage and four scientific plots.
-R10: scoped findings, next local replay, open physical obligations.
-C1: registered model and geometry/budget contract.
-C2: all prior raw9408 and exact original/build identities.
-C3: topology reconstruction, support and sequential emission algorithms.
-C4: frozen parent C/M/D and dev-only J,576 new native paths/55296 backups.
-C5: actual plan/topology/support/generate/evaluate/verify/plot/supplement scripts.
-C6: prospective acquisition, native frontier verification and simulation.
-C7: independent scalar J/path/rollout, chronological prefix and RNG checks.
-C8: root-block uncertainty, strata and support gain decomposition.
-C9: four pairs and atlas supplement with local links, same-agent review.
+# R113 R1-R10 / C1-C10
+R1: R69/R112 and exact conditional replay contract.
+R2: isolated source and original archives/study, batch MCTS and lumpability literature.
+R3: fixed-VL float32 PUCT, exact state and evaluator definitions.
+R4: branch-local replay, multiplicity history and first-response comparator.
+R5: branch independence, induction, multinomial coefficient and coupling bound.
+R6: local summary actual collision, downstream ablations, scope restrictions.
+R7: Wolfram/Fraction, independent scalar and multiset enumeration.
+R8: 1344 replay and48 conditional laws, actual error and nonclosure.
+R9: original 11-item linkage and four plots.
+R10: three scoped claims and next bounded exact local equivalence.
+C1: registered historical cohort and law states, exact typed sort amendment before computation.
+C2: source/weights/binary and1344 raw receipts, original archives.
+C3: policy reconstruction and independent conditional replay implementation.
+C4: same-branch response/permutation/ablation and counterfactual law design.
+C5: actual sort, register, policies, replay, wave, local, verify, plot and supplement.
+C6: 97222 boards,145920 events,72960 permutations,1797 counterfactual leaf evaluations.
+C7: scalar replay4608, direct multiset2864555, independent moments, exact rational.
+C8: local state collisions, coupling and finite response error diagnostics.
+C9: four figures and original atlas supplement with link validation.
 C10: DAG/Git/verified Dropbox snapshot and byte-proven duplicate cleanup.

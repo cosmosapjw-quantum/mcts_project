@@ -1,0 +1,15 @@
+# R113 original research atlas supplement
+
+[Original R109 atlas](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/index.html) · [R113 supplement](ATLAS_SUPPLEMENT113.html) · [Theory](THEORY.md) · [Results](RESULTS_KO.md).
+
+- [L16](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L16.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L37](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L37.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L38](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L38.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L39](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L39.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L40](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L40.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L41](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L41.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L42](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L42.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L43](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L43.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L44](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L44.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L48](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L48.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.
+- [L49](https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L49.html): Exact conditional branch replay and one-wave law; finite-dimensional marked closure unresolved.

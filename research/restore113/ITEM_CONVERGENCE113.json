@@ -1,0 +1,574 @@
+{
+  "artifact_reconstruction_sha256": "ad229ed26ad8a6415dcd0c7e87fe119e5fd1e8cde1fe8dcf93874822e7b6868f",
+  "claims": [
+    {
+      "claim": "Exact source-matched conditional branch replay on registered1344 actual historical histories and145920 events,36480 waves. Recovered97222 ordered board policies/values (62780 frozen raw g0/g3 infer,34442 recorded Rapfi score/WDL); root scores, edge priors, path marks and cut moments exactly match, root p max6.217e-15. No observed downstream action used for selection. Different root branches commute in their local response streams under fixed VL, TT-off and deferred expansion:72960 reverse/group permutation tests pass. Downstream ablations noVL135327/145920, effective-zeroQ111736/145920,depth1 76883/145920 path match. Independent scalar4608 events pass.",
+      "evidence": [
+        "mqft_restore113_20261129/THEORY.md",
+        "mqft_restore113_20261129/POLICY113.json",
+        "mqft_restore113_20261129/REPLAY113.json",
+        "mqft_restore113_20261129/SUMMARY113.json",
+        "mqft_restore113_20261129/INDEPENDENT113.json"
+      ],
+      "id": "MEM-BRANCH-58",
+      "items": [
+        "L39",
+        "L40",
+        "L41",
+        "L42",
+        "L43"
+      ],
+      "limit": "Exact source/clean frozen evaluator, conditional on actual quiescent tree/ordered root input; not generic concurrent MCTS, autonomous compact closure, unseen Rapfi evaluator or physical time.",
+      "stage": 113,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Under specified source assumptions each branch state can be reconstructed from root/evaluator and ordered positive local wave multiplicity history ignoring zero visits; within-wave rank determines response. Inductive exact history-valued representation;129913 matched local-history pairs no path or mark disagreement. Count-only162501 pairs6978 path/6782 mark mismatches; exact local N,W,S2,capped-depth sum/max155287 pairs12 path differences,0 mark; same-clock17747 pairs1 path difference,0 mark. Actual g3 B128 core2 h104 action60 witness same local summary different downstream path, mark+1 both.",
+      "evidence": [
+        "mqft_restore113_20261129/THEORY.md",
+        "mqft_restore113_20261129/LOCAL_STATE113.json",
+        "mqft_restore113_20261129/REPLAY113.json",
+        "mqft_restore113_20261129/SUMMARY113.json",
+        "mqft_restore113_20261129/INDEPENDENT113.json"
+      ],
+      "id": "MEM-HISTORY-59",
+      "items": [
+        "L37",
+        "L38",
+        "L40",
+        "L43",
+        "L44",
+        "L48",
+        "L49"
+      ],
+      "limit": "History-valued state grows, not bounded-dimensional closure. Pair counts descriptive not independent. Same-clock counterexample concerns local path sufficiency, not mark-only or global root-state sufficiency.",
+      "stage": 113,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Exact conditional finite width4 joint count/mark law from deterministic local response stream R_a(k) and multinomial occupation counts; coefficient DP continuous moments and separate grid .1 projected PMF. 48 actual 9x9 states,1797 new frozen evaluator leaf-board evaluations, no new native search. First-response iid approximation TV positive35/48,max .663309664 g0 core3 h64, exact coupling bound .672727275. Count marginal exact binomial, exact vs iid mark mean -1.297434/-0.384041 and var1.714914/2.467229 in witness. Independent pair multinomial, direct2864555 multiset cases, Wolfram/Fraction control and actual observed wave matches.",
+      "evidence": [
+        "mqft_restore113_20261129/THEORY.md",
+        "mqft_restore113_20261129/WAVE113.json",
+        "mqft_restore113_20261129/WAVE113.npz",
+        "mqft_restore113_20261129/COUPLING113.json",
+        "mqft_restore113_20261129/CONTROLS113.json",
+        "mqft_restore113_20261129/SUMMARY113.json",
+        "mqft_restore113_20261129/INDEPENDENT113.json"
+      ],
+      "id": "MEM-WAVE-LAW-60",
+      "items": [
+        "L16",
+        "L38",
+        "L39",
+        "L41",
+        "L42",
+        "L43",
+        "L44",
+        "L48",
+        "L49"
+      ],
+      "limit": "Exact one-wave conditional on full restored state, 9x9 only; projection PMF distinct from continuous moments. No autonomous reduced future law, stationary physical relaxation or physical quantum fluctuations.",
+      "stage": 113,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L41_L43_exact_wave_joint_law",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "067fb6ba05602ee7c1366241d98bb7c7c9bb3bd7812dbcff471fb32bbfc3848d",
+          "png_sha": "b0fc5e586affe7bc00c002af6dd1410305feea54683134ef86b61efac3df08b5",
+          "scope": "Exact conditional projected count-mark PMF at registered g0 core3 clock64, first-response comparator."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L41_L43_exact_wave_joint_law",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L16",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_local_multiplicity_state_collisions"
+      ],
+      "id": "L37",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_local_multiplicity_state_collisions",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L38",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L39_L40_local_branch_replay_ablations",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "a95aba85991900fe83c358769fe1bf01586d7f0ca71cf402ed191ce32013ff4a",
+          "png_sha": "72ff21dd8d32215db1a1c4b5e806f2d82ddafcea2f6cbbe1ccb79318f1677ea0",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L39_L40_local_branch_replay_ablations",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L39",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L39_L40_local_branch_replay_ablations",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "a95aba85991900fe83c358769fe1bf01586d7f0ca71cf402ed191ce32013ff4a",
+          "png_sha": "72ff21dd8d32215db1a1c4b5e806f2d82ddafcea2f6cbbe1ccb79318f1677ea0",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L39_L40_local_branch_replay_ablations",
+        "L40_L43_local_multiplicity_state_collisions"
+      ],
+      "id": "L40",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L39_L40_local_branch_replay_ablations",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "a95aba85991900fe83c358769fe1bf01586d7f0ca71cf402ed191ce32013ff4a",
+          "png_sha": "72ff21dd8d32215db1a1c4b5e806f2d82ddafcea2f6cbbe1ccb79318f1677ea0",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L41_L43_exact_wave_joint_law",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "067fb6ba05602ee7c1366241d98bb7c7c9bb3bd7812dbcff471fb32bbfc3848d",
+          "png_sha": "b0fc5e586affe7bc00c002af6dd1410305feea54683134ef86b61efac3df08b5",
+          "scope": "Exact conditional projected count-mark PMF at registered g0 core3 clock64, first-response comparator."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L39_L40_local_branch_replay_ablations",
+        "L41_L43_exact_wave_joint_law",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L41",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L39_L40_local_branch_replay_ablations",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "a95aba85991900fe83c358769fe1bf01586d7f0ca71cf402ed191ce32013ff4a",
+          "png_sha": "72ff21dd8d32215db1a1c4b5e806f2d82ddafcea2f6cbbe1ccb79318f1677ea0",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L41_L43_exact_wave_joint_law",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "067fb6ba05602ee7c1366241d98bb7c7c9bb3bd7812dbcff471fb32bbfc3848d",
+          "png_sha": "b0fc5e586affe7bc00c002af6dd1410305feea54683134ef86b61efac3df08b5",
+          "scope": "Exact conditional projected count-mark PMF at registered g0 core3 clock64, first-response comparator."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L39_L40_local_branch_replay_ablations",
+        "L41_L43_exact_wave_joint_law",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L42",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L39_L40_local_branch_replay_ablations",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "a95aba85991900fe83c358769fe1bf01586d7f0ca71cf402ed191ce32013ff4a",
+          "png_sha": "72ff21dd8d32215db1a1c4b5e806f2d82ddafcea2f6cbbe1ccb79318f1677ea0",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L41_L43_exact_wave_joint_law",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "067fb6ba05602ee7c1366241d98bb7c7c9bb3bd7812dbcff471fb32bbfc3848d",
+          "png_sha": "b0fc5e586affe7bc00c002af6dd1410305feea54683134ef86b61efac3df08b5",
+          "scope": "Exact conditional projected count-mark PMF at registered g0 core3 clock64, first-response comparator."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L39_L40_local_branch_replay_ablations",
+        "L40_L43_local_multiplicity_state_collisions",
+        "L41_L43_exact_wave_joint_law",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L43",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L16_L41_wave_coupling_moment_error",
+          "ids": [
+            "L16",
+            "L38",
+            "L39",
+            "L41",
+            "L42",
+            "L43",
+            "L44"
+          ],
+          "pdf_sha": "e9497f7058243902615dc4ae0785e3947c83a97d7dd0fd65f619f08e6739ee90",
+          "png_sha": "dbc1dd2f921c2b3c995996ee765173d8c65c44ccdb9d50e8c70cf99670f74221",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_local_multiplicity_state_collisions",
+        "L16_L41_wave_coupling_moment_error"
+      ],
+      "id": "L44",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L41_L43_exact_wave_joint_law",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "067fb6ba05602ee7c1366241d98bb7c7c9bb3bd7812dbcff471fb32bbfc3848d",
+          "png_sha": "b0fc5e586affe7bc00c002af6dd1410305feea54683134ef86b61efac3df08b5",
+          "scope": "Exact conditional projected count-mark PMF at registered g0 core3 clock64, first-response comparator."
+        }
+      ],
+      "figures": [
+        "L40_L43_local_multiplicity_state_collisions",
+        "L41_L43_exact_wave_joint_law"
+      ],
+      "id": "L48",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_local_multiplicity_state_collisions",
+          "ids": [
+            "L37",
+            "L38",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "c1077c2dd461dda5c0eb6b9ff3e2e2d386541305dea31b5139e2415e44ae4949",
+          "png_sha": "f8bbdc78bd4eeb8902e94830271910c19d10536775a90c1b2f648fc2ea001610",
+          "scope": "R113 exact source-scoped conditional replay and finite one-wave law; not physical time or autonomous finite-dimensional closure."
+        },
+        {
+          "figure": "L41_L43_exact_wave_joint_law",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "067fb6ba05602ee7c1366241d98bb7c7c9bb3bd7812dbcff471fb32bbfc3848d",
+          "png_sha": "b0fc5e586affe7bc00c002af6dd1410305feea54683134ef86b61efac3df08b5",
+          "scope": "Exact conditional projected count-mark PMF at registered g0 core3 clock64, first-response comparator."
+        }
+      ],
+      "figures": [
+        "L40_L43_local_multiplicity_state_collisions",
+        "L41_L43_exact_wave_joint_law"
+      ],
+      "id": "L49",
+      "method": "Exact source-matched branch replay, local multiplicity state, conditional finite wave law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "11613afa088ace9139f4e296f2128f5570207e86128ef4a9a2951642aad0ad50",
+  "parent_quality_matrix_sha256": "618d0b92cd2430de87451387233545c071f25b90128e6b425508f88102870632"
+}

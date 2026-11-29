@@ -2,7 +2,7 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE112.json",
+  "convergence_ledger": "CONVERGENCE113.json",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -151,8 +151,8 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R112 structurally justified support and within-wave downstream marked dependence",
-    "Keep R109 original atlas and R110-R112 additive supplements; no repetition of unchanged finite bins",
+    "R114 finite-horizon predictive equivalence of local multiplicity histories",
+    "Keep R109 original atlas and R110-R113 additive supplements; no repetition of unchanged finite bins",
     "Six open claims,16 residual; no optimizer drift"
   ],
   "migration": {
@@ -172,7 +172,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE113-LOCAL-BRANCH-REPLAY",
+  "next_stage_id": "MQFT-RESTORE114-FINITE-HORIZON-LOCAL-EQUIVALENCE",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -471,6 +471,17 @@
         "remaining": "Exact marked closure and physical clocks not established.",
         "supplement": "mqft_restore112_20261129/ATLAS_SUPPLEMENT112.html"
       },
+      "restore113_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "MEM-WAVE-LAW-60"
+        ],
+        "original_items": [
+          "L16"
+        ],
+        "remaining": "Exact marked closure and physical clocks not established.",
+        "supplement": "mqft_restore113_20261129/ATLAS_SUPPLEMENT113.html"
+      },
       "restore38_followup": "Exact finite shifted PUCT functional and KKT gap, derived frozen-field reference; adaptive response and actual one-loop not established.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -709,6 +720,19 @@
         ],
         "remaining": "Exact marked closure and physical clocks not established.",
         "supplement": "mqft_restore112_20261129/ATLAS_SUPPLEMENT112.html"
+      },
+      "restore113_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "MEM-HISTORY-59",
+          "MEM-WAVE-LAW-60"
+        ],
+        "original_items": [
+          "L37",
+          "L38"
+        ],
+        "remaining": "Exact marked closure and physical clocks not established.",
+        "supplement": "mqft_restore113_20261129/ATLAS_SUPPLEMENT113.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -1943,6 +1967,26 @@
         "remaining": "Exact marked closure and physical clocks not established.",
         "supplement": "mqft_restore112_20261129/ATLAS_SUPPLEMENT112.html"
       },
+      "restore113_followup": {
+        "acceptance_change": false,
+        "accepted_subclaims": [
+          "MEM-BRANCH-58",
+          "MEM-HISTORY-59",
+          "MEM-WAVE-LAW-60"
+        ],
+        "original_items": [
+          "L39",
+          "L40",
+          "L41",
+          "L42",
+          "L43",
+          "L44",
+          "L48",
+          "L49"
+        ],
+        "remaining": "Exact marked closure and physical clocks not established.",
+        "supplement": "mqft_restore113_20261129/ATLAS_SUPPLEMENT113.html"
+      },
       "restore62_followup": {
         "artifact": "mqft_restore62_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,LEGENDRE62.json,AUDIT62.json,SYMMETRY62.json}",
         "evidence": "32/32 geometry train/test split: occupancy closure wins 6 of 8 strata; mark or count ridge each wins one, history not robust.",
@@ -2145,7 +2189,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "X-MEMORY",
-  "quality_matrix": "QUALITY_MATRIX112.csv",
+  "quality_matrix": "QUALITY_MATRIX113.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -2942,6 +2986,68 @@
     "remaining": "MEM-CLOSURE-04 open; six open claims,16 physical residual. Next source-matched local branch replay.",
     "retained_pairs": 845,
     "status": "prospective_scoped_closure_three_new_claims_no_acceptance_change"
+  },
+  "restore113": {
+    "ATLAS_SUPPLEMENT113.html_sha256": "8402f3c9ba8f9ff6997151513cfe8eea394ea31cec403da0438ce9a121dc9429",
+    "ATLAS_SUPPLEMENT113.json_sha256": "bab484d39372c9c5081f08ab21be891bc720e73436bd5963155afa6ab32fd360",
+    "ATLAS_SUPPLEMENT_VERIFY113.json_sha256": "0bf946032a2e688b02090a51a626d6a2d4d8e9094e052aa3dfd4eead4b1e99ca",
+    "CONTROLS113.json_sha256": "6671083a9229781e5d8306cd60a9a1c74921df296030509ca56bbca2cb1ab4f7",
+    "CONVERGENCE113.json_sha256": "9f19ffff4da4d970042e753ca27c9fe12c1ff5a498009044cac34061327a1faa",
+    "COUPLING113.json_sha256": "ba4d5b254b5f494d21d30aa2a652366f2bd4aa48112325b0f8616f4ceba8f5bf",
+    "DRIFT_WATCHDOG.md_sha256": "c42249b6d598e0abdfe7320da6237df9ea715f6e558bc569e0f9d9433d78d0cb",
+    "INDEPENDENT113.json_sha256": "e15390ca6e8248f5d496292352207a225f1d044a5d0ef1aa1b0c044909290411",
+    "ITEM_CONVERGENCE113.json_sha256": "e5aab67be9d615ea4587ce43988b24190e26678016331f7ff040aae00ca4774a",
+    "ITEM_RECONSTRUCTION113.json_sha256": "ad229ed26ad8a6415dcd0c7e87fe119e5fd1e8cde1fe8dcf93874822e7b6868f",
+    "LOCAL_STATE113.json_sha256": "e1803a0326d3601f34130ef6cd1a6216763f1e419c3b008a6c433ec7d4034083",
+    "NEXT_DYNAMICS.md_sha256": "360b508f5c6daebdede7e3fa3344c0dc3c877167431beb5eef20a8e7eea5b964",
+    "ORIGINAL_OUTPUT_EVIDENCE113.csv_sha256": "1809e54e5efd4a38bd9142a937803e67ad3cf800e47f28411020fed4ffacbfe9",
+    "ORIGINAL_OUTPUT_PROGRESS113.csv_sha256": "4ec99ae928256b2c075ff597552e39fe4d267444da3168e65873cf9dcdb45f25",
+    "ORIGINAL_OUTPUT_REPORT113.md_sha256": "15cb5b5a9a6d34b5e32d9587f3b22a564d5518010ff388ec5ca19f4ab9143ed9",
+    "ORIGINAL_SOURCE113.json_sha256": "fe42e71d127265134222b745a72e625c770312b7c6743783767cd629b82c0773",
+    "PLOT_INVENTORY113.csv_sha256": "97b69d3d706f836b75f307e6bddfe7f5259405e87751fb6b0e07943a8cb27ff9",
+    "PLOT_MANIFEST113.json_sha256": "31aabb663e2863bbfe7e00bfa5c480071151d17e96c519ffe03da683f59e5256",
+    "POLICY113.json_sha256": "765143d4eb1e9fab796305a3b575f5f7f98d2bbfc59c27eb88f020d1ff10f20a",
+    "PROGRESS113.json_sha256": "23638aeb712a350337a0419791282b1d4ba5c291e078c384dc96a379ab80c665",
+    "QUALITY_MATRIX113.csv_sha256": "32313cc8ad1ab51bcde8772152138fffe840e32886b343e8ccbe3eed814a2013",
+    "REGISTRATION.json_sha256": "611dd7508d39930c49fa536125a39014bf9fe17b3ab8fd399ee96c122c093ac6",
+    "REPLAY113.json_sha256": "c9a2117b313ecd9d3a103a04ad3d4d51649d0087ab08ee3e647eb36dfacf4623",
+    "SUMMARY113.json_sha256": "37a949db70abbd1534ad5dd26bce9de03d6cc424b031aa3c9d44ee45b83bfe46",
+    "THEORY.md_sha256": "55c718c04c9f588bb5e16948cf19dabb265fa6ccb11c03c9e9f6867b2c3b0718",
+    "THEORY_REGISTERED113.md_sha256": "d18d81ac0f15f798b8863cbadd98de214c97cf55547d539be7facb31d8734ce5",
+    "WAVE113.json_sha256": "dfa295b8caf2004c893e07a2c15d31c337d5a47f73e5e5e414bb44784ce00a2b",
+    "accepted_corrected_subclaims": 84,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 105,
+    "counts": {
+      "counterfactual_boards": 1797,
+      "direct_multisets": 2864555,
+      "new_native_paths": 0,
+      "permutation_checks": 72960,
+      "policies": 97222,
+      "replayed_events": 145920,
+      "replayed_paths": 1344,
+      "scalar_replay_events": 4608,
+      "wave_states": 48,
+      "waves": 36480
+    },
+    "cumulative_fixed_root_histories": 95832,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 0,
+    "original_evidence_items": 11,
+    "original_evidence_union_R55_R113": 121,
+    "original_obligations": 121,
+    "parent_commit": "0daf4cd141818f85e05e8606f5409638d80eb9db",
+    "parent_dag_sha256": "a4e88b438eb6cf7480350b310021f2064090ff6f1cc789a959a0814493b39dc5",
+    "remaining": "MEM-CLOSURE-04 open; six open claims,16 physical residual. Next exact local finite-horizon response equivalence.",
+    "retained_pairs": 849,
+    "status": "exact_conditional_replay_three_new_claims_no_acceptance_change"
   },
   "restore41": {
     "common_backups": 10032,
@@ -6532,8 +6638,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE112_20261129",
-  "scope": "Convergence: source-derived frontier and support-aware marked-wave dynamics",
+  "revision": "RESTORE113_20261129",
+  "scope": "Convergence: exact local branch replay and finite conditional wave law",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE112-SUPPORT-AWARE-MARKED-CLOSURE"
+  "supersedes_next": "MQFT-RESTORE113-LOCAL-BRANCH-REPLAY"
 }

@@ -1,0 +1,31 @@
+REPLAY 0 48 failures 0
+REPLAY 1 48 failures 0
+REPLAY 0 96 failures 0
+REPLAY 1 96 failures 0
+REPLAY 0 144 failures 0
+REPLAY 1 144 failures 0
+REPLAY 2 48 failures 0
+REPLAY 0 192 failures 0
+REPLAY 1 192 failures 0
+REPLAY 0 240 failures 0
+REPLAY 1 240 failures 0
+REPLAY 2 96 failures 0
+REPLAY 0 288 failures 0
+REPLAY 1 288 failures 0
+REPLAY 0 336 failures 0
+REPLAY 1 336 failures 0
+REPLAY 2 144 failures 0
+REPLAY 0 384 failures 0
+REPLAY 1 384 failures 0
+REPLAY 0 432 failures 0
+FAMILY (0, 448, 0)
+REPLAY 1 432 failures 0
+FAMILY (1, 448, 0)
+REPLAY 2 192 failures 0
+REPLAY 2 240 failures 0
+REPLAY 2 288 failures 0
+REPLAY 2 336 failures 0
+REPLAY 2 384 failures 0
+REPLAY 2 432 failures 0
+FAMILY (2, 448, 0)
+REPLAY RESULT {'checks': {'cut_n': 0.0, 'cut_prior': 0.0, 'cut_s2': 0.0, 'cut_w': 0.0, 'edge_prior': 0.0, 'mark': 0.0, 'root_p': 6.217248937900877e-15, 'root_score': 0.0}, 'counts': {'depth1_depth_match': 76883, 'depth1_path_match': 76883, 'depth1_tested': 145920, 'depth1_visited_path_match': 5723, 'depth1_visited_tested': 74760, 'downstream_decisions': 76414, 'events': 145920, 'exact_ties': 26192, 'noVL_deep_match': 58444, 'noVL_deep_tested': 69037, 'noVL_depth_match': 145186, 'noVL_path_match': 135327, 'noVL_tested': 145920, 'noVL_visited_path_match': 64167, 'noVL_visited_tested': 74760, 'permutation_checks': 72960, 'waves': 36480, 'zeroQ_deep_match': 34853, 'zeroQ_deep_tested': 69037, 'zeroQ_depth_match': 114693, 'zeroQ_path_match': 111736, 'zeroQ_tested': 145920, 'zeroQ_visited_path_match': 40576, 'zeroQ_visited_tested': 74760}, 'failures': [], 'passed': 1344, 'rows': 1344, 'seconds': 28.282168218982406, 'snapshots': 48, 'status': 'PASS_SCOPED'}
