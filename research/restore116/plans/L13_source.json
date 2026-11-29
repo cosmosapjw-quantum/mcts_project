@@ -1,0 +1,4200 @@
+{
+  "config": {
+    "budgets": [
+      156
+    ],
+    "c_puct": [
+      1.4
+    ],
+    "cpu_limit": 8,
+    "evaluator": "rapfi_nnue_lookahead_v1",
+    "jobs": 1,
+    "kind": "roots",
+    "max_output_bytes": 4294967296,
+    "max_plies": 169,
+    "modes": [
+      {
+        "mode": "wave",
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "workers": 4
+      },
+      {
+        "mode": "wave",
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "workers": 4
+      },
+      {
+        "mode": "wave",
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "workers": 4
+      },
+      {
+        "mode": "wave",
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "workers": 4
+      }
+    ],
+    "paired_schedule_seed": true,
+    "positions": [
+      {
+        "id": "c00_dense",
+        "moves": [
+          84,
+          69,
+          81,
+          107,
+          57,
+          46,
+          120,
+          98,
+          158,
+          165
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c01_dense",
+        "moves": [
+          84,
+          82,
+          55,
+          43,
+          71,
+          109,
+          74,
+          69,
+          89,
+          77
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c02_dense",
+        "moves": [
+          84,
+          107,
+          120,
+          81,
+          108,
+          126,
+          72,
+          100,
+          9,
+          5
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c03_dense",
+        "moves": [
+          84,
+          125,
+          96,
+          46,
+          59,
+          57,
+          44,
+          126,
+          129,
+          160
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c04_dense",
+        "moves": [
+          84,
+          122,
+          124,
+          68,
+          45,
+          43,
+          120,
+          42,
+          136,
+          24
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c05_dense",
+        "moves": [
+          84,
+          96,
+          107,
+          57,
+          82,
+          72,
+          121,
+          61,
+          67,
+          34
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c06_dense",
+        "moves": [
+          84,
+          109,
+          61,
+          47,
+          108,
+          69,
+          43,
+          55,
+          90,
+          28
+        ],
+        "source_action": 85
+      },
+      {
+        "id": "c07_dense",
+        "moves": [
+          84,
+          55,
+          96,
+          69,
+          46,
+          122,
+          99,
+          126,
+          75,
+          165
+        ],
+        "source_action": 85
+      }
+    ],
+    "prior": "local",
+    "record_rollouts": true,
+    "replicates": 2,
+    "rollout_depth": 1,
+    "search_timeout": 180,
+    "seed": 1160113,
+    "sources": [
+      0.0
+    ]
+  },
+  "jobs": [
+    {
+      "block": "9b0b920d57a8fea2fd07",
+      "game_seed": 6200940753513999520,
+      "id": "ebe492353e4b171f58b2c0b4",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 12834645494285612876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "64b9f286f4b0a2a1f7d0",
+      "game_seed": 16447497747162006571,
+      "id": "31212a6b77e8fb0c6036effb",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 2276644679270597323,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "aca675c03cc8cb8cd7b4",
+      "game_seed": 12425836080615782777,
+      "id": "283822b35353eaec2a73be27",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 347866020280890876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9360e79e6149252bdcb7",
+      "game_seed": 1578555888723543023,
+      "id": "5c72cd6a6c5975b92678c206",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10928837376847872671,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "f54c6bc674cbbcc16b85",
+      "game_seed": 11100390698054559887,
+      "id": "4cf83546f0c36245c89e27d8",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10982565363216173514,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "880adff2aae692c88aae",
+      "game_seed": 1291230644208319619,
+      "id": "c91c864317cc89a528417799",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 15132389254015826321,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "3a36a314ddad576d5936",
+      "game_seed": 4947172380122988975,
+      "id": "7f784d37c9ba8d3ece0af3e5",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10380956025938763652,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "705f883ad4b8f88abfcc",
+      "game_seed": 14167153272639236993,
+      "id": "0af3ceeb8f63757fc12922ea",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 16724288460412590961,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9c275c1700e3c565e335",
+      "game_seed": 10658385176622255943,
+      "id": "c4eea4bbc7d18e8b21efdbe5",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17124900531602184118,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "1a5a62b2254c917c8a34",
+      "game_seed": 10613761627602863147,
+      "id": "a125b035059ee4ece23e0633",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17824305654552468487,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "655eb271ab3ea41e9ae0",
+      "game_seed": 10040518345266205507,
+      "id": "2598351359efd5ab3836957e",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17160562094776645159,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9a741f4ad93232cafaaf",
+      "game_seed": 8034811998535612676,
+      "id": "2db7402c18df56850ca46633",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 9671866730561166152,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8e994983678cadcd6766",
+      "game_seed": 4430262279577473446,
+      "id": "c9ce0f5b9beca9d1341856ca",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 7786379084789862379,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "36ac8aed05a39530930c",
+      "game_seed": 513437528392612519,
+      "id": "9abf89ea4fa653b80ad96bb8",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10212391754203269344,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8af61de93379db36777e",
+      "game_seed": 17100308288254565281,
+      "id": "c74209a7eae53ab2beb4e5bc",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 8476211053476397446,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "40d57e50a4e87399aa5d",
+      "game_seed": 4827908559743418784,
+      "id": "cae6d9535555deb488fa0f4a",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 4995971294912188214,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9b0b920d57a8fea2fd07",
+      "game_seed": 1261342400831983085,
+      "id": "01bd8f4346a457aaacc4ce54",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 12834645494285612876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "64b9f286f4b0a2a1f7d0",
+      "game_seed": 16286618740569437711,
+      "id": "88498163657cb008998b9cd2",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 2276644679270597323,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "aca675c03cc8cb8cd7b4",
+      "game_seed": 18322515920193665388,
+      "id": "ebaa518e1407025c11ec444d",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 347866020280890876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9360e79e6149252bdcb7",
+      "game_seed": 11581849910376812412,
+      "id": "d1900d3c38c8d086ceec0a26",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10928837376847872671,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "f54c6bc674cbbcc16b85",
+      "game_seed": 9632389756897190485,
+      "id": "1b63b398910d7c22e44533cf",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10982565363216173514,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "880adff2aae692c88aae",
+      "game_seed": 8495111342662425257,
+      "id": "f915271ca3a5eac1433df064",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 15132389254015826321,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "3a36a314ddad576d5936",
+      "game_seed": 13459268564391871655,
+      "id": "7f27955001d475eec30da0a7",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10380956025938763652,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "705f883ad4b8f88abfcc",
+      "game_seed": 7367121720370777,
+      "id": "b32036ae36c7aeccdcf73d27",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 16724288460412590961,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9c275c1700e3c565e335",
+      "game_seed": 4486661900952098377,
+      "id": "b4505a1cab716f1796809c2c",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17124900531602184118,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "1a5a62b2254c917c8a34",
+      "game_seed": 4625801136779785033,
+      "id": "2f32ce3e54396995ef8c969f",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17824305654552468487,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "655eb271ab3ea41e9ae0",
+      "game_seed": 2860349981940049398,
+      "id": "62c16f71d5db0ea946da5737",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17160562094776645159,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9a741f4ad93232cafaaf",
+      "game_seed": 17410026647325719199,
+      "id": "14e8bdb257566e8e726fbfe2",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 9671866730561166152,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8e994983678cadcd6766",
+      "game_seed": 2651218311758423726,
+      "id": "504b59bac47979eeedd9fbbd",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 7786379084789862379,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "36ac8aed05a39530930c",
+      "game_seed": 15547445728302925908,
+      "id": "f16a711e0d5a9cddb0948df6",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10212391754203269344,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8af61de93379db36777e",
+      "game_seed": 5112350225898358232,
+      "id": "21e47db6c1078a9563dabd6e",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 8476211053476397446,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "40d57e50a4e87399aa5d",
+      "game_seed": 6729640237848015369,
+      "id": "e1a952a6a55856b474ee5596",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            3.3333333333333335
+          ],
+          "beta_q": [
+            3.3333333333333335
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 4995971294912188214,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9b0b920d57a8fea2fd07",
+      "game_seed": 7104678842321754629,
+      "id": "24fb880172357c90ae567bc1",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 12834645494285612876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "64b9f286f4b0a2a1f7d0",
+      "game_seed": 14027689983490877500,
+      "id": "178e26b10d062f0f8c3ad69e",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 2276644679270597323,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "aca675c03cc8cb8cd7b4",
+      "game_seed": 9876697902720774434,
+      "id": "e27c1564622e13d0ebd399df",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 347866020280890876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9360e79e6149252bdcb7",
+      "game_seed": 1792046717814019664,
+      "id": "1f3f9cf40a51389f9c2a6201",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10928837376847872671,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "f54c6bc674cbbcc16b85",
+      "game_seed": 16409373469420326919,
+      "id": "19bf59061a04cc449bd29802",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10982565363216173514,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "880adff2aae692c88aae",
+      "game_seed": 17433599245916162575,
+      "id": "a912bd1db872a2b0b4022d1c",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 15132389254015826321,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "3a36a314ddad576d5936",
+      "game_seed": 14695876419348285010,
+      "id": "82e6370d6b14742b83be8884",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10380956025938763652,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "705f883ad4b8f88abfcc",
+      "game_seed": 841066244652316803,
+      "id": "9b62cc3a9528e165cda3abac",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 16724288460412590961,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9c275c1700e3c565e335",
+      "game_seed": 2228234860334942640,
+      "id": "3a8ca8abd451a68921fbecab",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17124900531602184118,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "1a5a62b2254c917c8a34",
+      "game_seed": 7584365055324286463,
+      "id": "7ae756f89e4eabf1e2175834",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17824305654552468487,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "655eb271ab3ea41e9ae0",
+      "game_seed": 3631519669760404355,
+      "id": "37c9a58115b7dab46800e4db",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17160562094776645159,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9a741f4ad93232cafaaf",
+      "game_seed": 3721475883531513742,
+      "id": "d3e3cad11725a9f8386b9f66",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 9671866730561166152,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8e994983678cadcd6766",
+      "game_seed": 10607015492884328968,
+      "id": "c3c2d6b87d2dea6dabee262c",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 7786379084789862379,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "36ac8aed05a39530930c",
+      "game_seed": 699826842769477496,
+      "id": "78548b4b288980a81a5df7d7",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10212391754203269344,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8af61de93379db36777e",
+      "game_seed": 2333769849468907448,
+      "id": "7c48c6e79fe0b131cd213b43",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 8476211053476397446,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "40d57e50a4e87399aa5d",
+      "game_seed": 987763267570667862,
+      "id": "96c31b7f6059b5a8ae90e547",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": -0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 4995971294912188214,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9b0b920d57a8fea2fd07",
+      "game_seed": 13801582241385587697,
+      "id": "a4abd817779b9378f8c28be0",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 12834645494285612876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "64b9f286f4b0a2a1f7d0",
+      "game_seed": 4913868394433916393,
+      "id": "1f85ec3c468cb1b957f0e253",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        69,
+        81,
+        107,
+        57,
+        46,
+        120,
+        98,
+        158,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c00_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 2276644679270597323,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "aca675c03cc8cb8cd7b4",
+      "game_seed": 17916290541605320451,
+      "id": "340b7b19ba5843b88a8cfeea",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 347866020280890876,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9360e79e6149252bdcb7",
+      "game_seed": 15561975937313291225,
+      "id": "ab4939db09cd1b55648e4ab7",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        82,
+        55,
+        43,
+        71,
+        109,
+        74,
+        69,
+        89,
+        77
+      ],
+      "opponent": "none",
+      "position_id": "c01_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10928837376847872671,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "f54c6bc674cbbcc16b85",
+      "game_seed": 9664053309765969663,
+      "id": "0bc63bddc020b715533f0607",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10982565363216173514,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "880adff2aae692c88aae",
+      "game_seed": 2577040829102970110,
+      "id": "3b32c4db971143f464528c5c",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        107,
+        120,
+        81,
+        108,
+        126,
+        72,
+        100,
+        9,
+        5
+      ],
+      "opponent": "none",
+      "position_id": "c02_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 15132389254015826321,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "3a36a314ddad576d5936",
+      "game_seed": 100219512025849606,
+      "id": "cec8d83fa77157320bb91bd1",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10380956025938763652,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "705f883ad4b8f88abfcc",
+      "game_seed": 16992520509262868921,
+      "id": "8bba8db09e7d61c9ec46c933",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        125,
+        96,
+        46,
+        59,
+        57,
+        44,
+        126,
+        129,
+        160
+      ],
+      "opponent": "none",
+      "position_id": "c03_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 16724288460412590961,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9c275c1700e3c565e335",
+      "game_seed": 3970129052821787076,
+      "id": "8e5f0a51d5310b8123244659",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17124900531602184118,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "1a5a62b2254c917c8a34",
+      "game_seed": 1547204044633291999,
+      "id": "b0094449013db679d73da202",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        122,
+        124,
+        68,
+        45,
+        43,
+        120,
+        42,
+        136,
+        24
+      ],
+      "opponent": "none",
+      "position_id": "c04_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17824305654552468487,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "655eb271ab3ea41e9ae0",
+      "game_seed": 8791354048262832251,
+      "id": "6011003dac98b938cb8e2c57",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 17160562094776645159,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "9a741f4ad93232cafaaf",
+      "game_seed": 5855549984960057680,
+      "id": "72f6d493eccc18c6690d7253",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        96,
+        107,
+        57,
+        82,
+        72,
+        121,
+        61,
+        67,
+        34
+      ],
+      "opponent": "none",
+      "position_id": "c05_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 9671866730561166152,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8e994983678cadcd6766",
+      "game_seed": 16305971389972541968,
+      "id": "3cbb52c5a82c0d18364f92a5",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 7786379084789862379,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "36ac8aed05a39530930c",
+      "game_seed": 15172834688971403248,
+      "id": "ead8f0910ba770bfe7fd4c21",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        109,
+        61,
+        47,
+        108,
+        69,
+        43,
+        55,
+        90,
+        28
+      ],
+      "opponent": "none",
+      "position_id": "c06_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 10212391754203269344,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "8af61de93379db36777e",
+      "game_seed": 7853114963954419835,
+      "id": "5dd88d09260b50f427a0be4b",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 0,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 8476211053476397446,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    },
+    {
+      "block": "40d57e50a4e87399aa5d",
+      "game_seed": 6507059595402187628,
+      "id": "14e3df01bff0e3826099ede7",
+      "kind": "roots",
+      "max_plies": 169,
+      "move_temperature": 1.0,
+      "opening": [
+        84,
+        55,
+        96,
+        69,
+        46,
+        122,
+        99,
+        126,
+        75,
+        165
+      ],
+      "opponent": "none",
+      "position_id": "c07_dense",
+      "rapfi_threads": 1,
+      "rapfi_timeout_ms": 500,
+      "replicate": 1,
+      "search_timeout": 180.0,
+      "spec": {
+        "budget": 156,
+        "c_puct": 1.4,
+        "cuts": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          156
+        ],
+        "evaluator": "rapfi_nnue_lookahead_v1",
+        "mode": "wave",
+        "prior": "local",
+        "record_rollouts": true,
+        "rollout_depth": 1,
+        "root_law": {
+          "beta_p": [
+            5.0689042022202315
+          ],
+          "beta_q": [
+            5.0689042022202315
+          ],
+          "kind": "iid",
+          "logit_h": 0.5,
+          "proposal": "p"
+        },
+        "samples_per_eval": 4,
+        "seed": 4995971294912188214,
+        "source_action": 85,
+        "source_h": 0.0,
+        "workers": 4
+      }
+    }
+  ],
+  "kind": "roots",
+  "max_output_bytes": 4294967296,
+  "max_parallel_jobs": 1,
+  "plan_hash": "f93ddfc1660434729cfbe31c2794bd12af1db2afd3b6e81a365d8a9c665ca477",
+  "schema": "mqft.campaign.v3.L13",
+  "scope": "planned_only; no data created by this operation",
+  "upper_backups": 9984,
+  "upper_searched_plies": 64
+}

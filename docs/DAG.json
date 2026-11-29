@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE115.json",
-  "current_atlas_overlay": "mqft_restore115_20261129/ATLAS_SUPPLEMENT115.html",
+  "convergence_ledger": "CONVERGENCE116.json",
+  "current_atlas_overlay": "mqft_restore116_20261129/ATLAS_SUPPLEMENT116.html",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -59,7 +59,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-04.C",
+  "entry": "X-REP",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -152,8 +152,8 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R116 source-matched native joint L/B and independently varied spatial source, not further uniform reference FSS",
-    "If joint limit lacks feasible acquisition, independent action/phase or regenerative clock definition",
+    "R117 Q43 independent action/phase calibration or L44 separately defined algorithmic clocks",
+    "Log-beta continuation only with discriminating self-consistent score-gap mechanism; no routine size scan",
     "13 residual,4 original OPEN,2 prior negative dispositions; no optimizer drift"
   ],
   "migration": {
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE116-NATIVE-JOINT-LIMIT-OR-CALIBRATION",
+  "next_stage_id": "MQFT-RESTORE117-INDEPENDENT-ACTION-PHASE-OR-CLOCK",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -762,6 +762,19 @@
         "remaining": "Native adaptive critical limit and physical mapping not certified; see SCIENCE_OBLIGATIONS115.json.",
         "supplement": "mqft_restore115_20261129/ATLAS_SUPPLEMENT115.html"
       },
+      "restore116_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-BONUS-DEPLETION-68",
+          "SCALE-JOINT-NATIVE-69",
+          "SCALE-LOCAL-PATH-70"
+        ],
+        "original_items": [
+          "Q10"
+        ],
+        "remaining": "Fixed-beta asymptotic constraint and actual local response; unresolved native collective critical limit and physical mapping, see SCIENCE_OBLIGATIONS116.json.",
+        "supplement": "mqft_restore116_20261129/ATLAS_SUPPLEMENT116.html"
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -981,6 +994,24 @@
         ],
         "remaining": "Native adaptive critical limit and physical mapping not certified; see SCIENCE_OBLIGATIONS115.json.",
         "supplement": "mqft_restore115_20261129/ATLAS_SUPPLEMENT115.html"
+      },
+      "restore116_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-BONUS-DEPLETION-68",
+          "SCALE-JOINT-NATIVE-69",
+          "SCALE-LOCAL-PATH-70"
+        ],
+        "original_items": [
+          "L07",
+          "L17",
+          "L28",
+          "Q14",
+          "Q15",
+          "Q31"
+        ],
+        "remaining": "Fixed-beta asymptotic constraint and actual local response; unresolved native collective critical limit and physical mapping, see SCIENCE_OBLIGATIONS116.json.",
+        "supplement": "mqft_restore116_20261129/ATLAS_SUPPLEMENT116.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2290,8 +2321,8 @@
     ],
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
-  "previous_entry": "X-REP",
-  "quality_matrix": "QUALITY_MATRIX115.csv",
+  "previous_entry": "REPLAN-04.C",
+  "quality_matrix": "QUALITY_MATRIX116.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -3300,6 +3331,87 @@
     "residual_original_items": 13,
     "retained_pairs": 857,
     "status": "blocker_directed_two_artifacts_three_subclaims_controlled_reference"
+  },
+  "restore116": {
+    "ATLAS_SUPPLEMENT116.html_sha256": "d9e5eb15b51edfd0bd836cb3a9ba76ef8cc7a1cb991b035516b885e6b3c7b249",
+    "ATLAS_SUPPLEMENT116.json_sha256": "e050d3f57f37b411c7fe0de88a556014c48c84d06fe6b50c21887a56013f0b8a",
+    "ATLAS_SUPPLEMENT_VERIFY116.json_sha256": "5d3756e9449cd56d3a27490426616e70e8b1c9d771c496da38014f4e485092a1",
+    "AUDIT_L13_116.json_sha256": "5ff96afe95876877971610f270e6427532397e853524e6334ba8b91fcf73120c",
+    "AUDIT_L15_116.json_sha256": "eeee3d13875ce64fc9e5ddaf0122befe06f7867ad5dcc366b68e93df698832bf",
+    "AUDIT_L17_116.json_sha256": "1b5d51dea23ac993ce01f36f5f197c9ab5658a8d8367802189427912f460ca29",
+    "AUDIT_L19_116.json_sha256": "81fd2fe3af6e07f940c2526460c7c6cb895ef036a52566d04d7ebb76ebc99f2e",
+    "AUDIT_L21_116.json_sha256": "78bf16bba274376b498e75a792872397076c01c8894311dcbb28b6bb662b0300",
+    "BONUS_THEOREM_CONTRACT116.md_sha256": "8ec0de894635368147a27c30541d8cade03c860888166fe154051494913f5682",
+    "CONTROLS116.json_sha256": "48db15718efeb38e591d1651a92a5dbfbd63f9747595d3abcbf7723a1d82a9d3",
+    "CONVERGENCE116.json_sha256": "b02c86afab1bac6dc7c87c75cca5621ebcc3178cd3aac31f02bc622606e41b8b",
+    "DRIFT_WATCHDOG.md_sha256": "2847ff5a5851b71a848c89da5da05d066c3ff907aed2f24ba69bbe3fc90d7edf",
+    "FINITE_SIZE116.json_sha256": "708813c0da9d88f6b9d0a344ff47646cfec632f6c7eb124a212b4eb6e44f81df",
+    "GEN_L13.json_sha256": "cd5474c8aef9ff82d3327e952c7835ccbc5173b24daf7415d22d4dc39e8b2efd",
+    "GEN_L15.json_sha256": "969c6c260007bf156e9802287beb8a857c70f377ebf77eafd374394b6382457c",
+    "GEN_L17.json_sha256": "c5bfe304f454f17010cfacf8c7fbb9fa094ae042a0c32b97991646f1bcfec9ab",
+    "GEN_L19.json_sha256": "9909e4f2e965d02685c7d6109d3df62f8b608c315c76931bfaf77b3d681007d7",
+    "GEN_L21.json_sha256": "59d92b5f5b4423535ebe845c19fb2311bba41eef75fae9f34f3279119fe0ff14",
+    "INDEPENDENT116.json_sha256": "8c907900d8897d1e133d7131a9f567a6589e62194379690c0d132abdf15e6a6c",
+    "ITEM_CONVERGENCE116.json_sha256": "b8ccaa8866d15d26b2d801a1424f34da6ad8cbb016b3d88aae32ddb5439fd922",
+    "ITEM_RECONSTRUCTION116.json_sha256": "6c6b886325e58c1f173f85e26a9605ef6d877733d6eddf69c7eae94efd716409",
+    "NEXT_DYNAMICS.md_sha256": "9f69a58b96b286bb414d9b1d6b47c16fadd6735bda12434fd7fa716571d45155",
+    "ORIGINAL_OUTPUT_EVIDENCE116.csv_sha256": "0c7cddb457151bdab9a7d45d50d0cdfa0064f00446ef52c7ca143578a4df1525",
+    "ORIGINAL_OUTPUT_PROGRESS116.csv_sha256": "e2506ac7883e1252652f4167a049bffeb16ef9410733c30cb5af7491c137d1f3",
+    "ORIGINAL_OUTPUT_REPORT116.md_sha256": "782d6278bac58fc991e9a50902cf6e03c5f944c5065352d0ea3019544b012c89",
+    "ORIGINAL_SOURCE116.json_sha256": "50621f80063055c36cb0ea1cc94a07081a4ad1cb8ff6d26d11b1b5f1858d4d96",
+    "PILOT_L13.json_sha256": "1fdff2c88fbaaa85df9c96f8230dabf975d5672bab1dd6c8fcd49905546ef44a",
+    "PILOT_L15.json_sha256": "1fbd1806801e4f06cf37351e5368f057ed7c77e22130426ab0f43615412cfd50",
+    "PILOT_L17.json_sha256": "d4bfcb6207e356c469fb5884e37bbc111eaf8aa5535d2d7dbf6bec4e6c39a4c8",
+    "PILOT_L19.json_sha256": "6d767a4d939079989393a1ab1b0b93c684e73e1ff2bcfbd10005b21a1b18f3a1",
+    "PILOT_L21.json_sha256": "06ccd8ff654a3d40f4f91261fffe2e8c773d671d138c41ad90593041c2de20c3",
+    "PLOT_INVENTORY116.csv_sha256": "cc5646e3cde8bbe6fd4e98f31d95d2a388b1df7016e533f40054f123fa00072d",
+    "PLOT_MANIFEST116.json_sha256": "7bb5a8adbff68e0db7d5cbdcab42a009587249f743696c2fc9a2ba7aecbb58e5",
+    "PROGRESS116.json_sha256": "5d4d69961e20bde5425afd5a5b1d6b5fd066658f914042ebfd31ffe8bcb9fb1c",
+    "QUALITY_MATRIX116.csv_sha256": "590c73b138274d7696ce02cffae13a47e2ff3b128946f14aa4dbeb4353c9803d",
+    "REGISTRATION.json_sha256": "e4228d6a8623c677c4111e179a1cd8ddd8e9992b765f99a09184b0329278e0df",
+    "REGISTRATION_L13.json_sha256": "e74637b45c5b3983928cf8fc9729c5ffacabca3b2c8518edba036cf92e12a930",
+    "REGISTRATION_L15.json_sha256": "b55b097d53d0f727dc1d2caf9ebff9355d146fb0c5070e501d7cc9dff40b47f5",
+    "REGISTRATION_L17.json_sha256": "02c1d3d4b40f94be0b471d3a39868a764410cc819f76c901bd26d061f2919183",
+    "REGISTRATION_L19.json_sha256": "9424e1bf7235ac2e568cc04ffc0f257b4797d404cbd0790f601123d141f6d33d",
+    "REGISTRATION_L21.json_sha256": "39abb2f26847304625f484941363ee1284154742fc09707cfa6c47dceeeb5247",
+    "SCIENCE_OBLIGATIONS116.json_sha256": "7761a9c638a57a49b6bdf7aa0d317b64930484c1c7605aacc7d474a4c4a8571f",
+    "SUMMARY116.json_sha256": "726fa713fd6709db5096612956f67bf9d1f05e22e8c35ec2f2031666bbbbcc8d",
+    "THEORY.md_sha256": "4a92b4b281897f24b2db6f16bf6dee111cfb71bfde1a607eb7f8a52f66dce675",
+    "THEORY_REGISTERED116.md_sha256": "ac3e1914da9904d86dc663ba5145068d3fd8dfa7a6e2288ecd0345f6efa0fa2f",
+    "accepted_corrected_subclaims": 94,
+    "animations": 0,
+    "compatibility_backups": 3080,
+    "compatibility_replays": 15,
+    "corrected_report_artifact_accepted": 108,
+    "counts": {
+      "backups": 169920,
+      "candidate_samples": 657780,
+      "independent_streams": 160,
+      "paths": 800,
+      "raw_bytes": 922802647
+    },
+    "cumulative_fixed_root_histories": 96664,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 169920,
+    "fresh_fixed_root_histories": 800,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 7,
+    "original_evidence_union_R55_R116": 121,
+    "original_obligations": 121,
+    "parent_commit": "dd89a7085da831d5d7d26cc053b67301487e221c",
+    "parent_dag_sha256": "e6facfdc163e156d294d688f38ffbc5776d02da37e635c0a9d820cb366bdc235",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "13 residual; fixed-beta mathematical joint limit constrained, log-beta collective critical limit and physical identification still open.",
+    "residual_original_items": 13,
+    "retained_pairs": 861,
+    "status": "blocker_directed_actual_joint_limit_three_subclaims_no_acceptance_change"
   },
   "restore41": {
     "common_backups": 10032,
@@ -6890,8 +7002,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE115_20261129",
-  "scope": "Blocker-directed spatial coupling, exact dilute fixed-wave limit, controlled declared critical reference",
+  "revision": "RESTORE116_20261129",
+  "scope": "Actual native joint-size/budget, bounded fixed-beta high-bonus theorem and local logit response",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE115-RESIDUAL-CRITICAL-CONTROL"
+  "supersedes_next": "MQFT-RESTORE116-NATIVE-JOINT-LIMIT-OR-CALIBRATION"
 }
