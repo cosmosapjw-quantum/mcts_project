@@ -1,0 +1,126 @@
+{
+  "artifact_reconstruction_sha256": "6312d2d25b392215511b72affff2f1c0869fad5d9bcc7f0a6da3b0c484eab395",
+  "claims": [
+    {
+      "claim": "Declared software energy meter and independent bath calibration (12288 energy samples,786432 fit and393216 heldout bath shots). 96 actual native frozen pair contexts; 480 declared intervention cases. Known two-channel architecture identifies mixture except zero gap, fixed mixture cannot match intermediate logistic on open interval; all384 nonzero-control fixed-mixture cases fail exact match. Calibrated mixture compatibility480/480; maximum inverse separation991.901.",
+      "evidence": [
+        "mqft_restore121_20261130/THEORY.md",
+        "mqft_restore121_20261130/CALIBRATION121.json",
+        "mqft_restore121_20261130/ENERGY_METER121.npz",
+        "mqft_restore121_20261130/NATIVE121.json",
+        "mqft_restore121_20261130/CONTROLS121.csv",
+        "mqft_restore121_20261130/AUDIT121.json"
+      ],
+      "id": "THERMO-CHANNEL-CALIBRATION-83",
+      "items": [
+        "Q06",
+        "Q19"
+      ],
+      "limit": "Software metrology only, declared native score-to-energy map not physically measured. No native physical calibration.",
+      "stage": 121,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Single bath and scheduled two-bath model have identical full visible F/R paths and work law for same declared Hamiltonian, but distinct reservoir heat and entropy. Exact marked path ratio and conditional KL decomposition. 192 protocols and98304 marked paths/direction; visible TV2.039e-16, hidden entropy mean open .419023, cyclic .525478 nat, strictly positive in tested cases. Exact stationary rational heat control 2/45.",
+      "evidence": [
+        "mqft_restore121_20261130/THEORY.md",
+        "mqft_restore121_20261130/SUMMARY121.json",
+        "mqft_restore121_20261130/PATHS121.npz",
+        "mqft_restore121_20261130/PROTOCOLS121.csv",
+        "mqft_restore121_20261130/AUDIT121.json"
+      ],
+      "id": "THERMO-RESERVOIR-IDENTIFICATION-84",
+      "items": [
+        "Q06",
+        "Q19",
+        "Q20"
+      ],
+      "limit": "Externally prescribed scheduled mixture; not fixed passive bath or native physical engine. No universal strong no-go.",
+      "stage": 121,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Work-only and full entropy IFT estimators differ under identical visible work law: cyclic population ESS fraction .302702 vs .0172207, min full sample ESS9.484/4096. 1572864 independent F/R sample paths, all sampled first laws checked;8192 scalar paths/direction; finite rare-weight failures preserved.",
+      "evidence": [
+        "mqft_restore121_20261130/THEORY.md",
+        "mqft_restore121_20261130/SUMMARY121.json",
+        "mqft_restore121_20261130/PATHS121.npz",
+        "mqft_restore121_20261130/PROTOCOLS121.csv",
+        "mqft_restore121_20261130/AUDIT121.json"
+      ],
+      "id": "THERMO-MARKED-OVERLAP-85",
+      "items": [
+        "Q19",
+        "Q20"
+      ],
+      "limit": "Declared finite software protocol, not actual native heat or asymptotic rate.",
+      "stage": 121,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "independent_software_calibration",
+        "reservoir_mixing_identifiability",
+        "visible_vs_resolved_thermodynamics",
+        "work_entropy_sampling_overlap"
+      ],
+      "id": "Q06",
+      "method": "R121 declared calibrated software controller: identical visible forward/reverse work law does not identify reservoir-resolved heat/entropy. Q06/Q19/Q20 partial; physical transducer and native reverse missing.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "independent_software_calibration",
+        "reservoir_mixing_identifiability",
+        "visible_vs_resolved_thermodynamics",
+        "work_entropy_sampling_overlap"
+      ],
+      "id": "Q19",
+      "method": "R121 declared calibrated software controller: identical visible forward/reverse work law does not identify reservoir-resolved heat/entropy. Q06/Q19/Q20 partial; physical transducer and native reverse missing.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figures": [
+        "independent_software_calibration",
+        "reservoir_mixing_identifiability",
+        "visible_vs_resolved_thermodynamics",
+        "work_entropy_sampling_overlap"
+      ],
+      "id": "Q20",
+      "method": "R121 declared calibrated software controller: identical visible forward/reverse work law does not identify reservoir-resolved heat/entropy. Q06/Q19/Q20 partial; physical transducer and native reverse missing.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "1ab44efb79f9b1b6346722d6b038a9f994ba04bc5c1d5c2b7aacd5149310d4c1",
+  "parent_quality_matrix_sha256": "0590ebb2fbe6bc6d39e4041341c16b0c0e04a675a32f70c002d877aab19e7cab",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/home/cosmosapjw/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore121_20261130/plot121.py:30: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax[1].boxplot(v,labels=[str(l) for l in ls],showfliers=True);ax[1].set(xlabel='Control field',ylabel='Absolute visible probability error',title='Fixed baseline mixture fails under control');ax[1].grid(alpha=.2);save(fig,'reservoir_mixing_identifiability',['Q06','Q19'])
+PLOTS 4
