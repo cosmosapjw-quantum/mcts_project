@@ -2,7 +2,7 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE107.json",
+  "convergence_ledger": "CONVERGENCE108.json",
   "dependency_semantics": "\ud654\uc0b4\ud45c\ub294 \uc6d0\ub798 self-play \uc0b0\ucd9c\ubb3c\uc744 \uc704\ud55c \uc785\ub825 \uc758\uc874\uc131\uc774\ub2e4. source \ud574\uc11d\u00b7\uae30\uc874 \uc790\ub8cc \uac80\ud1a0\u00b7\uc791\uc5c5 \ubcd1\ub82c\uc131 \ubc0f \uc644\ub8cc\uc728\uacfc \uad6c\ubd84\ud55c\ub2e4.",
   "edges": [
     {
@@ -58,7 +58,7 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-01",
+  "entry": "X-MEMORY",
   "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
   "field_theory_program": {
     "algorithm": {
@@ -121,7 +121,7 @@
   },
   "first_traversal_status": "all_13_nodes_have_scoped_evidence_not_all_original_claims_complete",
   "mainline_priorities": [
-    "R108 L46/L47 authentic archived training and final science obligation assessment; inspect exact remaining acceptance",
+    "R109 integrated original121 deliverable; 105 corrected,16 residual; no repeat of unchanged finite grids",
     "Direct original reconstruction; no optimizer drift",
     "Six open science claims, Q10 Q36 Q19/Q20 partial"
   ],
@@ -142,7 +142,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE108-LEGACY-TRAINING-FINAL-SCIENCE",
+  "next_stage_id": "MQFT-RESTORE109-INTEGRATED-ORIGINAL-DELIVERABLE",
   "nodes": [
     {
       "decision": "\uc7ac\uac1c \uc2dc \uccab \uc791\uc5c5",
@@ -1562,6 +1562,18 @@
         ],
         "remaining": "Exact autonomous closure, population Markov order and separate physical relaxation clocks not identified."
       },
+      "restore108_followup": {
+        "accepted_subclaims": [
+          "MEM-MOMENT-46"
+        ],
+        "artifact": "mqft_restore108_20261129/{ORIGINAL_OUTPUT_REPORT108.md,ITEM_RECONSTRUCTION108.json,CONVERGENCE108.json}",
+        "corrected_artifacts": [],
+        "evidence": "1592 archived games,1132064 backups,1400 recorded updates,35968 orientation inputs,384 matched roots; exact finite-lag ambiguity and16 residual science dispositions",
+        "partial": [
+          "L44"
+        ],
+        "remaining": "Physical clocks, critical/thermal and native quantum identifications unresolved."
+      },
       "restore62_followup": {
         "artifact": "mqft_restore62_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,LEGENDRE62.json,AUDIT62.json,SYMMETRY62.json}",
         "evidence": "32/32 geometry train/test split: occupancy closure wins 6 of 8 strata; mark or count ridge each wins one, history not robust.",
@@ -1671,6 +1683,20 @@
       "remaining_scope": "9x9 early-opening single orientation CPU only; 15x15 and original 19-plane network, D4 controlled inference, trained wave/GPU, identified thermodynamic/phase heads and general strength remain unresolved; original R23 fixed-teacher/negative complex-feature evidence retained",
       "representation_policy": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
       "response_selector_followup": "RESTORE35 true path-score response and independent utility; fixed contrast correction not admitted, declared complex phase/noise controls preserve diagonal utility, change coherent probe. No general quantum advantage.",
+      "restore108_followup": {
+        "accepted_subclaims": [
+          "TRAIN-FIXED-44",
+          "TRAIN-ORIENT-45"
+        ],
+        "artifact": "mqft_restore108_20261129/{ORIGINAL_OUTPUT_REPORT108.md,ITEM_RECONSTRUCTION108.json,CONVERGENCE108.json}",
+        "corrected_artifacts": [
+          "L46",
+          "L47"
+        ],
+        "evidence": "1592 archived games,1132064 backups,1400 recorded updates,35968 orientation inputs,384 matched roots; exact finite-lag ambiguity and16 residual science dispositions",
+        "partial": [],
+        "remaining": "Physical clocks, critical/thermal and native quantum identifications unresolved."
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore60_prior_status": {
         "execution_status": "partial_actual_fixed_teacher_learning_complex_features_native_evaluation_validated",
@@ -1740,8 +1766,8 @@
     ],
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
-  "previous_entry": "REPLAN-02",
-  "quality_matrix": "QUALITY_MATRIX107.csv",
+  "previous_entry": "REPLAN-01",
+  "quality_matrix": "QUALITY_MATRIX108.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -1756,6 +1782,12 @@
     "sha256": "6a958a83567aaf337e6515eb441bffb3190459988c903a824e185cfc39f0c44c"
   },
   "research_phase": "CONVERGENCE",
+  "residual_physical_obligations108": {
+    "artifact": "mqft_restore108_20261129/SCIENCE_OBLIGATIONS108.json",
+    "count": 16,
+    "sha256": "0048fce4840625d06c8a4781cd9424ff98ec4f8335b0f12b5e9f652d083eb6c8",
+    "status": "AUDITED_NO_FINAL_PHYSICAL_ADMISSION"
+  },
   "restore100": {
     "CONVERGENCE100.json_sha256": "f8bfa9efb5086d0beecab926cc2b8f9c056c84a1fa73390341c531699201f8c1",
     "DRIFT_WATCHDOG.md_sha256": "58f82dbc556ca6fb433a37aff8707a620b680a7af7c70ac5192836f07bdf3a94",
@@ -2170,6 +2202,60 @@
     "schmidt_cases": 10368,
     "sequence_TV_checks": 10368,
     "status": "five_corrected_artifacts_three_new_scoped_claims"
+  },
+  "restore108": {
+    "CONVERGENCE108.json_sha256": "058ffb675365df1feb5b9bbf15980a3e2828d739e3bf84d006358ce8a48f8f22",
+    "DRIFT_WATCHDOG.md_sha256": "c1c8cb62f025f6361bf08fbc193618465e0e8f5160f18e1ca1440f71e81cc043",
+    "EVALUATION108.json_sha256": "2d7c721a5e82dd0c296513be68dce9bff9632cd8872d278e75c85f2b201609fe",
+    "EVALUATION108.npz_sha256": "41224a4ec0069b637d0ce0a4cd90e0c683ed3dc0a39b4c032494d360816dc4f7",
+    "INDEPENDENT108.json_sha256": "63a3ccc34205156273aa341d138533399d7323b4cc1cafeb043447ac9630313f",
+    "ITEM_CONVERGENCE108.json_sha256": "3a6b0f60f4cef0c184368f9381815e83ddceb340446b5a41481bd334055ec6e9",
+    "ITEM_RECONSTRUCTION108.json_sha256": "22c53e8ac29e0b80d1d3d9cd4de8408463568b55e9d240fc42edfd2eaf7b3636",
+    "NEXT_DYNAMICS.md_sha256": "84d05f2c8a089df38631e82633b530022d9ac45a1eb52a8a63ebf32123f9d8b0",
+    "ORIGINAL_OUTPUT_EVIDENCE108.csv_sha256": "4f0f334dbbf76c2067a0ca239e9ec9de70c407d13dbf6c01949affbbfef78631",
+    "ORIGINAL_OUTPUT_PROGRESS108.csv_sha256": "89aa57311ce2e6a05eeef955ecbca8fca6568ffdeb17ebd677b9bdcc7bf0dc45",
+    "ORIGINAL_OUTPUT_REPORT108.md_sha256": "f2f682ec20f0b75020b6bbf5942cb61983006ec33ec946e6f28a9e92ccb514ad",
+    "ORIGINAL_SOURCE108.json_sha256": "cea6da617143782cc26f99b43ac5cd2c0a93e687a52dd8db084cebc29008ad56",
+    "PLOT_INVENTORY108.csv_sha256": "36886ba7391e5193730021073c53f7c46d570c65ed949fff9d20b5a50df34983",
+    "PLOT_MANIFEST108.json_sha256": "e2adb18878913cfe50869978b72dfef707f63b6e1969a89a1583a3e3297f9346",
+    "PROGRESS108.json_sha256": "f9df57e8475f33f946da3ed8f67781420d591b417e2a573116a6d0ad6c7522c6",
+    "QUALITY_MATRIX108.csv_sha256": "7ac1e12bd03b54c2c5f0d84d4fab7fcc5a2bef0ea949b18d29cc49739e7da00a",
+    "REGISTRATION.json_sha256": "7afc28305fb360dd3533c383be927bad51ae83eb4b8f40575c919dd8d424e687",
+    "RELAXATION108.json_sha256": "beffb4ce7fc26e8e1cf9565364e66df78e3872ea775afc1f119512ad188dbce5",
+    "SCIENCE_OBLIGATIONS108.json_sha256": "0048fce4840625d06c8a4781cd9424ff98ec4f8335b0f12b5e9f652d083eb6c8",
+    "SUMMARY108.json_sha256": "a99f2d18205f6a2681e18a28f824d812ae6f2c083cacac2e08ecfb2c02803775",
+    "THEORY.md_sha256": "81429bd1f34c59008a8446746c9d8b469d5ecddbb1a006265fb32c86e513cde2",
+    "THEORY_REGISTERED108.md_sha256": "bade1e5a750e478d441d4786159e043cc42ec5fba6e8eddae8db0be2757adcc8",
+    "TRAINING108.json_sha256": "fc6742cb3aa5ad05c76450aaa264d52f401b6083bcda7cc22f29c851c1ced453",
+    "TRAINING_METRICS_ORIGINAL_FORMAT108.json_sha256": "3b9a4d10b2efe58fa61a210d9284675e3e5cea6e0d9d61433cab20eedaa766dc",
+    "accepted_corrected_subclaims": 70,
+    "animations": 0,
+    "archived_backups": 1132064,
+    "archived_games": 1592,
+    "archived_optimizer_updates": 1400,
+    "corrected_report_artifact_accepted": 105,
+    "cumulative_fixed_root_histories": 93336,
+    "exact_relaxation_cases": 4,
+    "figures": 6,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "matched_roots": 384,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 2,
+    "new_optimizer_updates": 0,
+    "orientation_evaluations": 35968,
+    "original_evidence_items": 3,
+    "original_evidence_union_R55_R108": 121,
+    "original_obligations": 121,
+    "parent_commit": "024f87db09fe78b1b2264b32a1542ec5cfe51818",
+    "parent_dag_sha256": "0fda9ea45a7c549d3e6a5517cc3972203d60e6afe707e5139df57facde8f889d",
+    "raw_receipts": 1592,
+    "remaining": "16 residual physical obligations; six open science claims; integrated original deliverable next.",
+    "residual_physical_items": 16,
+    "retained_pairs": 829,
+    "status": "two_corrected_artifacts_one_partial_three_new_scoped_claims"
   },
   "restore41": {
     "common_backups": 10032,
@@ -5760,8 +5846,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE107_20261129",
-  "scope": "Convergence: fixed-pointer SBS bounds, actual sequence stability and comprehensive reconstruction",
+  "revision": "RESTORE108_20261129",
+  "scope": "Convergence: archived training reconstruction and exact relaxation-spectrum ambiguity",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE107-LEGACY-RECORD-COMPREHENSIVE"
+  "supersedes_next": "MQFT-RESTORE108-LEGACY-TRAINING-FINAL-SCIENCE"
 }

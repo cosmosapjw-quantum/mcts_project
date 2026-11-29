@@ -1,0 +1,79 @@
+{
+  "artifact_reconstruction_sha": "22c53e8ac29e0b80d1d3d9cd4de8408463568b55e9d240fc42edfd2eaf7b3636",
+  "claims": [
+    {
+      "claim": "Reconstructed R60 actual1592 complete games,11956 searches,1132064 backups and1400 archived updates with exact target tensors and checkpoint lineage. All1124 retained validation positions disjoint from the R60 training orbit union; 4x3 fixed-cohort evaluation decomposes CE=H(target)+KL. Dataset3 g3 versus g0 total gain1.246842, dataset1 g3 worse in point estimate. Actual384 unique matched root summaries independently reproduced.",
+      "evidence": [
+        "mqft_restore108_20261129/THEORY.md",
+        "mqft_restore108_20261129/TRAINING108.json",
+        "mqft_restore108_20261129/TRAINING_METRICS_ORIGINAL_FORMAT108.json",
+        "mqft_restore108_20261129/EVALUATION108.json",
+        "mqft_restore108_20261129/SUMMARY108.json",
+        "mqft_restore108_20261129/INDEPENDENT108.json"
+      ],
+      "id": "TRAIN-FIXED-44",
+      "items": [
+        "L46",
+        "L47"
+      ],
+      "limit": "Archived CPU BoardNet, existing R60 holdout, R23 overlap unknown, no new optimizer or game, no original architecture or physical heads claim.",
+      "stage": 108,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "D4 arithmetic prediction mixture improves mean orientation CE by Jensen; value MSE gap is orientation variance, squared target error gap coordinate variance. 35968 actual orientation inputs and192 independent NumPy forward checks. Relative to single orientation total loss worsens for all4 models on dataset1 and improves on datasets2/3; no monotonic all-distribution improvement.",
+      "evidence": [
+        "mqft_restore108_20261129/THEORY.md",
+        "mqft_restore108_20261129/EVALUATION108.json",
+        "mqft_restore108_20261129/EVALUATION108.npz",
+        "mqft_restore108_20261129/INDEPENDENT108.json"
+      ],
+      "id": "TRAIN-ORIENT-45",
+      "items": [
+        "L46",
+        "L47"
+      ],
+      "limit": "Fixed target archived diagnostic, not deployed optimizer or generalization theorem; game block uncertainty, no independent future population.",
+      "stage": 108,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Constructed positive stationary relaxation spectra with x_j=j/6 j=0..4 and fixed added weight1/1000 at r in (2/3,1), subtract epsilon Lagrange basis from original weights. Old weights >=31/200, moments C(0..4) unchanged, tau_plus diverges as r approaches1. Four exact rational instances and Wolfram independent symbolic check.",
+      "evidence": [
+        "mqft_restore108_20261129/THEORY.md",
+        "mqft_restore108_20261129/RELAXATION108.json",
+        "mqft_restore108_20261129/SCIENCE_OBLIGATIONS108.json",
+        "mqft_restore108_20261129/INDEPENDENT108.json"
+      ],
+      "id": "MEM-MOMENT-46",
+      "items": [
+        "L44"
+      ],
+      "limit": "Constructed finite-moment ambiguity in admissible covariance class, not fit to MQFT, no claim against identifiable parametric models or actual separate physical clocks.",
+      "stage": 108,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "accepted": "MEM-MOMENT-46",
+      "id": "L44",
+      "remaining_final_acceptance": "Identify actual physical or algorithmic system/environment clocks and resolved relaxation scales, not exponential fit assumed.",
+      "scope": "Partial: exact positive relaxation mixtures match finite lag moments but integrated time unbounded without spectral restrictions; R102 empirical clock/lag evidence retained, separate physical relaxation clocks not identified."
+    },
+    {
+      "accepted": "TRAIN-FIXED-44;TRAIN-ORIENT-45",
+      "id": "L46",
+      "remaining_final_acceptance": "Export actual metrics, lineage, timestamps, costs, heldout results; distinguish original ResNet/Elo/GPU fields not observed.",
+      "scope": "Actual R60 metric export with 1400 recorded updates, 15 dataset-specific evaluation cuts, four exact checkpoints, actual loss and measured historical wall cost; independent raw tensor and fixed validation reconstruction. Missing Elo/GPU/timestamps/physical heads not fabricated."
+    },
+    {
+      "accepted": "TRAIN-FIXED-44;TRAIN-ORIENT-45",
+      "id": "L47",
+      "remaining_final_acceptance": "Reproduce actual training and validation curves plus matched arena and budget/cost, original architecture and broader board scope separate.",
+      "scope": "Actual archived three-generation CPU BoardNet curves, four checkpoints on three fixed validation cohorts, D4 orientation diagnostic, color-paired actual arena/cost and384 matched initial searches. Original ResNet/GPU/general Elo not recovered, no optimizer or new games."
+    }
+  ],
+  "parent_convergence_sha256": "3cc7d637cd038673c2e3c126c40fef93d2a189720787b596842faeebfae5c2fe",
+  "parent_quality_matrix_sha256": "0d1660c26dd8e7b2066951f18c4b51c5cc3bec00ff3e6c3eff95674fb833cc5f"
+}

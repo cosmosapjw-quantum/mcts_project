@@ -1,21 +1,21 @@
-# R107 R1-R10 and C1-C10
-R1: R69 authority/R106 parent and exact five targets.
-R2: original archive functions/helper and study, R95/96/97/101, R68 and prior panel sources, Exa/SciSpace/Parallel literature.
-R3: fixed pointer basis, SBS, conditional record and actual visited-tree sequence.
-R4: distance lower/constructive upper, joint readout, cumulative vs disjoint and independent repetition.
-R5: trace-distance bounds, conditional total correlation, exact cumulative TV dilution, Schmidt phase/swap identity.
-R6: GHZ and XOR controls, rare success and depth support, preserve negative evidence.
-R7: Wolfram exact GHZ and independent index/SVD/sequence checks.
-R8: actual 5184 declared states and 3456 native histories, archive game cross-validation.
-R9: original ten-panel and subordinate report reconstruction, typed unresolved physical panels.
-R10: scoped decisions, DAG and next work.
-C1: locked input/definition/threshold contract.
-C2:4184 raw hashes and pinned inputs.
-C3: explicit record and visited-path reconstruction.
-C4:25920 fragment cases,10368 sequence comparisons,432 heldout choices,10368 Schmidt cases extension.
-C5: source107.py common107.py record107.py sequence107.py verify107.py envariance107.py plot107.py.
-C6: execution, family mapping and group count repairs, full reruns.
-C7: independent bit-index and product Born/SVD, actual sequence identity and game terminal checks.
-C8: root-block uncertainties, negative SBS and sequence outcomes.
-C9: eleven PNG/PDF pairs, numerical and typed ten-panel report.
-C10: DAG/Git and verified Dropbox snapshot, duplicate removal.
+# R108 R1-R10 / C1-C10
+R1: R69 authority, R107 parent; L46/L47 plus16 physical obligations.
+R2: exact18 original spans, R60/R23 evidence, primary learning/proper score/moment references.
+R3: fixed validation target vs dataset change, declared finite clock/physical calibration distinction.
+R4: fixed cohort and D4 mixture alternatives, positive relaxation mixture construction.
+R5: CE/KL and Jensen identities, interpolation moment equality and unbounded integrated time.
+R6: adversarial positivity check, exact counterexample, nonmonotonic heldout results.
+R7: Wolfram exact weights/moments/residue and independent NumPy/Fraction checks.
+R8: actual fixed cohort, paired arena and relaxation scope; no new physical admission.
+R9: original metric export and16 residual acceptance contracts with concrete prerequisites.
+R10: scoped claims, DAG and integrated original-deliverable handoff.
+C1: registered input, scope, finite check and tolerance.
+C2: R60 archive,1592 raw receipts, all source identity, original archives.
+C3: actual rule/root/target replay and D4/inference algorithms.
+C4: 4x3 fixed cohorts,35968 orientation inputs,384 initial roots,4 exact cases.
+C5: source108.py audit108.py eval108.py verify108.py plot108.py.
+C6: executed raw audit, corrected initial filename mismatch and retained log, successful runs.
+C7: independent NumPy conv, actual tensors/lineage, matched root and Fraction checks.
+C8: root/game uncertainty, pointwise comparisons and recorded cost, physical bounds.
+C9: six distinct PNG/PDF and source/format checks, same-agent review.
+C10: DAG/Git/verified Dropbox snapshot, remove exact standalone duplicates.
