@@ -1,0 +1,598 @@
+{
+  "artifact_reconstruction_sha256": "32998826aa30ec198e5130a525d2484c325dcfc319d2de64cc5e13e1c572b4f5",
+  "claims": [
+    {
+      "claim": "Exact initial legal root selector and sector count law from native N,W,prior and clock. Same-action projected history with mark grid .1 yields score error <=.05 in real arithmetic and selector KL <=1/72 per selection or1/18 per width4 wave by Hoeffding. Conditional mixture convexity bounds the selector part of compatible projected path KL. New768 actual paths and73728 backups; max fresh score error .049999997, selector KL .005260347 and count KL .012966604; initial selector and count law difference zero. Wolfram and independent numeric checks.",
+      "evidence": [
+        "mqft_restore111_20261129/THEORY.md",
+        "mqft_restore111_20261129/CONTROLS111.json",
+        "mqft_restore111_20261129/PATH111.json",
+        "mqft_restore111_20261129/SUMMARY111.json",
+        "mqft_restore111_20261129/INDEPENDENT111.json"
+      ],
+      "id": "MEM-SELECTOR-BOUND-52",
+      "items": [
+        "L16",
+        "L38",
+        "L41",
+        "L42",
+        "L43"
+      ],
+      "limit": "Same action history, fixed initial state, ideal conditional root law; actual float32 tolerance checked. No bound for unknown mark component or autonomous divergent trajectories.",
+      "stage": 111,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Normalized projected action-mark-depth path law with three positive hierarchical conditional emission models C/M/D frozen on4032 old development paths. 58752 observed path/start/horizon cases incl6912 new. Fresh54 conditions M vs C37 point31 positive CI; D vs M worse all54,36 negative CI. Independent scalar fit and path likelihood verified. First-unvisited no earlier same-action draw: 564960 actual eligible events across prior and fresh, zero depth>1; C/M/D positive model off-support mass and simulated555/23/1 first-wave violations in fresh retained.",
+      "evidence": [
+        "mqft_restore111_20261129/THEORY.md",
+        "mqft_restore111_20261129/MODEL_FREEZE111.json",
+        "mqft_restore111_20261129/PATH111.json",
+        "mqft_restore111_20261129/SUPPORT111.json",
+        "mqft_restore111_20261129/SUMMARY111.json",
+        "mqft_restore111_20261129/INDEPENDENT111.json"
+      ],
+      "id": "MEM-PROJECTED-PATH-53",
+      "items": [
+        "L40",
+        "L41",
+        "L43",
+        "L48",
+        "L49"
+      ],
+      "limit": "Finite same-alphabet projected path cross-entropy, not true joint KL or strong native Markov sufficiency. Support regularity observed, source mechanism not yet certified; no refit or posthoc constrained rollout.",
+      "stage": 111,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Autonomous marked-wave simulation from exact observed initial state with continuous recomputed selector, quantized marks and depth updates, no future observations; 9504 endpoint cases incl6912 fresh,64 particles/start/model. M vs R110 PV NLL48/54 point30 positive CI1 negative CI; D vs PV50/54 point27 positive CI1 negative; D vs M29/54 point0 positive/negative CI. Independent scalar rollout agrees. Continuous endpoint moments and first-wave joint negative cases preserved.",
+      "evidence": [
+        "mqft_restore111_20261129/THEORY.md",
+        "mqft_restore111_20261129/ROLLOUT111.json",
+        "mqft_restore111_20261129/ROLLOUT111.npz",
+        "mqft_restore111_20261129/SUMMARY111.json",
+        "mqft_restore111_20261129/INDEPENDENT111.json",
+        "mqft_restore111_20261129/SUPPORT111.json"
+      ],
+      "id": "MEM-AUTONOMOUS-54",
+      "items": [
+        "L37",
+        "L39",
+        "L40",
+        "L43",
+        "L44",
+        "L48",
+        "L49"
+      ],
+      "limit": "Approximate generative model, finite same-target prediction, MC smoothing and half-bank uncertainty; simulated particle waves are not native histories. No exact marked closure or physical clock.",
+      "stage": 111,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L41_quantized_selector_path_bound",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "b5dc7803b527ffee532398f83d39a6fb6cdc910e94166e812465d83108e7d903",
+          "png_sha": "5c05ac8fecf83aac69fde334c7972e0847abcd2ab3a8152eefcb56354f032813",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L41_quantized_selector_path_bound"
+      ],
+      "id": "L16",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_autonomous_continuous_state_forecast"
+      ],
+      "id": "L37",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L41_quantized_selector_path_bound",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "b5dc7803b527ffee532398f83d39a6fb6cdc910e94166e812465d83108e7d903",
+          "png_sha": "5c05ac8fecf83aac69fde334c7972e0847abcd2ab3a8152eefcb56354f032813",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L39_L44_continuous_selector_mark_moments",
+          "ids": [
+            "L39",
+            "L41",
+            "L42",
+            "L44",
+            "L38"
+          ],
+          "pdf_sha": "e5cec0bef805bdc817e47c0ccf69de305e0e1352c4dcc29e2ad1c464e85d6df6",
+          "png_sha": "e53093abd4a0e2c8799de723712b5e821d95d01ccdc456b7fdd13e6417cab308",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L41_quantized_selector_path_bound",
+        "L39_L44_continuous_selector_mark_moments"
+      ],
+      "id": "L38",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L39_L44_continuous_selector_mark_moments",
+          "ids": [
+            "L39",
+            "L41",
+            "L42",
+            "L44",
+            "L38"
+          ],
+          "pdf_sha": "e5cec0bef805bdc817e47c0ccf69de305e0e1352c4dcc29e2ad1c464e85d6df6",
+          "png_sha": "e53093abd4a0e2c8799de723712b5e821d95d01ccdc456b7fdd13e6417cab308",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_autonomous_continuous_state_forecast",
+        "L39_L44_continuous_selector_mark_moments"
+      ],
+      "id": "L39",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_projected_marked_path_likelihood",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "acb1c1b0a5b0c96edde7c61c1fe54e263a62975979e0513639eec5198434f1dd",
+          "png_sha": "103d3ad432d28220b7a487707ce0c81cfc8c346c1ae121bb94fb7a06dca1d4aa",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L43_structural_support_and_joint_wave",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9e0d0911814b62884572e45a09fc3ede8a7947ca0d1f9b4dc40c92c05b680eb0",
+          "png_sha": "db039ee51fde14415d04f6bf2fdae837aaf0e95b7c27355b20dfc40147817f2b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_projected_marked_path_likelihood",
+        "L40_L43_autonomous_continuous_state_forecast",
+        "L41_L43_structural_support_and_joint_wave"
+      ],
+      "id": "L40",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L41_quantized_selector_path_bound",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "b5dc7803b527ffee532398f83d39a6fb6cdc910e94166e812465d83108e7d903",
+          "png_sha": "5c05ac8fecf83aac69fde334c7972e0847abcd2ab3a8152eefcb56354f032813",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_projected_marked_path_likelihood",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "acb1c1b0a5b0c96edde7c61c1fe54e263a62975979e0513639eec5198434f1dd",
+          "png_sha": "103d3ad432d28220b7a487707ce0c81cfc8c346c1ae121bb94fb7a06dca1d4aa",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L39_L44_continuous_selector_mark_moments",
+          "ids": [
+            "L39",
+            "L41",
+            "L42",
+            "L44",
+            "L38"
+          ],
+          "pdf_sha": "e5cec0bef805bdc817e47c0ccf69de305e0e1352c4dcc29e2ad1c464e85d6df6",
+          "png_sha": "e53093abd4a0e2c8799de723712b5e821d95d01ccdc456b7fdd13e6417cab308",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L43_structural_support_and_joint_wave",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9e0d0911814b62884572e45a09fc3ede8a7947ca0d1f9b4dc40c92c05b680eb0",
+          "png_sha": "db039ee51fde14415d04f6bf2fdae837aaf0e95b7c27355b20dfc40147817f2b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L41_quantized_selector_path_bound",
+        "L40_L43_projected_marked_path_likelihood",
+        "L39_L44_continuous_selector_mark_moments",
+        "L41_L43_structural_support_and_joint_wave"
+      ],
+      "id": "L41",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L41_quantized_selector_path_bound",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "b5dc7803b527ffee532398f83d39a6fb6cdc910e94166e812465d83108e7d903",
+          "png_sha": "5c05ac8fecf83aac69fde334c7972e0847abcd2ab3a8152eefcb56354f032813",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L39_L44_continuous_selector_mark_moments",
+          "ids": [
+            "L39",
+            "L41",
+            "L42",
+            "L44",
+            "L38"
+          ],
+          "pdf_sha": "e5cec0bef805bdc817e47c0ccf69de305e0e1352c4dcc29e2ad1c464e85d6df6",
+          "png_sha": "e53093abd4a0e2c8799de723712b5e821d95d01ccdc456b7fdd13e6417cab308",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L41_quantized_selector_path_bound",
+        "L39_L44_continuous_selector_mark_moments"
+      ],
+      "id": "L42",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L41_quantized_selector_path_bound",
+          "ids": [
+            "L16",
+            "L41",
+            "L42",
+            "L43",
+            "L38"
+          ],
+          "pdf_sha": "b5dc7803b527ffee532398f83d39a6fb6cdc910e94166e812465d83108e7d903",
+          "png_sha": "5c05ac8fecf83aac69fde334c7972e0847abcd2ab3a8152eefcb56354f032813",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_projected_marked_path_likelihood",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "acb1c1b0a5b0c96edde7c61c1fe54e263a62975979e0513639eec5198434f1dd",
+          "png_sha": "103d3ad432d28220b7a487707ce0c81cfc8c346c1ae121bb94fb7a06dca1d4aa",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L43_structural_support_and_joint_wave",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9e0d0911814b62884572e45a09fc3ede8a7947ca0d1f9b4dc40c92c05b680eb0",
+          "png_sha": "db039ee51fde14415d04f6bf2fdae837aaf0e95b7c27355b20dfc40147817f2b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L41_quantized_selector_path_bound",
+        "L40_L43_projected_marked_path_likelihood",
+        "L40_L43_autonomous_continuous_state_forecast",
+        "L41_L43_structural_support_and_joint_wave"
+      ],
+      "id": "L43",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L39_L44_continuous_selector_mark_moments",
+          "ids": [
+            "L39",
+            "L41",
+            "L42",
+            "L44",
+            "L38"
+          ],
+          "pdf_sha": "e5cec0bef805bdc817e47c0ccf69de305e0e1352c4dcc29e2ad1c464e85d6df6",
+          "png_sha": "e53093abd4a0e2c8799de723712b5e821d95d01ccdc456b7fdd13e6417cab308",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L43_structural_support_and_joint_wave",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9e0d0911814b62884572e45a09fc3ede8a7947ca0d1f9b4dc40c92c05b680eb0",
+          "png_sha": "db039ee51fde14415d04f6bf2fdae837aaf0e95b7c27355b20dfc40147817f2b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_autonomous_continuous_state_forecast",
+        "L39_L44_continuous_selector_mark_moments",
+        "L41_L43_structural_support_and_joint_wave"
+      ],
+      "id": "L44",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_projected_marked_path_likelihood",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "acb1c1b0a5b0c96edde7c61c1fe54e263a62975979e0513639eec5198434f1dd",
+          "png_sha": "103d3ad432d28220b7a487707ce0c81cfc8c346c1ae121bb94fb7a06dca1d4aa",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L43_structural_support_and_joint_wave",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9e0d0911814b62884572e45a09fc3ede8a7947ca0d1f9b4dc40c92c05b680eb0",
+          "png_sha": "db039ee51fde14415d04f6bf2fdae837aaf0e95b7c27355b20dfc40147817f2b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_projected_marked_path_likelihood",
+        "L40_L43_autonomous_continuous_state_forecast",
+        "L41_L43_structural_support_and_joint_wave"
+      ],
+      "id": "L48",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_projected_marked_path_likelihood",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "acb1c1b0a5b0c96edde7c61c1fe54e263a62975979e0513639eec5198434f1dd",
+          "png_sha": "103d3ad432d28220b7a487707ce0c81cfc8c346c1ae121bb94fb7a06dca1d4aa",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_continuous_state_forecast",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "6c739de5bc3e2732aa19eb34a1730bd6fdd8269d590a0792083aa0ce9a5e51ad",
+          "png_sha": "b3042a82329eb2bdabef9250eba4cb0b7181baa4224a57d50afb3de1363cfa5b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L43_structural_support_and_joint_wave",
+          "ids": [
+            "L40",
+            "L41",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9e0d0911814b62884572e45a09fc3ede8a7947ca0d1f9b4dc40c92c05b680eb0",
+          "png_sha": "db039ee51fde14415d04f6bf2fdae837aaf0e95b7c27355b20dfc40147817f2b",
+          "scope": "R111 prospective finite marked model; exact initial selector and approximate emission. Independent geometry blocks; no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_projected_marked_path_likelihood",
+        "L40_L43_autonomous_continuous_state_forecast",
+        "L41_L43_structural_support_and_joint_wave"
+      ],
+      "id": "L49",
+      "method": "Continuous selector, projected marked path and autonomous prediction with downstream approximation; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "f9ec1ff875a3feb6983b1b2a7a83a9c62ffbaefc2a130e303d1dc8a12af12534",
+  "parent_quality_matrix_sha256": "3dc82d63ba1b3f3656def32b8dbcf03877a916eb9ce013ae6d934608ad77e11b"
+}
