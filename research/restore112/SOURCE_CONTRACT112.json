@@ -1,0 +1,307 @@
+{
+  "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+  "files": {
+    "mcts/expand.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "9b67f852b3875f52c8e65bddacdf05040420a80bba4962a35ed23bf0422b4581",
+      "spans": [
+        {
+          "lines": [
+            82,
+            115
+          ],
+          "source": [
+            "pub fn expand_with_result<G: GameState>(",
+            "pub fn expand_with_result_in_place<G: GameState>("
+          ],
+          "token": "pub fn expand_with_result"
+        },
+        {
+          "lines": [
+            93,
+            126
+          ],
+          "source": [
+            "    let (value, k_initial) = publish_candidates::<G>(node, eval, pw);",
+            "    let (value, k_initial) = publish_candidates::<G>(node, eval, pw);"
+          ],
+          "token": "publish_candidates::<G>"
+        },
+        {
+          "lines": [
+            166
+          ],
+          "source": [
+            "    let _ = node.candidates.set(candidates.into_boxed_slice());"
+          ],
+          "token": "let _ = node.candidates.set"
+        },
+        {
+          "lines": [
+            171
+          ],
+          "source": [
+            "        None => n_candidates,"
+          ],
+          "token": "None => n_candidates"
+        }
+      ]
+    },
+    "mcts/mod.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "e4ed7b2be2d4eeecf70dd800c8c2617f096addfe14350aaae59750ba66f8be4d",
+      "spans": [
+        {
+          "lines": [
+            204
+          ],
+          "source": [
+            "            max_depth: 0,"
+          ],
+          "token": "max_depth: 0"
+        },
+        {
+          "lines": [
+            205
+          ],
+          "source": [
+            "            max_tt_size: None,"
+          ],
+          "token": "max_tt_size: None"
+        },
+        {
+          "lines": [
+            907
+          ],
+          "source": [
+            "    pub fn prepare_iteration_async(&self) -> PreparedIteration<G> {"
+          ],
+          "token": "pub fn prepare_iteration_async"
+        },
+        {
+          "lines": [
+            952
+          ],
+          "source": [
+            "        PreparedIteration::Pending(AsyncPendingIteration {"
+          ],
+          "token": "PreparedIteration::Pending(AsyncPendingIteration"
+        }
+      ]
+    },
+    "mcts/select.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "ec3b0f4072ef68f863aece3e183055212ed978b1d9918f03ba98c642d19bf628",
+      "spans": [
+        {
+          "lines": [
+            1018
+          ],
+          "source": [
+            "        if cur_node.terminal_value.is_some()"
+          ],
+          "token": "if cur_node.terminal_value.is_some()"
+        },
+        {
+          "lines": [
+            1019
+          ],
+          "source": [
+            "            || !cur_node.is_expanded()"
+          ],
+          "token": "|| !cur_node.is_expanded()"
+        },
+        {
+          "lines": [
+            1206
+          ],
+          "source": [
+            "            edges[best_idx].apply_vl(vl_split.vvisit, vl_split.vvalue);"
+          ],
+          "token": "apply_vl(vl_split.vvisit"
+        },
+        {
+          "lines": [
+            1216
+          ],
+          "source": [
+            "        let next_node = edges[best_idx].child;"
+          ],
+          "token": "let next_node = edges[best_idx].child"
+        }
+      ]
+    },
+    "mcts/tt.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "4c02bd361763b5dd3bc353bbfbc8eae87e9c05f10297b3b361262190d27b3156",
+      "spans": [
+        {
+          "lines": [
+            447,
+            501,
+            673,
+            711,
+            740
+          ],
+          "source": [
+            "        if !self.enabled {",
+            "        if !self.enabled {",
+            "        if !self.enabled {",
+            "        if !self.enabled {",
+            "        if !self.enabled {"
+          ],
+          "token": "if !self.enabled"
+        },
+        {
+          "lines": [
+            449
+          ],
+          "source": [
+            "            let allocated = bucket.arena.alloc(MctsNode::new(hash,terminal_value));"
+          ],
+          "token": "bucket.arena.alloc(MctsNode::new"
+        }
+      ]
+    },
+    "mqft_arena68.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "363055ddc0f2e8253cbc08f6b2fd687dd151bd781084f80fe58fa288c51aff8f",
+      "spans": [
+        {
+          "lines": [
+            40
+          ],
+          "source": [
+            " let mut cfg=MctsConfig::evaluation(1.4);cfg.tt_enabled=false;cfg.root_forced_win=false;cfg.exact_terminal_value=false;cfg.fpu_reduction=0.;cfg.vl_mode=VlMode::Fixed;cfg.seed=Some(j.seed);cfg.pw=None;"
+          ],
+          "token": "cfg.tt_enabled=false"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "source": [
+            "  let mut prep=vec![];"
+          ],
+          "token": "let mut prep=vec![]"
+        },
+        {
+          "lines": [
+            50
+          ],
+          "source": [
+            "  let evals:Vec<_>=prep.iter().map(|(_,p)|{mqft_trace::clear_eval();match p{PreparedIteration::Pending(p)=>{let v=eng.evaluator.evaluate(&p.leaf_state);(Some(v),mqft_trace::take_eval())},_ =>(None,None)}}).collect();"
+          ],
+          "token": "let evals:Vec<_>=prep.iter()"
+        },
+        {
+          "lines": [
+            54
+          ],
+          "source": [
+            "    PreparedIteration::Pending(p)=>{let value=crate::mcts::expand::expand_with_result(&p.leaf,&p.leaf_state,result.unwrap(),&eng.tt,eng.config.pw.as_ref());let k=eng.apply_iteration_value_async(p.path,value);tr.finish(sel,value,id,false,k);}"
+          ],
+          "token": "expand_with_result"
+        },
+        {
+          "lines": [
+            17,
+            38
+          ],
+          "source": [
+            " let mut m=[0;3];if id>0&&arm!=\"clean\"{for k in 0..3{m[k]=u8::from(u(seed,id,k as u64+1)<0.12);}}",
+            " if j.source74.is_some()!=j.pulse74.is_some() || j.source74.is_some_and(|a|j.arm!=\"clean\"||j.budget!=128||!s.idx_to_move(a).is_some_and(|m|s.legal_moves().contains(&m))) || j.pulse74.is_some_and(|h| ![-0.35,0.,0.35].contains(&h)){return Err(\"bad pulse74\".into())}"
+          ],
+          "token": "arm!=\"clean\""
+        }
+      ]
+    },
+    "mqft_rapfi.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "cebf98243a27c9c9e44ff477297a26417582c3bd470c02193df2bcb92d5623e3",
+      "spans": [
+        {
+          "lines": [
+            257
+          ],
+          "source": [
+            "                return Err(\"NNUE legal support mismatch\".into());"
+          ],
+          "token": "NNUE legal support mismatch"
+        },
+        {
+          "lines": [
+            385
+          ],
+          "source": [
+            "pub fn probabilities(scores: &Scores) -> Vec<(u16, f64)> {"
+          ],
+          "token": "pub fn probabilities"
+        }
+      ]
+    },
+    "mqft_train_controlled61.rs": {
+      "build_parent": "d929a233b26f45669242cf5ee10d8c279203692b",
+      "sha256": "4516b8a278deacd0fc57f81a96754e78142bd74a9fa6324448479e7a28811905",
+      "spans": [
+        {
+          "lines": [
+            67
+          ],
+          "source": [
+            "    cfg.tt_enabled=false;cfg.root_forced_win=false;cfg.exact_terminal_value=false;cfg.fpu_reduction=0.;cfg.vl_mode=if j.width==1{VlMode::Disabled}else{VlMode::Fixed};cfg.seed=Some(j.seed);cfg.pw=None;"
+          ],
+          "token": "cfg.tt_enabled=false"
+        },
+        {
+          "lines": [
+            74
+          ],
+          "source": [
+            "        let mut prep=vec![];"
+          ],
+          "token": "let mut prep=vec![]"
+        },
+        {
+          "lines": [
+            76
+          ],
+          "source": [
+            "            let p=eng.prepare_iteration_async();"
+          ],
+          "token": "let p=eng.prepare_iteration_async()"
+        },
+        {
+          "lines": [
+            83
+          ],
+          "source": [
+            "        let evals:Vec<_>=prep.iter().map(|(_,p)|{"
+          ],
+          "token": "let evals:Vec<_>=prep.iter()"
+        },
+        {
+          "lines": [
+            94
+          ],
+          "source": [
+            "                    let value=crate::mcts::expand::expand_with_result(&p.leaf,&p.leaf_state,result.unwrap(),&eng.tt,eng.config.pw.as_ref());"
+          ],
+          "token": "expand_with_result"
+        },
+        {
+          "lines": [
+            65
+          ],
+          "source": [
+            "    let ev=Arc::new(ControlledEval{net,d4:j.d4,records:Mutex::new(vec![]),fault67:Mutex::new(fault)});"
+          ],
+          "token": "fault67:Mutex::new(fault)"
+        }
+      ]
+    }
+  },
+  "pulse_binary_sha": "2a7468f6abc3c39e90146dac9418a3ee3a2e3923d04cab3f5b7b4872edde4f8a",
+  "scope": "Exact isolated R74 build source, unchanged or matched patch receipt. Width4 no-TT no-PW no-cap clean path frontier; not generic asynchronous MCTS.",
+  "status": "SOURCE_SCOPED"
+}

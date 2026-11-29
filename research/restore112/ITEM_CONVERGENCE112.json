@@ -1,0 +1,597 @@
+{
+  "artifact_reconstruction_sha256": "1df0785fbf94ae1914850d7924ac13d383b920dd18540e76f2213838e761021f",
+  "claims": [
+    {
+      "claim": "Pinned isolated R74 source: clean width4, TT/PW/caps off, all selections before expansion. Every proper selected path prefix expanded before wave, leaf terminal/unexpanded, distinct leaves antichain. All unvisited root selections depth1, repeated same unvisited child same mark under deterministic evaluator; visited nonterminal depth2..1+prior max, terminal root fixed mark. 9984 actual histories,1198080 events,299520 waves checked;607584 unvisited,19309 unvisited repeats,21233 duplicate leaf occurrences with equal marks,93874 visited repeat with40 same previous leaf. New576 histories and55296 backups,6499 terminal root events. Independent chronological check all fresh.",
+      "evidence": [
+        "mqft_restore112_20261129/THEORY.md",
+        "mqft_restore112_20261129/SOURCE_CONTRACT112.json",
+        "mqft_restore112_20261129/TOPOLOGY_old112.json",
+        "mqft_restore112_20261129/TOPOLOGY_fresh112.json",
+        "mqft_restore112_20261129/SUMMARY112.json",
+        "mqft_restore112_20261129/INDEPENDENT112.json"
+      ],
+      "id": "MEM-FRONTIER-55",
+      "items": [
+        "L39",
+        "L40",
+        "L41",
+        "L42",
+        "L43",
+        "L44"
+      ],
+      "limit": "Exact necessary frontier support for specified source/config and deterministic clean evaluator; not a generic asynchronous MCTS theorem, complete joint support or physical closure.",
+      "stage": 112,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Support-projected M (S) and exact unvisited duplicate copy (T) normalized on same projected path alphabet. NLL gain -log q(S) plus exact copy gain; shared symbol vs product same marginals KL=(m-1)H. 63936 actual path/start/horizon cases incl5184 fresh. T vs M improves54/54 fresh point and pointwise intervals, average1.351669 nat/event; random eight .042097 (34 intervals), tactical four3.970813 (54 intervals). 99.5796% full-budget S gain from immediate-terminal support. J visited-copy mixture fit old only, effect negligible.",
+      "evidence": [
+        "mqft_restore112_20261129/THEORY.md",
+        "mqft_restore112_20261129/CONTROLS112.json",
+        "mqft_restore112_20261129/MODEL_FREEZE112.json",
+        "mqft_restore112_20261129/EVALUATION112.json",
+        "mqft_restore112_20261129/STRATA112.json",
+        "mqft_restore112_20261129/SUPPORT_GAIN112.json",
+        "mqft_restore112_20261129/INDEPENDENT112.json"
+      ],
+      "id": "MEM-SUPPORT-PATH-56",
+      "items": [
+        "L16",
+        "L38",
+        "L40",
+        "L41",
+        "L43",
+        "L48",
+        "L49"
+      ],
+      "limit": "New known board/max-depth input, deliberately mixed geometry design; projected path cross entropy and exact support, not absolute joint path KL or universal full marked closure.",
+      "stage": 112,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Autonomous C/M/D/S/T/J with frozen selector and projected state from actual start,64 particles/model. 6912 endpoints incl5184 fresh. Fresh per variant5013504 particle events; source necessary support violations M610682 vs S/T/J0, unvisited-repeat disagreement M22002 vs S21582 vs T/J0. T vs R110 PV improves54/54 endpoint NLL points43 positive CI; T vs M21/54 point0 positive/negative CI, mean-.001830 nat; J negligible. Independent scalar likelihood and simulation match.",
+      "evidence": [
+        "mqft_restore112_20261129/THEORY.md",
+        "mqft_restore112_20261129/EVALUATION112.json",
+        "mqft_restore112_20261129/STRATA112.json",
+        "mqft_restore112_20261129/SUMMARY112.json",
+        "mqft_restore112_20261129/INDEPENDENT112.json"
+      ],
+      "id": "MEM-STRUCTURED-ROLLOUT-57",
+      "items": [
+        "L37",
+        "L39",
+        "L40",
+        "L41",
+        "L43",
+        "L44",
+        "L48",
+        "L49"
+      ],
+      "limit": "Necessary support satisfied by construction, no exact downstream law, simulation not native. Endpoint score improvement over coarser PV does not establish improvement over M or physical time.",
+      "stage": 112,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L43_support_likelihood_stratified"
+      ],
+      "id": "L16",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_autonomous_support_vs_unconstrained"
+      ],
+      "id": "L37",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L43_support_likelihood_stratified"
+      ],
+      "id": "L38",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L41_wave_frontier_duplicate_structure",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "42b766803f91febf4a2088830ec78c7a03bd144192fb38122564d76328681514",
+          "png_sha": "2df1f48ceb3f739d22796c8e198e2235d3e0d8bb4f38193b07ba00803613fc92",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L41_wave_frontier_duplicate_structure",
+        "L40_L43_autonomous_support_vs_unconstrained"
+      ],
+      "id": "L39",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L41_wave_frontier_duplicate_structure",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "42b766803f91febf4a2088830ec78c7a03bd144192fb38122564d76328681514",
+          "png_sha": "2df1f48ceb3f739d22796c8e198e2235d3e0d8bb4f38193b07ba00803613fc92",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L41_wave_frontier_duplicate_structure",
+        "L16_L43_support_likelihood_stratified",
+        "L40_L43_autonomous_support_vs_unconstrained",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L40",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L41_wave_frontier_duplicate_structure",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "42b766803f91febf4a2088830ec78c7a03bd144192fb38122564d76328681514",
+          "png_sha": "2df1f48ceb3f739d22796c8e198e2235d3e0d8bb4f38193b07ba00803613fc92",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L41_wave_frontier_duplicate_structure",
+        "L16_L43_support_likelihood_stratified",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L41",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L41_wave_frontier_duplicate_structure",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "42b766803f91febf4a2088830ec78c7a03bd144192fb38122564d76328681514",
+          "png_sha": "2df1f48ceb3f739d22796c8e198e2235d3e0d8bb4f38193b07ba00803613fc92",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L41_wave_frontier_duplicate_structure",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L42",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L41_wave_frontier_duplicate_structure",
+          "ids": [
+            "L39",
+            "L40",
+            "L41",
+            "L42",
+            "L43"
+          ],
+          "pdf_sha": "42b766803f91febf4a2088830ec78c7a03bd144192fb38122564d76328681514",
+          "png_sha": "2df1f48ceb3f739d22796c8e198e2235d3e0d8bb4f38193b07ba00803613fc92",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L41_wave_frontier_duplicate_structure",
+        "L16_L43_support_likelihood_stratified",
+        "L40_L43_autonomous_support_vs_unconstrained",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L43",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L40_L43_autonomous_support_vs_unconstrained",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L44",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L43_support_likelihood_stratified",
+        "L40_L43_autonomous_support_vs_unconstrained",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L48",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "figure_hashes": [
+        {
+          "figure": "L16_L43_support_likelihood_stratified",
+          "ids": [
+            "L16",
+            "L38",
+            "L40",
+            "L41",
+            "L43",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "fbe961d1e9ff3ff50215ae9831b6c8cd44e0c0e994f9db6da20519387bc452d2",
+          "png_sha": "668c6cf41004718b57da2c4775ac8ecee12ac1bdb8fa218d38d1c56dedaf4b7c",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L40_L43_autonomous_support_vs_unconstrained",
+          "ids": [
+            "L37",
+            "L39",
+            "L40",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "b7b97868446270aa5e8afbfcf1295270db95d50d84f1d8c7af84077547a28791",
+          "png_sha": "c4bd633cf0b17db3ca99ff58c41f04fdeb922b95180d3ebb61e70e77a10e212e",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        },
+        {
+          "figure": "L41_L44_simulated_support_violation_removal",
+          "ids": [
+            "L40",
+            "L41",
+            "L42",
+            "L43",
+            "L44",
+            "L48",
+            "L49"
+          ],
+          "pdf_sha": "9927f123426b1beb292ac2db192ef502b68ef885da16a9249f834a7016dcd199",
+          "png_sha": "796cbdaa049497709c178b6ab17725b73cdbeda825bd370eb96b4b766e7aad73",
+          "scope": "R112 exact source-scoped frontier support and prospective approximate marked-law diagnostics, no physical timescale or exact downstream closure."
+        }
+      ],
+      "figures": [
+        "L16_L43_support_likelihood_stratified",
+        "L40_L43_autonomous_support_vs_unconstrained",
+        "L41_L44_simulated_support_violation_removal"
+      ],
+      "id": "L49",
+      "method": "Source-derived necessary frontier support and exact unvisited copy, approximate marked law; original acceptance unchanged.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "3e7690bcfac827ff2942f63d543675fc23a218ac4174c19a8d008e27d6e64ebf",
+  "parent_quality_matrix_sha256": "154a51cc514ffd5825edb313d680809bb752de33943d1bf1234c522cd325067d"
+}
