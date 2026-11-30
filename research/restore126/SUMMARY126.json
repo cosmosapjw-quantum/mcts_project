@@ -1,0 +1,67 @@
+{
+  "audit": {
+    "centered_lr_identity": 1.1368683772161603e-13,
+    "exact_cov": 4.336808689942018e-17,
+    "exact_mu": 0.0,
+    "longdouble_dense": 2.4980018054066022e-15,
+    "path_derivative": 3.4757752231939776e-12,
+    "readback_A": 2.1316282072803006e-14,
+    "readback_M": 5.329070518200751e-15,
+    "readback_endpoint": 1.5134560271690134e-12,
+    "readback_novelty": 0.0
+  },
+  "counts": {
+    "base_histories": 240,
+    "centered_LR_rows": 90,
+    "dense_states": 18,
+    "exact_terminal_words": 162,
+    "exact_wave_words": 744,
+    "groups": 35,
+    "native_events_replayed": 154560,
+    "native_waves": 39760,
+    "new_native_histories": 0,
+    "new_plot_pairs": 4,
+    "raw_headers_checked": 560,
+    "reused_native_histories": 560,
+    "source_histories": 320,
+    "source_response_rows": 90,
+    "spatial_covariance_rows": 385
+  },
+  "evaluation_checks": {
+    "paired_covariance_decomp": 2.398081733190338e-14,
+    "secant_decomp": 2.2364332608049153e-12,
+    "within_geometry_refcov": 0,
+    "within_geometry_reference": 0
+  },
+  "evidence": {
+    "ATLAS_SUPPLEMENT126.html": "222512358f0fd56677c0922d9ba95715c3eb12c12b5b9dd30067b2c5461e9b80",
+    "AUDIT126.json": "cdab188a2dfa43803be638d1333b8e2f44cf6c310e7b5189570d24657e10590b",
+    "DRIFT_WATCHDOG.md": "793fce7e167653be02f66961a47c218659abb706050438a046767efae84e1ce3",
+    "EVALUATION126.json": "051fb5a6f024a9dd040f7b471f0484223365bb46ed33915edb5ca8b81fc0845c",
+    "NEXT_DYNAMICS.md": "ec9e1145f1d5e0cdaede5948e9976bf2117127a9bf76de30d06569f0c08a6667",
+    "ORIGINAL_SOURCE126.json": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PLOT_MANIFEST126.json": "9317727a65a9998ec819829c1c929ec6423a7cb21942fa9281ad97b2fd9c93fa",
+    "REGISTRATION.json": "18e9fedd5763f610a4067d21a6e5c1cef4318cb27dcf3e5f3a92f89816c9ba2b",
+    "RESULTS_KO.md": "2bf1055f79af1caac588e47a13d1b5fcc7af2b54c950c516c02ded588daa42c4",
+    "SPATIAL126.json": "e76580c8ba7f38c3429532d12d3ab9eca71d4acb2c39a80c1d8296d49fefe366",
+    "STAGE_LEDGER.md": "ac03dbd8b706e18518f7a5e37b3fd5a707d14b62d369de847991a021d25c4651",
+    "THEORY.md": "c02f614400731f3f476bb7074380d514632a18e739ee19e7ea3570cac14d789f",
+    "THEORY_REGISTERED126.md": "167ab4b7288ebea6f8223dfd0694f168f987c74a05c6d47526c77ae080397a80"
+  },
+  "limits": "Exact fixed-law terminal decomposition and historical native spatial response; no physical critical point, susceptibility or full closure.",
+  "native_checks": {
+    "dense_project": 3.3306690738754696e-15,
+    "dense_raw": 2.7533531010703882e-14,
+    "endpoint_telescope": 1.5134560271690134e-12,
+    "local_response": 1.4521482540746922e-11,
+    "norm": 7.438494264988549e-15,
+    "p": 5.88418203051333e-15,
+    "ring_partition": 0.0,
+    "score": 0.0,
+    "uniform_drift": 0.0,
+    "uniform_martingale": 2.566835632933362e-13
+  },
+  "pointwise_endpoint_residual_nonzero": 23,
+  "pointwise_excess_response_nonzero": 6,
+  "status": "PASS_SCOPED_SPATIAL_ALLOCATION_NULL"
+}

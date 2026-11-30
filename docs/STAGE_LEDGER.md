@@ -1,23 +1,23 @@
-# RESTORE125 R1-R10 / C1-C10
-| Stage | Actual artifact and outcome |
+# RESTORE126 R1-R10 / C1-C10
+| Stage | Actual result |
 |---|---|
-| R1 | R69/R124 authority and six residual critical source items |
-| R2 | R124 exact finite/sequence evidence, Exa/SciSpace/Parallel background |
-| R3 | Deterministic bounded wave, first-positive barrier, count state |
-| R4 | Sequential/native/all4 alternatives and growing-first-width control |
-| R5 | Joint PGF, moments and TV; startup coupling; critical/supercritical endpoint theorem |
-| R6 | Same-agent adversarial check on state support, tail, boundary, conditional and growing-width assumptions |
-| R7 | Wolfram exact normalization/moments, rational checks |
-| R8 | Finite gate and original acceptance held fixed; no native transfer |
-| R9 | Finite positive capped DP, CTMC and finite bound equations |
-| R10 | THEORY_REGISTERED125.md and REGISTRATION.json locked before production |
-| C1 | 64 registered cases, cap80, 10 growing-width controls |
-| C2 | Parent source and original archive provenance, old full joint DP reused |
-| C3 | Sparse wave/stop transition matrices and exact overflow projection |
-| C4 | Deterministic case plan, independent positive uniformization control |
-| C5 | wave125.py, complete 64 distributions and limits |
-| C6 | Normalization, nonnegativity, input and code checks |
-| C7 | Correct-vs-sequential limits, all 64 analytic upper bounds; corollary 32 rows |
-| C8 | Exact finite TV, startup/tail errors and bounds, growing-width controls |
-| C9 | audit125.py: Fraction, grid uniformization,20 R124 full DP readbacks,64 PMFs |
-| C10 | Four scientific plot pairs, original crosswalk and DAG; Git/backup/cleanup receipts |
+| R1 | R69 authority/R125 parent, six original critical obligations |
+| R2 | R79 exact acceptance, R76/R87/R116/R122 overlap and literature |
+| R3 | Frozen novelty field, conditional C and distinct cross response J |
+| R4 | Fixed-law terminal survival potential and adaptive deviation |
+| R5 | Exact martingale, covariance and finite source secant identities |
+| R6 | Low-rank projection, Efron-Stein bound, assumption/degeneracy checks |
+| R7 | Wolfram exact control; independent rational word checks specified |
+| R8 | Registered sample and physical scope, nominal intervals |
+| R9 | Full wave/endpoint projected bracket and source response algorithms |
+| R10 | Registered theory and input contract before science run |
+| C1 | 560 source-matched raw receipts, modes and fixed budget |
+| C2 | Score/probability replay, 154560 events/39760 waves |
+| C3 | Sparse-rank C projection and stable fixed full-budget covariance |
+| C4 | Eight-block paired design; source-only arm identity |
+| C5 | spatial126.py executed |
+| C6 | Prior registration arithmetic/path corrections, exact endpoint checks |
+| C7 | 35 covariance groups, 385 mode rows and90 source response rows |
+| C8 | Finite null and response diagnostics, uncertainty and negative results |
+| C9 | 744 exact words,162 paths,18 dense,560 header/readbacks |
+| C10 | Four plot pairs, original crosswalk, DAG/Git/backup receipts |

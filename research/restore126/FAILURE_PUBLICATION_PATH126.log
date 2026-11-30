@@ -1,0 +1,14 @@
+fatal: cannot change to '/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore39_20261126/repo': No such file or directory
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore126_20261130/publish126.py", line 21, in <module>
+    assert git('rev-parse','HEAD')==parent==git('ls-remote','origin','refs/heads/main').split()[0] and not git('status','--porcelain')
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore126_20261130/publish126.py", line 18, in git
+    def git(*a):return subprocess.check_output(['git','-C',str(P),*a],text=True).strip()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore39_20261126/repo', 'rev-parse', 'HEAD']' returned non-zero exit status 128.

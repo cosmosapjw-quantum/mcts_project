@@ -1,0 +1,201 @@
+{
+  "artifact_reconstruction_sha256": "aba7c2f5a25964479342df5c7d6611f2c1f92fc408a7a3cf7ec142d6307af796",
+  "claims": [
+    {
+      "claim": "Exact conditional first-discovery covariance and discovery vs draw-count logit response are distinct; C offdiag nonpositive, J generally nonsymmetric, J_aa-C_aa>=0 for unseen. Polynomial low-rank projection with diagonal repair. 744 exact words/24 cases,18 independent dense checks; source unseen28652 actual waves,27532 positive diagonal gap above1e-12.",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/THEORY_REGISTERED126.md",
+        "mqft_restore126_20261130/spatial126.py",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/DENSE_STATES126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "id": "SCALE-DISCOVERY-COV-RESPONSE-96",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Frozen iid categorical conditional law, algorithmic logit only; no physical FDT, spatial interaction or reciprocity inference.",
+      "stage": 126,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Exact fixed-law terminal survival potential H_t and endpoint F=H0+D+M, predictable covariance and paired DD/MM/cross decomposition. D vanishes for fixed law even with depletion. Bounded mode bracket bound via Efron-Stein. Exact Fraction fixed/adaptive control162 paths;560 historical native trajectories,154560 events,39760 waves; max endpoint telescope1.514e-12.",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SPATIAL_PATHS126.npz",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/SPATIAL_COV126.csv",
+        "mqft_restore126_20261130/SPATIAL_MATRICES126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "id": "SCALE-SURVIVAL-ALLOCATION-97",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Reference fixed initial selector; adaptive drift includes all departure from it, not physical interaction; ideal conditional martingale expectation not exact finite sample agreement. No native spatial exponent or autonomous closure.",
+      "stage": 126,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Actual historical spatial discovery comparison35 cells,385 covariance rows and90 matched source response rows. L21 log n total variance/B .190534 vs fixed .097681 while low .047328 vs .118289, finite block uncertainty. Source secant exact decomposition, only6/90 nominal excess intervals; centered LR SE reduced46/90, overlap remains weak. Uniform beta0 total residual L21 -.0450721 plus/minus .0173855 SE retained.",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/EVALUATION126.json",
+        "mqft_restore126_20261130/SPATIAL_RESPONSE126.csv",
+        "mqft_restore126_20261130/CENTERED_LR126.csv",
+        "mqft_restore126_20261130/AUDIT126.json",
+        "mqft_restore126_20261130/RESULTS_KO.md"
+      ],
+      "id": "SCALE-SPATIAL-NOVELTY-SOURCE-98",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Eight geometry blocks, two replicas, retrospective paired arms and dependent pointwise intervals; no population, causal physical or criticality certification. R122 residual not resolved; no new native search.",
+      "stage": 126,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SUMMARY126.json",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "figures": [
+        "discovery_spatial_variance",
+        "discovery_response_null_diagnostics"
+      ],
+      "id": "L07",
+      "method": "R126 exact survival-compensated spatial discovery allocation null and matched historical source response. Original spatial critical point, physical control and autonomous closure remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SUMMARY126.json",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "figures": [
+        "discovery_adaptation_components",
+        "spatial_discovery_source_response"
+      ],
+      "id": "L17",
+      "method": "R126 exact survival-compensated spatial discovery allocation null and matched historical source response. Original spatial critical point, physical control and autonomous closure remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SUMMARY126.json",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "figures": [
+        "discovery_spatial_variance",
+        "discovery_adaptation_components"
+      ],
+      "id": "L28",
+      "method": "R126 exact survival-compensated spatial discovery allocation null and matched historical source response. Original spatial critical point, physical control and autonomous closure remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SUMMARY126.json",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "figures": [
+        "discovery_spatial_variance",
+        "discovery_adaptation_components",
+        "spatial_discovery_source_response",
+        "discovery_response_null_diagnostics"
+      ],
+      "id": "Q14",
+      "method": "R126 exact survival-compensated spatial discovery allocation null and matched historical source response. Original spatial critical point, physical control and autonomous closure remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SUMMARY126.json",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "figures": [
+        "spatial_discovery_source_response",
+        "discovery_response_null_diagnostics"
+      ],
+      "id": "Q15",
+      "method": "R126 exact survival-compensated spatial discovery allocation null and matched historical source response. Original spatial critical point, physical control and autonomous closure remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore126_20261130/THEORY.md",
+        "mqft_restore126_20261130/SUMMARY126.json",
+        "mqft_restore126_20261130/SPATIAL126.json",
+        "mqft_restore126_20261130/AUDIT126.json"
+      ],
+      "figures": [
+        "discovery_spatial_variance",
+        "discovery_response_null_diagnostics"
+      ],
+      "id": "Q31",
+      "method": "R126 exact survival-compensated spatial discovery allocation null and matched historical source response. Original spatial critical point, physical control and autonomous closure remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "7975d003c00c34ad29533108d07240b70375a373b008cf6e49ef571479b7d11d",
+  "parent_quality_matrix_sha256": "be2d996d411532fbc1a8537f861a16c639b4224172ae0b7ceb62d68e30592ec3",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}
