@@ -1,23 +1,23 @@
-# RESTORE127 R1-R10 / C1-C10
-| Stage | Actual result |
+# RESTORE128 R1–R10 / C1–C10
+| Stage | Executed evidence |
 |---|---|
-| R1 | R69 authority/R126 parent and six original critical residuals |
-| R2 | R74/R76/R113/R116/R126 overlap and literature context |
-| R3 | Pulse time, pre-pulse support and spatial first discovery |
-| R4 | Exact two-epoch allocation and adaptive continuation |
-| R5 | Delayed depletion sign identity; terminal potential, score/LR control |
-| R6 | Conditional orthogonality, source previously visited and null boundaries |
-| R7 | Wolfram exact rational example, independent Fraction controls specified |
-| R8 | Finite retrospective response and null calibration criteria |
-| R9 | Executable matched pulse and uniform count recurrence |
-| R10 | Frozen theory and source registration before production |
-| C1 | 2304 historical receipts, 16384 null cohorts and independent seeds registered |
-| C2 | 294912 actual events and 768 matched pre-pulse triples |
-| C3 | Pulse survival, delayed D/M and exact uniform occupancy DP |
-| C4 | Paired 16 blocks x16 replicas and independent uniform RNG batches |
-| C5 | Actual pulse and null computation executed |
-| C6 | Score, probability, cut replay and algebra checks |
-| C7 | 351 response rows and two residual threshold calibrations |
-| C8 | Controlled vs raw SE, finite overlap and nominal interval diagnosis |
-| C9 | Fraction 1458+81 words,36 direct first-hit replays, cohort readback |
-| C10 | Four scientific plot pairs, original item crosswalk, DAG/Git/backup/cleanup receipts |
+| R1 | R69/R127 authority and six residual item target |
+| R2 | R78/R124/126/127 source overlap, Exa/SciSpace/Parallel |
+| R3 | fixed-mask valid board swaps, rotated/reordered controls |
+| R4 | near/remote and two-factor hybrid alternatives |
+| R5 | exact first/second joint law, distinct-site expectation, attribution |
+| R6 | independence, split-product noise correction, boundary/scope check |
+| R7 | Wolfram rational toy, Fraction exact controls specified |
+| R8 | predeclared finite/robust gate, physical acceptance unchanged |
+| R9 | source-matched first-update computational form |
+| R10 | frozen theory and geometry/job registration before measurement |
+| C1 | 8 cores,32 arms,10216 wrapper queries,256 native paths registered |
+| C2 | all pre-outcome field/root queries executed and frozen |
+| C3 | conditional first-update and hybrid attribution implemented |
+| C4 | two field seeds/site, independent native seeds, geometry blocks |
+| C5 | prediction frozen before native;256 fresh native paths run |
+| C6 | raw score/mark/cut checks, common-random assertion repaired |
+| C7 | field and first-update/endpoint evaluations, finite4/4 robust0/4 |
+| C8 | ring estimates, noise debias, D4 control, block uncertainty |
+| C9 | Fraction36+16 words, all field/selector scalar readbacks,32 raw paths |
+| C10 | 4 plot pairs, item crosswalk, DAG/Git/backup/cleanup receipts |

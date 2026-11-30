@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE127.json",
-  "current_atlas_overlay": "mqft_restore127_20261130/ATLAS_SUPPLEMENT127.html",
+  "convergence_ledger": "CONVERGENCE128.json",
+  "current_atlas_overlay": "mqft_restore128_20261130/ATLAS_SUPPLEMENT128.html",
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
   "edges": [
     {
@@ -152,8 +152,8 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R128 new legal-support-preserving board geometry intervention and independent evaluator field; inspect R78/R124 overlap first",
-    "Do not repeat logit pulse scans; fresh uniform native replication only when needed, or pivot to actual physical calibration",
+    "R129 reconstruct six original critical panels with source-authenticated existing evidence and precise physical blocker/closure decision",
+    "No repeated generic size, beta, pulse or geometry scan without new structural input",
     "12 residual,4 original OPEN,2 prior negatives; no optimization drift"
   ],
   "migration": {
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE128-GEOMETRY-INTERVENTION",
+  "next_stage_id": "MQFT-RESTORE129-ORIGINAL-CRITICAL-PANEL-RECONSTRUCTION",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -1201,6 +1201,24 @@
         ],
         "remaining": "Localized depletion null and response control established; no resolved final delayed excess, physical criticality and autonomous closure unresolved.",
         "supplement": "mqft_restore127_20261130/ATLAS_SUPPLEMENT127.html"
+      },
+      "restore128_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-FIXED-SUPPORT-GEOMETRY-102",
+          "SCALE-FIRST-UPDATE-ATTRIBUTION-103",
+          "SCALE-GEOMETRY-FIRST-UPDATE-TRANSFER-104"
+        ],
+        "original_items": [
+          "L07",
+          "L17",
+          "L28",
+          "Q14",
+          "Q15",
+          "Q31"
+        ],
+        "remaining": "Actual fixed-support geometry and independent first mark field established; first-update finite improvement not robust; physical criticality unresolved.",
+        "supplement": "mqft_restore128_20261130/ATLAS_SUPPLEMENT128.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2566,7 +2584,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-04.C",
-  "quality_matrix": "QUALITY_MATRIX127.csv",
+  "quality_matrix": "QUALITY_MATRIX128.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -4492,6 +4510,98 @@
     "residual_original_items": 12,
     "retained_pairs": 909,
     "status": "PASS_SCOPED_DELAYED_DISCOVERY_PULSE_NULL"
+  },
+  "restore128": {
+    "ACQUISITION128.json_sha256": "3f9d7512f5a73ef60b09c7eb43f5901e2b656c66a8a2c2b75ed3e5b5192cc1d6",
+    "ATLAS_SUPPLEMENT128.html_sha256": "5b2b713bf96e9fbe9e4a331f5b3ef9f32049fc3cff8d1138ab7fde5bf4fcd818",
+    "AUDIT128.json_sha256": "25153ecb9cc993c47cd5918549611e05fc680b9c4a25f7ef8bfa3afc893d1c3f",
+    "CHILD_IDENTITY128.json_sha256": "ef4e425b9dca605b62137b20108e1eed8b459780122ecf619c50536084568a88",
+    "CONVERGENCE128.json_sha256": "40287bc7df9bd91a34cff135b69a20f13dab2151ae2dd8728a49fe089629c3c9",
+    "DRIFT_WATCHDOG.md_sha256": "646f428934a84e41b46fbbd928ea9acf6b2bd2ddb5b730d002a143c64d404c3b",
+    "EVALUATION128.json_sha256": "8f27e434617515289f561271e18be7cb93f7a6fed50eb1ba1f1b4e9c251ed392",
+    "FIELD128.npz_sha256": "f825d265331ccd390cda31d222d767cb76ba7c2d8c36523ab2690b0755ee218a",
+    "FIELD_RECEIPT128.json_sha256": "2fdcceb681f121c171f68e4f67ca3782bafdb146acf3b1591990d9a7baeb1e4a",
+    "FIELD_RINGS128.csv_sha256": "e8a1555c8adb53c42b202671cbdda41fa06b17678eaceb57509b3ab254d88f23",
+    "FIELD_SITES128.csv_sha256": "065f34da897491c7e323cc0f5f901596e13a78fbf256efa4d91954e72961c63b",
+    "FIRST_MARKS128.csv_sha256": "03e767cdf920a8e87ee9c89c263cd38e04ff61230558b03c206b6b65adba41d0",
+    "GEOMETRY_CONTRAST128.csv_sha256": "ccb275fca53ef89296f4d76084732ce43f6492106c4e08acdfd01abfebbc29a8",
+    "ITEM_CONVERGENCE128.json_sha256": "b6a574497663170d345b681858f2b0f1f24dcacec1b2392ec3e0fa046c7fa4f4",
+    "ITEM_RECONSTRUCTION128.json_sha256": "64d7c929eac62c7796e9cffaea76ea43e53056b26c6495bb749ba58c7efcf19b",
+    "NATIVE_ARRAYS128.npz_sha256": "6e3b978e431f68fbb0894e911a6377d1dd8c36774028e4edaa8659c594c424e9",
+    "NATIVE_ROWS128.csv_sha256": "4c617aba60250c4fb4bfb53da2ce035e5e19f22f4e7cbbe84396a52259548b4f",
+    "NEXT_DYNAMICS.md_sha256": "fd68dae699b52d4abf7dfae99a71ed49953fa77a1f6e1f04343d88bea5ffbb7a",
+    "ORIGINAL_OUTPUT_EVIDENCE128.csv_sha256": "533e25486b040434cff431b48deded84a7c3ce4990ff40fc3245becd2d32ceff",
+    "ORIGINAL_OUTPUT_PROGRESS128.csv_sha256": "e347a52a3a467151430df0a4b88d84df81c7841d4b9d7ab36e1726d268d2a6f2",
+    "ORIGINAL_OUTPUT_REPORT128.md_sha256": "a25155478426aa8426915d9bb641bf53518426761c91318eb1482462874b1117",
+    "ORIGINAL_SOURCE128.json_sha256": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PLOT_INVENTORY128.csv_sha256": "d44053bf5fd8103b46a7eca4fe6706d1c03abf04d233f6e4f0249efdc61ce69b",
+    "PLOT_MANIFEST128.json_sha256": "e1077271095099a9861a1d322a83c31c23494ed841126b30716e86343906608a",
+    "PREDICT128.npz_sha256": "c42c47cd63c730c835ec6b2a359dc784bda0ea8ad806f489e4406f851bbdd090",
+    "PREDICTION128.json_sha256": "a069182bc6ca916ea58aeccf8bc0d0dd85f9718e3fee0c2eae6e9e72a3d546e3",
+    "PROGRESS128.json_sha256": "cf2b5a8cb212d64ce93e091af4a1839d42a3e056e10877fd4a962ff1c60f7eca",
+    "QUALITY_MATRIX128.csv_sha256": "ff517732a1ab277037a3f71b17f5962e32d67581564375cc68e672964d67a10c",
+    "REGISTRATION.json_sha256": "493be9430d74c26f11b081d6b34d79c30abfb94a26f5a2afd1d1336e0c2e3070",
+    "REORDER_CONTROL128.csv_sha256": "ea91e0646db7bf6cb4c36a11875a9cd8e1ec0e714b4f3c5da9adcc780e1dd142",
+    "RESULTS_KO.md_sha256": "bf0f66a4a545a71f6ad6c561372406f273a724fb7e8213502c36082f18f55329",
+    "SCIENCE_OBLIGATIONS128.json_sha256": "781960b30bfb2e794e2bf276b0abffae090b36d3735a4b8c8fc42c361c316d5d",
+    "SEED_MATCH128.csv_sha256": "7f5b7fffac8906b79b5bf007a28c6d8ea2ee5dc3359c896ab733698e1aa12788",
+    "STAGE_LEDGER.md_sha256": "90cd59fda29ff52a62cdf734275297ed0929059cb38a8e65d98ba53ac4f957ef",
+    "SUMMARY128.json_sha256": "12884f97cd764127d397759d4112f776ab4faf5866b03f522e44e537ebca5342",
+    "THEORY.md_sha256": "6cecb39b3cd2db069ae4dc5cb812e8cd4c3e187c80cd20e511d16c8d2bf78843",
+    "THEORY_REGISTERED128.md_sha256": "42e7d1a7eab9c0b1937febd247cdb9a9fffcc30b6e4994a0dc270430e171c768",
+    "accepted_corrected_subclaims": 128,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 109,
+    "counts": {
+      "all_uniform_matches": 64,
+      "arms": 32,
+      "child_states": 5088,
+      "conditional_selector_rows": 10176,
+      "exact_words": 36,
+      "field_root_samples": 40704,
+      "field_values": 10176,
+      "field_wrapper_evaluations": 20432,
+      "field_wrapper_reply_samples": 81728,
+      "field_wrapper_searches": 10216,
+      "matched_seed_groups": 64,
+      "native_first_marks": 8870,
+      "native_waves": 5632,
+      "new_geometries": 8,
+      "new_native_backups": 20480,
+      "new_native_histories": 256,
+      "new_plot_pairs": 4,
+      "primary_finite_pass": 4,
+      "primary_robust_pass": 0,
+      "raw_audit_paths": 32,
+      "reorder_controls": 8,
+      "split_product_words": 16,
+      "unrotated_first_action_matches": 0
+    },
+    "cumulative_fixed_root_histories": 96936,
+    "field_wrapper_searches": 10216,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 20480,
+    "fresh_fixed_root_histories": 256,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 6,
+    "original_evidence_union_R55_R128": 121,
+    "original_obligations": 121,
+    "parent_commit": "462c3f22366bfc9ac399bbf653500af9de153624",
+    "parent_dag_sha256": "5bd5ce0ec4998c9f8f0c488aed050151b0bdfdccd1b92025f6d7e75e07f6f804",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "Actual geometry first-mark field and first-update attribution established; robust transfer not met, original physical criticality, autonomous closure, thermal and action calibration unresolved.",
+    "residual_original_items": 12,
+    "retained_pairs": 913,
+    "status": "PASS_SCOPED_GEOMETRY_FIRST_UPDATE_PARTIAL_TRANSFER"
   },
   "restore41": {
     "common_backups": 10032,
@@ -8082,8 +8192,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE127_20261130",
-  "scope": "Localized discovery pulse, exact depletion null and controlled delayed response; independent ideal uniform calibration; physical criticality unresolved",
+  "revision": "RESTORE128_20261130",
+  "scope": "Actual fixed-support geometry intervention, independent first-update response and fresh finite transfer; physical criticality unresolved",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE127-SPATIAL-DISCOVERY-PULSE"
+  "supersedes_next": "MQFT-RESTORE128-GEOMETRY-INTERVENTION"
 }
