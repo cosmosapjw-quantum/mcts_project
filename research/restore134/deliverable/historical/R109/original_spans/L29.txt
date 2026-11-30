@@ -1,0 +1,29 @@
+207:     def plot_rg_flow(self, ax):
+208:         """Plot RG flow if measured"""
+209:         rg_data = self.results.get('rg_flow', {})
+210:         
+211:         if rg_data and 'flow_trajectories' in rg_data:
+212:             # Plot measured RG flow
+213:             trajectories = rg_data['flow_trajectories']
+214:             
+215:             for i, traj in enumerate(trajectories[:5]):  # Show first 5
+216:                 scales = [p['scale'] for p in traj]
+217:                 q_means = [p['q_mean'] for p in traj]
+218:                 
+219:                 ax.plot(scales, q_means, alpha=0.6, label=f'Trajectory {i+1}')
+220:                 
+221:                 # Add flow arrows
+222:                 for j in range(len(scales)-1):
+223:                     ax.annotate('', xy=(scales[j+1], q_means[j+1]), 
+224:                                xytext=(scales[j], q_means[j]),
+225:                                arrowprops=dict(arrowstyle='->', alpha=0.3))
+226:             
+227:             ax.set_xlabel('RG Scale log₂(k)')
+228:             ax.set_ylabel('Mean Q-value')
+229:             ax.set_title('RG Flow Trajectories')
+230:             ax.legend()
+231:             ax.grid(True, alpha=0.3)
+232:             self.add_measurement_label(ax)
+233:         else:
+234:             self.add_no_data_label(ax, 'No RG flow data')
+235:             ax.set_title('RG Flow Analysis')

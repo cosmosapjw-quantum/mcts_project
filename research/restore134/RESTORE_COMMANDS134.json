@@ -1,0 +1,2331 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--no-checkout",
+      "--single-branch",
+      "--branch",
+      "main",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore117_20261129/MQFT_RESTORE117.git.bundle",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 6.661904631997459,
+    "stderr": "Cloning into '/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo'...\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore117_20261129/MQFT_RESTORE117.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.00477041001431644,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore117_20261129/MQFT_RESTORE117.git.bundle is okay\n",
+    "stdout": "The bundle contains these 5 refs:\nfb404ffbeedc14522264dc28b8ef1ae7372df308 refs/heads/main\nede118256934bbe9947bceb4be60dc332eb44252 refs/heads/research/restore40-final-audit\nfb404ffbeedc14522264dc28b8ef1ae7372df308 refs/remotes/origin/HEAD\nfb404ffbeedc14522264dc28b8ef1ae7372df308 refs/remotes/origin/main\nfb404ffbeedc14522264dc28b8ef1ae7372df308 HEAD\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/heads/main"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002952700015157461,
+    "stderr": "",
+    "stdout": "fb404ffbeedc14522264dc28b8ef1ae7372df308\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "fb404ffbeedc14522264dc28b8ef1ae7372df308^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.006316312006674707,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.015951541950926185,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n99d87b44b7d375fbd47449bb701b5e96e6dc5570 refs/heads/main\nThe bundle requires this ref:\nfb404ffbeedc14522264dc28b8ef1ae7372df308 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore118"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.17932542297057807,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore118\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore118"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003005951992236078,
+    "stderr": "",
+    "stdout": "99d87b44b7d375fbd47449bb701b5e96e6dc5570\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "fb404ffbeedc14522264dc28b8ef1ae7372df308",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003024696954526007,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0026696419809013605,
+    "stderr": "",
+    "stdout": "fb404ffbeedc14522264dc28b8ef1ae7372df308\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0030798929510638118,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005901923985220492,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\nfa036c6f35518ca5f8100dae87f1db969b66d49b refs/heads/main\nThe bundle requires this ref:\n99d87b44b7d375fbd47449bb701b5e96e6dc5570 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore119"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.17891246697399765,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore119\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore119"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0026885770494118333,
+    "stderr": "",
+    "stdout": "fa036c6f35518ca5f8100dae87f1db969b66d49b\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0037502379855141044,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0029341349145397544,
+    "stderr": "",
+    "stdout": "99d87b44b7d375fbd47449bb701b5e96e6dc5570\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005928414058871567,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.004741864977404475,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n44cf1e621442dd3df4550b12b1268bfb20dcf3aa refs/heads/main\nThe bundle requires this ref:\nfa036c6f35518ca5f8100dae87f1db969b66d49b \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore120"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.3316743690520525,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore120\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore120"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022018810268491507,
+    "stderr": "",
+    "stdout": "44cf1e621442dd3df4550b12b1268bfb20dcf3aa\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002541257068514824,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0024746510898694396,
+    "stderr": "",
+    "stdout": "fa036c6f35518ca5f8100dae87f1db969b66d49b\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003145867958664894,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005706641939468682,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n29d2eea8976ff47b4d17efd6d184a44881ca5573 refs/heads/main\nThe bundle requires this ref:\n44cf1e621442dd3df4550b12b1268bfb20dcf3aa \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore121"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.11571288097184151,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore121\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore121"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002227940014563501,
+    "stderr": "",
+    "stdout": "29d2eea8976ff47b4d17efd6d184a44881ca5573\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0025111099239438772,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022887260420247912,
+    "stderr": "",
+    "stdout": "44cf1e621442dd3df4550b12b1268bfb20dcf3aa\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003057739930227399,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005918294074945152,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n3f7dca0ed678178c58995f14a7b840ab09179bb3 refs/heads/main\nThe bundle requires this ref:\n29d2eea8976ff47b4d17efd6d184a44881ca5573 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore122"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.279470689012669,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore122\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore122"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022675860673189163,
+    "stderr": "",
+    "stdout": "3f7dca0ed678178c58995f14a7b840ab09179bb3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0025131230941042304,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023746100487187505,
+    "stderr": "",
+    "stdout": "29d2eea8976ff47b4d17efd6d184a44881ca5573\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003083429066464305,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0062850130489096045,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n342a487ae4a8eb07aa2321237a325e4ffb4243bb refs/heads/main\nThe bundle requires this ref:\n3f7dca0ed678178c58995f14a7b840ab09179bb3 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore123"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.252998132025823,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore123\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore123"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0020814220188185573,
+    "stderr": "",
+    "stdout": "342a487ae4a8eb07aa2321237a325e4ffb4243bb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0024581989273428917,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022681669797748327,
+    "stderr": "",
+    "stdout": "3f7dca0ed678178c58995f14a7b840ab09179bb3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0031633509788662195,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005540375015698373,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n4fa390c29425a39d2a01cb4592760902be8be592 refs/heads/main\nThe bundle requires this ref:\n342a487ae4a8eb07aa2321237a325e4ffb4243bb \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore124"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.5496739919763058,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore124\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore124"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022790669463574886,
+    "stderr": "",
+    "stdout": "4fa390c29425a39d2a01cb4592760902be8be592\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb",
+      "4fa390c29425a39d2a01cb4592760902be8be592"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0027314890176057816,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "4fa390c29425a39d2a01cb4592760902be8be592^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002406679908744991,
+    "stderr": "",
+    "stdout": "342a487ae4a8eb07aa2321237a325e4ffb4243bb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "4fa390c29425a39d2a01cb4592760902be8be592^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003284150967374444,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.007316706003621221,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\nf496545c52b31ca349a5c64fb5a7855176d198f4 refs/heads/main\nThe bundle requires this ref:\n4fa390c29425a39d2a01cb4592760902be8be592 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore125"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.15725275105796754,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore125\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore125"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023978239623829722,
+    "stderr": "",
+    "stdout": "f496545c52b31ca349a5c64fb5a7855176d198f4\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "4fa390c29425a39d2a01cb4592760902be8be592",
+      "f496545c52b31ca349a5c64fb5a7855176d198f4"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0027881269343197346,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "f496545c52b31ca349a5c64fb5a7855176d198f4^"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0024664049269631505,
+    "stderr": "",
+    "stdout": "30f2bb5d6bc35da0faf49fa5326fa45fa0f59dcb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore117_20261129/MQFT_RESTORE117.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0020726099610328674,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore117_20261129/MQFT_RESTORE117.git.bundle is okay\n",
+    "stdout": "The bundle contains these 5 refs:\nfb404ffbeedc14522264dc28b8ef1ae7372df308 refs/heads/main\nede118256934bbe9947bceb4be60dc332eb44252 refs/heads/research/restore40-final-audit\nfb404ffbeedc14522264dc28b8ef1ae7372df308 refs/remotes/origin/HEAD\nfb404ffbeedc14522264dc28b8ef1ae7372df308 refs/remotes/origin/main\nfb404ffbeedc14522264dc28b8ef1ae7372df308 HEAD\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/heads/main"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.001593588967807591,
+    "stderr": "",
+    "stdout": "fb404ffbeedc14522264dc28b8ef1ae7372df308\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "fb404ffbeedc14522264dc28b8ef1ae7372df308^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0017381840152665973,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.004311806056648493,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n99d87b44b7d375fbd47449bb701b5e96e6dc5570 refs/heads/main\nThe bundle requires this ref:\nfb404ffbeedc14522264dc28b8ef1ae7372df308 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore118"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.006405276013538241,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore118"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0013480630004778504,
+    "stderr": "",
+    "stdout": "99d87b44b7d375fbd47449bb701b5e96e6dc5570\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "fb404ffbeedc14522264dc28b8ef1ae7372df308",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0018450169591233134,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "fb404ffbeedc14522264dc28b8ef1ae7372df308..99d87b44b7d375fbd47449bb701b5e96e6dc5570"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0016620699316263199,
+    "stderr": "",
+    "stdout": "99d87b44b7d375fbd47449bb701b5e96e6dc5570\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0015949519583955407,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0038837220054119825,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\nfa036c6f35518ca5f8100dae87f1db969b66d49b refs/heads/main\nThe bundle requires this ref:\n99d87b44b7d375fbd47449bb701b5e96e6dc5570 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore119"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005378213012591004,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore119"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0014153399970382452,
+    "stderr": "",
+    "stdout": "fa036c6f35518ca5f8100dae87f1db969b66d49b\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0017605359898880124,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "99d87b44b7d375fbd47449bb701b5e96e6dc5570..fa036c6f35518ca5f8100dae87f1db969b66d49b"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0015788109740242362,
+    "stderr": "",
+    "stdout": "fa036c6f35518ca5f8100dae87f1db969b66d49b\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002849656972102821,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.00583295791875571,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n44cf1e621442dd3df4550b12b1268bfb20dcf3aa refs/heads/main\nThe bundle requires this ref:\nfa036c6f35518ca5f8100dae87f1db969b66d49b \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore120"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.008367956965230405,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore120"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.001937133027240634,
+    "stderr": "",
+    "stdout": "44cf1e621442dd3df4550b12b1268bfb20dcf3aa\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002394190989434719,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "fa036c6f35518ca5f8100dae87f1db969b66d49b..44cf1e621442dd3df4550b12b1268bfb20dcf3aa"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002431902918033302,
+    "stderr": "",
+    "stdout": "44cf1e621442dd3df4550b12b1268bfb20dcf3aa\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002417756011709571,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005193272023461759,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n29d2eea8976ff47b4d17efd6d184a44881ca5573 refs/heads/main\nThe bundle requires this ref:\n44cf1e621442dd3df4550b12b1268bfb20dcf3aa \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore121"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.007772214012220502,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore121"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0018749539740383625,
+    "stderr": "",
+    "stdout": "29d2eea8976ff47b4d17efd6d184a44881ca5573\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022589749423786998,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "44cf1e621442dd3df4550b12b1268bfb20dcf3aa..29d2eea8976ff47b4d17efd6d184a44881ca5573"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002442272030748427,
+    "stderr": "",
+    "stdout": "29d2eea8976ff47b4d17efd6d184a44881ca5573\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002770335995592177,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005739931017160416,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n3f7dca0ed678178c58995f14a7b840ab09179bb3 refs/heads/main\nThe bundle requires this ref:\n29d2eea8976ff47b4d17efd6d184a44881ca5573 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore122"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.00832853198517114,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore122"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0018712469609454274,
+    "stderr": "",
+    "stdout": "3f7dca0ed678178c58995f14a7b840ab09179bb3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023675209376960993,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "29d2eea8976ff47b4d17efd6d184a44881ca5573..3f7dca0ed678178c58995f14a7b840ab09179bb3"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002556339022703469,
+    "stderr": "",
+    "stdout": "3f7dca0ed678178c58995f14a7b840ab09179bb3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023863069945946336,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005403300980105996,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n342a487ae4a8eb07aa2321237a325e4ffb4243bb refs/heads/main\nThe bundle requires this ref:\n3f7dca0ed678178c58995f14a7b840ab09179bb3 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore123"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.008102532010525465,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore123"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0018598660826683044,
+    "stderr": "",
+    "stdout": "342a487ae4a8eb07aa2321237a325e4ffb4243bb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022529729176312685,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "3f7dca0ed678178c58995f14a7b840ab09179bb3..342a487ae4a8eb07aa2321237a325e4ffb4243bb"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.00256397295743227,
+    "stderr": "",
+    "stdout": "342a487ae4a8eb07aa2321237a325e4ffb4243bb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002483061049133539,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005756251979619265,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n4fa390c29425a39d2a01cb4592760902be8be592 refs/heads/main\nThe bundle requires this ref:\n342a487ae4a8eb07aa2321237a325e4ffb4243bb \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore124"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.008268708013929427,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore124"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0018927069613710046,
+    "stderr": "",
+    "stdout": "4fa390c29425a39d2a01cb4592760902be8be592\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb",
+      "4fa390c29425a39d2a01cb4592760902be8be592"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002407777006737888,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "342a487ae4a8eb07aa2321237a325e4ffb4243bb..4fa390c29425a39d2a01cb4592760902be8be592"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002531131962314248,
+    "stderr": "",
+    "stdout": "4fa390c29425a39d2a01cb4592760902be8be592\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "4fa390c29425a39d2a01cb4592760902be8be592^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0024207220412790775,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005330412997864187,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\nf496545c52b31ca349a5c64fb5a7855176d198f4 refs/heads/main\nThe bundle requires this ref:\n4fa390c29425a39d2a01cb4592760902be8be592 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore125"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.007813513046130538,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore125"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.00180717499461025,
+    "stderr": "",
+    "stdout": "f496545c52b31ca349a5c64fb5a7855176d198f4\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "4fa390c29425a39d2a01cb4592760902be8be592",
+      "f496545c52b31ca349a5c64fb5a7855176d198f4"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022685619769617915,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "4fa390c29425a39d2a01cb4592760902be8be592..f496545c52b31ca349a5c64fb5a7855176d198f4"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003623969038017094,
+    "stderr": "",
+    "stdout": "30f2bb5d6bc35da0faf49fa5326fa45fa0f59dcb\nf496545c52b31ca349a5c64fb5a7855176d198f4\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "f496545c52b31ca349a5c64fb5a7855176d198f4^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0029063650872558355,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore126_20261130/MQFT_RESTORE126_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.005515814991667867,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore126_20261130/MQFT_RESTORE126_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n09d242d2ad87c093b9cf4e794af50b300176590f refs/heads/main\nThe bundle requires this ref:\nf496545c52b31ca349a5c64fb5a7855176d198f4 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore126_20261130/MQFT_RESTORE126_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore126"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.205692864023149,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore126_20261130/MQFT_RESTORE126_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore126\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore126"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002243204042315483,
+    "stderr": "",
+    "stdout": "09d242d2ad87c093b9cf4e794af50b300176590f\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "f496545c52b31ca349a5c64fb5a7855176d198f4",
+      "09d242d2ad87c093b9cf4e794af50b300176590f"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0028626619605347514,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "f496545c52b31ca349a5c64fb5a7855176d198f4..09d242d2ad87c093b9cf4e794af50b300176590f"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0028223450062796474,
+    "stderr": "",
+    "stdout": "09d242d2ad87c093b9cf4e794af50b300176590f\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "09d242d2ad87c093b9cf4e794af50b300176590f^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0026933689368888736,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore127_20261130/MQFT_RESTORE127_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0061299019725993276,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore127_20261130/MQFT_RESTORE127_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n462c3f22366bfc9ac399bbf653500af9de153624 refs/heads/main\nThe bundle requires this ref:\n09d242d2ad87c093b9cf4e794af50b300176590f \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore127_20261130/MQFT_RESTORE127_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore127"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.28967446798924357,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore127_20261130/MQFT_RESTORE127_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore127\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore127"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0017804750241339207,
+    "stderr": "",
+    "stdout": "462c3f22366bfc9ac399bbf653500af9de153624\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "09d242d2ad87c093b9cf4e794af50b300176590f",
+      "462c3f22366bfc9ac399bbf653500af9de153624"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.001984032103791833,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "09d242d2ad87c093b9cf4e794af50b300176590f..462c3f22366bfc9ac399bbf653500af9de153624"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022458789171651006,
+    "stderr": "",
+    "stdout": "462c3f22366bfc9ac399bbf653500af9de153624\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "462c3f22366bfc9ac399bbf653500af9de153624^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0033647959353402257,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore128_20261130/MQFT_RESTORE128_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.006442787009291351,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore128_20261130/MQFT_RESTORE128_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n83d9e5ba73a2ef8071ec9881ab57f965624aa7b9 refs/heads/main\nThe bundle requires this ref:\n462c3f22366bfc9ac399bbf653500af9de153624 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore128_20261130/MQFT_RESTORE128_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore128"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 2.8259472699137405,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore128_20261130/MQFT_RESTORE128_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore128\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore128"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002269163029268384,
+    "stderr": "",
+    "stdout": "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "462c3f22366bfc9ac399bbf653500af9de153624",
+      "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002699872013181448,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "462c3f22366bfc9ac399bbf653500af9de153624..83d9e5ba73a2ef8071ec9881ab57f965624aa7b9"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0030328340362757444,
+    "stderr": "",
+    "stdout": "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0032463009702041745,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore129_20261130/MQFT_RESTORE129_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.006761372904293239,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore129_20261130/MQFT_RESTORE129_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n1a5ded15625e375c00d1acf02f6938c99bb9adf3 refs/heads/main\nThe bundle requires this ref:\n83d9e5ba73a2ef8071ec9881ab57f965624aa7b9 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore129_20261130/MQFT_RESTORE129_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore129"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.14643951400648803,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore129_20261130/MQFT_RESTORE129_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore129\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore129"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0024211520794779062,
+    "stderr": "",
+    "stdout": "1a5ded15625e375c00d1acf02f6938c99bb9adf3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9",
+      "1a5ded15625e375c00d1acf02f6938c99bb9adf3"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002792838029563427,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9..1a5ded15625e375c00d1acf02f6938c99bb9adf3"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0029594770167022943,
+    "stderr": "",
+    "stdout": "1a5ded15625e375c00d1acf02f6938c99bb9adf3\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "1a5ded15625e375c00d1acf02f6938c99bb9adf3^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003132413956336677,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore130_20261130/MQFT_RESTORE130_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.007083373959176242,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore130_20261130/MQFT_RESTORE130_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\ncebf06eb808570c62058c8e37d2fb57c37dd3025 refs/heads/main\nThe bundle requires this ref:\n1a5ded15625e375c00d1acf02f6938c99bb9adf3 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore130_20261130/MQFT_RESTORE130_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore130"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.22982856503222138,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore130_20261130/MQFT_RESTORE130_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore130\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore130"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023909549927338958,
+    "stderr": "",
+    "stdout": "cebf06eb808570c62058c8e37d2fb57c37dd3025\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "1a5ded15625e375c00d1acf02f6938c99bb9adf3",
+      "cebf06eb808570c62058c8e37d2fb57c37dd3025"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0026917369104921818,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "1a5ded15625e375c00d1acf02f6938c99bb9adf3..cebf06eb808570c62058c8e37d2fb57c37dd3025"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0033011449268087745,
+    "stderr": "",
+    "stdout": "cebf06eb808570c62058c8e37d2fb57c37dd3025\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "cebf06eb808570c62058c8e37d2fb57c37dd3025^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003010232001543045,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore131_20261130/MQFT_RESTORE131_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.006513391039334238,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore131_20261130/MQFT_RESTORE131_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n68ea1afdb04536dd0fa8b55969a31b51d0096292 refs/heads/main\nThe bundle requires this ref:\ncebf06eb808570c62058c8e37d2fb57c37dd3025 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore131_20261130/MQFT_RESTORE131_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore131"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.12294920103158802,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore131_20261130/MQFT_RESTORE131_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore131\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore131"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023488650331273675,
+    "stderr": "",
+    "stdout": "68ea1afdb04536dd0fa8b55969a31b51d0096292\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "cebf06eb808570c62058c8e37d2fb57c37dd3025",
+      "68ea1afdb04536dd0fa8b55969a31b51d0096292"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002830659970641136,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "cebf06eb808570c62058c8e37d2fb57c37dd3025..68ea1afdb04536dd0fa8b55969a31b51d0096292"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0032420919742435217,
+    "stderr": "",
+    "stdout": "68ea1afdb04536dd0fa8b55969a31b51d0096292\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "68ea1afdb04536dd0fa8b55969a31b51d0096292^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0030610880348831415,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore132_20261130/MQFT_RESTORE132_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.007114632986485958,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore132_20261130/MQFT_RESTORE132_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n5368bad09d712aa05615103c217e6199298860cb refs/heads/main\nThe bundle requires this ref:\n68ea1afdb04536dd0fa8b55969a31b51d0096292 \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore132_20261130/MQFT_RESTORE132_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore132"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.3321376630337909,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore132_20261130/MQFT_RESTORE132_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore132\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore132"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0023764570942148566,
+    "stderr": "",
+    "stdout": "5368bad09d712aa05615103c217e6199298860cb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "68ea1afdb04536dd0fa8b55969a31b51d0096292",
+      "5368bad09d712aa05615103c217e6199298860cb"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0027989500667899847,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "68ea1afdb04536dd0fa8b55969a31b51d0096292..5368bad09d712aa05615103c217e6199298860cb"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002871998935006559,
+    "stderr": "",
+    "stdout": "5368bad09d712aa05615103c217e6199298860cb\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "cat-file",
+      "-e",
+      "5368bad09d712aa05615103c217e6199298860cb^{commit}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0030182170448824763,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "bundle",
+      "verify",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore133_20261130/MQFT_RESTORE133_INCREMENTAL.git.bundle"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.006573143997229636,
+    "stderr": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore133_20261130/MQFT_RESTORE133_INCREMENTAL.git.bundle is okay\n",
+    "stdout": "The bundle contains this ref:\n036ab1b08c86f2a204c5550b5272e243c83777cf refs/heads/main\nThe bundle requires this ref:\n5368bad09d712aa05615103c217e6199298860cb \nThe bundle uses this hash algorithm: sha1\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fetch",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore133_20261130/MQFT_RESTORE133_INCREMENTAL.git.bundle",
+      "refs/heads/main:refs/remotes/recovery/restore133"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.2870656969025731,
+    "stderr": "From /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore133_20261130/MQFT_RESTORE133_INCREMENTAL.git.bundle\n * [new branch]      main       -> recovery/restore133\n",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "refs/remotes/recovery/restore133"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.0022200390230864286,
+    "stderr": "",
+    "stdout": "036ab1b08c86f2a204c5550b5272e243c83777cf\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "merge-base",
+      "--is-ancestor",
+      "5368bad09d712aa05615103c217e6199298860cb",
+      "036ab1b08c86f2a204c5550b5272e243c83777cf"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002762040006928146,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-list",
+      "--reverse",
+      "5368bad09d712aa05615103c217e6199298860cb..036ab1b08c86f2a204c5550b5272e243c83777cf"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.003023207071237266,
+    "stderr": "",
+    "stdout": "036ab1b08c86f2a204c5550b5272e243c83777cf\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "checkout",
+      "-B",
+      "main",
+      "036ab1b08c86f2a204c5550b5272e243c83777cf"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 5.380023368052207,
+    "stderr": "Reset branch 'main'\n",
+    "stdout": "Your branch is ahead of 'origin/main' by 17 commits.\n  (use \"git push\" to publish your local commits)\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "fsck",
+      "--full",
+      "--no-reflogs"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 8.058054791064933,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.001986715942621231,
+    "stderr": "",
+    "stdout": "036ab1b08c86f2a204c5550b5272e243c83777cf\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.002158873016014695,
+    "stderr": "",
+    "stdout": "77395647acdb0d747d76e90839eda24436aed5ad\n"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.5474459520773962,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/repo",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/@wonderwhy-er/desktop-commander/dist",
+    "returncode": 0,
+    "seconds": 0.022259737947024405,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "audit133.py"
+    ],
+    "cwd": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130/evidence/mqft_restore133_20261130",
+    "environment_overrides": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "log": "restore_audit133.log",
+    "returncode": 0,
+    "seconds": 10.311686399043538
+  }
+]

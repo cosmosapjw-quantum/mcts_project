@@ -1,0 +1,72 @@
+{
+  "member": "mcts_study/v3.0/qft-mcts-decoherence.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "We develop the open quantum system formulation of MCTS, showing how environmental interactions lead to decoherence and the emergence of classical objectivity. Starting from the continuous Lindblad master equation, we derive its discrete-time version appropriate for MCTS evolution. The formalism reconciles position basis states |s,a\u27e9 with path states |\u03c8\u27e9 through partial trace operations. We detail the MinHash projection operator P_h and show how Dirichlet noise and evaluation uncertainty act as thermal baths. Quantum Darwinism explains convergence through redundant information encoding I(S:F) = H(S) - H(S|F) across tree fragments, with scaling R_\u03b4 ~ N^(-1/2). The Schwinger-Keldysh formalism on the closed-time contour justifies the decay of \u210f_eff(N) and provides numerical methods to validate the fluctuation-dissipation theorem.",
+      "line": 1,
+      "text": "# Open Quantum Systems in MCTS: Decoherence and Darwinism"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "We develop the open quantum system formulation of MCTS, showing how environmental interactions lead to decoherence and the emergence of classical objectivity. Starting from the continuous Lindblad master equation, we derive its discrete-time version appropriate for MCTS evolution. The formalism reconciles position basis states |s,a\u27e9 with path states |\u03c8\u27e9 through partial trace operations. We detail the MinHash projection operator P_h and show how Dirichlet noise and evaluation uncertainty act as thermal baths. Quantum Darwinism explains convergence through redundant information encoding I(S:F) = H(S) - H(S|F) across tree fragments, with scaling R_\u03b4 ~ N^(-1/2). The Schwinger-Keldysh formalism on the closed-time contour justifies the decay of \u210f_eff(N) and provides numerical methods to validate the fluctuation-dissipation theorem.",
+      "line": 3,
+      "text": "## Abstract"
+    },
+    {
+      "adjacent_line": 11,
+      "adjacent_source": "MCTS never operates in isolation. Environmental influences include:",
+      "line": 7,
+      "text": "## 1. Introduction"
+    },
+    {
+      "adjacent_line": 27,
+      "adjacent_source": "**Definition 2.1** (Density Matrix)",
+      "line": 23,
+      "text": "## 2. Density Matrix Formulation"
+    },
+    {
+      "adjacent_line": 68,
+      "adjacent_source": "**Definition 3.1** (Lindblad Master Equation)",
+      "line": 64,
+      "text": "## 3. Master Equation Formulation"
+    },
+    {
+      "adjacent_line": 161,
+      "adjacent_source": "**Definition 4.1** (Pointer States)",
+      "line": 157,
+      "text": "## 4. Pointer States and Einselection"
+    },
+    {
+      "adjacent_line": 215,
+      "adjacent_source": "**Definition 5.1** (Quantum Mutual Information)",
+      "line": 211,
+      "text": "## 5. Quantum Darwinism in MCTS"
+    },
+    {
+      "adjacent_line": 336,
+      "adjacent_source": "**Definition 6.1** (Closed Time Contour)",
+      "line": 332,
+      "text": "## 6. Schwinger-Keldysh Extension"
+    },
+    {
+      "adjacent_line": 496,
+      "adjacent_source": "class OpenQuantumMCTS:",
+      "line": 491,
+      "text": "## 7. Implementation"
+    },
+    {
+      "adjacent_line": 809,
+      "adjacent_source": "def measure_decoherence_dynamics(game, config, max_N=2000):",
+      "line": 804,
+      "text": "## 8. Experimental Validation"
+    },
+    {
+      "adjacent_line": 954,
+      "adjacent_source": "The open quantum systems formulation reveals:",
+      "line": 952,
+      "text": "## 9. Summary"
+    }
+  ],
+  "sha256": "64a0c6eb98c1f8695b4230cda9121f7f5adc463f217e412670808bf9408358e5"
+}

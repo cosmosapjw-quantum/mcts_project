@@ -1,0 +1,95 @@
+{
+  "atlas": {
+    "anchors": 1123,
+    "current_pages": 125,
+    "local_links": 8568,
+    "payload_files": 1995,
+    "source_bytes": 947007336,
+    "source_files": 1905
+  },
+  "corrected_scoped_artifacts": 121,
+  "cumulative_native_histories": 96936,
+  "cumulative_scientific_plot_pairs": 932,
+  "current_canonical_gifs": 11,
+  "current_canonical_pairs": 174,
+  "date_kst": "2026-11-30",
+  "negative_dispositions": [
+    "Q-RECORD-03",
+    "STAT-TRANSFER-04"
+  ],
+  "new_native_histories": 0,
+  "new_scientific_plots": 0,
+  "next_automatic_stage": null,
+  "node_status_counts": {
+    "complete": 1,
+    "partial": 5,
+    "scoped": 7
+  },
+  "nodes_with_evidence": 13,
+  "open_claims": [
+    "Q-UTILITY-04",
+    "THERMO-PHYSICAL-04",
+    "MEM-CLOSURE-04",
+    "SCALE-CRITICAL-03"
+  ],
+  "original_final_physical_certifications": 0,
+  "original_items": 121,
+  "original_physical_obligation_ids": [
+    "L07",
+    "L17",
+    "L28",
+    "L37",
+    "Q06",
+    "Q10",
+    "Q14",
+    "Q15",
+    "Q19",
+    "Q20",
+    "Q31",
+    "Q43"
+  ],
+  "paired_files": 1864,
+  "parent": "036ab1b08c86f2a204c5550b5272e243c83777cf",
+  "preservation": "Actual postcommit publication, R134 extension and backup/cleanup are separately receipted.",
+  "remaining_artifact_ids": [],
+  "restore": {
+    "canonical_bytes": 947007336,
+    "canonical_files": 1905,
+    "git_bytes": 1682442036,
+    "git_files": 7738,
+    "replay": {
+      "acceptance": "All original unmodified numerical assertions passed; exact integer populations and input hashes agree. Timing metadata excluded from scientific identity.",
+      "counts": {
+        "Euclidean_rows": 864,
+        "Hessian_cases": 144,
+        "direct_Kraus_contexts": 6,
+        "exact_qutrit_witness": 1,
+        "legacy_population_points": 41,
+        "noisy_settings": 864,
+        "noisy_shots": 3538944,
+        "phase_grid_rows": 4752,
+        "published_inputs": 42,
+        "quad_cases": 36,
+        "raw_receipts": 144,
+        "record_readbacks": 144,
+        "source_spans": 1,
+        "uniform_twirl_contexts": 6
+      },
+      "max_change_in_reported_residuals": 0.0,
+      "original_audit_sha256": "8895177276fdf2b2e1b698def14849805eea0c5e8a96fa5bdfc7c370f5d57e2c",
+      "replayed_audit_sha256": "e967a2e55b0cfb469ea45d23e0968f696f40a6f065cdd725c3750d193bd6fcf7",
+      "required_identity": "NUMERICAL_IDENTITY_AND_EXACT_INTEGER_COUNTS",
+      "run_seconds": 10.311686399043538,
+      "same_check_keys": true,
+      "same_counts": true,
+      "same_input_hashes": true,
+      "same_status": true,
+      "status": "PASS"
+    },
+    "science_inputs": 196,
+    "status": "PASS"
+  },
+  "retained_accepted_scoped_claims": 138,
+  "stage": "RESTORE134",
+  "status": "SCOPED_ARTIFACT_CLOSURE_VALIDATED"
+}

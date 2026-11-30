@@ -1,0 +1,241 @@
+417:     def plot_information_flow(self, save_plots: bool = True) -> Dict[str, Any]:
+418:         """Plot information flow and quantum/classical information"""
+419:         
+420:         # Extract authentic information flow data
+421:         data = create_authentic_physics_data(self.mcts_data, 'plot_information_flow')
+422:         
+423:         fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+424:         fig.suptitle('Information Flow and Quantum-Classical Information', fontsize=16, fontweight='bold')
+425:         
+426:         system_sizes = data['system_sizes']
+427:         information_data = data['information_data']
+428:         
+429:         # 1. Quantum vs classical mutual information
+430:         ax1 = axes[0, 0]
+431:         
+432:         quantum_mi = information_data['quantum_mutual_info']
+433:         classical_mi = information_data['classical_mutual_info']
+434:         
+435:         for sys_size in system_sizes:
+436:             if sys_size in quantum_mi and sys_size in classical_mi:
+437:                 subsystem_range = range(1, len(quantum_mi[sys_size]) + 1)
+438:                 
+439:                 quantum_values = quantum_mi[sys_size]
+440:                 classical_values = classical_mi[sys_size]
+441:                 
+442:                 ax1.plot(subsystem_range, quantum_values, 'o-', 
+443:                         label=f'Quantum L={sys_size}', linewidth=2, alpha=0.8)
+444:                 ax1.plot(subsystem_range, classical_values, 's--', 
+445:                         label=f'Classical L={sys_size}', linewidth=2, alpha=0.6)
+446:         
+447:         ax1.set_xlabel('Subsystem Size')
+448:         ax1.set_ylabel('Mutual Information')
+449:         ax1.set_title('Quantum vs Classical Mutual Information')
+450:         ax1.legend()
+451:         ax1.grid(True, alpha=0.3)
+452:         
+453:         # 2. Quantum discord
+454:         ax2 = axes[0, 1]
+455:         
+456:         if 'quantum_discord' in information_data:
+457:             quantum_discord = information_data['quantum_discord']
+458:             
+459:             for sys_size in system_sizes:
+460:                 if sys_size in quantum_discord:
+461:                     subsystem_range = range(1, len(quantum_discord[sys_size]) + 1)
+462:                     discord_values = quantum_discord[sys_size]
+463:                     
+464:                     ax2.plot(subsystem_range, discord_values, '^-', 
+465:                             label=f'Discord L={sys_size}', linewidth=2, alpha=0.8)
+466:         
+467:         ax2.set_xlabel('Subsystem Size')
+468:         ax2.set_ylabel('Quantum Discord')
+469:         ax2.set_title('Quantum Discord Analysis')
+470:         ax2.legend()
+471:         ax2.grid(True, alpha=0.3)
+472:         
+473:         # 3. Information flow network
+474:         ax3 = axes[0, 2]
+475:         
+476:         # Create network visualization
+477:         n_nodes = 6
+478:         positions = []
+479:         
+480:         # Arrange nodes in circle
+481:         for i in range(n_nodes):
+482:             angle = 2 * np.pi * i / n_nodes
+483:             x = np.cos(angle)
+484:             y = np.sin(angle)
+485:             positions.append((x, y))
+486:         
+487:         # Draw nodes
+488:         for i, pos in enumerate(positions):
+489:             circle = Circle(pos, 0.1, color='lightblue', alpha=0.8)
+490:             ax3.add_patch(circle)
+491:             ax3.text(pos[0], pos[1], f'{i+1}', ha='center', va='center', fontweight='bold')
+492:         
+493:         # Draw information flow connections
+494:         information_strengths = [0.8, 0.6, 0.4, 0.7, 0.3, 0.5]  # Mock data
+495:         
+496:         for i in range(n_nodes):
+497:             j = (i + 1) % n_nodes
+498:             strength = information_strengths[i]
+499:             
+500:             # Line width proportional to information flow
+501:             ax3.plot([positions[i][0], positions[j][0]], 
+502:                     [positions[i][1], positions[j][1]], 
+503:                     'k-', linewidth=strength*5, alpha=0.6)
+504:             
+505:             # Add arrow for direction
+506:             mid_x = (positions[i][0] + positions[j][0]) / 2
+507:             mid_y = (positions[i][1] + positions[j][1]) / 2
+508:             dx = positions[j][0] - positions[i][0]
+509:             dy = positions[j][1] - positions[i][1]
+510:             
+511:             ax3.arrow(mid_x - dx*0.1, mid_y - dy*0.1, dx*0.05, dy*0.05,
+512:                      head_width=0.03, head_length=0.02, fc='red', ec='red', alpha=0.8)
+513:         
+514:         ax3.set_xlim(-1.5, 1.5)
+515:         ax3.set_ylim(-1.5, 1.5)
+516:         ax3.set_aspect('equal')
+517:         ax3.set_title('Information Flow Network')
+518:         ax3.grid(True, alpha=0.3)
+519:         
+520:         # 4. Relative entropy analysis
+521:         ax4 = axes[1, 0]
+522:         
+523:         relative_entropy = data['relative_entropy']
+524:         
+525:         sizes_rel = []
+526:         entropy_values = []
+527:         divergence_values = []
+528:         
+529:         for sys_size in system_sizes:
+530:             if sys_size in relative_entropy:
+531:                 sizes_rel.append(sys_size)
+532:                 rel_data = relative_entropy[sys_size]
+533:                 entropy_values.append(rel_data['entropy'])
+534:                 divergence_values.append(rel_data['divergence'])
+535:         
+536:         if sizes_rel:
+537:             ax4_twin = ax4.twinx()
+538:             
+539:             line1 = ax4.plot(sizes_rel, entropy_values, 'o-', linewidth=2, 
+540:                            color='blue', label='Relative Entropy')
+541:             line2 = ax4_twin.plot(sizes_rel, divergence_values, 's-', linewidth=2,
+542:                                 color='red', label='KL Divergence')
+543:             
+544:             ax4.set_xlabel('System Size')
+545:             ax4.set_ylabel('Relative Entropy', color='blue')
+546:             ax4_twin.set_ylabel('KL Divergence', color='red')
+547:             ax4.set_title('Relative Entropy and Divergence')
+548:             
+549:             # Combine legends
+550:             lines = line1 + line2
+551:             labels = [l.get_label() for l in lines]
+552:             ax4.legend(lines, labels, loc='upper right')
+553:         
+554:         ax4.grid(True, alpha=0.3)
+555:         
+556:         # 5. Shannon vs Von Neumann entropy
+557:         ax5 = axes[1, 1]
+558:         
+559:         shannon_entropy = data['shannon_entropy']
+560:         von_neumann_entropy = data['von_neumann_entropy']
+561:         
+562:         for sys_size in system_sizes:
+563:             if sys_size in shannon_entropy and sys_size in von_neumann_entropy:
+564:                 # Extract entropies (handle both array and scalar cases)
+565:                 shannon_vals = shannon_entropy[sys_size]
+566:                 vn_vals = von_neumann_entropy[sys_size]
+567:                 
+568:                 if hasattr(shannon_vals, '__len__') and hasattr(vn_vals, '__len__'):
+569:                     param_range = range(len(shannon_vals))
+570:                     ax5.plot(param_range, shannon_vals, 'o-', 
+571:                             label=f'Shannon L={sys_size}', linewidth=2, alpha=0.8)
+572:                     ax5.plot(param_range, vn_vals, 's-', 
+573:                             label=f'Von Neumann L={sys_size}', linewidth=2, alpha=0.8)
+574:                 else:
+575:                     # Single values - plot as points
+576:                     shannon_val = float(shannon_vals) if hasattr(shannon_vals, '__float__') else shannon_vals
+577:                     vn_val = float(vn_vals) if hasattr(vn_vals, '__float__') else vn_vals
+578:                     ax5.scatter([sys_size], [shannon_val], label=f'Shannon L={sys_size}', s=60, alpha=0.8)
+579:                     ax5.scatter([sys_size], [vn_val], label=f'Von Neumann L={sys_size}', s=60, alpha=0.8, marker='s')
+580:         
+581:         ax5.set_xlabel('Parameter/System Size')
+582:         ax5.set_ylabel('Entropy')
+583:         ax5.set_title('Shannon vs Von Neumann Entropy')
+584:         ax5.legend()
+585:         ax5.grid(True, alpha=0.3)
+586:         
+587:         # 6. Information measures summary
+588:         ax6 = axes[1, 2]
+589:         
+590:         # Summary of different information measures
+591:         info_measures = ['Von Neumann', 'Shannon', 'Mutual Info', 'Quantum Discord', 'Relative Entropy']
+592:         
+593:         # Extract representative values
+594:         measure_values = []
+595:         measure_values.append(data['correlation_strength'])  # Von Neumann proxy
+596:         
+597:         # Shannon entropy (mean)
+598:         shannon_mean = 0
+599:         count = 0
+600:         for size_data in shannon_entropy.values():
+601:             if hasattr(size_data, '__len__'):
+602:                 shannon_mean += np.mean(size_data)
+603:             else:
+604:                 shannon_mean += float(size_data)
+605:             count += 1
+606:         measure_values.append(shannon_mean / count if count > 0 else 1.0)
+607:         
+608:         # Mutual information (mean)
+609:         mi_mean = 0
+610:         count = 0
+611:         for size_data in quantum_mi.values():
+612:             mi_mean += np.mean(size_data)
+613:             count += 1
+614:         measure_values.append(mi_mean / count if count > 0 else 0.5)
+615:         
+616:         # Quantum discord (mean if available)
+617:         if 'quantum_discord' in information_data:
+618:             discord_mean = 0
+619:             count = 0
+620:             for size_data in information_data['quantum_discord'].values():
+621:                 discord_mean += np.mean(size_data)
+622:                 count += 1
+623:             measure_values.append(discord_mean / count if count > 0 else 0.3)
+624:         else:
+625:             measure_values.append(0.3)
+626:         
+627:         # Relative entropy (mean)
+628:         rel_mean = np.mean([rel_data['entropy'] for rel_data in relative_entropy.values()])
+629:         measure_values.append(rel_mean)
+630:         
+631:         # Create bar plot
+632:         bars = ax6.bar(range(len(info_measures)), measure_values, 
+633:                       alpha=0.7, color=['red', 'blue', 'green', 'orange', 'purple'])
+634:         
+635:         ax6.set_xticks(range(len(info_measures)))
+636:         ax6.set_xticklabels([m.replace(' ', '\n') for m in info_measures], fontsize=10)
+637:         ax6.set_ylabel('Information Measure Value')
+638:         ax6.set_title('Information Measures Summary')
+639:         ax6.grid(True, alpha=0.3)
+640:         
+641:         # Add value labels
+642:         for bar, value in zip(bars, measure_values):
+643:             height = bar.get_height()
+644:             ax6.text(bar.get_x() + bar.get_width()/2., height + 0.01,
+645:                     f'{value:.3f}', ha='center', va='bottom', fontweight='bold', fontsize=9)
+646:         
+647:         plt.tight_layout()
+648:         
+649:         if save_plots:
+650:             plt.savefig(self.output_dir / 'information_flow.png', dpi=300, bbox_inches='tight')
+651:             logger.info("Saved information flow plot")
+652:         
+653:         return {
+654:             'information_data': data,
+655:             'information_measures': dict(zip(info_measures, measure_values)),
+656:             'figure': fig
+657:         }

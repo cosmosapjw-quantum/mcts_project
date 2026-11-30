@@ -1,0 +1,104 @@
+{
+  "authority_hashes": {
+    "CORE_POLICY.md": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
+    "ORIGINAL_TARGET_CATALOG.csv": "d5d58c6f48e1fb95a3b3a11f355a5260ce95744aa86bcfc988b65d9985155696",
+    "PLOT_GROUPS.json": "75f08bb66fa336c13161421973cd5de493cfcc88fe163791780a1ae589c3415f",
+    "PLOT_GROUP_CROSSWALK.csv": "5b930e681f7faa7f8229639e2c870f5200ab3d6f5b18bbca6916ef9bdfb3d6bb",
+    "QUANTUM_DYNAMICS_POLICY.md": "c0cd99ceb637a4bfa758bb9a9cb2e12d5fd8e9d1bae3f0007a536b4ce4744345",
+    "QUANTUM_REPRESENTATION_POLICY.md": "6a958a83567aaf337e6515eb441bffb3190459988c903a824e185cfc39f0c44c",
+    "RESEARCH_CHARTER.md": "021aa2604dd6c71ee906e94d7c18be0201786a739ef66954a84b8378e1394708"
+  },
+  "baseline": {
+    "corrected_artifacts": 121,
+    "native_histories": 96936,
+    "negative_dispositions": 2,
+    "nodes_with_evidence": 13,
+    "open_claims": 4,
+    "original_items": 121,
+    "original_physical_certifications": 0,
+    "original_physical_obligations": 12,
+    "plot_pairs": 932,
+    "scoped_claims": 138
+  },
+  "canonical_selection": {
+    "R109_accepted": 105,
+    "explicit_accepted_overrides": 16,
+    "rule": "explicit accepted decision + source scope; never newest timestamp"
+  },
+  "coding_status": "REGISTERED_NOT_YET_COMPLETED",
+  "contract_sha": "0dcd0df1ef1941a89cafeecee9c0bf58f12cdb6e5816856d599336cc91bcad11",
+  "created_utc": "2026-11-30T07:59:29.085253+00:00",
+  "expected_changes": {
+    "new_native_histories": 0,
+    "new_plots": 0,
+    "new_scientific_claims": 0
+  },
+  "harness_sha": "7bb5f897154d44dc6f990e1f0fb1a990b95779c845e219f50257399cba79a068",
+  "native_subagents": [
+    {
+      "dispatch": "actual_host_spawn_agent",
+      "role": "canonical source/atlas constructor",
+      "task": "/root/canonical_atlas"
+    },
+    {
+      "dispatch": "actual_host_spawn_agent",
+      "role": "backup restoration constructor",
+      "task": "/root/restore_drill"
+    },
+    {
+      "dispatch": "actual_host_spawn_agent",
+      "role": "independent semantic closure review",
+      "task": "/root/closure_review"
+    }
+  ],
+  "new_strong_no_go": false,
+  "parent": "036ab1b08c86f2a204c5550b5272e243c83777cf",
+  "parent_dag_sha": "d3b6a17676803636bf11132fa16f7c77d5c2603c5cd81f75acb065b39d85c415",
+  "restore_scope": {
+    "all_nested_historical_zip_extraction": false,
+    "disk_ceiling_bytes": 21474836480,
+    "full_git_history_and_tracked_tree_to_parent": true,
+    "selected_canonical_and_R133_replay_inputs": true
+  },
+  "schema": "mqft_final_convergence134_v1",
+  "scientific_authority": "RESTORE69+R130_HARNESS_CORRECTION",
+  "scope": "Canonical original-output closure and actual backup-only restoration; no new scientific admission",
+  "selected_stages": {
+    "coding": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+    ],
+    "theory": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+    ]
+  },
+  "source_hashes": {
+    "mqft_restore133_20261130/CLOSEOUT133.json": "ab45c3f25fb79133f64b60d20e2e4b5eedda668c38f3eae03e42ac204c58490b",
+    "mqft_restore133_20261130/CONVERGENCE133.json": "2bce3b349cd239b171528dd2f8de7c3ad89154b11af382169fb0e913c1d45246",
+    "mqft_restore133_20261130/DAG.json": "d3b6a17676803636bf11132fa16f7c77d5c2603c5cd81f75acb065b39d85c415",
+    "mqft_restore133_20261130/ORIGINAL_OUTPUT_PROGRESS133.csv": "0d480ec773966caa57ba780039527a2a041066ffe198ab774cce673aa48f0535",
+    "mqft_restore133_20261130/PLOT_INVENTORY133.csv": "4724ed07a55020800def699954c181fe372f1e36f1902b7aa93d07c6bf568976",
+    "mqft_restore133_20261130/PROGRESS133.json": "2cc1aaeb9a5954268d08c420e8142fb1c6f286e49a2b132560221bc55f024d55",
+    "mqft_restore133_20261130/RUN_MANIFEST133.json": "deb0288d17953d404bb0652848e2d7d021bb7b125912c32c5883945d13a9e88f",
+    "mqft_restore133_20261130/SCIENCE_OBLIGATIONS133.json": "d9f5b0302f9873001c6af953a36cb008c9e00f6cfb3a856f2414a14b02a5941e",
+    "mqft_restore79_20261127/ITEM_ACCEPTANCE79.json": "3fd7b31bbeef7e1e9799251cb956406bc82a6864eea26b7506b010d20d11d777"
+  },
+  "theory_status": "COMPLETED_REUSE_DERIVATION_AND_SCOPED_REVIEW"
+}

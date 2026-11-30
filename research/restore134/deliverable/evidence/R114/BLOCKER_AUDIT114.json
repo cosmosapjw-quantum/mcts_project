@@ -1,0 +1,527 @@
+{
+  "history": [
+    {
+      "artifacts": 52,
+      "open": 6,
+      "scoped": 40,
+      "stage": 98
+    },
+    {
+      "artifacts": 57,
+      "open": 6,
+      "scoped": 43,
+      "stage": 99
+    },
+    {
+      "artifacts": 64,
+      "open": 6,
+      "scoped": 46,
+      "stage": 100
+    },
+    {
+      "artifacts": 71,
+      "open": 6,
+      "scoped": 49,
+      "stage": 101
+    },
+    {
+      "artifacts": 78,
+      "open": 6,
+      "scoped": 52,
+      "stage": 102
+    },
+    {
+      "artifacts": 84,
+      "open": 6,
+      "scoped": 55,
+      "stage": 103
+    },
+    {
+      "artifacts": 89,
+      "open": 6,
+      "scoped": 58,
+      "stage": 104
+    },
+    {
+      "artifacts": 94,
+      "open": 6,
+      "scoped": 61,
+      "stage": 105
+    },
+    {
+      "artifacts": 98,
+      "open": 6,
+      "scoped": 64,
+      "stage": 106
+    },
+    {
+      "artifacts": 103,
+      "open": 6,
+      "scoped": 67,
+      "stage": 107
+    },
+    {
+      "artifacts": 105,
+      "open": 6,
+      "scoped": 70,
+      "stage": 108
+    },
+    {
+      "artifacts": 105,
+      "open": 6,
+      "scoped": 72,
+      "stage": 109
+    },
+    {
+      "artifacts": 105,
+      "open": 6,
+      "scoped": 75,
+      "stage": 110
+    },
+    {
+      "artifacts": 105,
+      "open": 6,
+      "scoped": 78,
+      "stage": 111
+    },
+    {
+      "artifacts": 105,
+      "open": 6,
+      "scoped": 81,
+      "stage": 112
+    },
+    {
+      "artifacts": 105,
+      "open": 6,
+      "scoped": 84,
+      "stage": 113
+    }
+  ],
+  "items": [
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "L07",
+      "open_claims": [
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "Resolve internal peaks and scaling limit, infer exponents with uncertainty and corrections against null/crossover.",
+      "previous_scope": "Partial: frozen-score curvature/capacity grid maxima and root dispersion; previous R87/R99 crossover evidence retained, no identified physical critical point or scaling exponent.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "source_span": "1717-1735",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "L17",
+      "open_claims": [
+        "SCALE-CRITICAL-03",
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Replace assumed phase boundaries by independent control scan, phase observable, correlation length and entropy-production definition; test crossover.",
+      "previous_scope": "Partial: actual beta scans, same-history path likelihood and explicit overlap failures; signed radial covariance and prior scaling comparison, no physical entropy production or correlation-length identification.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "source_span": "2392-2512",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "L28",
+      "open_claims": [
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "Original 3D Ising equality contradicted; use primary exponents and new controlled scaling to establish any replacement universality.",
+      "previous_scope": "Partial: R76 Ising mismatch, primary Hasenbusch reference, R87/R99 controlled heldout critical model comparisons and finite reference peaks; no new universal exponent.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "source_span": "159-205",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R77 original fixed-point residual",
+        "R98 projection noncommutation",
+        "R105 exact scalar collision"
+      ],
+      "gap": "Autonomous closed effective coupling map with admissible physical fixed point.",
+      "id": "L37",
+      "open_claims": [
+        "SCALE-CRITICAL-03",
+        "MEM-CLOSURE-04"
+      ],
+      "original_acceptance": "Original WF candidate fails beta_g; frozen-tau solution unstable; derive autonomous corrected coupling flow before physical fixed-point claim.",
+      "previous_scope": "Partial: exact scalar obstruction, original WF and frozen-tau audit retained, finite projector fixed locus and prior critical model competition; no physical autonomous fixed point or exponent.",
+      "resume": "Construct extended coarse state with demonstrable conditional sufficiency/error bound, then flow and stability; exact pushforward alone insufficient.",
+      "source_member": "omoknuni_quantum-main/python/mcts/quantum/analysis/rg_flow_visualizer.py",
+      "source_span": "148-232",
+      "status": "PARTIAL_AUTONOMOUS_FLOW_NOT_IDENTIFIED"
+    },
+    {
+      "evidence": [
+        "R102 actual finite lag/clock diagnostics",
+        "R108 exact positive relaxation spectrum"
+      ],
+      "gap": "Separate system/environment clocks and controlled long-time spectral restrictions.",
+      "id": "L44",
+      "open_claims": [
+        "MEM-CLOSURE-04"
+      ],
+      "original_acceptance": "Identify actual physical or algorithmic system/environment clocks and resolved relaxation scales, not exponential fit assumed.",
+      "previous_scope": "Partial: actual finite lag and backup clocks, clock-mixture decomposition, no separately identified environment/system relaxation time or physical tau.",
+      "resume": "Declare clock and stationary regime; independently constrain spectral support or acquire longer independent trajectories; first falsify mixture/clock alternatives.",
+      "source_member": "omoknuni_quantum-main/python/mcts/quantum/markovian_visualizer.py",
+      "source_span": "475-559",
+      "status": "PARTIAL_FINITE_LAG_NONIDENTIFICATION"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "Q02",
+      "open_claims": [
+        "SCALE-CRITICAL-03",
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Independent L and temperature/control axis with order, response and C; correlation length and critical peak/exponent only after controlled limit.",
+      "previous_scope": "Partial: actual finite selector-beta/density/size and concentration/variance/extent; missing physical T, C, external-field protocol and phase boundary.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "quantum/research/visualization/plot_thermodynamics.py",
+      "source_span": "219-413",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R103 score affine gauge",
+        "R100 finite independent F/R reference",
+        "R104 matched system-memory reference"
+      ],
+      "gap": "Native energy and reservoir calibration, physical reverse dynamics and protocol work/heat (common state variables for Q06).",
+      "id": "Q06",
+      "open_claims": [
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Actual native/ideal cycle comparison needs common calibrated state variables, reservoirs and closure; reference switched-H animation explicitly separate.",
+      "previous_scope": "Partial: reference full versus finite refresh and separate actual native score ledger, no common physical state variables/reservoirs, no native versus ideal efficiency admission.",
+      "resume": "Specify independent physical system/controller and energy/work measurements or explicitly restrict the question to reference dynamics. Repeated reference IFT cannot identify native bath.",
+      "source_member": "quantum/research/visualization/plot_thermodynamics.py",
+      "source_span": "1182-1539",
+      "status": "DEFERRED_NO_NATIVE_PHYSICAL_CALIBRATION"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "Q10",
+      "open_claims": [
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "Actual phase map across couplings/control with quantified transitions and size scaling; no prescribed phase diagram.",
+      "previous_scope": "Partial: actual size, density and score control map with finite KL, Fisher and max probability, prior critical gate retained; no independent physical coupling axes or identified phase boundary.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "quantum/research/visualization/plot_rg_flow_phase_diagrams.py",
+      "source_span": "261-460",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "Q14",
+      "open_claims": [
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "Infer independent finite-size exponents only with resolved transition, conjugate field and finite-size corrections.",
+      "previous_scope": "Partial: actual finite effective size slopes, sampled score controls and analytic noncritical peak/fourth-moment null; physical critical point and independent exponents not identified.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "quantum/research/visualization/plot_critical_phenomena_scaling.py",
+      "source_span": "55-411",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "Q15",
+      "open_claims": [
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "3D collapse of defined physical observable under verified critical ansatz, heldout sizes and noncritical competitors; finite rescaling diagnostic separate.",
+      "previous_scope": "Partial: registered transformed-coordinate diagnostic and heldout model comparison, not critical 3D data collapse or universality.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "quantum/research/visualization/plot_critical_phenomena_scaling.py",
+      "source_span": "413-596",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R103 score affine gauge",
+        "R100 finite independent F/R reference",
+        "R104 matched system-memory reference"
+      ],
+      "gap": "Native energy and reservoir calibration, physical reverse dynamics and protocol work/heat (common state variables for Q06).",
+      "id": "Q19",
+      "open_claims": [
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Explicit forward/reverse protocol and Gibbs start, actual work and DeltaF; finite Jarzynski estimator ESS and exact reference.",
+      "previous_scope": "Partial: independent exact F/R reference work laws, 312 cases and 4096 independent samples/direction, support-aware Crooks/Jarzynski, uncertainty and failures; native calibrated work and reverse measure absent.",
+      "resume": "Specify independent physical system/controller and energy/work measurements or explicitly restrict the question to reference dynamics. Repeated reference IFT cannot identify native bath.",
+      "source_member": "quantum/research/visualization/plot_jarzynski_equality.py",
+      "source_span": "54-246",
+      "status": "DEFERRED_NO_NATIVE_PHYSICAL_CALIBRATION"
+    },
+    {
+      "evidence": [
+        "R103 score affine gauge",
+        "R100 finite independent F/R reference",
+        "R104 matched system-memory reference"
+      ],
+      "gap": "Native energy and reservoir calibration, physical reverse dynamics and protocol work/heat (common state variables for Q06).",
+      "id": "Q20",
+      "open_claims": [
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Actual protocol work fluctuations, cumulants and uncertainty, no synthetic random-walk surrogate or native energy assumption.",
+      "previous_scope": "Partial: actual reference sample trajectories, exact cumulants, component covariance and finite tilted dual; no native thermodynamic work or asymptotic rate/FDT.",
+      "resume": "Specify independent physical system/controller and energy/work measurements or explicitly restrict the question to reference dynamics. Repeated reference IFT cannot identify native bath.",
+      "source_member": "quantum/research/visualization/plot_jarzynski_equality.py",
+      "source_span": "248-438",
+      "status": "DEFERRED_NO_NATIVE_PHYSICAL_CALIBRATION"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "Q30",
+      "open_claims": [
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "Validate actual critical scaling collapse against null and heldout sizes; finite covariance rescaling is not critical collapse.",
+      "previous_scope": "Partial: actual heldout model/collapse diagnostic against noncritical alternatives, no physical critical collapse.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "quantum/research/visualization/plot_statistical_physics.py",
+      "source_span": "249-350",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R76 Ising mismatch",
+        "R87 crossing/width tests",
+        "R99 held-size model competition",
+        "R106 frozen capacity and adaptive overlap"
+      ],
+      "gap": "Independent physical control and conjugate response, controlled limit and crossover discrimination; correlation length/gap where required.",
+      "id": "Q31",
+      "open_claims": [
+        "SCALE-CRITICAL-03",
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Independent size/budget sweep for susceptibility, entropy, correlation length and gap; no universal exponent without limit.",
+      "previous_scope": "Partial: independent B16 vs B64 and five sizes, actual categorical entropy, path action comparator, score gap, geometric spread and conditional Fisher; no quantum gap, physical correlation length or universal exponent.",
+      "resume": "Specify microscopic family and observable with controlled L,budget limits and independent control response; prospectively test heldout scaling against noncritical mechanisms. Do not rerun same finite grid.",
+      "source_member": "quantum/research/visualization/plot_statistical_physics.py",
+      "source_span": "352-490",
+      "status": "DEFERRED_NO_IDENTIFIED_CRITICAL_LIMIT"
+    },
+    {
+      "evidence": [
+        "R97 declared record cut spectra",
+        "R92 separate native size measures",
+        "R107 SBS obstruction"
+      ],
+      "gap": "Spatial subsystem factorization, geometry and independently varied coherent size/partition family.",
+      "id": "Q36",
+      "open_claims": [
+        "Q-RECORD-03",
+        "SCALE-CRITICAL-03"
+      ],
+      "original_acceptance": "Actual entanglement entropy scaling across declared subsystem area/volume, separate visit entropy and finite clock.",
+      "previous_scope": "Partial only: finite record cut-cardinality and partition spectra plus separate R92 native categorical size series; no independent spatial coherent size/cut geometry, area or volume law not certified.",
+      "resume": "Construct explicit spatial Hilbert factorization and coherent dynamics with independently varying cuts; test area/volume alternatives on actual state family, not visit entropy.",
+      "source_member": "quantum/research/visualization/plot_entropy_analysis.py",
+      "source_span": "220-415",
+      "status": "PARTIAL_NO_SPATIAL_COHERENT_SIZE_SERIES"
+    },
+    {
+      "evidence": [
+        "R101 field and declared complex instruments",
+        "R103 energy-scale gauge",
+        "R107 conditional record structure"
+      ],
+      "gap": "Complex path amplitude/measure, independent action and hbar calibration, physical continuum/loop control.",
+      "id": "Q43",
+      "open_claims": [
+        "Q-RECORD-03",
+        "THERMO-PHYSICAL-04"
+      ],
+      "original_acceptance": "Define complex path amplitude, measure, action and independently calibrated hbar; compare actual finite conditional instrument and coherent readout.",
+      "previous_scope": "Partial: empirical native path logMGF, Legendre dual, causal score and linear source contraction, heldout block comparison; explicit complex joint record phase/readout and success weighting. Physical phase/action, calibrated hbar, continuum path integral and one-loop identification absent.",
+      "resume": "Specify a complex amplitude model with independent phase-sensitive measurement and calibrated action units, derive generating and path-integral relation; no physical hbar from score.",
+      "source_member": "quantum/research/visualization/plot_exact_hbar_analysis.py",
+      "source_span": "474-630",
+      "status": "PARTIAL_ACTION_PHASE_SCALE_UNIDENTIFIED"
+    }
+  ],
+  "open_claims": [
+    {
+      "claim": "A fixed reference-mixture generating function predicts arbitrary new geometry populations.",
+      "evidence": [
+        "mqft_restore80_20261127/ACTION80.json",
+        "mqft_restore80_20261127/SUMMARY80.json",
+        "mqft_restore82_20261127/SUMMARY82.json",
+        "mqft_restore82_20261127/TRANSFER82.json",
+        "mqft_restore84_20261127/SUMMARY84.json",
+        "mqft_restore84_20261127/TRANSFER84.json"
+      ],
+      "id": "STAT-TRANSFER-04",
+      "items": [
+        "L16",
+        "Q32",
+        "G07"
+      ],
+      "limit": "Matched geometry predictions much better than novel geometry; Rapfi novel regular-grid RMSE 1.53661; cannot transfer without root-conditioned population model. No equivalence or autonomous closure claim.",
+      "restore82_update": "Root-only model meets registered criterion 5/6 family-cohort cells; Rapfi R81 lower gain CI negative, g0 fresh vs pool includes zero. H32 observed-prefix conditional forecasts improve in 6/6, distinct claim; absolute source errors remain well above split-half noise. No universal root-only transfer.",
+      "restore84_update": "New registered bounded pre-search transfer criterion passed all three evaluators on 48 independent roots, selected combined ridge vs strongest root-only ridge. Corrected claim STAT-PRESEARCH-07 accepted. Broad arbitrary-population prediction still not admitted; absolute W error, tail/coverage and finite landscape sufficiency limits remain. Retire repeated same feature grid and move to thermal/reverse.",
+      "stage": 80,
+      "status": "OPEN_GENERALIZATION"
+    },
+    {
+      "claim": "Actual adaptive coherent multi-time record state and objectivity/entanglement are identified by measured native trajectories.",
+      "evidence": [
+        "mqft_restore81_20261127/RECORD81.json",
+        "mqft_restore81_20261127/INDEPENDENT81.json",
+        "mqft_restore81_20261127/THEORY.md",
+        "mqft_restore83_20261127/SUMMARY83.json",
+        "mqft_restore83_20261127/RECORD83.json",
+        "mqft_restore83_20261127/FRAGMENTS83.json"
+      ],
+      "id": "Q-RECORD-03",
+      "items": [
+        "L15",
+        "Q25",
+        "Q35",
+        "Q37",
+        "Q45"
+      ],
+      "limit": "Explicit 3-time frozen model (72 contexts) has valid 27x27 density and causal diagonal, no detectable first/rest negativity. Not unique, not actual adaptive coherent recombination, PPT does not establish separability. Native records measured and classically reproducible; adaptive coherent branch extension and redundancy remain open.",
+      "restore83_update": "Actual branch-dependent coherent extension constructed for explicit 8-leaf selective tree and separate normalized pair-restricted protocol; observed diagonal law cannot identify unique dilation (history-tag counterexample). Native coherent recombination/objectivity not demonstrated; success mass tiny, fragment 90% packing absent. Original physical identification remains open.",
+      "stage": 81,
+      "status": "OPEN_ADAPTIVE_COHERENT_RECORD_IDENTIFICATION"
+    },
+    {
+      "claim": "Phase-sensitive register yields robust actual search decision quality or matched-cost game benefit.",
+      "evidence": [
+        "mqft_restore81_20261127/EFFECTS81.json",
+        "mqft_restore81_20261127/SUMMARY81.json"
+      ],
+      "id": "Q-UTILITY-04",
+      "items": [
+        "L16",
+        "Q45"
+      ],
+      "limit": "Native final signed mean mark reversal intervals include zero; recommendation disagreements not ground-truth utility. No games, no optimizer updates, no equal-time claim.",
+      "stage": 81,
+      "status": "OPEN_NOT_ADMITTED"
+    },
+    {
+      "claim": "Actual native MCTS admits independently calibrated physical energy, temperature, reservoir heat and microscopic time reversal.",
+      "evidence": [
+        "mqft_restore85_20261127/THEORY.md",
+        "mqft_restore85_20261127/SUMMARY85.json",
+        "mqft_restore85_20261127/ORIGINAL_SOURCE85.json"
+      ],
+      "id": "THERMO-PHYSICAL-04",
+      "items": [
+        "L08",
+        "L18",
+        "L32",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q23"
+      ],
+      "limit": "Not established; original proposals explicitly reject natural physical energy. No independent physical bath/calibration or hardware-level reverse. Retire repetitive auxiliary fluctuation checks absent a new question.",
+      "stage": 85,
+      "status": "OPEN_PHYSICAL_IDENTIFICATION"
+    },
+    {
+      "claim": "A controlled finite-memory closure of the native marked dynamics yields reliable multi-step transfer and a justified autonomous scale law.",
+      "evidence": [
+        "mqft_restore86_20261127/MEMORY86.json",
+        "mqft_restore86_20261127/SUMMARY86.json",
+        "mqft_restore86_20261127/THEORY.md"
+      ],
+      "id": "MEM-CLOSURE-04",
+      "items": [
+        "L16",
+        "L37",
+        "L38",
+        "L39"
+      ],
+      "limit": "Registered order-four endpoint Brier gate passes3/6 (all point estimates improve). No exact autonomous closure, no established sufficient minimal full tree state, no controlled long-memory cutoff or physical RG. Preserve partial predictive improvement and stop repeating same bin grid.",
+      "stage": 86,
+      "status": "OPEN_FINITE_MEMORY_PREDICTION_AND_AUTONOMOUS_CLOSURE"
+    },
+    {
+      "claim": "Native adaptive MCTS has a controlled spatial critical limit with consistent finite-size scaling and identified RG fixed point.",
+      "evidence": [
+        "mqft_restore87_20261128/CRITICAL87.json",
+        "mqft_restore87_20261128/SUMMARY87.json",
+        "mqft_restore87_20261128/THEORY.md"
+      ],
+      "id": "SCALE-CRITICAL-03",
+      "items": [
+        "L17",
+        "L26",
+        "L36",
+        "L37",
+        "L38",
+        "Q32"
+      ],
+      "limit": "Registered finite-size critical admission not established unless all predeclared comparisons pass; even a pass is descriptive and requires independent asymptotic mechanism. R76/R77 negative results and nonlumpability retained. No repeating same grid without new mechanism.",
+      "stage": 87,
+      "status": "OPEN_CONTROLLED_CRITICAL_LIMIT"
+    }
+  ],
+  "scope": "Exact prior acceptance contracts, no retrospective change. R109-R113 no new accepted original item; the 84 scoped claims are not stalled. New constructive closure and negative dispositions separate.",
+  "status": "COMPLETE"
+}

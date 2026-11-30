@@ -1,0 +1,179 @@
+2212:     def _generate_path_integral_plots(self) -> Dict[str, str]:
+2213:         """Generate honest path integral plots from MCTS measurements"""
+2214:         fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+2215:         fig.suptitle('Path Integral Analysis: MCTS Measurements Only', fontsize=16)
+2216:         
+2217:         # Import honest plotter
+2218:         try:
+2219:             from .honest_plots import HonestPlotter
+2220:         except ImportError:
+2221:             from honest_plots import HonestPlotter
+2222:         honest_plotter = HonestPlotter(self.results, self.config.output_dir)
+2223:         
+2224:         # Plot 1: Path action distribution from MCTS visits
+2225:         ax = axes[0, 0]
+2226:         path_data = self.results.get('quantum_phenomena', {}).get('path_integral', [])
+2227:         
+2228:         if path_data and len(path_data) > 0:
+2229:             # Extract actual path actions (using -log(visits) as action)
+2230:             all_actions = []
+2231:             for game in path_data:
+2232:                 if 'path_visits' in game:
+2233:                     # Convert visits to actions: S = -log(P)
+2234:                     visits = np.array(game['path_visits'])
+2235:                     visits = visits[visits > 0]  # Only positive visits
+2236:                     actions = -np.log(visits / visits.sum())
+2237:                     all_actions.extend(actions)
+2238:             
+2239:             if all_actions:
+2240:                 ax.hist(all_actions, bins=30, density=True, alpha=0.7, 
+2241:                        edgecolor='black', color='blue')
+2242:                 ax.set_xlabel('Path Action S = -log(P)')
+2243:                 ax.set_ylabel('Probability Density')
+2244:                 ax.set_title(f'Path Action Distribution\n({len(all_actions)} measured paths)')
+2245:                 ax.grid(True, alpha=0.3)
+2246:                 honest_plotter.add_measurement_label(ax)
+2247:             else:
+2248:                 honest_plotter.add_no_data_label(ax, 'No path visit data')
+2249:                 ax.set_title('Path Action Distribution')
+2250:         else:
+2251:             honest_plotter.add_no_data_label(ax, 'No path integral data')
+2252:             ax.set_xlabel('Action S[path]')
+2253:             ax.set_ylabel('Probability Density')
+2254:             ax.set_title('Path Action Distribution')
+2255:         
+2256:         ax.grid(True, alpha=0.3)
+2257:         
+2258:         # Plot 2: Path weight evolution (measured)
+2259:         ax = axes[0, 1]
+2260:         path_weight_data = self.results.get('quantum_phenomena', {}).get('path_weights', [])
+2261:         
+2262:         if path_weight_data and len(path_weight_data) > 0:
+2263:             # Plot measured path weight evolution
+2264:             for i, path_data in enumerate(path_weight_data[:5]):
+2265:                 if 'simulation_counts' in path_data and 'weights' in path_data:
+2266:                     sims = path_data['simulation_counts']
+2267:                     weights = path_data['weights']
+2268:                     ax.plot(sims, weights, 'o-', alpha=0.7, label=f'Path {i+1}')
+2269:             
+2270:             ax.set_xlabel('Simulation Count')
+2271:             ax.set_ylabel('Path Weight (Visit Fraction)')
+2272:             ax.set_title('Path Weight Evolution (Measured)')
+2273:             if len(path_weight_data) > 0:
+2274:                 ax.legend()
+2275:             ax.grid(True, alpha=0.3)
+2276:             honest_plotter.add_measurement_label(ax)
+2277:         else:
+2278:             honest_plotter.add_no_data_label(ax, 'No path weight data')
+2279:             ax.set_xlabel('Number of Simulations')
+2280:             ax.set_ylabel('Path Weight')
+2281:             ax.set_title('Path Weight Evolution')
+2282:         
+2283:         # Plot 3: Q-value landscape (measured)
+2284:         ax = axes[0, 2]
+2285:         landscape_data = self.results.get('quantum_phenomena', {}).get('q_value_landscape', [])
+2286:         
+2287:         if landscape_data and len(landscape_data) > 0:
+2288:             # Plot measured Q-value landscape
+2289:             # Assuming we have position-Q-value pairs
+2290:             positions = [d['position'] for d in landscape_data]
+2291:             q_values = [d['q_value'] for d in landscape_data]
+2292:             
+2293:             # Create 2D histogram if positions are 2D
+2294:             if all(len(p) == 2 for p in positions):
+2295:                 x_pos = [p[0] for p in positions]
+2296:                 y_pos = [p[1] for p in positions]
+2297:                 
+2298:                 # Create 2D histogram
+2299:                 H, xedges, yedges = np.histogram2d(x_pos, y_pos, bins=20, weights=q_values)
+2300:                 X, Y = np.meshgrid(xedges[:-1], yedges[:-1])
+2301:                 
+2302:                 contour = ax.contourf(X, Y, H.T, levels=15, cmap='viridis')
+2303:                 plt.colorbar(contour, ax=ax, label='Q-value')
+2304:                 ax.set_xlabel('Board Position X')
+2305:                 ax.set_ylabel('Board Position Y')
+2306:                 ax.set_title('Q-value Landscape (Measured)')
+2307:                 honest_plotter.add_measurement_label(ax)
+2308:             else:
+2309:                 honest_plotter.add_no_data_label(ax, 'Invalid position data')
+2310:                 ax.set_title('Q-value Landscape')
+2311:         else:
+2312:             honest_plotter.add_no_data_label(ax, 'No Q-value landscape data')
+2313:             ax.set_xlabel('Position X')
+2314:             ax.set_ylabel('Position Y')
+2315:             ax.set_title('Q-value Landscape')
+2316:         
+2317:         # Plot 4: Path overlap measurements
+2318:         ax = axes[1, 0]
+2319:         overlap_data = self.results.get('quantum_phenomena', {}).get('path_overlaps', [])
+2320:         
+2321:         if overlap_data and len(overlap_data) > 0:
+2322:             # Plot measured path overlaps
+2323:             overlaps = [d['overlap'] for d in overlap_data]
+2324:             distances = [d['path_distance'] for d in overlap_data]
+2325:             
+2326:             ax.scatter(distances, overlaps, alpha=0.6, s=30)
+2327:             ax.set_xlabel('Path Distance')
+2328:             ax.set_ylabel('Path Overlap')
+2329:             ax.set_title('Path Overlap vs Distance (Measured)')
+2330:             ax.grid(True, alpha=0.3)
+2331:             honest_plotter.add_measurement_label(ax)
+2332:         else:
+2333:             honest_plotter.add_no_data_label(ax, 'No path overlap data')
+2334:             ax.set_xlabel('Path Distance')
+2335:             ax.set_ylabel('Path Overlap')
+2336:             ax.set_title('Path Interference Analysis')
+2337:         
+2338:         # Plot 5: Dominant paths analysis
+2339:         ax = axes[1, 1]
+2340:         dominant_paths = self.results.get('quantum_phenomena', {}).get('dominant_paths', [])
+2341:         
+2342:         if dominant_paths and len(dominant_paths) > 0:
+2343:             # Plot action distribution of dominant paths
+2344:             actions = [p['action'] for p in dominant_paths]
+2345:             weights = [p['weight'] for p in dominant_paths]
+2346:             
+2347:             ax.bar(range(len(actions[:10])), weights[:10], alpha=0.7)
+2348:             ax.set_xlabel('Path Rank')
+2349:             ax.set_ylabel('Path Weight')
+2350:             ax.set_title(f'Top {min(10, len(actions))} Dominant Paths')
+2351:             ax.grid(True, alpha=0.3, axis='y')
+2352:             honest_plotter.add_measurement_label(ax)
+2353:         else:
+2354:             honest_plotter.add_no_data_label(ax, 'No dominant path data')
+2355:             ax.set_xlabel('Path Rank')
+2356:             ax.set_ylabel('Path Weight')
+2357:             ax.set_title('Dominant Path Analysis')
+2358:         
+2359:         # Plot 6: Decoherence measurements
+2360:         ax = axes[1, 2]
+2361:         decoherence_data = self.results.get('quantum_phenomena', {}).get('decoherence', [])
+2362:         
+2363:         if decoherence_data and len(decoherence_data) > 0:
+2364:             # Plot measured decoherence
+2365:             for i, dec_traj in enumerate(decoherence_data[:5]):
+2366:                 if 'coherence_evolution' in dec_traj:
+2367:                     coherence = dec_traj['coherence_evolution']
+2368:                     steps = range(len(coherence))
+2369:                     ax.plot(steps, coherence, alpha=0.7, label=f'Game {i+1}')
+2370:             
+2371:             ax.set_xlabel('MCTS Steps')
+2372:             ax.set_ylabel('Coherence Measure')
+2373:             ax.set_title('Decoherence Evolution (Measured)')
+2374:             ax.legend()
+2375:             ax.grid(True, alpha=0.3)
+2376:             honest_plotter.add_measurement_label(ax)
+2377:         else:
+2378:             honest_plotter.add_no_data_label(ax, 'No decoherence data')
+2379:             ax.set_xlabel('Time Steps')
+2380:             ax.set_ylabel('Coherence')
+2381:             ax.set_title('Decoherence Analysis')
+2382:         
+2383:         ax.grid(True, alpha=0.3)
+2384:         
+2385:         plt.tight_layout()
+2386:         path_integral_path = self.config.output_dir / 'path_integral_analysis.png'
+2387:         fig.savefig(path_integral_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+2388:         plt.close(fig)
+2389:         
+2390:         return {'path_integral': str(path_integral_path)}

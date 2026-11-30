@@ -1,0 +1,91 @@
+25:     def plot_rg_flow_trajectories(self, flow_data: Dict[str, Any], 
+26:                                  save_path: Optional[str] = None) -> str:
+27:         """
+28:         Plot RG flow trajectories in parameter space.
+29:         
+30:         Args:
+31:             flow_data: RG flow analysis results
+32:             save_path: Optional path to save figure
+33:             
+34:         Returns:
+35:             Path to saved figure
+36:         """
+37:         fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+38:         fig.suptitle('Renormalization Group Flow in MCTS', fontsize=16)
+39:         
+40:         # Plot 1: Q-value evolution along RG flow
+41:         ax = axes[0, 0]
+42:         trajectories = flow_data.get('trajectories', [])
+43:         
+44:         for i, traj in enumerate(trajectories[:10]):  # Show first 10
+45:             flow_points = traj.get('flow_points', [])
+46:             if flow_points:
+47:                 scales = [p['scale'] for p in flow_points]
+48:                 q_means = [p['q_mean'] for p in flow_points]
+49:                 ax.plot(scales, q_means, 'o-', alpha=0.6, label=f'Game {i+1}')
+50:         
+51:         ax.set_xlabel('RG Scale (tree depth)')
+52:         ax.set_ylabel('Mean Q-value')
+53:         ax.set_title('Q-value Evolution Under RG Flow')
+54:         ax.grid(True, alpha=0.3)
+55:         if len(trajectories) <= 5:
+56:             ax.legend()
+57:         
+58:         # Plot 2: Variance flow (running coupling)
+59:         ax = axes[0, 1]
+60:         for i, traj in enumerate(trajectories[:10]):
+61:             flow_points = traj.get('flow_points', [])
+62:             if flow_points:
+63:                 scales = [p['scale'] for p in flow_points]
+64:                 variances = [p['q_variance'] for p in flow_points]
+65:                 ax.semilogy(scales, variances, 'o-', alpha=0.6)
+66:         
+67:         ax.set_xlabel('RG Scale (tree depth)')
+68:         ax.set_ylabel('Q-value Variance (log scale)')
+69:         ax.set_title('Running Coupling Evolution')
+70:         ax.grid(True, alpha=0.3)
+71:         
+72:         # Plot 3: Beta function
+73:         ax = axes[1, 0]
+74:         ensemble = flow_data.get('ensemble_analysis', {})
+75:         ensemble_flow = ensemble.get('ensemble_flow', [])
+76:         
+77:         if len(ensemble_flow) >= 2:
+78:             # Calculate beta function from ensemble average
+79:             scales = [p['scale'] for p in ensemble_flow]
+80:             variances = [p['q_variance'] for p in ensemble_flow]
+81:             
+82:             beta_function = []
+83:             for i in range(1, len(scales)):
+84:                 if scales[i] != scales[i-1]:
+85:                     beta = (variances[i] - variances[i-1]) / (scales[i] - scales[i-1])
+86:                     beta_function.append(beta)
+87:                 
+88:             if beta_function:
+89:                 ax.plot(scales[1:], beta_function, 'ro-', markersize=8, linewidth=2)
+90:                 ax.axhline(0, color='k', linestyle='--', alpha=0.5)
+91:                 ax.set_xlabel('RG Scale')
+92:                 ax.set_ylabel('β(g) = dg/d(scale)')
+93:                 ax.set_title('RG Beta Function')
+94:                 ax.grid(True, alpha=0.3)
+95:                 
+96:                 # Mark fixed points
+97:                 fixed_points = flow_data.get('fixed_points', [])
+98:                 for fp in fixed_points:
+99:                     ax.axvline(fp['scale'], color='red', linestyle=':', alpha=0.7)
+100:                     ax.text(fp['scale'], ax.get_ylim()[1]*0.9, 
+101:                            f"{fp['type']}", rotation=90, va='top')
+102:         
+103:         # Plot 4: Flow diagram in 2D parameter space
+104:         ax = axes[1, 1]
+105:         self._plot_2d_flow_diagram(ax, trajectories)
+106:         
+107:         plt.tight_layout()
+108:         
+109:         if save_path is None:
+110:             save_path = f"{self.output_dir}/rg_flow_analysis.png"
+111:         
+112:         fig.savefig(save_path, dpi=150, bbox_inches='tight')
+113:         plt.close(fig)
+114:         
+115:         return save_path

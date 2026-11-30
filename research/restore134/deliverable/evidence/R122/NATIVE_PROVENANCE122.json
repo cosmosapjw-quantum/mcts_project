@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETED_EXIT_0",
+  "command": "cd /home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore122_20261130 && python3 -u native122.py > native122.log 2>&1",
+  "exit_code": 0,
+  "counts": {
+    "histories": 240,
+    "events": 66240,
+    "waves": 17040
+  },
+  "files": {
+    "native122.py": {
+      "bytes": 14149,
+      "sha256": "f2e712613f29fcabb3fe8d2a23c5c78eb972eed8a03823ca6470c2fb51c6e49d"
+    },
+    "NATIVE_WAVES122.csv": {
+      "bytes": 11127935,
+      "sha256": "86bf697f0bfda82e78b96d7bc273922a80cb22df47259d67ce47c3a60250d1d7"
+    },
+    "NATIVE_PATHS122.csv": {
+      "bytes": 185720,
+      "sha256": "cd4cee94d6b0dade770ce69d245574e06f1b27601179a9c46128942198f1ae88"
+    },
+    "NATIVE122.json": {
+      "bytes": 1138334,
+      "sha256": "556364fe54808ec5775cf425fa0933c0e0cb2abf2c9962fc263d8cde75fc59e9"
+    },
+    "native122.log": {
+      "bytes": 1121,
+      "sha256": "2551aceb0b5e2e3c11c8890079469d7237ebc3e2be0e680da8773f390a781adf"
+    },
+    "native122.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "csv_readback": {
+    "waves": 17040,
+    "paths": 240
+  },
+  "raw_before_after_equal": true,
+  "registration_before_after_equal": true,
+  "remaining_limit": "Native mark heterogeneity and concentrated priors do not satisfy the constant-mark diffuse-prior control automatically; finite diagnostics only, no native asymptotic law admission."
+}

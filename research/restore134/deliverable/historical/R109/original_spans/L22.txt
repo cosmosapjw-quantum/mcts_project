@@ -1,0 +1,51 @@
+3743:     def _plot_gauge_policy_analysis(self, ax1, ax2, ax3):
+3744:         """Plot gauge policy analysis results"""
+3745:         if 'gauge_policy' in self.results.get('advanced_quantum', {}):
+3746:             gauge_data = self.results['advanced_quantum']['gauge_policy']
+3747:             measurements = gauge_data.get('measurements', [])
+3748:             
+3749:             if measurements:
+3750:                 # Plot 1: Wilson loop values
+3751:                 wilson_loops = [m['avg_wilson_loop'] for m in measurements if 'avg_wilson_loop' in m]
+3752:                 if wilson_loops:
+3753:                     ax1.hist(wilson_loops, bins=20, alpha=0.7, edgecolor='black')
+3754:                     ax1.set_xlabel('Average Wilson Loop Value')
+3755:                     ax1.set_ylabel('Count')
+3756:                     ax1.set_title('Wilson Loop Distribution')
+3757:                     ax1.axvline(np.mean(wilson_loops), color='red', linestyle='--', 
+3758:                                label=f'Mean: {np.mean(wilson_loops):.3f}')
+3759:                     ax1.legend()
+3760:                 
+3761:                 # Plot 2: Gauge invariance vs policy stability
+3762:                 gauge_var = [m['gauge_variance'] for m in measurements if 'gauge_variance' in m]
+3763:                 policy_stab = [m['policy_stability'] for m in measurements if 'policy_stability' in m]
+3764:                 if gauge_var and policy_stab and len(gauge_var) == len(policy_stab):
+3765:                     ax2.scatter(gauge_var, policy_stab, alpha=0.6)
+3766:                     ax2.set_xlabel('Gauge Variance')
+3767:                     ax2.set_ylabel('Policy Stability')
+3768:                     ax2.set_title('Gauge Invariance vs Policy Stability')
+3769:                     
+3770:                     # Add correlation if significant
+3771:                     if len(gauge_var) > 2:
+3772:                         from scipy.stats import pearsonr
+3773:                         corr, p_val = pearsonr(gauge_var, policy_stab)
+3774:                         if p_val < 0.05:
+3775:                             ax2.text(0.05, 0.95, f'ρ = {corr:.3f} (p < 0.05)', 
+3776:                                     transform=ax2.transAxes, va='top')
+3777:                 
+3778:                 # Plot 3: Network topology
+3779:                 n_nodes = [m['n_nodes'] for m in measurements if 'n_nodes' in m]
+3780:                 n_links = [m['n_links'] for m in measurements if 'n_links' in m]
+3781:                 if n_nodes and n_links:
+3782:                     ax3.scatter(n_nodes, n_links, alpha=0.6)
+3783:                     ax3.set_xlabel('Number of Nodes')
+3784:                     ax3.set_ylabel('Number of Links')
+3785:                     ax3.set_title('Gauge Field Network Topology')
+3786:             else:
+3787:                 ax1.text(0.5, 0.5, 'No gauge policy data', ha='center', va='center')
+3788:                 ax2.text(0.5, 0.5, 'No gauge policy data', ha='center', va='center')
+3789:                 ax3.text(0.5, 0.5, 'No gauge policy data', ha='center', va='center')
+3790:         else:
+3791:             ax1.text(0.5, 0.5, 'No gauge policy data', ha='center', va='center')
+3792:             ax2.text(0.5, 0.5, 'No gauge policy data', ha='center', va='center')
+3793:             ax3.text(0.5, 0.5, 'No gauge policy data', ha='center', va='center')

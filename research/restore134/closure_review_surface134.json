@@ -1,0 +1,231 @@
+{
+  "checks": {
+    "all121_claim_associations_exact": true,
+    "all_corrected_statuses_accepted": true,
+    "all_figures_manifest_bound": true,
+    "all_original_criteria_exact": true,
+    "all_original_dispositions_exact": true,
+    "all_original_science_not_certified": true,
+    "all_original_source_records_unchanged": true,
+    "all_reports_receipts_manifest_bound": true,
+    "all_source_excerpt_bindings": true,
+    "base105_override16_exact": true,
+    "canonical_stage_selection_exact": true,
+    "claims_all_fields_preserved": true,
+    "current_claims_ledger_unchanged": true,
+    "dag_current_entry_retired": true,
+    "dag_edges_unchanged": true,
+    "dag_node_statuses_unchanged": true,
+    "dag_physical_goal_not_closed": true,
+    "function_archive_bindings_exact": true,
+    "function_member_bindings_exact": true,
+    "guide_labels_and_authenticated_members_exact": true,
+    "node_item_pages_resolve": true,
+    "node_ownership_exact": true,
+    "physical_registry_semantics_preserved": true,
+    "priority12_exact": true,
+    "typed_source_partition_exact": true,
+    "unique_full_catalog": true
+  },
+  "counts": {
+    "canonical_pairs": 174,
+    "claims": 144,
+    "items": 121
+  },
+  "findings": [],
+  "inputs": {
+    "CONVERGENCE134.json": "d6f584301409d2e91372796c776e69c95411848b2ab8a94fecb8fa7b7f6b3eba",
+    "DAG.json": "319813f5ad46423520bbdcbbada4562f9ee726750c32eaf4a875b837405e2530",
+    "SCIENCE_OBLIGATIONS134.json": "b592ef2b770747b53de6708507b673d0cf8997e1d02cca0abfe91c39eb6b5bca",
+    "deliverable/RELEASE_MANIFEST.json": "c638de25c430c73b6c5e0dec020c6364f1fd163d8b7bf8daa3116e8856f75144",
+    "deliverable/tables/CLAIMS134.json": "df2de60519e4506a5af154fbcb33ebf174086d9821f7fc68cea0365b9f70c247",
+    "deliverable/tables/ITEMS134.json": "6fc578a0783384d5de4a2997761795c47fefaba6b4e7c6601cd99dc2dd86dca2"
+  },
+  "limitations": [
+    "Full historical theorem proofs not re-audited.",
+    "All-atlas hashes/link checks reuse constructor validation; this reviewer independently checks full current table semantics and a stratified14-page crosssection.",
+    "Final restoration receipt and publication/backup remain parent integration obligations."
+  ],
+  "manual_scientific_scope_observations": {
+    "G01": "Guide label preserved; actual signed score energy explicitly distinguished from physical calibrated energy.",
+    "L07": "Reference exponents/corrections and native critical gate failures retained.",
+    "L31": "Nine-panel report acceptance; legacy DATA_READY name backed by R79 CSV CORRECTED_REPORT_ARTIFACT_ACCEPTED.",
+    "L37": "Exact reference transfer-operator RG with scoped closure obstruction; native autonomous RG remains open.",
+    "L44": "Executed controller/reset clocks distinguished from intrinsic native or physical relaxation.",
+    "Q02": "Native frozen-wave bridge and declared Gibbs reference criticality separated.",
+    "Q06": "Finite declared Otto/Carnot-type reference, two reference GIFs, native calibration and ideal/native comparison boundary retained.",
+    "Q30": "Held-out collapse belongs to declared uniform Gibbs special case; native critical collapse not promoted.",
+    "Q36": "Explicit declared spatial state entanglement and same-diagonal/probe controls; native coherence remains unidentified.",
+    "Q43": "Two canonical figures, independently calibrated software ratio and finite readout; absolute physical action remains open."
+  },
+  "reviewer": "/root/closure_review",
+  "sample_bytes_checked": {
+    "evidence/R114/ATLAS_SUPPLEMENT114.json": "fef66c0122ba51fc52039ab436bd0c4f283acb1b6ab745fd7e109011f2df1726",
+    "evidence/R114/Q36_CANONICAL114.html": "e040816a3d3b4f7d3179fee243d44d060deb042394b9cf0fb98a419bc1af6a1e",
+    "evidence/R114/RESULTS_KO.md": "66191bd5beafa349e1c9b4cbf036ac949631160f285618bc52afdae2e91aeff0",
+    "evidence/R114/THEORY.md": "abfc6b8f68016764fd731d53bf307f00782c8517b2da41be012e6f54fab87bdb",
+    "evidence/R114/plots/Q36_entropy_scaling_actual_spatial_states.pdf": "9aa3a29f4933e462bc8cb6d386d93eff605dd502e4b73e00159d4ccd09bf5a38",
+    "evidence/R114/plots/Q36_entropy_scaling_actual_spatial_states.png": "bf5839464f467eca0bfda0efaa6ec99a1f318beb329e6853f22b3464f554c6e8",
+    "evidence/R114/plots/Q36_native_diagonal_and_spatial_cut_controls.pdf": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+    "evidence/R114/plots/Q36_native_diagonal_and_spatial_cut_controls.png": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+    "evidence/R115/ATLAS_SUPPLEMENT115.json": "fad8d91c6f2199937dd6c721a0d1af5c0b604146460bff54d43f4506f09b8280",
+    "evidence/R115/Q02_CANONICAL115.html": "1ccae637732e783d4758eab5bbf8d444a54bb3e22d8612219fd34cd37bd01085",
+    "evidence/R115/Q30_CANONICAL115.html": "eae1450cb285549d44487390ce771c1fe02446d321cb56f7c1ea159f23a0e0e3",
+    "evidence/R115/RESULTS_KO.md": "a51cb562c80da7b23b0ab86798a524f13f7fbcb40e23367e91b8561adf9ffbd9",
+    "evidence/R115/THEORY.md": "11fb9fa67790bb644b3be7b6d92712bcaf5b5b0d0e11c91acfda9e5d9fc79955",
+    "evidence/R115/plots/Q02_actual_spatial_control_phase_response.pdf": "097f5365d5e8c4a5816d28a0ebcb8eb7f0cf69332a473b1c8ac7418aa8d42c84",
+    "evidence/R115/plots/Q02_actual_spatial_control_phase_response.png": "eee5b6b93bbd8e0c76ce14096c8d2818206a565792a4a72fb6c909cf590e6a27",
+    "evidence/R115/plots/Q30_heldout_controlled_critical_collapse.pdf": "41e7788d15e0e64b2c8553efd8b718c41327c5d1fa20c64a21395c7bb9146213",
+    "evidence/R115/plots/Q30_heldout_controlled_critical_collapse.png": "75f0467b7abc0b0d91191011ab655f71adb1044f7d7c7ce4ee33e2aa1e5bd871",
+    "evidence/R115/plots/critical_native_field_bias_and_exponent_controls.pdf": "bd2c713b337cd0a51d51e2d01e206024a889a0f581bc170dc0e5fcbbbd403e71",
+    "evidence/R115/plots/critical_native_field_bias_and_exponent_controls.png": "c071b4a5c2f6685742a1144249e7adf76d8fe2d940252b1df2541a3fb3cf5bb1",
+    "evidence/R115/plots/critical_native_width4_contact_limit.pdf": "438d7a4183dc24ef27d3959beb36ec439179b22e8817e3899aa6b02ebe7baded",
+    "evidence/R115/plots/critical_native_width4_contact_limit.png": "6c44fe4e6d40651d32fbb5b56209eed367e8c8c9ceb4ab9671b9ddb468ba7aea",
+    "evidence/R117/ATLAS_SUPPLEMENT117.json": "47ad96e3ac1663efcffbb51a0fc0802897762ad725523eec783d68577dbcea78",
+    "evidence/R117/L44_CANONICAL117.html": "2408df040c6a0096cfe729733fb2fcbefb9d3c35029beb2efd1e35f303cb7c94",
+    "evidence/R117/RESULTS_KO.md": "4c969e0cea23feada62b9855f34c1c3f1a058865122f9fa2587932155ffe953b",
+    "evidence/R117/THEORY.md": "753e06cb9e625f7354da58bb7b76e1e4a33b526ccdbfaff478ecc59f96f0fb98",
+    "evidence/R117/plots/L44_independent_regenerative_clock_relaxation.pdf": "71d3b49bf166d54cfcd7258cb8f62a51ef0f5626dd0f38bdabc463afeeb5b965",
+    "evidence/R117/plots/L44_independent_regenerative_clock_relaxation.png": "691b49fdb792530eb5587fab64b3381f7e3f1a3d93f6aa4fa6ea1cdfa6c954db",
+    "evidence/R117/plots/L44_relaxation_spectrum_geometry_controls.pdf": "4f35b2cb49cd11b76464ff73ad095183fb19d4c9a3caa3a71e82e5f01556eb23",
+    "evidence/R117/plots/L44_relaxation_spectrum_geometry_controls.png": "4dda43bfb204a4253696ae8f1f6902fa549f4fede421333c51b145d37a2bbbf1",
+    "evidence/R130/ITEM_REPORTS130.json": "e2ae189d71ff95c2d25cbde1bdee3c280b4c6bc1a9965653d3a1cd1d9fa407e4",
+    "evidence/R130/RESULTS_KO.md": "e61dc1a300301d9bea22732cf8d745fec7592e733676b141e18380e366903da9",
+    "evidence/R130/THEORY.md": "7a8fc5a50b5d15fdb13e4497fe2d20c55457d4a705aa73efd4f5efe2445d42ab",
+    "evidence/R130/plots/L07_declared_reference_exponents.pdf": "584820dc0f23e738fc9e91ac4b732b9d37f9e663d5dce7284cfabd25f4b61651",
+    "evidence/R130/plots/L07_declared_reference_exponents.png": "ad9576767b646d8347b60c35a27e7de5cf4da285818c2413fe718ced7c241802",
+    "evidence/R130/reports/L07.md": "38fd2f2a1b880dadf14214de37a59b4775f5c841f92b9b4dd0888c93b376e2b9",
+    "evidence/R131/ITEM_REPORTS131.json": "a99681bda16a4f79a43893ac497cf4f6c5501c04fb80d2114e2feb8e3cb728e6",
+    "evidence/R131/RESULTS_KO.md": "e88d63b23206b779305e2013cb34f965a785c7adaa8dfdcf73e31b1ebb5d4a94",
+    "evidence/R131/THEORY.md": "21cd9fca8224936c4e3fd8610a9604a9d2f3ca9a5ad4ead5b35d4437a9babe97",
+    "evidence/R131/plots/L37_rg_fixed_loci_and_closure.pdf": "3ab150ccaf6628576abb6a54df0546a90ec0487ad876116f7c20e173eea7be8b",
+    "evidence/R131/plots/L37_rg_fixed_loci_and_closure.png": "531a323d3e8afd3bcba044dbabe5e14dac115beec0f0f3a3ebb4a49b92c1f34a",
+    "evidence/R131/reports/L37.md": "58a1e890272e38e51d091ff27ab5f5d620e5e886c0bc87e4d775dbe7c2a9380d",
+    "evidence/R132/ITEM_REPORTS132.json": "d630e9e57a0272730ba51051f31a664bd58e03d4b0bae83be37d24b6e430193c",
+    "evidence/R132/RESULTS_KO.md": "3f956114bec488124a2c0eb8fdf09eaf5c5a07791083b6f72f9d883a7fd70332",
+    "evidence/R132/THEORY.md": "d739c1159b0da348610120cc50393c1c3c67cc4640656013101321d262d3b568",
+    "evidence/R132/plots/Q06_finite_cycles_and_native_boundary.pdf": "026d08afb876c308f373a8053f24be44a01876f15dcec39ce38950b1af2ac170",
+    "evidence/R132/plots/Q06_finite_cycles_and_native_boundary.png": "fbf755fecc07c17a53112032b087f594a34692bee85dabc90188004f10a6a6a3",
+    "evidence/R132/reports/Q06.md": "b8ec9cb1c9aa7ec9cad76548ce57173a7049f8a41d132e2a2c6131865c09a233",
+    "evidence/R133/ITEM_REPORTS133.json": "412a6738895e286d70d580325c1ac8032c8a7327bd430b1b0953877c679c4937",
+    "evidence/R133/RESULTS_KO.md": "12460bb7cde64826b127d424d1ca91622000ae68a698e2a6ef5ed5b56714f12d",
+    "evidence/R133/THEORY.md": "d66586874507b42dbecf57ff9b1ff40a5f8b70765b8b65fdf456738bb2611806",
+    "evidence/R133/plots/Q43_calibrated_coherent_response.pdf": "a5bc12feb28183f396c2e1e5ecaaadd161722ea6a543dd6791cccbdcd32db3fe",
+    "evidence/R133/plots/Q43_calibrated_coherent_response.png": "2df6fe11504b65947f38b3264a04d92725bfe5cf4f0847e1072fe4fd177d0365",
+    "evidence/R133/plots/Q43_path_action_and_limit.pdf": "9dfa1dab5dfeb0e3ba7f5b801093fcc77041be85908b61cb29b56236619d8744",
+    "evidence/R133/plots/Q43_path_action_and_limit.png": "c6c14d963a03921df19fcf1f300f023f12ac463fc244758f4ef5b96a97d1c201",
+    "evidence/R133/reports/Q43.md": "8c96b0f9afde1ebf2e10a5886171724715ee2aa1e30877b5d683e6199142309c",
+    "historical/R109/evidence/R79/ORIGINAL_OUTPUT_EVIDENCE79.csv": "acede13584e2a90e33f68b7b156daae81d86277eb743e63f2121b0d0da13955b",
+    "historical/R109/evidence/R79/RESULTS_KO.md": "936f75d671c3631b7787fa2e3e1031245d3ebf4548f93f035a00f8bd13ca3434",
+    "historical/R109/evidence/R79/THEORY.md": "c2df59b7f8e38b39b6c0fc13cb8b36dc7a5bef8e2d90ef32bf7004369d75bee4",
+    "historical/R109/evidence/R91/ITEM_RECONSTRUCTION91.json": "e7059bb41cc2c3b3f9eeed90b47d504fa44395ef51f9aeea290fa85612bacdd3",
+    "historical/R109/evidence/R91/RESULTS_KO.md": "5f12ed888c5c94df4e1326745e76d11d7010142d40d407a383725a24e23bafd7",
+    "historical/R109/evidence/R91/THEORY.md": "dc1da4166efc2074d3939ef3a275c793dff6a8219dd686f2dd691583198463bb",
+    "historical/R109/figures/R79/L31_honest_physics_summary.pdf": "c89f1e8c45c8032979c8360977d2daa90d2005a1608259a55832209b132a68aa",
+    "historical/R109/figures/R79/L31_honest_physics_summary.png": "f846ec6924aa3712d544b3598fdcd71d5d4fd515b484ba0837717187e1112248",
+    "historical/R109/figures/R79/original_item_quality_matrix.pdf": "dba99974614b9be719b02da0ce867cf4561e1cfd91af7fc9416fa96bcd8f8492",
+    "historical/R109/figures/R79/original_item_quality_matrix.png": "2dcf95b82247b456befb0819ec3f216633dd22b2ba5a75a1bbccd45d596e76a3",
+    "historical/R109/figures/R91/G01_energy_evolution.pdf": "5ebb3442c664117f7b51e87b6b3676cdef2c142f3ab9e2adb4e138fe4b885ec5",
+    "historical/R109/figures/R91/G01_energy_evolution.png": "56bf7eec86ef6a60279dbb6b420d5bd426a9bce0299b3b7f363d5262af1f8ce0",
+    "historical/R109/items/G01.html": "2879978c89b5714029f5f7f2f5a5a3db256ec282ab975789a9a61e239d23db23",
+    "historical/R109/items/L31.html": "21e3dd56dca7cc9ad9106610b72cdd3e9b6eb1d8ae11e45f5d82c1b3ef4728d3",
+    "historical/R109/original_spans/G01.txt": "0db9fb443185ec5e405aace47af32793a79614aaa5bcebb590ea84b392179bd3",
+    "historical/R109/original_spans/L07.txt": "2a1463e71f080723a71c620a59138c1d3e9ce984fde1bc3ee2a4b0638bf6c936",
+    "historical/R109/original_spans/L31.txt": "a8df5bab77888b1f9873f5422f260feb6b5a171989153a16a80e0f5d38d8c8c3",
+    "historical/R109/original_spans/L37.txt": "0013291bcb9892bef46b3bdcb913c94961d052b522ba09ed6e5788741faadd01",
+    "historical/R109/original_spans/L44.txt": "995f953c84f39298aa3088d62cb2715a6e0a2b42cfa5a63373ce04e828dc9045",
+    "historical/R109/original_spans/Q02.txt": "8426d6f3e1730497d9ad435d744d8eadb917bc8408d2e979f68ea204ec6ceded",
+    "historical/R109/original_spans/Q06.txt": "e775a3f53bb5b5dd70cca24f31128e1067304e4e47c22efc567aca15d5b2852e",
+    "historical/R109/original_spans/Q30.txt": "248cf2408956d21b3bfbaee899c27a16ef3487c442d802693c66365e3a766470",
+    "historical/R109/original_spans/Q36.txt": "1f482acee482e5504c7d50584779b985a77a9b7750b5c7542fac5a56fe8fe13b",
+    "historical/R109/original_spans/Q43.txt": "0aaf04cb0bad112e20070bfb317381000adfcbb2b9a54dad6527c9bac15e9d61"
+  },
+  "sample_external_links_not_network_checked": 67,
+  "sample_items": [
+    "G01",
+    "L31",
+    "Q36",
+    "Q02",
+    "Q30",
+    "L44",
+    "L07",
+    "L37",
+    "Q06",
+    "Q43"
+  ],
+  "sample_local_links_checked": 1751,
+  "sample_pages": [
+    {
+      "local_links": 18,
+      "path": "deliverable/items/G01.html",
+      "sha256": "61d58b8c2873eca0523d460a02d292f2a24dfb2836baa89ae8cff7af01826b22"
+    },
+    {
+      "local_links": 22,
+      "path": "deliverable/items/L31.html",
+      "sha256": "c87dd31c13e99383c131cce3707c109e71dfb191da31ba38d1cf612b86f368ce"
+    },
+    {
+      "local_links": 25,
+      "path": "deliverable/items/Q36.html",
+      "sha256": "970381cfcec0f959a5ef80004c1f04ba4339a07b788a4ec7be8f21226ee3845b"
+    },
+    {
+      "local_links": 29,
+      "path": "deliverable/items/Q02.html",
+      "sha256": "217eec656e090820bd837d249811f2483dd8efa1a1459e5d533e6b2d8c523fa1"
+    },
+    {
+      "local_links": 25,
+      "path": "deliverable/items/Q30.html",
+      "sha256": "56196b1550f763ea86fa221ac4c0e9b3bc24c2b338181bdc9153387f7e1cd971"
+    },
+    {
+      "local_links": 31,
+      "path": "deliverable/items/L44.html",
+      "sha256": "254c171505d61be1aa2512c32cbad447671bf9066e6fe3481521d80e706261a7"
+    },
+    {
+      "local_links": 44,
+      "path": "deliverable/items/L07.html",
+      "sha256": "d7855f9a43eb45fe9079c424b0b9a7846bdd0ca78b6928826fafe3afe49d1405"
+    },
+    {
+      "local_links": 40,
+      "path": "deliverable/items/L37.html",
+      "sha256": "55a726770c7bf7ab199168cae2cf09e5d80da4228016873fbf4642d9d949201e"
+    },
+    {
+      "local_links": 25,
+      "path": "deliverable/items/Q06.html",
+      "sha256": "15ada7318445edefe180a83857d73de8930ab5a350030ce5a84a42017e01141f"
+    },
+    {
+      "local_links": 32,
+      "path": "deliverable/items/Q43.html",
+      "sha256": "96838e50defa47752e373d57e39c0af294c806bd2e0b457965e672125e6bef77"
+    },
+    {
+      "local_links": 131,
+      "path": "deliverable/index.html",
+      "sha256": "1f05cde886a2121eaa2169b4e3bf8fb3c1c9ddc96b262999456e18268a98dbca"
+    },
+    {
+      "local_links": 54,
+      "path": "deliverable/study.html",
+      "sha256": "2cd358b922c1a63c92a28e128e751f678f8894f38b73ea9245da8de7ca59fe36"
+    },
+    {
+      "local_links": 1265,
+      "path": "deliverable/claims.html",
+      "sha256": "c8bb4bf149697838e8ead5a757f04f1478bd6688507c29af7639c7bb09834573"
+    },
+    {
+      "local_links": 10,
+      "path": "deliverable/reproduce.html",
+      "sha256": "def834adb437f397d21b8aa441d5e0eb9e8fad2ea563dd93c651f8ba45d3c137"
+    }
+  ],
+  "schema": "mqft_complementary_surface_review134_v1",
+  "status": "PASS_SCOPED_CURRENT_SURFACES"
+}

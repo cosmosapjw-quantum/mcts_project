@@ -1,0 +1,2065 @@
+{
+  "archives": {
+    "mcts_study.zip": "40057e44a49097a552933791a434afd075ac086d507a3af519e727af54ee61a4",
+    "omoknuni_quantum-main.zip": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+    "quantum.zip": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9"
+  },
+  "authority": "R69 archived source spans and critical/ensemble study documents",
+  "items": [
+    {
+      "acceptance": "Reproduce independent c_puct/selector-beta scans with order parameters and critical-point uncertainty, actual persistent features if defined.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L01",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/cpuct_phase_transition_validator.py",
+      "member_sha": "90a4debefc048a9ebced62aa20df3faca01c166f3e1aef15629eedbfc919ab82",
+      "source_excerpt": [
+        "    def _generate_comprehensive_plots(self, dynamics_data: Dict[float, List[Any]], ",
+        "                                    transitions: List[PhaseTransitionPoint],",
+        "                                    critical_analysis: Dict[str, Any],",
+        "                                    hysteresis_analysis: Dict[str, Any],",
+        "                                    topo_analysis: Dict[str, Any]) -> Dict[str, str]:",
+        "        \"\"\"Generate comprehensive phase transition plots\"\"\"",
+        "        ",
+        "        plt.style.use('seaborn-v0_8')",
+        "        ",
+        "        # Main phase diagram",
+        "        fig, axes = plt.subplots(2, 3, figsize=(18, 12))",
+        "        fig.suptitle('c_puct Phase Transition Analysis', fontsize=16, fontweight='bold')",
+        "        ",
+        "        # Plot 1: Order parameter vs c_puct",
+        "        ax1 = axes[0, 0]",
+        "        if self.phase_data['cpuct_values'] and self.phase_data['order_parameters']:",
+        "            cpuct_vals = np.array(self.phase_data['cpuct_values'])",
+        "            order_params = np.array(self.phase_data['order_parameters'])",
+        "            ",
+        "            sort_idx = np.argsort(cpuct_vals)",
+        "            cpuct_vals = cpuct_vals[sort_idx]",
+        "            order_params = order_params[sort_idx]",
+        "            ",
+        "            ax1.plot(cpuct_vals, order_params, 'b-', linewidth=2, label='Order Parameter')",
+        "            ",
+        "            # Mark phase transitions",
+        "            for transition in transitions:",
+        "                ax1.axvline(transition.cpuct_critical, color='red', linestyle='--', ",
+        "                           label=f'Transition (c_puct={transition.cpuct_critical:.3f})')",
+        "            ",
+        "            ax1.set_xlabel('c_puct')",
+        "            ax1.set_ylabel('Order Parameter')",
+        "            ax1.set_title('Order Parameter vs c_puct')",
+        "            ax1.legend()",
+        "            ax1.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 2: Critical exponents",
+        "        ax2 = axes[0, 1]",
+        "        if critical_analysis:",
+        "            transition_points = []",
+        "            beta_exponents = []",
+        "            ",
+        "            for key, data in critical_analysis.items():",
+        "                if 'cpuct_critical' in data and 'beta_exponent' in data:",
+        "                    transition_points.append(data['cpuct_critical'])",
+        "                    beta_exponents.append(data['beta_exponent'])",
+        "            ",
+        "            if transition_points:",
+        "                ax2.scatter(transition_points, beta_exponents, c='red', s=100, alpha=0.7)",
+        "                ax2.axhline(0.5, color='gray', linestyle='--', alpha=0.5, label='Ising \u03b2=0.5')",
+        "                ax2.set_xlabel('c_puct critical')",
+        "                ax2.set_ylabel('\u03b2 exponent')",
+        "                ax2.set_title('Critical Exponents')",
+        "                ax2.legend()",
+        "                ax2.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 3: Topological invariants",
+        "        ax3 = axes[0, 2]",
+        "        if topo_analysis:",
+        "            cpuct_topo = []",
+        "            betti_0 = []",
+        "            betti_1 = []",
+        "            ",
+        "            for cpuct, data in topo_analysis.items():",
+        "                cpuct_topo.append(cpuct)",
+        "                betti_0.append(data.get('n_persistent_features', 0))",
+        "                betti_1.append(data.get('n_critical_points', 0))",
+        "            ",
+        "            if cpuct_topo:",
+        "                ax3.plot(cpuct_topo, betti_0, 'g-', label='Features', linewidth=2)",
+        "                ax3.plot(cpuct_topo, betti_1, 'b-', label='Critical Points', linewidth=2)",
+        "                ax3.set_xlabel('c_puct')",
+        "                ax3.set_ylabel('Count')",
+        "                ax3.set_title('Topological Invariants')",
+        "                ax3.legend()",
+        "                ax3.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 4: Phase diagram",
+        "        ax4 = axes[1, 0]",
+        "        if len(self.phase_data['cpuct_values']) > 1:",
+        "            cpuct_vals = np.array(self.phase_data['cpuct_values'])",
+        "            order_params = np.array(self.phase_data['order_parameters'])",
+        "            ",
+        "            # Create phase regions",
+        "            phase_regions = np.zeros_like(cpuct_vals)",
+        "            for i, transition in enumerate(transitions):",
+        "                phase_regions[cpuct_vals > transition.cpuct_critical] = i + 1",
+        "            ",
+        "            scatter = ax4.scatter(cpuct_vals, order_params, c=phase_regions, ",
+        "                                cmap='viridis', alpha=0.7, s=50)",
+        "            ax4.set_xlabel('c_puct')",
+        "            ax4.set_ylabel('Order Parameter')",
+        "            ax4.set_title('Phase Diagram')",
+        "            plt.colorbar(scatter, ax=ax4, label='Phase')",
+        "        ",
+        "        # Plot 5: Derivative analysis",
+        "        ax5 = axes[1, 1]",
+        "        if len(self.phase_data['order_parameters']) > 3:",
+        "            cpuct_vals = np.array(self.phase_data['cpuct_values'])",
+        "            order_params = np.array(self.phase_data['order_parameters'])",
+        "            ",
+        "            sort_idx = np.argsort(cpuct_vals)",
+        "            cpuct_vals = cpuct_vals[sort_idx]",
+        "            order_params = order_params[sort_idx]",
+        "            ",
+        "            derivatives = np.gradient(order_params, cpuct_vals)",
+        "            ",
+        "            ax5.plot(cpuct_vals, derivatives, 'r-', linewidth=2)",
+        "            ax5.axhline(0, color='black', linestyle='-', alpha=0.3)",
+        "            ax5.set_xlabel('c_puct')",
+        "            ax5.set_ylabel('d\u03c8/dc_puct')",
+        "            ax5.set_title('Order Parameter Derivative')",
+        "            ax5.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 6: Summary statistics",
+        "        ax6 = axes[1, 2]",
+        "        summary_text = f\"Phase Transition Analysis Summary\\n\\n\"",
+        "        summary_text += f\"c_puct range: {self.config.cpuct_range[0]:.1f} - {self.config.cpuct_range[1]:.1f}\\n\"",
+        "        summary_text += f\"Resolution: {self.config.cpuct_resolution} points\\n\"",
+        "        summary_text += f\"Games per point: {self.config.games_per_point}\\n\\n\"",
+        "        summary_text += f\"Phase transitions detected: {len(transitions)}\\n\"",
+        "        ",
+        "        for i, transition in enumerate(transitions):",
+        "            summary_text += f\"  Transition {i+1}: c_puct = {transition.cpuct_critical:.3f}\\n\"",
+        "            summary_text += f\"    Type: {transition.transition_type}\\n\"",
+        "            summary_text += f\"    Confidence: {transition.confidence:.3f}\\n\"",
+        "        ",
+        "        ax6.text(0.05, 0.95, summary_text, transform=ax6.transAxes, ",
+        "                fontsize=10, verticalalignment='top', fontfamily='monospace')",
+        "        ax6.set_xlim(0, 1)",
+        "        ax6.set_ylim(0, 1)",
+        "        ax6.axis('off')",
+        "        ",
+        "        plt.tight_layout()",
+        "        ",
+        "        # Save plot",
+        "        plot_path = self.output_dir / 'cpuct_phase_transitions.png'",
+        "        plt.savefig(plot_path, dpi=300, bbox_inches='tight')",
+        "        plt.close()",
+        "        ",
+        "        return {'comprehensive_phase_analysis': str(plot_path)}"
+      ],
+      "source_function": "_generate_comprehensive_plots",
+      "span": [
+        480,
+        620
+      ]
+    },
+    {
+      "acceptance": "Resolve internal peaks and scaling limit, infer exponents with uncertainty and corrections against null/crossover.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L07",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _plot_critical_phenomena(self, ax):",
+        "        \"\"\"Plot critical phenomena results\"\"\"",
+        "        if 'critical_exponents' not in self.results['statistical_mechanics']:",
+        "            ax.text(0.5, 0.5, 'No critical exponent data', ha='center', va='center')",
+        "            ax.set_title('Critical Phenomena')",
+        "            return",
+        "            ",
+        "        exps = self.results['statistical_mechanics']['critical_exponents']",
+        "        ",
+        "        # Bar plot of exponents",
+        "        names = ['\u03b2/\u03bd', '\u03b3/\u03bd', '\u03bd']",
+        "        values = [exps.get('beta_over_nu', 0), ",
+        "                 exps.get('gamma_over_nu', 0),",
+        "                 exps.get('nu', 0)]",
+        "        ",
+        "        ax.bar(names, values, alpha=0.7)",
+        "        ax.set_ylabel('Exponent Value')",
+        "        ax.set_title('Critical Exponents')",
+        "        ax.grid(True, alpha=0.3, axis='y')"
+      ],
+      "source_function": "_plot_critical_phenomena",
+      "span": [
+        1717,
+        1735
+      ]
+    },
+    {
+      "acceptance": "Compute order, susceptibility and connected distance covariance for independent L,B; quantify valid scaling window and uncertainty.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L14",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_critical_phenomena_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate honest critical phenomena plots from actual measurements\"\"\"",
+        "        fig, axes = plt.subplots(2, 3, figsize=(16, 10))",
+        "        fig.suptitle('Critical Phenomena Analysis: Measurements Only', fontsize=16)",
+        "        ",
+        "        # Import honest plotter",
+        "        try:",
+        "            from .honest_plots import HonestPlotter",
+        "        except ImportError:",
+        "            from honest_plots import HonestPlotter",
+        "        honest_plotter = HonestPlotter(self.results, self.config.output_dir)",
+        "        ",
+        "        # Plot 1: Finite-size scaling from subtrees (if available)",
+        "        ax = axes[0, 0]",
+        "        finite_size_data = self.results.get('statistical_mechanics', {}).get('finite_size_scaling', [])",
+        "        ",
+        "        if finite_size_data and len(finite_size_data) > 0:",
+        "            # Plot actual finite-size measurements from subtree analysis",
+        "            sizes = [d['size'] for d in finite_size_data if 'size' in d]",
+        "            order_params = [d.get('order_parameter', d.get('order_param', 0)) for d in finite_size_data]",
+        "            ",
+        "            if sizes and order_params and len(sizes) == len(order_params):",
+        "                ax.scatter(sizes, order_params, c='blue', s=50, alpha=0.7, label='Measured')",
+        "            ",
+        "            # Try to fit power law if enough points",
+        "            if len(sizes) >= 4:",
+        "                try:",
+        "                    # Fit m ~ L^(-\u03b2/\u03bd)",
+        "                    log_sizes = np.log(sizes)",
+        "                    log_order = np.log(order_params)",
+        "                    p = np.polyfit(log_sizes, log_order, 1)",
+        "                    beta_over_nu = -p[0]",
+        "                    ",
+        "                    # Plot fit",
+        "                    size_fit = np.logspace(np.log10(min(sizes)), np.log10(max(sizes)), 50)",
+        "                    order_fit = np.exp(p[1]) * size_fit**p[0]",
+        "                    ax.plot(size_fit, order_fit, 'b-', alpha=0.5, ",
+        "                           label=f'Fit: \u03b2/\u03bd = {beta_over_nu:.3f}')",
+        "                except:",
+        "                    pass",
+        "            ",
+        "            ax.set_xscale('log')",
+        "            ax.set_yscale('log')",
+        "            ax.set_xlabel('Subtree Size L')",
+        "            ax.set_ylabel('Order Parameter m')",
+        "            ax.set_title('Finite-Size Scaling (Subtree Analysis)')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3, which='both')",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No finite-size data\\n(Need trajectory with depth info)')",
+        "            ax.set_xlabel('System Size L')",
+        "            ax.set_ylabel('Order Parameter m')",
+        "            ax.set_title('Finite-Size Scaling')",
+        "        ",
+        "        # Plot 2: Critical exponents (measured vs theory)",
+        "        ax = axes[0, 1]",
+        "        honest_plotter.plot_critical_exponents(ax)",
+        "        ",
+        "        # Plot 3: Critical point measurements",
+        "        ax = axes[0, 2]",
+        "        critical_points = self.results.get('statistical_mechanics', {}).get('critical_points', [])",
+        "        ",
+        "        if critical_points and len(critical_points) > 0:",
+        "            # Plot measured critical points",
+        "            positions = [cp['position'] for cp in critical_points]",
+        "            temps = [cp.get('temperature', np.nan) for cp in critical_points]",
+        "            ",
+        "            # Remove NaN values",
+        "            valid_data = [(p, t) for p, t in zip(positions, temps) if not np.isnan(t)]",
+        "            ",
+        "            if valid_data:",
+        "                positions, temps = zip(*valid_data)",
+        "                ax.scatter(positions, temps, c='red', s=50, alpha=0.7)",
+        "                ",
+        "                # Add mean line",
+        "                mean_temp = np.mean(temps)",
+        "                ax.axhline(mean_temp, color='red', linestyle='--', alpha=0.5,",
+        "                          label=f'Mean Tc = {mean_temp:.3f}')",
+        "                ",
+        "                ax.set_xlabel('Simulation Step')",
+        "                ax.set_ylabel('Critical Temperature')",
+        "                ax.set_title('Critical Points Found')",
+        "                ax.legend()",
+        "                ax.grid(True, alpha=0.3)",
+        "                honest_plotter.add_measurement_label(ax)",
+        "            else:",
+        "                honest_plotter.add_no_data_label(ax, 'No valid critical points')",
+        "                ax.set_title('Critical Point Detection')",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No critical points detected')",
+        "            ax.set_title('Critical Point Detection')",
+        "        ",
+        "        # Plot 4: Scaling collapse (only if measured)",
+        "        ax = axes[1, 0]",
+        "        scaling_data = self.results.get('statistical_mechanics', {}).get('scaling_collapse', [])",
+        "        ",
+        "        if scaling_data and len(scaling_data) > 0:",
+        "            # Plot actual scaling collapse from measurements",
+        "            for dataset in scaling_data:",
+        "                L = dataset['size']",
+        "                x_scaled = dataset['scaled_variable']",
+        "                y_scaled = dataset['scaled_observable']",
+        "                ax.plot(x_scaled, y_scaled, 'o-', alpha=0.7, label=f'L={L}')",
+        "            ",
+        "            ax.set_xlabel('Scaled Variable \u03c4L^(1/\u03bd)')",
+        "            ax.set_ylabel('Scaled Observable')",
+        "            ax.set_title('Scaling Collapse (Measured)')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No scaling collapse data')",
+        "            ax.set_xlabel('Scaled Variable')",
+        "            ax.set_ylabel('Scaled Observable')",
+        "            ax.set_title('Scaling Collapse')",
+        "        ",
+        "        # Plot 5: Correlation function decay (if measured)",
+        "        ax = axes[1, 1]",
+        "        correlation_data = self.results.get('statistical_mechanics', {}).get('correlation_functions', [])",
+        "        ",
+        "        if correlation_data and len(correlation_data) > 0:",
+        "            # Plot measured correlation functions",
+        "            for corr in correlation_data[:5]:  # Show first 5",
+        "                distances = corr['distances']",
+        "                correlations = corr['correlations']",
+        "                temp = corr.get('temperature', 'unknown')",
+        "                ax.semilogy(distances, np.abs(correlations), 'o-', alpha=0.7,",
+        "                           label=f'T={temp}')",
+        "            ",
+        "            ax.set_xlabel('Distance r')",
+        "            ax.set_ylabel('|C(r)|')",
+        "            ax.set_title('Correlation Function Decay')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No correlation measurements')",
+        "            ax.set_xlabel('Distance r')",
+        "            ax.set_ylabel('Correlation C(r)')",
+        "            ax.set_title('Correlation Functions')",
+        "        ",
+        "        # Plot 6: Susceptibility measurements",
+        "        ax = axes[1, 2]",
+        "        susceptibility_data = self.results.get('statistical_mechanics', {}).get('susceptibility', [])",
+        "        ",
+        "        if susceptibility_data and len(susceptibility_data) > 0:",
+        "            # Plot measured susceptibility",
+        "            temps = [s['temperature'] for s in susceptibility_data]",
+        "            chi_vals = [s['susceptibility'] for s in susceptibility_data]",
+        "            ",
+        "            ax.scatter(temps, chi_vals, c='green', s=50, alpha=0.7)",
+        "            ",
+        "            # Find peak (critical point)",
+        "            if len(chi_vals) >= 5:",
+        "                max_idx = np.argmax(chi_vals)",
+        "                ax.axvline(temps[max_idx], color='red', linestyle='--', alpha=0.5,",
+        "                          label=f'Peak at T={temps[max_idx]:.3f}')",
+        "            ",
+        "            ax.set_xlabel('Temperature')",
+        "            ax.set_ylabel('Susceptibility \u03c7')",
+        "            ax.set_title('Susceptibility Measurements')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No susceptibility data')",
+        "            ax.set_xlabel('Temperature')",
+        "            ax.set_ylabel('Susceptibility \u03c7')",
+        "            ax.set_title('Susceptibility Analysis')",
+        "        ",
+        "        plt.tight_layout()",
+        "        critical_path = self.config.output_dir / 'critical_phenomena_analysis.png'",
+        "        fig.savefig(critical_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return {'critical_phenomena': str(critical_path)}"
+      ],
+      "source_function": "_generate_critical_phenomena_plots",
+      "span": [
+        1918,
+        2094
+      ]
+    },
+    {
+      "acceptance": "Replace assumed phase boundaries by independent control scan, phase observable, correlation length and entropy-production definition; test crossover.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L17",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_phase_transition_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate honest phase transition detection and visualization\"\"\"",
+        "        fig, axes = plt.subplots(2, 3, figsize=(16, 10))",
+        "        fig.suptitle('Phase Transition Analysis: MCTS Measurements vs Theory', fontsize=16)",
+        "        ",
+        "        # Import honest plotter",
+        "        try:",
+        "            from .honest_plots import HonestPlotter",
+        "        except ImportError:",
+        "            from honest_plots import HonestPlotter",
+        "        honest_plotter = HonestPlotter(self.results, self.config.output_dir)",
+        "        ",
+        "        # Plot 1: Order parameter evolution (MEASUREMENTS ONLY)",
+        "        ax = axes[0, 0]",
+        "        honest_plotter.plot_phase_transitions(ax)",
+        "        ",
+        "        # Plot 2: Temperature extraction from MCTS data",
+        "        ax = axes[0, 1]",
+        "        honest_plotter.plot_temperature_extraction(ax)",
+        "        ",
+        "        # Plot 3: Temperature scaling with simulations",
+        "        ax = axes[0, 2]",
+        "        honest_plotter.plot_temperature_scaling(ax)",
+        "        ",
+        "        # Plot 4: Critical exponents (only if measured)",
+        "        ax = axes[1, 0]",
+        "        honest_plotter.plot_critical_exponents(ax)",
+        "        ",
+        "        # Plot 5: Correlation length (measured if available)",
+        "        ax = axes[1, 1]",
+        "        correlation_data = self.results.get('statistical_mechanics', {}).get('correlation_length', [])",
+        "        ",
+        "        if correlation_data and len(correlation_data) > 0:",
+        "            # Plot measured correlation length",
+        "            temps_corr = [c['temperature'] for c in correlation_data]",
+        "            xi_vals = [c['correlation_length'] for c in correlation_data]",
+        "            ",
+        "            ax.scatter(temps_corr, xi_vals, c='green', s=50, alpha=0.7, label='Measured')",
+        "            ",
+        "            # Fit power law if enough points",
+        "            if len(temps_corr) >= 5:",
+        "                try:",
+        "                    # Try to find critical point by fitting divergence",
+        "                    from scipy.optimize import curve_fit",
+        "                    def power_law(T, Tc, nu, A):",
+        "                        return A * np.abs(T - Tc + 1e-10)**(-nu)",
+        "                    ",
+        "                    popt, _ = curve_fit(power_law, temps_corr, xi_vals, ",
+        "                                      bounds=([0.5, 0.5, 0.1], [2.0, 2.0, 10.0]))",
+        "                    Tc_fit, nu_fit, A_fit = popt",
+        "                    ",
+        "                    T_fit = np.linspace(min(temps_corr), max(temps_corr), 100)",
+        "                    xi_fit = power_law(T_fit, Tc_fit, nu_fit, A_fit)",
+        "                    ax.plot(T_fit, xi_fit, 'g-', alpha=0.5, ",
+        "                           label=f'Fitted: \u03be \u221d |T-Tc|^{-nu_fit:.2f}')",
+        "                    ax.axvline(Tc_fit, color='red', linestyle='--', alpha=0.5, ",
+        "                             label=f'Tc = {Tc_fit:.2f}')",
+        "                except:",
+        "                    pass",
+        "            ",
+        "            ax.set_xlabel('Measured Temperature')",
+        "            ax.set_ylabel('Correlation Length \u03be')",
+        "            ax.set_title('Correlation Length Measurements')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            honest_plotter.add_measurement_label(ax)",
+        "        else:",
+        "            # No measurements available",
+        "            honest_plotter.add_no_data_label(ax, 'No correlation measurements')",
+        "            ax.set_xlabel('Temperature')",
+        "            ax.set_ylabel('Correlation Length \u03be')",
+        "            ax.set_title('Correlation Length Analysis')",
+        "        ",
+        "        # Plot 6: Dynamic phase transitions (only if measured)",
+        "        ax = axes[1, 2]",
+        "        if 'statistical_mechanics' in self.results and 'entropy_production_analysis' in self.results['statistical_mechanics']:",
+        "            entropy_data = self.results['statistical_mechanics']['entropy_production_analysis']",
+        "            if 'phases' in entropy_data and entropy_data['phases']:",
+        "                phases = entropy_data['phases']",
+        "                ",
+        "                # Create phase timeline from measured data",
+        "                phase_labels = ['Exploration\\n(MaxEPP)', 'Transition', 'Exploitation\\n(MEPP)']",
+        "                phase_colors = ['red', 'yellow', 'blue']",
+        "                ",
+        "                phases_plotted = 0",
+        "                for i, (phase_name, phase_info) in enumerate([",
+        "                    ('exploration', phases.get('exploration', {})),",
+        "                    ('transition', phases.get('transition', {})),",
+        "                    ('exploitation', phases.get('exploitation', {}))",
+        "                ]):",
+        "                    if 'range' in phase_info and phase_info['range']:",
+        "                        start, end = phase_info['range']",
+        "                        ax.barh(i, end - start, left=start, height=0.8,",
+        "                               color=phase_colors[i], alpha=0.7)",
+        "                        ax.text((start + end) / 2, i, phase_labels[i],",
+        "                               ha='center', va='center', fontsize=10)",
+        "                        phases_plotted += 1",
+        "                ",
+        "                if phases_plotted > 0:",
+        "                    ax.set_xlabel('Simulation Step')",
+        "                    ax.set_ylabel('Phase')",
+        "                    ax.set_title('Dynamic Phase Transitions')",
+        "                    ax.set_ylim(-0.5, 2.5)",
+        "                    ax.set_yticks([])",
+        "                    honest_plotter.add_measurement_label(ax)",
+        "                else:",
+        "                    honest_plotter.add_no_data_label(ax, 'No phase measurements')",
+        "                    ax.set_title('Dynamic Phase Analysis')",
+        "            else:",
+        "                honest_plotter.add_no_data_label(ax, 'No entropy production data')",
+        "                ax.set_title('Dynamic Phase Analysis')",
+        "        else:",
+        "            honest_plotter.add_no_data_label(ax, 'No statistical mechanics data')",
+        "            ax.set_title('Dynamic Phase Analysis')",
+        "        ",
+        "        plt.tight_layout()",
+        "        phase_path = self.config.output_dir / 'phase_transition_analysis.png'",
+        "        fig.savefig(phase_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return {'phase_transitions': str(phase_path)}"
+      ],
+      "source_function": "_generate_phase_transition_plots",
+      "span": [
+        2392,
+        2512
+      ]
+    },
+    {
+      "acceptance": "Actual phase observable versus control, independent sizes and crossing/heldout model comparison; no physical T-axis substitution.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L27",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "member_sha": "9bdf459942df73695220e6b4a427bfb4382dedb57aff8fd280c70e02ff15808a",
+      "source_excerpt": [
+        "    def plot_phase_transitions(self, ax):",
+        "        \"\"\"Plot phase transition measurements\"\"\"",
+        "        transition_data = self.results.get('statistical_mechanics', {}).get('phase_transitions', [])",
+        "        ",
+        "        if transition_data and len(transition_data) > 0:",
+        "            # Plot measured phase transitions",
+        "            temps = [t['temperature'] for t in transition_data]",
+        "            order_params = [t['order_parameter'] for t in transition_data]",
+        "            ",
+        "            ax.scatter(temps, order_params, c='blue', s=50, alpha=0.7, label='Measured')",
+        "            ",
+        "            # Fit if enough points",
+        "            if len(temps) >= 5:",
+        "                sorted_data = sorted(zip(temps, order_params))",
+        "                temps_sorted = [t for t, _ in sorted_data]",
+        "                order_sorted = [o for _, o in sorted_data]",
+        "                ax.plot(temps_sorted, order_sorted, 'b-', alpha=0.5, label='Fitted')",
+        "            ",
+        "            ax.set_xlabel('Temperature')",
+        "            ax.set_ylabel('Order Parameter')",
+        "            ax.set_title('Phase Transitions')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            self.add_measurement_label(ax)",
+        "        else:",
+        "            # Show theoretical reference but clearly labeled",
+        "            temps = np.linspace(0.5, 2.0, 100)",
+        "            Tc = 1.0",
+        "            beta = 0.125",
+        "            order_param = np.where(temps < Tc, np.abs(Tc - temps)**beta, 0)",
+        "            ",
+        "            ax.plot(temps, order_param, 'k--', linewidth=1, alpha=0.5, label='2D Ising theory')",
+        "            ax.axvline(x=Tc, color='r', linestyle=':', alpha=0.5, label=f'Tc = {Tc}')",
+        "            ",
+        "            ax.set_xlabel('Temperature')",
+        "            ax.set_ylabel('Order Parameter')",
+        "            ax.set_title('Phase Transitions\\n(Theoretical Reference Only)')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            self.add_theory_label(ax)",
+        "            self.add_no_data_label(ax)"
+      ],
+      "source_function": "plot_phase_transitions",
+      "span": [
+        117,
+        157
+      ]
+    },
+    {
+      "acceptance": "Original 3D Ising equality contradicted; use primary exponents and new controlled scaling to establish any replacement universality.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L28",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "member_sha": "9bdf459942df73695220e6b4a427bfb4382dedb57aff8fd280c70e02ff15808a",
+      "source_excerpt": [
+        "    def plot_critical_exponents(self, ax):",
+        "        \"\"\"Plot critical exponents\"\"\"",
+        "        exponents = self.results.get('statistical_mechanics', {}).get('critical_exponents', {})",
+        "        ",
+        "        if exponents and not all(np.isnan(v) for v in exponents.values() if isinstance(v, (int, float))):",
+        "            # Plot measured exponents vs theoretical values",
+        "            theoretical = {",
+        "                '2D Ising': {'\u03b2/\u03bd': 0.125, '\u03b3/\u03bd': 1.75},",
+        "                '3D Ising': {'\u03b2/\u03bd': 0.518, '\u03b3/\u03bd': 1.963},",
+        "                'Mean Field': {'\u03b2/\u03bd': 0.5, '\u03b3/\u03bd': 1.0}",
+        "            }",
+        "            ",
+        "            classes = list(theoretical.keys())",
+        "            if 'beta_over_nu' in exponents and 'gamma_over_nu' in exponents:",
+        "                classes.append('MCTS (measured)')",
+        "                theoretical['MCTS (measured)'] = {",
+        "                    '\u03b2/\u03bd': exponents['beta_over_nu'],",
+        "                    '\u03b3/\u03bd': exponents['gamma_over_nu']",
+        "                }",
+        "            ",
+        "            x = np.arange(len(classes))",
+        "            beta_vals = [theoretical[c]['\u03b2/\u03bd'] for c in classes]",
+        "            gamma_vals = [theoretical[c]['\u03b3/\u03bd'] for c in classes]",
+        "            ",
+        "            width = 0.35",
+        "            ax.bar(x - width/2, beta_vals, width, label='\u03b2/\u03bd', alpha=0.7)",
+        "            ax.bar(x + width/2, gamma_vals, width, label='\u03b3/\u03bd', alpha=0.7)",
+        "            ",
+        "            ax.set_xlabel('Universality Class')",
+        "            ax.set_ylabel('Critical Exponent Value')",
+        "            ax.set_title('Critical Exponents')",
+        "            ax.set_xticks(x)",
+        "            ax.set_xticklabels(classes, rotation=45)",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3, axis='y')",
+        "            ",
+        "            # Mark measured values",
+        "            if 'MCTS (measured)' in classes:",
+        "                self.add_measurement_label(ax)",
+        "            else:",
+        "                self.add_theory_label(ax)",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'Critical exponents: NaN\\n(Need multiple system sizes)', ",
+        "                   transform=ax.transAxes, ha='center', va='center',",
+        "                   bbox=dict(boxstyle='round', facecolor='orange', alpha=0.7),",
+        "                   fontsize=12, weight='bold')",
+        "            ax.set_title('Critical Exponents')"
+      ],
+      "source_function": "plot_critical_exponents",
+      "span": [
+        159,
+        205
+      ]
+    },
+    {
+      "acceptance": "Reconstruct actual observable-temperature panels in score scale; physical free energy/susceptibility require defined equilibrium H,T.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L45",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/temperature_dependent_analysis.py",
+      "member_sha": "37dfad958e8c3936720752b7cd907101f29c757fe9d066ddc44a5ccac7acdc84",
+      "source_excerpt": [
+        "    def create_temperature_plots(self, ",
+        "                                analysis_results: Dict[str, Any],",
+        "                                output_dir: str) -> List[str]:",
+        "        \"\"\"Create plots of temperature-dependent phenomena\"\"\"",
+        "        import matplotlib.pyplot as plt",
+        "        from pathlib import Path",
+        "        ",
+        "        output_path = Path(output_dir)",
+        "        plot_paths = []",
+        "        ",
+        "        if 'individual_data' not in analysis_results:",
+        "            return plot_paths",
+        "        ",
+        "        data = analysis_results['individual_data']",
+        "        if not data:",
+        "            return plot_paths",
+        "        ",
+        "        # Sort by temperature",
+        "        sorted_data = sorted(data, key=lambda x: x['temperature'])",
+        "        temperatures = [d['temperature'] for d in sorted_data]",
+        "        ",
+        "        # Plot 1: Temperature vs observables",
+        "        fig, axes = plt.subplots(2, 2, figsize=(12, 10))",
+        "        fig.suptitle('Temperature-Dependent Phenomena in MCTS', fontsize=16)",
+        "        ",
+        "        # Entropy vs temperature",
+        "        entropies = [d['entropy'] for d in sorted_data]",
+        "        axes[0, 0].plot(temperatures, entropies, 'bo-', label='Measured')",
+        "        axes[0, 0].set_xlabel('Temperature')",
+        "        axes[0, 0].set_ylabel('Entropy')",
+        "        axes[0, 0].set_title('Entropy vs Temperature')",
+        "        axes[0, 0].grid(True, alpha=0.3)",
+        "        ",
+        "        # Order parameter vs temperature",
+        "        order_params = [d['order_parameter'] for d in sorted_data]",
+        "        axes[0, 1].plot(temperatures, order_params, 'ro-', label='Measured')",
+        "        axes[0, 1].set_xlabel('Temperature')",
+        "        axes[0, 1].set_ylabel('Order Parameter')",
+        "        axes[0, 1].set_title('Order Parameter vs Temperature')",
+        "        axes[0, 1].grid(True, alpha=0.3)",
+        "        ",
+        "        # Susceptibility vs temperature",
+        "        susceptibilities = [d['susceptibility'] for d in sorted_data]",
+        "        axes[1, 0].plot(temperatures, susceptibilities, 'go-', label='Measured')",
+        "        axes[1, 0].set_xlabel('Temperature')",
+        "        axes[1, 0].set_ylabel('Susceptibility')",
+        "        axes[1, 0].set_title('Susceptibility vs Temperature')",
+        "        axes[1, 0].grid(True, alpha=0.3)",
+        "        ",
+        "        # Free energy vs temperature",
+        "        free_energies = [d['free_energy'] for d in sorted_data]",
+        "        axes[1, 1].plot(temperatures, free_energies, 'mo-', label='Measured')",
+        "        axes[1, 1].set_xlabel('Temperature')",
+        "        axes[1, 1].set_ylabel('Free Energy')",
+        "        axes[1, 1].set_title('Free Energy vs Temperature')",
+        "        axes[1, 1].grid(True, alpha=0.3)",
+        "        ",
+        "        plt.tight_layout()",
+        "        ",
+        "        # Add measurement label",
+        "        fig.text(0.02, 0.02, 'MEASURED FROM MCTS', fontsize=10, alpha=0.7, ",
+        "                bbox=dict(boxstyle=\"round,pad=0.3\", facecolor=\"yellow\", alpha=0.5))",
+        "        ",
+        "        plot_path = output_path / 'temperature_dependent_phenomena.png'",
+        "        plt.savefig(plot_path, dpi=300, bbox_inches='tight')",
+        "        plt.close()",
+        "        plot_paths.append(str(plot_path))",
+        "        ",
+        "        return plot_paths"
+      ],
+      "source_function": "create_temperature_plots",
+      "span": [
+        433,
+        501
+      ]
+    }
+  ],
+  "study_selected": [
+    {
+      "excerpts": [
+        [
+          71,
+          "where T(N) = T\u2080/log(N+2) is the temperature schedule."
+        ],
+        [
+          128,
+          "2. Stationary phase approximation: dominant contributions from \u03b4S/\u03b4\u03b3 = 0"
+        ],
+        [
+          130,
+          "4. Temperature T = T\u2080/log(N+2) provides Boltzmann weight \u25a1"
+        ],
+        [
+          132,
+          "### 3.3 Temperature Derivation"
+        ],
+        [
+          134,
+          "**Theorem 2.4** (Temperature from Fluctuation-Dissipation)"
+        ],
+        [
+          135,
+          "The temperature T(N) = T\u2080/log(N+2) emerges from matching quantum and thermal fluctuations."
+        ],
+        [
+          140,
+          "3. **Critical point**: Quantum = Thermal when \u210f_eff(N_c) ~ T(N_c)"
+        ],
+        [
+          278,
+          "        self.T0 = 1.0  # Base temperature"
+        ],
+        [
+          286,
+          "    def compute_temperature(self, N):"
+        ],
+        [
+          287,
+          "        \"\"\"Temperature schedule from information time\"\"\""
+        ],
+        [
+          294,
+          "        T = self.compute_temperature(N)"
+        ],
+        [
+          315,
+          "                # Temperature-dependent exploitation"
+        ],
+        [
+          430,
+          "### 8.1 Information Scaling Test"
+        ],
+        [
+          433,
+          "def validate_information_scaling(game, num_trials=100):"
+        ],
+        [
+          434,
+          "    \"\"\"Test \u03c4(N) = log(N+2) scaling law\"\"\""
+        ],
+        [
+          448,
+          "            # Measure entropy before simulation"
+        ],
+        [
+          449,
+          "            entropy_before = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          454,
+          "            # Measure entropy after"
+        ],
+        [
+          455,
+          "            entropy_after = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          458,
+          "            info_gain = entropy_before - entropy_after"
+        ],
+        [
+          462,
+          "        # Fit 1/N scaling for information gain"
+        ],
+        [
+          477,
+          "def compute_tree_entropy(node):"
+        ],
+        [
+          478,
+          "    \"\"\"Compute entropy of visit distribution in tree\"\"\""
+        ],
+        [
+          485,
+          "    # Shannon entropy"
+        ],
+        [
+          486,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))"
+        ],
+        [
+          490,
+          "        entropy += p * compute_tree_entropy(child)"
+        ],
+        [
+          492,
+          "    return entropy"
+        ]
+      ],
+      "lines": 602,
+      "member": "mcts_study/v3.0/qft-mcts-foundations.md",
+      "relevant_line_count": 27,
+      "sha256": "a0fc2fbda4a07e9b663a59e997e4a418c2f19aed04b071594b970d1f44c13ea3"
+    },
+    {
+      "excerpts": [
+        [
+          5,
+          "We develop the open quantum system formulation of MCTS, showing how environmental interactions lead to decoherence and the emergence of classical objectivity. Starting from the continuous Lindblad master equation, we derive its discrete-time version appropriate for MCTS evolution. The formalism reconciles position basis states |s,a\u27e9 with path states |\u03c8\u27e9 through partial trace operations. We detail the MinHash projection operator P_h and show how Dirichlet noise and evaluation uncertainty act as thermal baths. Quantum Darwinism explains convergence through redundant information encoding I(S:F) = H(S) - H(S|F) across tree fragments, with scaling R_\u03b4 ~ N^(-1/2). The Schwinger-Keldysh formalism on the closed-time contour justifies the decay of \u210f_eff(N) and provides numerical methods to validate the fluctuation-dissipation theorem."
+        ],
+        [
+          55,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          57,
+          "**Definition 2.3** (Entropy)"
+        ],
+        [
+          220,
+          "where H(\u00b7) is von Neumann entropy."
+        ],
+        [
+          240,
+          "**Theorem 5.1** (Darwinism Scaling)"
+        ],
+        [
+          258,
+          "7. Branching factor b enters through entropy H(S) ~ log b \u25a1"
+        ],
+        [
+          346,
+          "- Real-time correlation functions"
+        ],
+        [
+          442,
+          "        # Measure correlation function G"
+        ],
+        [
+          443,
+          "        correlation_data = []"
+        ],
+        [
+          445,
+          "            # Two-point correlation"
+        ],
+        [
+          449,
+          "            correlation = compute_correlation(value_1, value_2)"
+        ],
+        [
+          450,
+          "            correlation_data.append(correlation)"
+        ],
+        [
+          454,
+          "        G_measured = np.mean(correlation_data)"
+        ],
+        [
+          481,
+          "def compute_correlation(value_1, value_2):"
+        ],
+        [
+          482,
+          "    \"\"\"Compute normalized correlation between evaluations\"\"\""
+        ],
+        [
+          483,
+          "    # Simple correlation for scalar values"
+        ],
+        [
+          596,
+          "        # Von Neumann entropy"
+        ],
+        [
+          599,
+          "        entropy = -np.sum(eigenvals * np.log(eigenvals))"
+        ],
+        [
+          609,
+          "            'entropy': entropy,"
+        ],
+        [
+          612,
+          "            'max_entropy': np.log(self.dim),"
+        ],
+        [
+          627,
+          "    # Compute system entropy"
+        ],
+        [
+          668,
+          "        'scaling_exponent': alpha,"
+        ],
+        [
+          671,
+          "        'system_entropy': H_system,"
+        ],
+        [
+          691,
+          "    # Estimate conditional entropy H(S|F)"
+        ],
+        [
+          820,
+          "        'entropy': [],"
+        ],
+        [
+          831,
+          "        metrics['entropy'].append(measures['entropy'])"
+        ],
+        [
+          841,
+          "    # Analyze scaling"
+        ],
+        [
+          842,
+          "    return analyze_decoherence_scaling(metrics)"
+        ],
+        [
+          844,
+          "def analyze_decoherence_scaling(metrics):"
+        ],
+        [
+          845,
+          "    \"\"\"Analyze power-law scaling of decoherence\"\"\""
+        ],
+        [
+          861,
+          "    # Entropy growth"
+        ],
+        [
+          862,
+          "    entropy_rate = (metrics['entropy'][-1] - metrics['entropy'][0]) / len(metrics['N'])"
+        ],
+        [
+          868,
+          "        'entropy_growth_rate': entropy_rate,"
+        ],
+        [
+          881,
+          "        'redundancy_scaling': test_redundancy_scaling(game, config),"
+        ],
+        [
+          884,
+          "        'fragment_correlations': test_fragment_independence(game, config),"
+        ],
+        [
+          907,
+          "def test_redundancy_scaling(game, config):"
+        ],
+        [
+          908,
+          "    \"\"\"Test R ~ N^(-1/2) scaling\"\"\""
+        ],
+        [
+          925,
+          "    # Check scaling"
+        ],
+        [
+          928,
+          "    return {'passed': True, 'scaling_verified': True}"
+        ],
+        [
+          935,
+          "    if test_results['redundancy_scaling']['passed']:"
+        ]
+      ],
+      "lines": 965,
+      "member": "mcts_study/v3.0/qft-mcts-decoherence.md",
+      "relevant_line_count": 40,
+      "sha256": "64a0c6eb98c1f8695b4230cda9121f7f5adc463f217e412670808bf9408358e5"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Statistical Physics of Tree Search: Phase Transitions and Optimality"
+        ],
+        [
+          5,
+          "We develop the complete statistical physics description of MCTS, revealing three distinct phases separated by critical points at N_c1 and N_c2. Starting from the quantum field theory framework with \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)), we derive the renormalization group flow equations that yield optimal parameters from first principles: c_puct = \u221a(2 log b)[1 + 1/(4 log N_c)]. The connection to Document 1's path integral formalism appears through the RG transformation of the effective action. We provide numerical methods to extract all thermodynamic quantities directly from MCTS runs. The Landauer principle connects information erasure in node expansion to thermodynamic costs, while critical exponents match 3D Ising universality. Practical algorithms compute phase boundaries, order parameters, and validate theoretical predictions."
+        ],
+        [
+          11,
+          "MCTS exhibits emergent collective behavior analogous to phase transitions in condensed matter:"
+        ],
+        [
+          13,
+          "- Critical phenomena with universal scaling laws"
+        ],
+        [
+          19,
+          "This document provides a self-contained statistical physics treatment of MCTS. We identify phase structure, derive optimal parameters via renormalization group analysis, establish thermodynamic principles, and provide numerical validation methods for all theoretical predictions."
+        ],
+        [
+          21,
+          "## 2. Phase Structure"
+        ],
+        [
+          33,
+          "- 0 < m < 1: Critical regime with optimal performance"
+        ],
+        [
+          64,
+          "### 2.2 Phase Diagram"
+        ],
+        [
+          66,
+          "**Theorem 2.1** (Three Phases of MCTS)"
+        ],
+        [
+          68,
+          "1. **Quantum Exploration Phase** (N < N_c1):"
+        ],
+        [
+          73,
+          "2. **Critical Phase** (N_c1 < N < N_c2):"
+        ],
+        [
+          78,
+          "3. **Classical Exploitation Phase** (N > N_c2):"
+        ],
+        [
+          83,
+          "### 2.3 Critical Points"
+        ],
+        [
+          85,
+          "**Theorem 2.2** (Critical Point Formulas)"
+        ],
+        [
+          92,
+          "1. Critical condition: \u210f_eff(N_c) = T(N_c)"
+        ],
+        [
+          99,
+          "5. Prior coupling \u03bb shifts critical points through effective temperature \u25a1"
+        ],
+        [
+          103,
+          "def find_critical_points(mcts_runs, c_puct, lambda_puct, b):"
+        ],
+        [
+          104,
+          "    \"\"\"Extract critical points from MCTS data\"\"\""
+        ],
+        [
+          121,
+          "        # First critical point: m crosses 0.1"
+        ],
+        [
+          125,
+          "        # Second critical point: m crosses 0.9"
+        ],
+        [
+          138,
+          "        'phase_diagram': (N_values, order_params)"
+        ],
+        [
+          160,
+          "- T(l) = T_0/log(N+2): Temperature"
+        ],
+        [
+          208,
+          "        # Find N_c from phase transition"
+        ],
+        [
+          212,
+          "            # Measure where performance peaks (critical regime)"
+        ],
+        [
+          227,
+          "            'N_critical': N_c,"
+        ],
+        [
+          265,
+          "## 4. Critical Phenomena"
+        ],
+        [
+          267,
+          "### 4.1 Critical Exponents"
+        ],
+        [
+          272,
+          "\u03bd = 0.85 \u00b1 0.05    (correlation length)"
+        ],
+        [
+          275,
+          "\u03b3 = 1.57 \u00b1 0.08    (susceptibility)"
+        ],
+        [
+          284,
+          "def measure_critical_exponents(game, c_puct, N_c, num_runs=100):"
+        ],
+        [
+          285,
+          "    \"\"\"Extract critical exponents from MCTS near criticality\"\"\""
+        ],
+        [
+          293,
+          "    correlations = []"
+        ],
+        [
+          313,
+          "        # Correlation length from tree structure"
+        ],
+        [
+          314,
+          "        xi = measure_correlation_length(mcts.root)"
+        ],
+        [
+          315,
+          "        correlations.append(xi)"
+        ],
+        [
+          317,
+          "    # Fit critical behavior"
+        ],
+        [
+          327,
+          "    # Susceptibility exponent \u03b3  "
+        ],
+        [
+          332,
+          "    # Correlation length exponent \u03bd"
+        ],
+        [
+          333,
+          "    log_xi = np.log([correlations[i] + 1 for i in positive_idx])"
+        ],
+        [
+          337,
+          "    # Check scaling relations"
+        ],
+        [
+          339,
+          "    # \u03b1 = 2 - 2\u03b2 - \u03b3 (hyperscaling)"
+        ],
+        [
+          357,
+          "        'scaling_relations_satisfied': check_scaling_relations(beta, gamma, nu)"
+        ],
+        [
+          360,
+          "def measure_correlation_length(root):"
+        ],
+        [
+          361,
+          "    \"\"\"Extract correlation length from tree structure\"\"\""
+        ],
+        [
+          363,
+          "    # Correlation length ~ typical depth of correlated decisions"
+        ]
+      ],
+      "lines": 1308,
+      "member": "mcts_study/v3.0/qft-mcts-statistical.md",
+      "relevant_line_count": 152,
+      "sha256": "a6dabad21d3e47a037e5db9eaa81d4e3fe52a63ca0bf1994095ecce02b236499"
+    },
+    {
+      "excerpts": [
+        [
+          228,
+          "This requires |e_\u03b1\u27e9 to be superposition with phases ensuring:"
+        ],
+        [
+          249,
+          "For envariant channel, output entropy is constrained by:"
+        ],
+        [
+          267,
+          "**Theorem 5.1 (Square Root Scaling).** R_\u03b4 ~ N^{-1/2} where N is total simulations."
+        ],
+        [
+          289,
+          "**Definition 5.2 (Discord).** Quantum correlations beyond entanglement:"
+        ],
+        [
+          295,
+          "where C is classical correlation."
+        ]
+      ],
+      "lines": 468,
+      "member": "mcts_study/qft-mcts-math-foundations.md",
+      "relevant_line_count": 5,
+      "sha256": "3c981ef5bd36b04cd2e0c323d690d96c158b8f08b38e78f0cea68e30d2ffd374"
+    },
+    {
+      "excerpts": [
+        [
+          10,
+          "6. [Phase Transitions](#phase-transitions)"
+        ],
+        [
+          36,
+          "- Total information ~ log N (Shannon entropy scaling)"
+        ],
+        [
+          48,
+          "- Proper scaling of quantum effects"
+        ],
+        [
+          49,
+          "- Temperature annealing"
+        ],
+        [
+          52,
+          "### Temperature Annealing"
+        ],
+        [
+          54,
+          "Temperature decreases with information time:"
+        ],
+        [
+          61,
+          "- High temperature (exploration) early: T(1) = T\u2080/log(3)"
+        ],
+        [
+          62,
+          "- Low temperature (exploitation) late: T \u2192 0 as N \u2192 \u221e"
+        ],
+        [
+          94,
+          "This scaling ensures:"
+        ],
+        [
+          165,
+          "- Information accumulation \u2192 power-law scaling"
+        ],
+        [
+          185,
+          "## Phase Transitions"
+        ],
+        [
+          187,
+          "### Critical Points with Priors"
+        ],
+        [
+          189,
+          "The system undergoes phase transitions at:"
+        ],
+        [
+          199,
+          "- Neural network priors shift critical points"
+        ],
+        [
+          201,
+          "### Phase Diagram"
+        ],
+        [
+          203,
+          "1. **Quantum Phase** (N < N_c1):"
+        ],
+        [
+          208,
+          "2. **Critical Region** (N_c1 < N < N_c2):"
+        ],
+        [
+          213,
+          "3. **Classical Phase** (N > N_c2):"
+        ],
+        [
+          229,
+          "- Optimal \u03bb \u2248 \u03c0 at criticality"
+        ],
+        [
+          260,
+          "**Critical Point**: This is a classical algorithm using quantum mathematical structures:"
+        ]
+      ],
+      "lines": 266,
+      "member": "mcts_study/v2.0/quantum-theory-foundations-v2.md",
+      "relevant_line_count": 20,
+      "sha256": "9d884f6052227def6dee3736fb2094c31dd9081d47c9d6c8db0120eedd16b3d3"
+    },
+    {
+      "excerpts": [
+        [
+          10,
+          "6. [Phase Transitions and Critical Phenomena](#phase-transitions-and-critical-phenomena)"
+        ],
+        [
+          64,
+          "### 2.2 Temperature Dynamics"
+        ],
+        [
+          66,
+          "**Definition 2.2** (Temperature Schedule):"
+        ],
+        [
+          72,
+          "Temperature controls the exploration-exploitation tradeoff. High temperature (early in search) means high entropy and broad exploration. As information accumulates (\u03c4 increases), temperature decreases, leading to focused exploitation of promising regions."
+        ],
+        [
+          74,
+          "**Theorem 2.2** (Temperature Limits):"
+        ],
+        [
+          76,
+          "- lim\u2099\u2192\u221e T(N) = 0 (zero temperature)"
+        ],
+        [
+          84,
+          "The finite initial temperature prevents infinite exploration at start. The zero-temperature limit ensures eventual convergence to optimal play. The 1/log(N) decay is slower than exponential but faster than power law, providing balanced annealing."
+        ],
+        [
+          157,
+          "PUCT implements a Boltzmann distribution over paths where the \"energy\" combines visit frequency (kinetic term) and neural network guidance (potential term). Temperature controls the sharpness of this distribution."
+        ],
+        [
+          167,
+          "The partition function sums over all paths with complex phase factors. Paths with similar actions interfere constructively, while paths with different actions interfere destructively. This interference creates exploration bonuses for uncertain regions."
+        ],
+        [
+          178,
+          "- The specific scaling ensures \u210f_eff \u2192 0 at rate 1/\u221aN, balancing exploration decay"
+        ],
+        [
+          187,
+          "2. Phase factors: exp(iS/\u210f_eff) oscillate rapidly for \u210f_eff \u2192 0"
+        ],
+        [
+          188,
+          "3. Stationary phase approximation: Only paths with \u03b4S = 0 contribute"
+        ],
+        [
+          190,
+          "5. Residual Gaussian fluctuations give temperature T \u25a1"
+        ],
+        [
+          225,
+          "The generating functional encodes all correlation functions:"
+        ],
+        [
+          226,
+          "- J couples to visits: derivatives w.r.t. J give visit correlations"
+        ],
+        [
+          227,
+          "- K couples to priors: derivatives w.r.t. K give prior correlations"
+        ],
+        [
+          229,
+          "- log Z generates connected correlations (cumulants)"
+        ],
+        [
+          231,
+          "**Theorem 4.1** (Correlation Functions):"
+        ],
+        [
+          239,
+          "3. Setting J=0 isolates the correlation function"
+        ],
+        [
+          331,
+          "   - Non-trivial scaling behavior"
+        ],
+        [
+          357,
+          "Where N_c is the critical simulation count."
+        ],
+        [
+          387,
+          "## Phase Transitions and Critical Phenomena"
+        ],
+        [
+          400,
+          "- m \u2248 0: Visits uncorrelated with priors (exploration phase)"
+        ],
+        [
+          401,
+          "- m \u2248 1: Visits strongly follow priors (exploitation phase)"
+        ],
+        [
+          404,
+          "**Theorem 6.1** (Order Parameter Scaling):"
+        ],
+        [
+          405,
+          "Near criticality: m ~ (N - N_c)^\u03b2 with \u03b2 \u2248 0.42"
+        ],
+        [
+          413,
+          "### 6.2 Critical Points"
+        ],
+        [
+          415,
+          "**Theorem 6.2** (Phase Boundaries):"
+        ],
+        [
+          421,
+          "The neural network prior shifts critical points by factors (1+\u03bb/2\u03c0) and (1+\u03bb/\u03c0)."
+        ],
+        [
+          424,
+          "1. Critical point where quantum fluctuations balance thermal fluctuations"
+        ],
+        [
+          428,
+          "5. Prior field shifts effective temperature: T_eff = T/(1 + \u03bb/(2\u03c0)) \u25a1"
+        ],
+        [
+          432,
+          "- **N_c1 < N < N_c2**: Critical region, optimal performance"
+        ],
+        [
+          434,
+          "- Priors shift boundaries rightward, extending the quantum phase"
+        ],
+        [
+          436,
+          "### 6.3 Critical Exponents"
+        ],
+        [
+          439,
+          "Near criticality with \u03b5-expansion:"
+        ],
+        [
+          451,
+          "3. Extract anomalous dimensions from propagator scaling"
+        ],
+        [
+          452,
+          "4. Use scaling relations: \u03b3 = \u03bd(2-\u03b7), \u03b2 = \u03bd(d-2+\u03b7)/2"
+        ],
+        [
+          456,
+          "- **\u03bd** (correlation length): How far information propagates in tree"
+        ],
+        [
+          457,
+          "- **\u03b7** (anomalous dimension): Corrections to naive scaling"
+        ],
+        [
+          462,
+          "### 6.4 Scaling Functions"
+        ],
+        [
+          464,
+          "**Definition 6.2** (Universal Scaling):"
+        ],
+        [
+          470,
+          "Near criticality, all observables collapse onto universal curves when properly rescaled:"
+        ],
+        [
+          476,
+          "All MCTS observables exhibit data collapse with the above scaling."
+        ],
+        [
+          485,
+          "This explains why MCTS works similarly across different games\u2014near criticality, the behavior is universal. Only a few parameters (b, c_puct, \u03bb) matter, not game-specific details."
+        ],
+        [
+          498,
+          "- H(a*): Entropy of optimal action distribution"
+        ]
+      ],
+      "lines": 821,
+      "member": "mcts_study/v2.0/qft-mcts-math-foundations-v2.md",
+      "relevant_line_count": 64,
+      "sha256": "8d3e75ea26d73364dd902e51230b4633f0fba4575238a1ca592d646e6d4df307"
+    },
+    {
+      "excerpts": [
+        [
+          6,
+          "This document presents the complete theoretical development of a quantum and statistical field theory interpretation of Monte Carlo Tree Search (MCTS), as evolved through rigorous mathematical analysis and critical refinement. The framework emerged from recognizing that MCTS, despite being designed as a heuristic algorithm, naturally implements fundamental principles from physics."
+        ],
+        [
+          9,
+          "The theoretical framework underwent several critical refinements:"
+        ],
+        [
+          15,
+          "**Second Refinement**: Identification of emergent temperature parameter \u03b2(k) that controls exploration-exploitation"
+        ],
+        [
+          23,
+          "1. A finite-temperature path integral on a discrete, directed acyclic graph"
+        ],
+        [
+          30,
+          "Through critical analysis and refinement, several key insights emerged:"
+        ],
+        [
+          33,
+          "- Temperature \u03b2 is emergent, not prescribed"
+        ],
+        [
+          48,
+          "**First Critical Insight**: The search tree is not a continuum but a discrete lattice. We must use lattice field theory from the start."
+        ],
+        [
+          56,
+          "- The topology is dynamically constructed during search"
+        ],
+        [
+          58,
+          "**Critical Refinement**: Initially we considered nodes as sites. The correct identification is **edges as sites**, since MCTS statistics live on state-action pairs."
+        ],
+        [
+          74,
+          "**Scaling Law and Error Bounds**:"
+        ],
+        [
+          104,
+          "This is precisely the Boltzmann weight at temperature T=1."
+        ],
+        [
+          120,
+          "1. Consider softmax selection with inverse temperature $\\beta$: $P(a|s) = \\frac{e^{\\beta \\cdot \\text{Score}(s,a)}}{\\sum_b e^{\\beta \\cdot \\text{Score}(s,b)}}$"
+        ],
+        [
+          156,
+          "A critical refinement came from recognizing MCTS as an **open quantum system**:"
+        ],
+        [
+          203,
+          "- Selection phase: Unitary evolution under H"
+        ],
+        [
+          225,
+          "**Key Result**: The effective temperature is not input but emerges from:"
+        ],
+        [
+          228,
+          "### 4.6 Connection to Measured Temperature"
+        ],
+        [
+          230,
+          "**Theorem 4.2 (Temperature Correspondence)**:"
+        ],
+        [
+          231,
+          "The \u03b2 appearing in the Gibbs state equals the measured temperature:"
+        ],
+        [
+          303,
+          "**Critical Check**: Does the correction vanish for linear potential?"
+        ],
+        [
+          308,
+          "**Scaling Analysis**:"
+        ],
+        [
+          362,
+          "### 6.4 Anomalous Dimensions and Scaling"
+        ],
+        [
+          364,
+          "**Definition 6.4 (Scaling Dimension)**:"
+        ],
+        [
+          367,
+          "where $\\Delta_O$ is the scaling dimension."
+        ],
+        [
+          390,
+          "**Critical Observation**: The flow is irreversible\u2014information flows from leaves to root but not vice versa, making this a non-equilibrium RG."
+        ],
+        [
+          412,
+          "where I is mutual information and H is entropy."
+        ],
+        [
+          427,
+          "The von Neumann entropy quantifies superposition:"
+        ],
+        [
+          431,
+          "The entropy follows:"
+        ],
+        [
+          435,
+          "- $S_0$: Initial entropy"
+        ],
+        [
+          437,
+          "- $S_{\\infty}$: Residual entropy"
+        ],
+        [
+          460,
+          "### 7.5 Phase Transitions in Decision Making"
+        ],
+        [
+          462,
+          "**Definition 7.6 (Decision Phase Transition)**:"
+        ],
+        [
+          463,
+          "A sudden drop in policy entropy:"
+        ],
+        [
+          466,
+          "**Physical Analogy**: First-order phase transition with latent heat."
+        ],
+        [
+          472,
+          "4. Entropy drops discontinuously"
+        ],
+        [
+          476,
+          "def detect_phase_transitions(entropy_trajectory):"
+        ],
+        [
+          477,
+          "    d2S = np.gradient(np.gradient(entropy_trajectory))"
+        ],
+        [
+          528,
+          "### 8.4 Entropy Production"
+        ],
+        [
+          530,
+          "**Definition 8.3 (Entropy Production)**:"
+        ],
+        [
+          534,
+          "- $\\Delta S_{system} = -\\Delta S_{vN}$ (policy entropy decrease)"
+        ],
+        [
+          546,
+          "- $\\chi_{ab}$: Susceptibility matrix"
+        ],
+        [
+          551,
+          "## 9. Critical Phenomena and Universal Behavior"
+        ],
+        [
+          553,
+          "### 9.1 Critical Points in Games"
+        ],
+        [
+          555,
+          "**Definition 9.1 (Critical Position)**:"
+        ],
+        [
+          559,
+          "**Physical Analogy**: Like water at 0\u00b0C\u2014small perturbations determine phase."
+        ],
+        [
+          565,
+          "Distinguishes between \"phases\" (which move dominates)."
+        ]
+      ],
+      "lines": 776,
+      "member": "mcts_study/v6.0/quantum_mcts_foundation.md",
+      "relevant_line_count": 75,
+      "sha256": "fc8bb41be8b8ec43a924d17c41a9a7528bc185a7df96a0d7da1a059d065389c6"
+    },
+    {
+      "excerpts": [
+        [
+          13,
+          "The experimental design evolved through critical refinement:"
+        ],
+        [
+          70,
+          "3. **Finite-Size Effects**: Scaling analysis to extrapolate infinite-size behavior"
+        ],
+        [
+          73,
+          "## 2. Temperature Measurement: Complete Protocol"
+        ],
+        [
+          77,
+          "**Initial Challenge**: How to measure an emergent, non-prescribed temperature?"
+        ],
+        [
+          84,
+          "**Physical Quantity**: Inverse temperature \u03b2(k) characterizing exploration-exploitation balance"
+        ],
+        [
+          86,
+          "**Key Insight**: Temperature emerges from the dynamics, not prescribed:"
+        ],
+        [
+          113,
+          "def measure_temperature_comprehensive("
+        ],
+        [
+          120,
+          "    Comprehensive temperature measurement with multiple methods"
+        ],
+        [
+          190,
+          "        beta_eff, diagnostics = fit_temperature_mle("
+        ],
+        [
+          204,
+          "        ci_lower, ci_upper = bootstrap_temperature_ci("
+        ],
+        [
+          227,
+          "def fit_temperature_mle("
+        ],
+        [
+          233,
+          "    Maximum likelihood estimation of temperature with diagnostics"
+        ],
+        [
+          298,
+          "def bootstrap_temperature_ci("
+        ],
+        [
+          305,
+          "    Bootstrap confidence interval for temperature"
+        ],
+        [
+          307,
+          "    Uses multinomial resampling to account for correlation"
+        ],
+        [
+          323,
+          "        # Fit temperature to resampled data"
+        ],
+        [
+          324,
+          "        beta_boot, _ = fit_temperature_mle("
+        ],
+        [
+          347,
+          "    Multiple goodness-of-fit tests for temperature model"
+        ],
+        [
+          389,
+          "def analyze_temperature_evolution_comprehensive("
+        ],
+        [
+          395,
+          "    Comprehensive analysis of temperature dynamics"
+        ],
+        [
+          399,
+          "    2. Mean-field scaling validation"
+        ],
+        [
+          400,
+          "    3. Phase transitions in temperature"
+        ],
+        [
+          414,
+          "        # Track temperature at each snapshot"
+        ],
+        [
+          421,
+          "            # Measure temperature at scheduled points"
+        ],
+        [
+          423,
+          "                temp_data = measure_temperature_comprehensive(root, k)"
+        ],
+        [
+          427,
+          "                temp_data['entropy'] = compute_policy_entropy(root)"
+        ],
+        [
+          431,
+          "                # Test for phase transition"
+        ],
+        [
+          436,
+          "                        temp_data['phase_transition_score'] = abs(beta_change_rate)"
+        ],
+        [
+          443,
+          "    return aggregate_temperature_results(all_results)"
+        ],
+        [
+          445,
+          "def test_temperature_predictions(results_df: pd.DataFrame) -> Dict[str, Any]:"
+        ],
+        [
+          458,
+          "    # Test 2: Mean-field scaling"
+        ],
+        [
+          467,
+          "        tests['scaling_exponent'] = slope"
+        ],
+        [
+          468,
+          "        tests['scaling_r2'] = r_value**2"
+        ],
+        [
+          469,
+          "        tests['scaling_pvalue'] = p_value"
+        ],
+        [
+          474,
+          "    # Check if late-stage temperature stabilizes"
+        ],
+        [
+          490,
+          "   - Critical positions (nearly equal moves)"
+        ],
+        [
+          498,
+          "   - Fixed temperature (no adaptation)"
+        ],
+        [
+          504,
+          "1. **Temperature Evolution**:"
+        ],
+        [
+          511,
+          "2. **Scaling Validation**:"
+        ],
+        [
+          514,
+          "   - Deviations in critical positions"
+        ],
+        [
+          521,
+          "4. **Phase Transitions**:"
+        ],
+        [
+          522,
+          "   - Sudden \u03b2 jumps at critical positions"
+        ],
+        [
+          523,
+          "   - Correlated with entropy drops"
+        ],
+        [
+          535,
+          "4. **Final Form**: Temperature-dependent fluctuation awareness"
+        ],
+        [
+          561,
+          "    - Temperature-dependent fluctuation bonus"
+        ]
+      ],
+      "lines": 2497,
+      "member": "mcts_study/v6.0/quantum_mcts_validation.md",
+      "relevant_line_count": 213,
+      "sha256": "8f7a2ac7217fb661dbce199ff9de2f7bdb29e98d0d3eee1beabbcdb018766205"
+    },
+    {
+      "excerpts": [
+        [
+          14,
+          "4. [Critical Phenomena Analysis](#4-critical-phenomena-analysis)"
+        ],
+        [
+          40,
+          "            'policy_entropy': 2.45,                 # Policy distribution entropy"
+        ],
+        [
+          121,
+          "    # Step 3: Apply theoretical scaling"
+        ],
+        [
+          124,
+          "    scaling_factor = (1 + total_visits)**(-0.25)"
+        ],
+        [
+          126,
+          "    return hbar_eff * scaling_factor"
+        ],
+        [
+          136,
+          "### 2.2 System Temperatures"
+        ],
+        [
+          142,
+          "def compute_temperatures(q_values, tree_snapshots):"
+        ],
+        [
+          144,
+          "    Extract temperature schedule from Q-value fluctuations"
+        ],
+        [
+          147,
+          "    - High Q-value variance \u2192 high temperature (exploration)"
+        ],
+        [
+          148,
+          "    - Low Q-value variance \u2192 low temperature (exploitation)"
+        ],
+        [
+          152,
+          "    temp_base = max(0.1, q_std)  # Minimum temperature threshold"
+        ],
+        [
+          154,
+          "    # Step 2: Generate temperature range"
+        ],
+        [
+          157,
+          "    temperatures = np.linspace(temp_min, temp_max, 20)"
+        ],
+        [
+          159,
+          "    # Step 3: Apply information time scaling"
+        ],
+        [
+          163,
+          "        temperatures[i] *= 1.0 / tau  # Annealing schedule"
+        ],
+        [
+          165,
+          "    return temperatures"
+        ],
+        [
+          171,
+          "temperatures = [0.032, 0.064, ..., 3.2] (20 values)"
+        ],
+        [
+          174,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          180,
+          "def compute_von_neumann_entropy(visit_counts):"
+        ],
+        [
+          182,
+          "    Compute quantum information entropy from visit distribution"
+        ],
+        [
+          185,
+          "    - Uniform visits \u2192 high entropy (exploration)"
+        ],
+        [
+          186,
+          "    - Concentrated visits \u2192 low entropy (exploitation)"
+        ],
+        [
+          195,
+          "    # Step 3: Compute Shannon entropy (quantum analog)"
+        ],
+        [
+          196,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))  # Regularization"
+        ],
+        [
+          198,
+          "    # Step 4: Normalize by maximum possible entropy"
+        ],
+        [
+          199,
+          "    max_entropy = np.log(len(probs))"
+        ],
+        [
+          200,
+          "    normalized_entropy = entropy / max_entropy if max_entropy > 0 else 0"
+        ],
+        [
+          202,
+          "    return entropy, normalized_entropy"
+        ],
+        [
+          207,
+          "entropy = -sum(p * log(p)) = 1.58 bits"
+        ],
+        [
+          208,
+          "max_entropy = log(6) = 1.79 bits"
+        ],
+        [
+          209,
+          "normalized = 1.58/1.79 = 0.88 (88% of maximum entropy)"
+        ],
+        [
+          212,
+          "**Physical Meaning**: High entropy indicates diverse exploration, low entropy indicates focused exploitation."
+        ],
+        [
+          218,
+          "### 3.1 Correlation Functions"
+        ],
+        [
+          220,
+          "**Spatial Correlations from Visit Patterns**:"
+        ],
+        [
+          222,
+          "def compute_spatial_correlations(visit_counts, tree_structure):"
+        ],
+        [
+          224,
+          "    Compute spatial correlations between tree nodes"
+        ],
+        [
+          227,
+          "    - High correlations \u2192 coordinated search"
+        ],
+        [
+          228,
+          "    - Low correlations \u2192 independent exploration"
+        ],
+        [
+          230,
+          "    # Step 1: Compute visit count correlation matrix"
+        ],
+        [
+          233,
+          "        base_correlation = abs(corr_matrix[0, 1])"
+        ],
+        [
+          235,
+          "        base_correlation = 0.0"
+        ],
+        [
+          239,
+          "    correlations = {}"
+        ],
+        [
+          243,
+          "        corr_d = base_correlation * np.exp(-d / 3.0)"
+        ],
+        [
+          244,
+          "        correlations[d] = corr_d"
+        ],
+        [
+          246,
+          "    # Step 3: Temperature dependence"
+        ]
+      ],
+      "lines": 1278,
+      "member": "mcts_study/v5.0/COMPREHENSIVE_PLOT_DOCUMENTATION.md",
+      "relevant_line_count": 174,
+      "sha256": "1f9b43d4336cb47addd794c649533d11b9dcaeb77725b33d967203b70552f592"
+    }
+  ]
+}

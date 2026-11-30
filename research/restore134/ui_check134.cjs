@@ -1,0 +1,50 @@
+const puppeteer=require(process.env.MQFT_PUPPETEER_MODULE || 'puppeteer');
+const fs=require('fs'),path=require('path');
+const S='/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_20261130';
+const root=path.join(S,'deliverable'),out=path.join(S,'qa');
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files']});
+ const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ const tests=[];const check=(name,value,expected)=>{tests.push({name,value,expected,pass:value===expected});if(value!==expected)throw Error(name+': '+value+' != '+expected)};
+ try{
+  await page.setViewport({width:1440,height:1000,deviceScaleFactor:1});
+  await page.goto('file://'+path.join(root,'index.html'),{waitUntil:'load'});
+  check('initial_visible_rows',await page.$$eval('#catalog tbody tr',rs=>rs.filter(x=>!x.hidden).length),121);
+  await page.screenshot({path:path.join(out,'index_desktop.png')});
+  await page.type('#query','Q43');
+  check('search_Q43_rows',await page.$$eval('#catalog tbody tr',rs=>rs.filter(x=>!x.hidden).length),1);
+  check('search_Q43_ID',await page.$eval('#catalog tbody tr:not([hidden]) th',x=>x.innerText.trim()),'Q43');
+  await page.$eval('#query',x=>{x.value='';x.dispatchEvent(new Event('input'))});
+  await page.select('#family','G');
+  check('family_G_rows',await page.$$eval('#catalog tbody tr',rs=>rs.filter(x=>!x.hidden).length),27);
+  await page.select('#family','');
+  await page.select('#obligation','yes');
+  check('physical_obligation_rows',await page.$$eval('#catalog tbody tr',rs=>rs.filter(x=>!x.hidden).length),12);
+  await page.select('#obligation','');
+  await page.type('#query','__NO_SUCH_OUTPUT__');
+  check('zero_result_rows',await page.$$eval('#catalog tbody tr',rs=>rs.filter(x=>!x.hidden).length),0);
+  await page.$eval('#query',x=>{x.value='';x.dispatchEvent(new Event('input'))});
+  await page.goto('file://'+path.join(root,'items','Q43.html'),{waitUntil:'load'});
+  check('Q43_heading',await page.$eval('h1',x=>x.textContent.includes('Q43')),true);
+  check('Q43_images_decoded',await page.$$eval('img',xs=>xs.length>0&&xs.every(x=>x.complete&&x.naturalWidth>0)),true);
+  await page.screenshot({path:path.join(out,'Q43_desktop.png')});
+  await page.goto('file://'+path.join(root,'items','Q06.html'),{waitUntil:'load'});
+  check('Q06_images_decoded',await page.$$eval('img',xs=>xs.length>0&&xs.every(x=>x.complete&&x.naturalWidth>0)),true);
+  await page.screenshot({path:path.join(out,'Q06_desktop.png')});
+  await page.setViewport({width:390,height:844,deviceScaleFactor:1});
+  await page.goto('file://'+path.join(root,'index.html'),{waitUntil:'load'});
+  const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
+  check('mobile_page_no_horizontal_overflow',width.scroll<=width.viewport,true);
+  await page.screenshot({path:path.join(out,'index_mobile.png')});
+  await page.goto('file://'+path.join(root,'items','Q43.html'),{waitUntil:'load'});
+  const iw=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
+  check('mobile_item_no_horizontal_overflow',iw.scroll<=iw.viewport,true);
+  await page.screenshot({path:path.join(out,'Q43_mobile.png')});
+  check('javascript_runtime_errors',errors.length,0);
+  const receipt={status:'PASS_BROWSER_FUNCTIONAL',browser:await browser.version(),desktop:{width:1440,height:1000},mobile:{width:390,height:844},tests,errors,scope:'Headless actual local-file render and catalog filtering; screenshots require separate visual inspection. Not scientific plots.'};
+  fs.writeFileSync(path.join(S,'UI_VALIDATION134.json'),JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));
+ }catch(e){
+  fs.writeFileSync(path.join(S,'UI_FAILURE134.json'),JSON.stringify({status:'FAIL',tests,errors,error:String(e)},null,2)+'\n');throw e;
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

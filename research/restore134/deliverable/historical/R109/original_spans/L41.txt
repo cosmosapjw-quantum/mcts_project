@@ -1,0 +1,93 @@
+213:     def plot_analytical_comparison(self, results: Dict[str, Any],
+214:                                  save_path: Optional[str] = None,
+215:                                  show: bool = True) -> Optional[str]:
+216:         """
+217:         Plot analytical vs measured correlations.
+218:         
+219:         Args:
+220:             results: Validation results dictionary
+221:             save_path: Path to save figure
+222:             show: Whether to display the plot
+223:             
+224:         Returns:
+225:             Path to saved figure or Figure object
+226:         """
+227:         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+228:         fig.suptitle('Analytical vs Empirical Comparison', fontsize=16)
+229:         
+230:         # Extract data
+231:         comparison = results['analytical_comparison']
+232:         c1_measured = comparison['c1_measured']
+233:         c1_predicted = comparison['c1_predicted']
+234:         c1_ratio = comparison['c1_ratio']
+235:         
+236:         # Plot 1: Bar comparison
+237:         labels = ['Measured', 'Predicted']
+238:         values = [c1_measured, c1_predicted]
+239:         colors = [self.colors['primary'], self.colors['secondary']]
+240:         
+241:         bars = ax1.bar(labels, values, color=colors)
+242:         
+243:         # Add value labels on bars
+244:         for bar, val in zip(bars, values):
+245:             height = bar.get_height()
+246:             ax1.text(bar.get_x() + bar.get_width()/2., height,
+247:                     f'{val:.6f}',
+248:                     ha='center', va='bottom')
+249:         
+250:         ax1.set_ylabel('C(1) Value')
+251:         ax1.set_title(f'C(1) Comparison (Ratio: {c1_ratio:.2f})')
+252:         ax1.grid(True, alpha=0.3, axis='y')
+253:         
+254:         # Plot 2: Scaling behavior (if available)
+255:         if 'n_visits_range' in comparison and 'c1_scaling' in comparison:
+256:             n_visits = comparison['n_visits_range']
+257:             c1_theory = comparison['c1_scaling']
+258:             
+259:             ax2.loglog(n_visits, c1_theory, '--', 
+260:                       color=self.colors['secondary'],
+261:                       label='Theory: C(1) ~ 1/N', linewidth=2)
+262:             
+263:             # Add measured point
+264:             if 'avg_n' in comparison:
+265:                 ax2.scatter([comparison['avg_n']], [abs(c1_measured)],
+266:                           s=100, color=self.colors['primary'],
+267:                           label='Measured', zorder=5)
+268:             
+269:             ax2.set_xlabel('Number of Visits (N)')
+270:             ax2.set_ylabel('|C(1)|')
+271:             ax2.set_title('Correlation Scaling with Visits')
+272:             ax2.legend()
+273:             ax2.grid(True, alpha=0.3)
+274:         else:
+275:             # Text summary
+276:             summary_text = (
+277:                 f"Measured C(1): {c1_measured:.6f}\n"
+278:                 f"Predicted C(1): {c1_predicted:.6f}\n"
+279:                 f"Ratio: {c1_ratio:.2f}\n\n"
+280:                 f"Prediction {'matches' if 0.5 < c1_ratio < 2.0 else 'deviates from'} measurement"
+281:             )
+282:             
+283:             ax2.text(0.5, 0.5, summary_text,
+284:                     transform=ax2.transAxes,
+285:                     fontsize=12,
+286:                     ha='center',
+287:                     va='center',
+288:                     bbox=dict(boxstyle="round,pad=0.5", 
+289:                              facecolor='lightgray',
+290:                              alpha=0.8))
+291:             ax2.axis('off')
+292:         
+293:         plt.tight_layout()
+294:         
+295:         if save_path:
+296:             plt.savefig(save_path, dpi=300, bbox_inches='tight')
+297:             logger.info(f"Saved analytical comparison to {save_path}")
+298:             if show:
+299:                 plt.show()
+300:             plt.close()
+301:             return save_path
+302:         else:
+303:             if show:
+304:                 plt.show()
+305:             return fig

@@ -1,0 +1,54 @@
+827:     def create_entropy_animation(self, entropy_type: str = 'entanglement', 
+828:                                 save_animation: bool = True) -> Any:
+829:         """Create animation showing entropy evolution"""
+830:         
+831:         # Generate time-dependent entropy data
+832:         time_steps = np.linspace(0, 10, 100)
+833:         system_sizes = [5, 10, 20]
+834:         
+835:         fig, ax = plt.subplots(figsize=(10, 8))
+836:         ax.set_xlim(0, 10)
+837:         ax.set_ylim(0, 5)
+838:         ax.set_xlabel('Time t')
+839:         ax.set_ylabel(f'{entropy_type.title()} Entropy')
+840:         ax.set_title(f'{entropy_type.title()} Entropy Evolution')
+841:         ax.grid(True, alpha=0.3)
+842:         
+843:         lines = []
+844:         for i, size in enumerate(system_sizes):
+845:             line, = ax.plot([], [], 'o-', linewidth=2, alpha=0.8, label=f'L={size}')
+846:             lines.append(line)
+847:         
+848:         ax.legend()
+849:         
+850:         def animate(frame):
+851:             current_time = time_steps[frame]
+852:             times_up_to_current = time_steps[:frame+1]
+853:             
+854:             for i, (line, size) in enumerate(zip(lines, system_sizes)):
+855:                 if entropy_type == 'entanglement':
+856:                     # Growing entanglement entropy
+857:                     values = np.log(times_up_to_current + 1) * (1 + 0.1 * i)
+858:                 elif entropy_type == 'von_neumann':
+859:                     # Oscillating Von Neumann entropy
+860:                     values = (1 + 0.5 * np.sin(times_up_to_current)) * (1 + 0.1 * i)
+861:                 elif entropy_type == 'thermodynamic':
+862:                     # Temperature-driven entropy changes
+863:                     values = 2.0 + np.sin(times_up_to_current / 2) * np.exp(-times_up_to_current/8) * (1 + 0.1 * i)
+864:                 else:
+865:                     # Default: growing with saturation
+866:                     values = 3.0 * (1 - np.exp(-times_up_to_current/3)) * (1 + 0.1 * i)
+867:                 
+868:                 line.set_data(times_up_to_current, values)
+869:             
+870:             ax.set_title(f'{entropy_type.title()} Entropy Evolution (t = {current_time:.1f})')
+871:             return lines
+872:         
+873:         anim = FuncAnimation(fig, animate, frames=len(time_steps), interval=50, blit=False)
+874:         
+875:         if save_animation:
+876:             anim.save(self.output_dir / f'{entropy_type}_entropy_evolution.gif', 
+877:                      writer='pillow', fps=20)
+878:             logger.info(f"Saved {entropy_type} entropy evolution animation")
+879:         
+880:         return anim

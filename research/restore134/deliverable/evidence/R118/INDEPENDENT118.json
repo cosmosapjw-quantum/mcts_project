@@ -1,0 +1,60 @@
+{
+  "status": "PASS_BOUNDED",
+  "table_tower_cases": 192,
+  "quadrature_cases": 8,
+  "quadrature": [
+    {
+      "id": "g0_c00_t16",
+      "quadrature_est_error": 5.438650605631528e-13,
+      "tv": 4.016833523787233e-15
+    },
+    {
+      "id": "g0_c00_t64",
+      "quadrature_est_error": 5.321199786306619e-13,
+      "tv": 3.3802713232666814e-16
+    },
+    {
+      "id": "g0_c08_t16",
+      "quadrature_est_error": 8.520510477239471e-13,
+      "tv": 1.353355361805031e-16
+    },
+    {
+      "id": "g0_c08_t64",
+      "quadrature_est_error": 6.499842892607224e-13,
+      "tv": 1.3052438904009867e-16
+    },
+    {
+      "id": "g1_c00_t16",
+      "quadrature_est_error": 2.30399286446003e-13,
+      "tv": 1.0825758692267762e-16
+    },
+    {
+      "id": "g1_c00_t64",
+      "quadrature_est_error": 3.954075322124734e-13,
+      "tv": 1.371515748194163e-16
+    },
+    {
+      "id": "g1_c08_t16",
+      "quadrature_est_error": 7.458529420012143e-13,
+      "tv": 3.235259282696745e-16
+    },
+    {
+      "id": "g1_c08_t64",
+      "quadrature_est_error": 5.845491933485602e-13,
+      "tv": 1.3595895242968226e-16
+    }
+  ],
+  "weighted_cumulant_rows": 240,
+  "max_weighted_cumulant_tv": 0.0009452628726577232,
+  "max_combined_predictive_tv": 0.04686310783930289,
+  "checks": {
+    "cumulant_excess": 0.0,
+    "combined_bound_excess": 0.0,
+    "table_tower_p": 5.551115123125783e-16,
+    "table_tower_mean": 3.552713678800501e-15,
+    "table_tower_var": 8.881784197001252e-16,
+    "laplace_quadrature_tv": 4.016833523787233e-15,
+    "laplace_norm": 1.1102230246251565e-15
+  },
+  "scope": "Same-agent independent Laplace coefficient quadrature, nested table merge, weighted cumulant bridge. Quadrature estimated numerical error; exact finite enumeration reference."
+}

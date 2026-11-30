@@ -1,0 +1,96 @@
+{
+  "member": "mcts_study/v5.0/new_quantum_mcts.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "> *\u201cWhenever numerical heuristics secretly work you will find a hidden variational principle.\u201d* \u2014\u00a0Anonymous referee",
+      "line": 1,
+      "text": "# Quantum\u2011Inspired Monte\u00a0Carlo\u00a0Tree\u00a0Search (Q\u2011MCTS)"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "> *\u201cWhenever numerical heuristics secretly work you will find a hidden variational principle.\u201d* \u2014\u00a0Anonymous referee",
+      "line": 3,
+      "text": "## A Fully\u2011Audited Field\u2011Theoretic Foundation \u2014\u202fExtended Manuscript\u00a0(v2.0)"
+    },
+    {
+      "adjacent_line": 11,
+      "adjacent_source": "1. [Notation, Conventions\u00a0& Physical Map](#1-notation-conventions--physical-map)",
+      "line": 9,
+      "text": "## Table\u00a0of\u00a0Contents"
+    },
+    {
+      "adjacent_line": 29,
+      "adjacent_source": "We summarise the dictionary between Quantum Field Theory (QFT) symbols and Monte Carlo Tree Search (MCTS) quantities.",
+      "line": 27,
+      "text": "## 1. Notation, Conventions\u00a0& Physical Map"
+    },
+    {
+      "adjacent_line": 58,
+      "adjacent_source": "A na\u00efve action inspired by entropic forms is",
+      "line": 54,
+      "text": "## 2. Classical Log\u2011Kernel\u00a0& Divergence"
+    },
+    {
+      "adjacent_line": 78,
+      "adjacent_source": "To cure the logarithmic singularity while retaining a PUCT\u2011like structure, we replace the log\u2011kernel by a bounded, square\u2011root distance reminiscent of the Hellinger distance.",
+      "line": 74,
+      "text": "## 3. Augmented Classical Action\u00a0(Hellinger Kernel)"
+    },
+    {
+      "adjacent_line": 96,
+      "adjacent_source": "We minimise \\$S\\_{\\text{cl}}\\$ under the constraint \\$\\sum\\_k N\\_k = N\\_{\\text{tot}}\\$.",
+      "line": 94,
+      "text": "## 4. Stationary\u00a0Action \u21d2\u00a0Aug\u2011PUCT"
+    },
+    {
+      "adjacent_line": 114,
+      "adjacent_source": "Gaussian fluctuations around the classical solution are governed by the Hessian",
+      "line": 110,
+      "text": "## 5. One\u2011Loop Quantum Correction"
+    },
+    {
+      "adjacent_line": 144,
+      "adjacent_source": "Pruning \\$b\\$ children coarsens the search space. In QFT the corresponding measure change gives a counter\u2011term",
+      "line": 142,
+      "text": "## 6. RG Counter\u2011Term\u00a0(Measure\u00a0Jacobian)"
+    },
+    {
+      "adjacent_line": 158,
+      "adjacent_source": "Equating decoherence in a Lindblad system with a fictitious unitary evolution gives the non\u2011perturbative relation",
+      "line": 154,
+      "text": "## 7. \u210f\\_eff from Lindblad Dynamics"
+    },
+    {
+      "adjacent_line": 180,
+      "adjacent_source": "Combining classical and quantum terms (the RG term is sibling\u2011constant) gives",
+      "line": 178,
+      "text": "## 8. Final Quantum\u2011Augmented Score"
+    },
+    {
+      "adjacent_line": 193,
+      "adjacent_source": "For a parent \\$P\\$ with \\$B\\_{\\text{trim}}\\$ pruned children, the path weight factorises as",
+      "line": 191,
+      "text": "## 9. Topological Suppression of Pruned Branches"
+    },
+    {
+      "adjacent_line": 207,
+      "adjacent_source": "| Step           | Formula / Procedure                                                      | Comment                                                  |",
+      "line": 205,
+      "text": "## 10. Implementation\u00a0Crib\u2011Sheet\u00a0(Heuristic Layer)"
+    },
+    {
+      "adjacent_line": 218,
+      "adjacent_source": "* **Higher loops.** Two\u2011loop diagrams vanish for 1\u2011D tree paths but would reappear with off\u2011diagonal couplings (e.g. value network sharing).",
+      "line": 216,
+      "text": "## 11. Discussion\u00a0& Outlook"
+    },
+    {
+      "adjacent_line": 228,
+      "adjacent_source": "For the kernel $(q_k-p_k)^2$ we have $0\\le (q_k-p_k)^2\\le 1$. *Proof.* Since both $q_k$ and $p_k$ lie in $\\left[0,1\\right]$, their difference lies in $\\left[-1,1\\right]$; squaring yields the bound.",
+      "line": 224,
+      "text": "# Appendices"
+    }
+  ],
+  "sha256": "b0918d64a49ef0b554d3cd7a763027c3bfc4b98c2299c0b722a6d201d18cf455"
+}

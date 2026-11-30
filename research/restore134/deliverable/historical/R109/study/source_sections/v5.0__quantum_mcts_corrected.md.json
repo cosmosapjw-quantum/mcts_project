@@ -1,0 +1,84 @@
+{
+  "member": "mcts_study/v5.0/quantum_mcts_corrected.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document presents the **corrected and final** formulation of quantum-enhanced Monte Carlo Tree Search (MCTS) using path integral methods from quantum field theory. The key correction involves using the quadratic kernel action S_cl = \u03ba*N_total*\u03a3(\u221aq_k - p_k)\u00b2 which leads to the exact augmented PUCT formula with quantum bonus 3*\u210f_eff/(4*N_k).",
+      "line": 1,
+      "text": "# Quantum MCTS: Corrected One-Loop Formulation"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document presents the **corrected and final** formulation of quantum-enhanced Monte Carlo Tree Search (MCTS) using path integral methods from quantum field theory. The key correction involves using the quadratic kernel action S_cl = \u03ba*N_total*\u03a3(\u221aq_k - p_k)\u00b2 which leads to the exact augmented PUCT formula with quantum bonus 3*\u210f_eff/(4*N_k).",
+      "line": 3,
+      "text": "## Overview"
+    },
+    {
+      "adjacent_line": 9,
+      "adjacent_source": "The classical action uses a **quadratic kernel** (not Hellinger distance):",
+      "line": 7,
+      "text": "## 1. Classical Action (Corrected)"
+    },
+    {
+      "adjacent_line": 26,
+      "adjacent_source": "For the quadratic kernel action, the exact Hessian is:",
+      "line": 24,
+      "text": "## 2. Exact Hessian"
+    },
+    {
+      "adjacent_line": 36,
+      "adjacent_source": "The one-loop correction from the Gaussian path integral:",
+      "line": 34,
+      "text": "## 3. One-Loop Quantum Correction"
+    },
+    {
+      "adjacent_line": 51,
+      "adjacent_source": "When B_trim children are pruned (integrated out), the Jacobian contributes:",
+      "line": 49,
+      "text": "## 4. RG Counter-Term (Pruning Entropy)"
+    },
+    {
+      "adjacent_line": 66,
+      "adjacent_source": "\u0393_eff = S_cl + \u0394\u0393^(1) + \u0394\u0393_RG + const",
+      "line": 63,
+      "text": "## 5. Complete Effective Action"
+    },
+    {
+      "adjacent_line": 71,
+      "adjacent_source": "Taking the gradient for edge selection:",
+      "line": 69,
+      "text": "## 6. Augmented PUCT Selection Rule"
+    },
+    {
+      "adjacent_line": 85,
+      "adjacent_source": "QUANTUM_BONUS_COEFF = 0.75  # Exactly 3/4 from theory",
+      "line": 82,
+      "text": "## 7. Implementation"
+    },
+    {
+      "adjacent_line": 107,
+      "adjacent_source": "The RG counter-term satisfies a Jarzynski-type equality:",
+      "line": 105,
+      "text": "## 8. Jarzynski Equality Connection"
+    },
+    {
+      "adjacent_line": 120,
+      "adjacent_source": "1. **Quadratic vs Hellinger**: The quadratic kernel (\u221aq_k - p_k)\u00b2 is necessary for exact PUCT recovery",
+      "line": 118,
+      "text": "## 9. Key Physics Insights"
+    },
+    {
+      "adjacent_line": 127,
+      "adjacent_source": "The effective Planck constant \u210f_eff controls quantum effects:",
+      "line": 125,
+      "text": "## 10. Effective Planck Constant"
+    },
+    {
+      "adjacent_line": 140,
+      "adjacent_source": "The corrected quantum MCTS formulation:",
+      "line": 138,
+      "text": "## Summary"
+    }
+  ],
+  "sha256": "5cc35a2956d56f2b6c85d813559308d4efba5aea44dd1431a4d920fdb322e3f3"
+}

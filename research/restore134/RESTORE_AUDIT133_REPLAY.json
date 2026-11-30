@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "Euclidean_coefficient": 4.771167185294023e-17,
+    "Euclidean_derivatives": 3.4466787063314186e-16,
+    "Euclidean_table": 0,
+    "analytic_Hessian": 5.925815393936773e-15,
+    "analytic_gradient": 2.3071822230491534e-15,
+    "direct_Kraus_Gram": 1.2212453270876722e-15,
+    "independent_Euclidean_quad": 4.145989107584569e-16,
+    "legacy_population_integral": 8.171241461241152e-14,
+    "noise_NLL": 0,
+    "noise_all_predictions": 2.5396351688300456e-15,
+    "old_Gram": 1.7763568394002505e-15,
+    "periodic_TV": 5.10702591327572e-15,
+    "phase_grid_TV": 3.3306690738754696e-15,
+    "phase_grid_q0": 2.220446049250313e-16,
+    "pinched_TD": 0,
+    "pinched_TV": 6.106226635438361e-16,
+    "probability": 0,
+    "qutrit_witness": 0,
+    "record_PSD_factor": 0,
+    "uniform_common_twirl": 3.3306690738754696e-16,
+    "uniform_independent_twirl": 1.7763568394002505e-15
+  },
+  "counts": {
+    "Euclidean_rows": 864,
+    "Hessian_cases": 144,
+    "direct_Kraus_contexts": 6,
+    "exact_qutrit_witness": 1,
+    "legacy_population_points": 41,
+    "noisy_settings": 864,
+    "noisy_shots": 3538944,
+    "phase_grid_rows": 4752,
+    "published_inputs": 42,
+    "quad_cases": 36,
+    "raw_receipts": 144,
+    "record_readbacks": 144,
+    "source_spans": 1,
+    "uniform_twirl_contexts": 6
+  },
+  "inputs": {
+    "COMPUTATION133.json": "c55cd5952667d758ba5fca7dcbcb1e20c7c701f23d7a1625cfcfd7eb5e1ed46c",
+    "EUCLIDEAN133.csv": "829409dcf93f7fa1838a692d75b2cf1e0ed255d6fd6b909bfb155f5251e6ef8c",
+    "HESSIAN133.json": "5f95b9f0e2f25fe087bd427fbd14d10dd0f2f915edb1d452060c6958550b1dce",
+    "NOISE133.json": "00a92eca8e10c70b1b0441aaa93e7869213f433b1c1048bbc64acaac85d9cc46",
+    "PATHS133.json": "93372ea6b5d5ee2d8063cd7fe27c6fcb73589f7b02bd206ae2e5ebad93d8a05c",
+    "REGISTRATION.json": "5a4ee25c1caafe370aa7c8ecfb1aa3d6d832925b7b765c4986117949650caefd"
+  },
+  "scope": "Independent dense/Hermitian readouts, direct Kraus, exact uniform twirls and qutrit control, quadrature, long-double cumulants and all shot count readbacks. Same agent, no independent hardware or native coherent measurement.",
+  "seconds": 9.625730184023269,
+  "status": "PASS_SCOPED_SAME_AGENT_AUDIT"
+}

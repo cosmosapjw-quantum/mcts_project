@@ -1,0 +1,66 @@
+{
+  "member": "mcts_study/v3.0/qft-mcts-statistical.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "We develop the complete statistical physics description of MCTS, revealing three distinct phases separated by critical points at N_c1 and N_c2. Starting from the quantum field theory framework with \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)), we derive the renormalization group flow equations that yield optimal parameters from first principles: c_puct = \u221a(2 log b)[1 + 1/(4 log N_c)]. The connection to Document 1's path integral formalism appears through the RG transformation of the effective action. We provide numerical methods to extract all thermodynamic quantities directly from MCTS runs. The Landauer principle connects information erasure in node expansion to thermodynamic costs, while critical exponents match 3D Ising universality. Practical algorithms compute phase boundaries, order parameters, and validate theoretical predictions.",
+      "line": 1,
+      "text": "# Statistical Physics of Tree Search: Phase Transitions and Optimality"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "We develop the complete statistical physics description of MCTS, revealing three distinct phases separated by critical points at N_c1 and N_c2. Starting from the quantum field theory framework with \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)), we derive the renormalization group flow equations that yield optimal parameters from first principles: c_puct = \u221a(2 log b)[1 + 1/(4 log N_c)]. The connection to Document 1's path integral formalism appears through the RG transformation of the effective action. We provide numerical methods to extract all thermodynamic quantities directly from MCTS runs. The Landauer principle connects information erasure in node expansion to thermodynamic costs, while critical exponents match 3D Ising universality. Practical algorithms compute phase boundaries, order parameters, and validate theoretical predictions.",
+      "line": 3,
+      "text": "## Abstract"
+    },
+    {
+      "adjacent_line": 11,
+      "adjacent_source": "MCTS exhibits emergent collective behavior analogous to phase transitions in condensed matter:",
+      "line": 7,
+      "text": "## 1. Introduction"
+    },
+    {
+      "adjacent_line": 25,
+      "adjacent_source": "**Definition 2.1** (MCTS Order Parameter)",
+      "line": 21,
+      "text": "## 2. Phase Structure"
+    },
+    {
+      "adjacent_line": 146,
+      "adjacent_source": "The RG transformation acts on the effective action from Document 1:",
+      "line": 142,
+      "text": "## 3. Renormalization Group Analysis"
+    },
+    {
+      "adjacent_line": 269,
+      "adjacent_source": "**Theorem 4.1** (Universal Exponents)",
+      "line": 265,
+      "text": "## 4. Critical Phenomena"
+    },
+    {
+      "adjacent_line": 490,
+      "adjacent_source": "**Definition 5.1** (Information Erasure Cost)",
+      "line": 486,
+      "text": "## 5. Thermodynamics of Information"
+    },
+    {
+      "adjacent_line": 753,
+      "adjacent_source": "Building on the one-loop effective action from Document 1:",
+      "line": 749,
+      "text": "## 6. Higher-Order Corrections"
+    },
+    {
+      "adjacent_line": 821,
+      "adjacent_source": "class StatisticalMCTS:",
+      "line": 816,
+      "text": "## 7. Implementation"
+    },
+    {
+      "adjacent_line": 1299,
+      "adjacent_source": "The statistical physics framework reveals:",
+      "line": 1297,
+      "text": "## 8. Summary"
+    }
+  ],
+  "sha256": "a6dabad21d3e47a037e5db9eaa81d4e3fe52a63ca0bf1994095ecce02b236499"
+}

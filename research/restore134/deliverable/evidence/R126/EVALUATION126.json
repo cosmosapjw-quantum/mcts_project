@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "paired_covariance_decomp": 2.398081733190338e-14,
+    "secant_decomp": 2.2364332608049153e-12,
+    "within_geometry_refcov": 0,
+    "within_geometry_reference": 0
+  },
+  "covariance_rows": 385,
+  "files": {
+    "SPATIAL_COV126.csv": "d1d2c0a77e45405efaff9f7450fe5f3dbd2e393045ef49862ecf9d09e3aa294d",
+    "SPATIAL_MATRICES126.json": "17de58e03908c05f93d53a929169337afa41d763a851983276da939f8166bac1",
+    "SPATIAL_RESPONSE126.csv": "9bd66c39fa0cd28c828c33a60f1395a685719b58a010dbc1f7bf70f6efa073e6"
+  },
+  "groups": 35,
+  "pointwise_endpoint_residual_nonzero": 23,
+  "pointwise_excess_response_nonzero": 6,
+  "pointwise_wave_residual_nonzero": 15,
+  "response_rows": 90,
+  "scope": "Eight geometry blocks, nominal pointwise t7 diagnostics, no simultaneous or population inference. Low/high open DCT mode averages, not a correlation length.",
+  "seconds": 2.72959724906832,
+  "source_J_minus_C_max": 0.00477508251004756,
+  "source_J_minus_C_mean": 8.3060321660613e-05,
+  "source_J_minus_C_positive": 27532,
+  "source_unseen_waves": 28652,
+  "status": "PASS_SCOPED",
+  "tcrit": 2.364624251592784
+}

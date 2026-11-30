@@ -1,0 +1,61 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q14 · MQFT RESTORE134</title><link rel="stylesheet" href="../style.css"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header><a class="brand" href="../index.html">MQFT · 최종 교정 산출물</a><nav aria-label="주 메뉴"><a href="../index.html">121개 정본</a><a href="../study.html">연구 종합</a><a href="../claims.html">주장과 남은 의무</a><a href="../reproduce.html">재현 경로</a></nav></header><main id="content"><p class="eyebrow"><a href="../index.html">정본 목록</a> / REPLAN-04.C / SCALE</p><h1>Q14 · plot_critical_exponents</h1><p><span class="badge">교정 범위 산출물 승인</span> · 정본 근거 R130</p><h2>원래 질문</h2><p>Infer independent finite-size exponents only with resolved transition, conjugate field and finite-size corrections.</p><h2>교정 결과와 적용 범위</h2><p>Declared-model reconstruction and native boundary; see canonical report.</p><p><a href="../evidence/R130/reports/Q14.md">승인된 상세 보고서</a> · <a href="../evidence/R130/ITEM_REPORTS130.json">승인 결정 원문</a> · <a href="../evidence/R130/THEORY.md">유도·가정</a> · <a href="../evidence/R130/RESULTS_KO.md">계산 결과</a></p><p>Known 2D Ising Kc and explicit Gibbs H define reference conjugate response. Measured static ratios, xi/L and actual independent holdout collapse fill the static slots. Exact reference alpha=0 (log), delta=15, eta=1/4 are literature values, NOT independent estimates from these samples. SW bond and m² truncated autocorrelation times are measured from fresh 8192-sweep series in 66 chains, six per group. Kc bond tau64 L8=2.554689±.272088 SE, L64=4.923741±.276151; power slopes .281753/.301639 (windows32/64), competing logarithmic fits held out at48/64. Neither exact IAT nor asymptotic dynamic z established. Native R129 finite order, slopes, delayed pulse and missing native physical time preserved.</p><details><summary>상세 보고서 원문</summary><pre># Q14 | Static and dynamic critical analysis
+
+**Corrected scoped artifact: ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130. Original scientific certification: NOT_CERTIFIED.**
+
+Original source: `quantum/research/visualization/plot_critical_phenomena_scaling.py`, lines 55–411; span SHA256 `9f291874e70bec4529d5dd7d9f56294105c6b7b38e5ea00452a868e2e1e9bc05`.
+
+[R129 native/negative evidence report](https://github.com/cosmosapjw-quantum/mcts_project/blob/1a5ded15625e375c00d1acf02f6938c99bb9adf3/research/restore129/reports/Q14.md) · [R130 figure PNG](../plots/Q14_static_and_dynamic_reference.png) · [PDF](../plots/Q14_static_and_dynamic_reference.pdf) · [Theory](../THEORY.md) · [Audit](../AUDIT130.json)
+
+## Actual result and model boundary
+
+Known 2D Ising Kc and explicit Gibbs H define reference conjugate response. Measured static ratios, xi/L and actual independent holdout collapse fill the static slots. Exact reference alpha=0 (log), delta=15, eta=1/4 are literature values, NOT independent estimates from these samples. SW bond and m² truncated autocorrelation times are measured from fresh 8192-sweep series in 66 chains, six per group. Kc bond tau64 L8=2.554689±.272088 SE, L64=4.923741±.276151; power slopes .281753/.301639 (windows32/64), competing logarithmic fits held out at48/64. Neither exact IAT nor asymptotic dynamic z established. Native R129 finite order, slopes, delayed pulse and missing native physical time preserved.
+
+## Report-level criteria
+
+- MET: Original R79 exact source and native R129 diagnostics preserved. R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.
+- MET: Actual independent reference static exponents and conjugate response. REFERENCE130.json actual static ratios, derivative, xi/L and independent H.
+- MET: Actual collapse against independent heldout alternative. REFERENCE130 competition, four observable comparisons.
+- MET: Actual relaxation time observable and finite clock/uncertainty. DYNAMIC130 raw series, two windows, power/log heldout comparison; z finite effective only; exact alpha,delta of reference not estimated independently.
+
+## Original final criterion (unchanged)
+
+Infer independent finite-size exponents only with resolved transition, conjugate field and finite-size corrections.
+
+Original claim disposition preserved: PARTIAL.
+
+## Remaining original physical input
+
+Independent resolved transition, defined order/conjugate field and spatial correlation estimator; actual dynamical correlation/relaxation observable with specified clock, finite-size corrections and held-out predictive competition.
+
+Declared reference scope does not authorize native physical certification. Prior records immutable; no new native sampling.
+</pre></details><div class="note"><strong>원래 물리적 최종 판정: NOT_CERTIFIED.</strong><p>Independent resolved transition, defined order/conjugate field and spatial correlation estimator; actual dynamical correlation/relaxation observable with specified clock, finite-size corrections and held-out predictive competition.</p></div><h3>물리 연구 재개 조건</h3><p>Independent resolved transition, defined order/conjugate field and spatial correlation estimator; actual dynamical correlation/relaxation observable with specified clock, finite-size corrections and held-out predictive competition.</p><h2>정본 그림</h2><figure><a href="../evidence/R130/plots/Q14_static_and_dynamic_reference.pdf"><img loading="lazy" src="../evidence/R130/plots/Q14_static_and_dynamic_reference.png" alt="Q14 Q14_static_and_dynamic_reference; Declared-model reconstruction and native boundary; see canonical report."></a><figcaption>Q14_static_and_dynamic_reference · R130 · <a href="../evidence/R130/plots/Q14_static_and_dynamic_reference.pdf">PDF</a> · <a href="../evidence/R130/plots/Q14_static_and_dynamic_reference.png">PNG</a><br>Declared-model reconstruction and native boundary; see canonical report.</figcaption></figure><h2>원전과 identity</h2><dl><dt>원전 종류</dt><dd>EXACT_FUNCTION_SPAN</dd><dt>Archive</dt><dd>quantum.zip</dd><dt>Member</dt><dd>quantum/research/visualization/plot_critical_phenomena_scaling.py</dd><dt>Archive SHA-256</dt><dd>5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9</dd><dt>Member SHA-256</dt><dd>2f70a3c24a6d1453936d93903c24477aaf60d7874d2b336198114b615da9e208</dd><dt>원문 위치</dt><dd>[55, 411]</dd><dt>표시 발췌 SHA-256</dt><dd>92187428eb933627c5fa970e7f572f7eaecae022d236e83b215628e74224d98c</dd><dt>원문 span SHA-256</dt><dd>9f291874e70bec4529d5dd7d9f56294105c6b7b38e5ea00452a868e2e1e9bc05</dd></dl><p><a href="../historical/R109/original_spans/Q14.txt">원문 발췌</a> · <a href="../historical/R109/items/Q14.html">보존된 R109 항목</a></p><p class="small">Line-numbered display excerpt and raw source span are different byte representations.</p><h2>연결된 주장</h2><p><a href="../claims.html#SCALE-CROSSOVER-18">SCALE-CROSSOVER-18</a> · <a href="../claims.html#SCALE-FIXED-WAVE-65">SCALE-FIXED-WAVE-65</a> · <a href="../claims.html#SCALE-REFERENCE-FSS-67">SCALE-REFERENCE-FSS-67</a> · <a href="../claims.html#SCALE-BONUS-DEPLETION-68">SCALE-BONUS-DEPLETION-68</a> · <a href="../claims.html#SCALE-JOINT-NATIVE-69">SCALE-JOINT-NATIVE-69</a> · <a href="../claims.html#SCALE-LOCAL-PATH-70">SCALE-LOCAL-PATH-70</a> · <a href="../claims.html#SCALE-ADAPTIVE-DISCOVERY-86">SCALE-ADAPTIVE-DISCOVERY-86</a> · <a href="../claims.html#SCALE-NATIVE-DISCOVERY-87">SCALE-NATIVE-DISCOVERY-87</a> · <a href="../claims.html#SCALE-FROZEN-OCCUPANCY-88">SCALE-FROZEN-OCCUPANCY-88</a> · <a href="../claims.html#SCALE-HETEROGENEOUS-TRANSFER-89">SCALE-HETEROGENEOUS-TRANSFER-89</a> · <a href="../claims.html#SCALE-TWO-TYPE-DISCOVERY-90">SCALE-TWO-TYPE-DISCOVERY-90</a> · <a href="../claims.html#SCALE-INDEPENDENT-FIRST-MARK-91">SCALE-INDEPENDENT-FIRST-MARK-91</a> · <a href="../claims.html#SCALE-FIRST-FIELD-TRANSFER-92">SCALE-FIRST-FIELD-TRANSFER-92</a> · <a href="../claims.html#SCALE-WAVE-STARTUP-93">SCALE-WAVE-STARTUP-93</a> · <a href="../claims.html#SCALE-WAVE-CRITICAL-TV-94">SCALE-WAVE-CRITICAL-TV-94</a> · <a href="../claims.html#SCALE-WAVE-LIMIT-DISCRIMINATOR-95">SCALE-WAVE-LIMIT-DISCRIMINATOR-95</a> · <a href="../claims.html#SCALE-DISCOVERY-COV-RESPONSE-96">SCALE-DISCOVERY-COV-RESPONSE-96</a> · <a href="../claims.html#SCALE-SURVIVAL-ALLOCATION-97">SCALE-SURVIVAL-ALLOCATION-97</a> · <a href="../claims.html#SCALE-SPATIAL-NOVELTY-SOURCE-98">SCALE-SPATIAL-NOVELTY-SOURCE-98</a> · <a href="../claims.html#SCALE-LOCALIZED-DEPLETION-99">SCALE-LOCALIZED-DEPLETION-99</a> · <a href="../claims.html#SCALE-PULSE-RESPONSE-CONTROL-100">SCALE-PULSE-RESPONSE-CONTROL-100</a> · <a href="../claims.html#SCALE-UNIFORM-RESIDUAL-CALIBRATION-101">SCALE-UNIFORM-RESIDUAL-CALIBRATION-101</a> · <a href="../claims.html#SCALE-FIXED-SUPPORT-GEOMETRY-102">SCALE-FIXED-SUPPORT-GEOMETRY-102</a> · <a href="../claims.html#SCALE-FIRST-UPDATE-ATTRIBUTION-103">SCALE-FIRST-UPDATE-ATTRIBUTION-103</a> · <a href="../claims.html#SCALE-GEOMETRY-FIRST-UPDATE-TRANSFER-104">SCALE-GEOMETRY-FIRST-UPDATE-TRANSFER-104</a> · <a href="../claims.html#SCALE-COLLAPSE-OBJECTIVE-105">SCALE-COLLAPSE-OBJECTIVE-105</a> · <a href="../claims.html#SCALE-ORIGINAL-FINITE-RECONSTRUCTION-106">SCALE-ORIGINAL-FINITE-RECONSTRUCTION-106</a> · <a href="../claims.html#SCALE-REFERENCE-DYNAMICS-108">SCALE-REFERENCE-DYNAMICS-108</a></p><details><summary>재현 명령과 해시</summary><p>역사적 실행의 기록이다. 재실행은 격리된 복원 사본에서 정확한 입력을 준비하여 수행한다.</p><pre>[
+  &quot;python3 register130.py&quot;,
+  &quot;g++ -O3 -std=c++17 -fopenmp -Wall -Wextra dynamic130.cpp -o dynamic130&quot;,
+  &quot;OMP_NUM_THREADS=8 ./dynamic130 DYNAMIC_INPUT130.txt DYNAMIC_RAW130.bin&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 reference130.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 audit130.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 python3 supplement130.py&quot;,
+  &quot;PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 /usr/bin/python3 plot130.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 python3 decide130.py&quot;
+]</pre><pre>{
+  &quot;report&quot;: {
+    &quot;bytes&quot;: 2759,
+    &quot;embedded&quot;: &quot;evidence/R130/reports/Q14.md&quot;,
+    &quot;git_url&quot;: &quot;https://github.com/cosmosapjw-quantum/mcts_project/blob/cebf06eb808570c62058c8e37d2fb57c37dd3025/research/restore130/reports/Q14.md&quot;,
+    &quot;repo_path&quot;: &quot;research/restore130/reports/Q14.md&quot;,
+    &quot;sha256&quot;: &quot;6b34c5a4647e4cee21194711160d3b703f4264c4a84c7d99a1d18b930efbb41e&quot;,
+    &quot;source_commit&quot;: &quot;cebf06eb808570c62058c8e37d2fb57c37dd3025&quot;,
+    &quot;source_relative_B&quot;: &quot;mqft_restore130_20261130/reports/Q14.md&quot;,
+    &quot;stage&quot;: 130
+  },
+  &quot;acceptance&quot;: {
+    &quot;bytes&quot;: 14822,
+    &quot;embedded&quot;: &quot;evidence/R130/ITEM_REPORTS130.json&quot;,
+    &quot;git_url&quot;: &quot;https://github.com/cosmosapjw-quantum/mcts_project/blob/cebf06eb808570c62058c8e37d2fb57c37dd3025/research/restore130/ITEM_REPORTS130.json&quot;,
+    &quot;repo_path&quot;: &quot;research/restore130/ITEM_REPORTS130.json&quot;,
+    &quot;sha256&quot;: &quot;e2ae189d71ff95c2d25cbde1bdee3c280b4c6bc1a9965653d3a1cd1d9fa407e4&quot;,
+    &quot;source_commit&quot;: &quot;cebf06eb808570c62058c8e37d2fb57c37dd3025&quot;,
+    &quot;source_relative_B&quot;: &quot;mqft_restore130_20261130/ITEM_REPORTS130.json&quot;,
+    &quot;stage&quot;: 130
+  }
+}</pre></details></main><footer>RESTORE69 + R130 하네스 교정 · 실행 근거 RESTORE133 · 현재 통합 RESTORE134</footer></body></html>

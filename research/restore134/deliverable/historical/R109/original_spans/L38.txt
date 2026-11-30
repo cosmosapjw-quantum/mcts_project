@@ -1,0 +1,77 @@
+234:     def plot_scale_dependent_observables(self, flow_data: Dict[str, Any],
+235:                                        save_path: Optional[str] = None) -> str:
+236:         """
+237:         Plot how various observables change with RG scale.
+238:         
+239:         Args:
+240:             flow_data: RG flow analysis results
+241:             save_path: Optional path to save figure
+242:             
+243:         Returns:
+244:             Path to saved figure
+245:         """
+246:         ensemble = flow_data.get('ensemble_analysis', {})
+247:         ensemble_flow = ensemble.get('ensemble_flow', [])
+248:         
+249:         if not ensemble_flow:
+250:             logger.warning("No ensemble flow data to plot")
+251:             return ""
+252:         
+253:         fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+254:         fig.suptitle('Scale-Dependent Observables', fontsize=16)
+255:         
+256:         scales = [p['scale'] for p in ensemble_flow]
+257:         
+258:         # Plot 1: Mean Q-value with error bars
+259:         ax = axes[0, 0]
+260:         q_means = [p['q_mean'] for p in ensemble_flow]
+261:         q_stds = [p['q_mean_std'] for p in ensemble_flow]
+262:         
+263:         ax.errorbar(scales, q_means, yerr=q_stds, fmt='o-', capsize=5)
+264:         ax.set_xlabel('RG Scale')
+265:         ax.set_ylabel('Mean Q-value')
+266:         ax.set_title('Q-value Renormalization')
+267:         ax.grid(True, alpha=0.3)
+268:         
+269:         # Plot 2: Variance (running coupling)
+270:         ax = axes[0, 1]
+271:         variances = [p['q_variance'] for p in ensemble_flow]
+272:         var_stds = [p['q_variance_std'] for p in ensemble_flow]
+273:         
+274:         ax.errorbar(scales, variances, yerr=var_stds, fmt='o-', capsize=5, color='red')
+275:         ax.set_xlabel('RG Scale')
+276:         ax.set_ylabel('Q-value Variance')
+277:         ax.set_title('Running Coupling g(scale)')
+278:         ax.set_yscale('log')
+279:         ax.grid(True, alpha=0.3)
+280:         
+281:         # Plot 3: Entropy evolution
+282:         ax = axes[1, 0]
+283:         entropies = [p['entropy'] for p in ensemble_flow]
+284:         ent_stds = [p['entropy_std'] for p in ensemble_flow]
+285:         
+286:         ax.errorbar(scales, entropies, yerr=ent_stds, fmt='o-', capsize=5, color='green')
+287:         ax.set_xlabel('RG Scale')
+288:         ax.set_ylabel('Visit Entropy')
+289:         ax.set_title('Information Loss Under RG')
+290:         ax.grid(True, alpha=0.3)
+291:         
+292:         # Plot 4: Participation ratio
+293:         ax = axes[1, 1]
+294:         participation = [p['participation_ratio'] for p in ensemble_flow]
+295:         
+296:         ax.plot(scales, participation, 'o-', color='purple')
+297:         ax.set_xlabel('RG Scale')
+298:         ax.set_ylabel('Participation Ratio')
+299:         ax.set_title('Effective Degrees of Freedom')
+300:         ax.grid(True, alpha=0.3)
+301:         
+302:         plt.tight_layout()
+303:         
+304:         if save_path is None:
+305:             save_path = f"{self.output_dir}/rg_scale_observables.png"
+306:         
+307:         fig.savefig(save_path, dpi=150, bbox_inches='tight')
+308:         plt.close(fig)
+309:         
+310:         return save_path

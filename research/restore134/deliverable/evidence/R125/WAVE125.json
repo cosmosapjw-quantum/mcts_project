@@ -1,0 +1,80 @@
+{
+  "analytic_nontrivial_bounds": 59,
+  "cases": 64,
+  "files": {
+    "GROWING_WIDTH125.csv": "3e5b066c891ac276b8982f4a010009eae6b0be1f30fe39ffe4f218f35f6289d8",
+    "STARTUP125.csv": "7687f8e3089997bd031bbf156578451ec81f94876627d34c92475476b8bccf32",
+    "WAVE_CASES125.csv": "d87ad23b6168ea3bdd5f530d43d580fefc5f563b554e197e8ceb88f710fbac61",
+    "WAVE_PMFS125.npz": "ea964e2b510cab607bfaec9567ce6f1f86fbfa9b7fcadc489d2fdec8663730f6"
+  },
+  "growing_controls": 10,
+  "max_joint_tv": 0.25025731113995464,
+  "max_startup_tv": 0.21962834605307016,
+  "max_tail": 1.5646576435013837e-17,
+  "normalization_max": 8.271161533457416e-14,
+  "scope": "Exact finite capped laws and derived joint limits; no native MCTS or physical temperature claim.",
+  "seconds": 2.3253115320112556,
+  "startup_moments": [
+    {
+      "f": 0.25,
+      "mean_positive": 1.0,
+      "mean_total": 2.5,
+      "multi_positive": 0.0,
+      "omega": 0.4,
+      "schedule": "seq",
+      "tail": 1.7868991024601654e-18,
+      "tv_seq": 0.0
+    },
+    {
+      "f": 0.25,
+      "mean_positive": 1.1662352941176473,
+      "mean_total": 2.915588235294118,
+      "multi_positive": 0.13574117647058825,
+      "omega": 0.4,
+      "schedule": "native",
+      "tail": 1.7868991024601654e-18,
+      "tv_seq": 0.26073529411764707
+    },
+    {
+      "f": 0.25,
+      "mean_positive": 1.8382352941176472,
+      "mean_total": 4.595588235294118,
+      "multi_positive": 0.6029411764705884,
+      "omega": 0.4,
+      "schedule": "all4",
+      "tail": 1.7868991024601654e-18,
+      "tv_seq": 0.9007352941176471
+    },
+    {
+      "f": 0.5,
+      "mean_positive": 1.0,
+      "mean_total": 1.5,
+      "multi_positive": 0.0,
+      "omega": 0.6666666666666666,
+      "schedule": "seq",
+      "tail": 6.765495701185437e-39,
+      "tv_seq": 0.0
+    },
+    {
+      "f": 0.5,
+      "mean_positive": 1.0703703703703704,
+      "mean_total": 1.6055555555555558,
+      "multi_positive": 0.06049382716049384,
+      "omega": 0.6666666666666666,
+      "schedule": "native",
+      "tail": 6.765495701185437e-39,
+      "tv_seq": 0.08611111111111103
+    },
+    {
+      "f": 0.5,
+      "mean_positive": 2.6999999999999997,
+      "mean_total": 4.05,
+      "multi_positive": 0.9,
+      "omega": 0.6666666666666666,
+      "schedule": "all4",
+      "tail": 6.765495701185437e-39,
+      "tv_seq": 0.975
+    }
+  ],
+  "status": "PASS_SCOPED"
+}

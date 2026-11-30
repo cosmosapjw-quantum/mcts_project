@@ -1,0 +1,138 @@
+{
+  "member": "mcts_study/v3.0/quantum-mcts-validation-plan.md",
+  "sections": [
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document provides a comprehensive implementation guide and validation framework for the quantum-inspired MCTS theory developed in the three foundational documents. We present practical algorithms, testing procedures, and performance benchmarks that demonstrate the real-world applicability of the theoretical framework.",
+      "line": 1,
+      "text": "# Quantum-Inspired MCTS: Complete Implementation and Validation Plan"
+    },
+    {
+      "adjacent_line": 5,
+      "adjacent_source": "This document provides a comprehensive implementation guide and validation framework for the quantum-inspired MCTS theory developed in the three foundational documents. We present practical algorithms, testing procedures, and performance benchmarks that demonstrate the real-world applicability of the theoretical framework.",
+      "line": 3,
+      "text": "## Executive Summary"
+    },
+    {
+      "adjacent_line": 14,
+      "adjacent_source": "import numpy as np",
+      "line": 7,
+      "text": "## 1. Implementation Architecture"
+    },
+    {
+      "adjacent_line": 14,
+      "adjacent_source": "import numpy as np",
+      "line": 12,
+      "text": "# quantum_mcts/core.py"
+    },
+    {
+      "adjacent_line": 212,
+      "adjacent_source": "class QuantumCorrector:",
+      "line": 210,
+      "text": "# quantum_mcts/quantum_corrections.py"
+    },
+    {
+      "adjacent_line": 274,
+      "adjacent_source": "class LindbladSystem:",
+      "line": 272,
+      "text": "# quantum_mcts/decoherence.py"
+    },
+    {
+      "adjacent_line": 343,
+      "adjacent_source": "class DarwinismAnalyzer:",
+      "line": 341,
+      "text": "# quantum_mcts/darwinism.py"
+    },
+    {
+      "adjacent_line": 417,
+      "adjacent_source": "class PhaseDetector:",
+      "line": 415,
+      "text": "# quantum_mcts/statistical_physics.py"
+    },
+    {
+      "adjacent_line": 494,
+      "adjacent_source": "class MetricsTracker:",
+      "line": 492,
+      "text": "# quantum_mcts/validation.py"
+    },
+    {
+      "adjacent_line": 555,
+      "adjacent_source": "import unittest",
+      "line": 548,
+      "text": "## 2. Validation Test Suite"
+    },
+    {
+      "adjacent_line": 555,
+      "adjacent_source": "import unittest",
+      "line": 553,
+      "text": "# tests/test_quantum_foundations.py"
+    },
+    {
+      "adjacent_line": 671,
+      "adjacent_source": "class TestDecoherence(unittest.TestCase):",
+      "line": 669,
+      "text": "# tests/test_decoherence.py"
+    },
+    {
+      "adjacent_line": 762,
+      "adjacent_source": "class TestStatisticalPhysics(unittest.TestCase):",
+      "line": 760,
+      "text": "# tests/test_statistical_physics.py"
+    },
+    {
+      "adjacent_line": 876,
+      "adjacent_source": "class GameBenchmarks:",
+      "line": 869,
+      "text": "## 3. Performance Benchmarks"
+    },
+    {
+      "adjacent_line": 876,
+      "adjacent_source": "class GameBenchmarks:",
+      "line": 874,
+      "text": "# benchmarks/game_benchmarks.py"
+    },
+    {
+      "adjacent_line": 987,
+      "adjacent_source": "class ScalingAnalysis:",
+      "line": 985,
+      "text": "# benchmarks/scaling_analysis.py"
+    },
+    {
+      "adjacent_line": 1051,
+      "adjacent_source": "class AblationStudies:",
+      "line": 1049,
+      "text": "# benchmarks/ablation_studies.py"
+    },
+    {
+      "adjacent_line": 1134,
+      "adjacent_source": "class QuantumMCTSAgent:",
+      "line": 1127,
+      "text": "## 4. Practical Applications"
+    },
+    {
+      "adjacent_line": 1134,
+      "adjacent_source": "class QuantumMCTSAgent:",
+      "line": 1132,
+      "text": "# applications/game_ai.py"
+    },
+    {
+      "adjacent_line": 1209,
+      "adjacent_source": "class QuantumMCTSTrainer:",
+      "line": 1207,
+      "text": "# applications/training_integration.py"
+    },
+    {
+      "adjacent_line": 1277,
+      "adjacent_source": "class QuantumMCTSVisualizer:",
+      "line": 1275,
+      "text": "# visualization/quantum_mcts_viz.py"
+    },
+    {
+      "adjacent_line": 1516,
+      "adjacent_source": "The quantum-inspired MCTS framework provides:",
+      "line": 1512,
+      "text": "## 5. Summary and Future Directions"
+    }
+  ],
+  "sha256": "356bc4ec6b6b3cce9ba6f5c631fba025a7f53439882cd1832381f12e1468e459"
+}

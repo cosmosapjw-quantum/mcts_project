@@ -1,0 +1,54 @@
+{
+  "member": "mcts_study/effective-action-mcts.md",
+  "sections": [
+    {
+      "adjacent_line": 7,
+      "adjacent_source": "In the path integral formulation of MCTS, we need to identify what plays the role of the classical action. The key insight is that the visit count N[\u03c0] serves as the classical \"weight\" of a path, analogous to exp(-S_cl) in quantum mechanics.",
+      "line": 1,
+      "text": "# Effective Action in Quantum Monte Carlo Tree Search: A Field-Theoretic Analysis"
+    },
+    {
+      "adjacent_line": 7,
+      "adjacent_source": "In the path integral formulation of MCTS, we need to identify what plays the role of the classical action. The key insight is that the visit count N[\u03c0] serves as the classical \"weight\" of a path, analogous to exp(-S_cl) in quantum mechanics.",
+      "line": 3,
+      "text": "## 1. The Classical Action in MCTS"
+    },
+    {
+      "adjacent_line": 50,
+      "adjacent_source": "Following standard QFT techniques, we expand around the classical path \u03c0\u0304:",
+      "line": 46,
+      "text": "## 2. Quantum Corrections via Loop Expansion"
+    },
+    {
+      "adjacent_line": 127,
+      "adjacent_source": "In MCTS, \"fast modes\" correspond to rarely visited paths (high frequency in action space).",
+      "line": 123,
+      "text": "## 3. The Effective Action: Detailed Derivation"
+    },
+    {
+      "adjacent_line": 208,
+      "adjacent_source": "| QFT Concept | MCTS Analog |",
+      "line": 204,
+      "text": "## 4. Comparison with Standard QFT Computation"
+    },
+    {
+      "adjacent_line": 253,
+      "adjacent_source": "The effective action modifies the selection probability:",
+      "line": 249,
+      "text": "## 5. Physical Interpretation and Consequences"
+    },
+    {
+      "adjacent_line": 294,
+      "adjacent_source": "def compute_effective_action(tree, path, hbar=0.1):",
+      "line": 289,
+      "text": "## 6. Computational Implementation"
+    },
+    {
+      "adjacent_line": 331,
+      "adjacent_source": "The effective action formulation of MCTS follows standard QFT methodology remarkably closely:",
+      "line": 329,
+      "text": "## 7. Conclusion"
+    }
+  ],
+  "sha256": "d8638991645cc3803ab363e3c81f9f843d5dc5b0d2afe865c29f4bc80b38386b"
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "kind": "implementation",
+    "event": "pre-execution AST syntax check caught assert colon typo",
+    "correction": "Replace colon by comma; no restore process had started",
+    "target": "restore134.py/relsafe",
+    "verification": "ast.parse completed"
+  },
+  {
+    "kind": "implementation_contract",
+    "event": "Overstrict immediate-parent assertion encountered R125 two-commit stage",
+    "evidence": {
+      "R124": "4fa390c29425a39d2a01cb4592760902be8be592",
+      "R125_scientific": "30f2bb5d6bc35da0faf49fa5326fa45fa0f59dcb",
+      "R125_status_correction": "f496545c52b31ca349a5c64fb5a7855176d198f4"
+    },
+    "correction": "Require exact bundle-header prerequisite and Git ancestor relation; record every imported commit. Preserve prior recovered objects and resume.",
+    "failure_log": "restore_core134.log",
+    "failure_commands": "RESTORE_COMMANDS_FAILURE134.json"
+  },
+  {
+    "kind": "packaging_mapping",
+    "event": "Canonical source paths differ from portable ZIP and Git namespaces",
+    "correction": "Explicit SHA-guarded map of R109 deliverable prefix to portable archive root; four L37 sidecar source paths to already backup-only recovered Git research paths. No live files used.",
+    "initial_log": "restore_assets134.log"
+  },
+  {
+    "kind": "portable_handoff",
+    "event": "Backup root will relocate intact under R134 prior_snapshot",
+    "correction": "Optional explicit MQFT_RESTORE134_BASE_SNAPSHOT and MQFT_RESTORE134_DRILL_ROOT configuration; default actual execution paths unchanged. R134 extension uses ancestry rather than one-commit assumption.",
+    "pre_change_script_hashes": {
+      "restore134.py": "899e19354aa52d2de51bb4884b121a387cb3b0ae1a84c2b4645bf82c34662fb5",
+      "restore_preverify134.py": "3d1ab88b332cea6223e6da080de81e59c7172980da9b4c56700b7ec97cee8c5b"
+    },
+    "validation": "AST and runpy declaration-only default/override path checks; no filesystem created and no scientific rerun. Extension will be actually executed postpublication."
+  },
+  {
+    "kind": "portable_resource_guard",
+    "event": "Optional custom drill directory could be on another filesystem",
+    "correction": "Check free reserve on DRILL.parent; require existing parent. No change to current same-filesystem result.",
+    "validation": "Actual existing drill guard executed and passed; final utility AST parsed."
+  }
+]

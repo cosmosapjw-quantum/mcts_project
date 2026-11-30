@@ -1,0 +1,45 @@
+561:     def generate_full_report(self, results: Dict[str, Any],
+562:                            output_dir: Optional[str] = None) -> Dict[str, str]:
+563:         """
+564:         Generate comprehensive report with all plots.
+565:         
+566:         Args:
+567:             results: Validation results dictionary
+568:             output_dir: Directory to save plots (uses self.output_dir if None)
+569:             
+570:         Returns:
+571:             Dictionary mapping plot names to file paths
+572:         """
+573:         if output_dir is None:
+574:             output_dir = self.output_dir
+575:         
+576:         os.makedirs(output_dir, exist_ok=True)
+577:         
+578:         report_paths = {}
+579:         
+580:         # Generate individual plots
+581:         plots = [
+582:             ('autocorrelation', self.plot_autocorrelation_function),
+583:             ('markov_test', self.plot_markov_property_test),
+584:             ('analytical', self.plot_analytical_comparison),
+585:             ('distributions', self.plot_correlation_distribution),
+586:             ('transitions', self.plot_transition_matrices),
+587:             ('timescales', self.plot_timescale_separation)
+588:         ]
+589:         
+590:         for name, plot_func in plots:
+591:             try:
+592:                 path = os.path.join(output_dir, f'markovian_{name}.png')
+593:                 result = plot_func(results, save_path=path, show=False)
+594:                 if result:
+595:                     report_paths[name] = result
+596:             except Exception as e:
+597:                 logger.warning(f"Failed to generate {name} plot: {e}")
+598:         
+599:         # Generate summary figure
+600:         summary_path = self._generate_summary_figure(results, output_dir)
+601:         if summary_path:
+602:             report_paths['summary'] = summary_path
+603:         
+604:         logger.info(f"Generated {len(report_paths)} plots in {output_dir}")
+605:         return report_paths

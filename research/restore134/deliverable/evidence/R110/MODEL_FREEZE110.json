@@ -1,0 +1,43 @@
+{
+  "alpha": 8.0,
+  "checks": {
+    "mix_mean": 1.5543122344752192e-15,
+    "mix_norm": 8.43769498715119e-15,
+    "mix_variance": 5.773159728050814e-15
+  },
+  "contract_sha": "1ee160a939528001b2661056b7ab99c343e648ef086b67e04268f6919acbd66c",
+  "dims": [
+    9,
+    81,
+    27,
+    27,
+    81
+  ],
+  "fit_code_sha": "0db154f9dd926558140e42853d66a266a08c33f5761d1918536d3edceb635176",
+  "history_sha": "35fb0475c48a5215e79eaa37ad8e62b869afc5ce4f7a7535fe374fe78925b3f7",
+  "horizons": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "model_sha": "e66c6ce69655eee8e67c2f5159a2d2118c552e4f18d691b5c4723cf24ba6a6c1",
+  "models": [
+    "clock",
+    "lag2",
+    "P",
+    "V",
+    "PV"
+  ],
+  "registration_sha": "1c1f694ec2363fe27100f8529c2fcd51cb22b978a575a9fc47a60d4602d68156",
+  "scope": "Models fitted only on development R86 group0-2, before fresh acquisition. Direct and autonomous endpoint forecasts distinct.",
+  "seconds": 0.586735199089162,
+  "status": "FROZEN_DEVELOPMENT_ONLY",
+  "train_geometries_per_family": 104,
+  "train_groups": [
+    0,
+    1,
+    2
+  ],
+  "training_paths": 4032
+}

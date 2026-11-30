@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q19 · MQFT RESTORE134</title><link rel="stylesheet" href="../style.css"></head><body><a class="skip" href="#content">본문으로 건너뛰기</a><header><a class="brand" href="../index.html">MQFT · 최종 교정 산출물</a><nav aria-label="주 메뉴"><a href="../index.html">121개 정본</a><a href="../study.html">연구 종합</a><a href="../claims.html">주장과 남은 의무</a><a href="../reproduce.html">재현 경로</a></nav></header><main id="content"><p class="eyebrow"><a href="../index.html">정본 목록</a> / REPLAN-06 / THERMAL</p><h1>Q19 · plot_jarzynski_verification</h1><p><span class="badge">교정 범위 산출물 승인</span> · 정본 근거 R132</p><h2>원래 질문</h2><p>Explicit forward/reverse protocol and Gibbs start, actual work and DeltaF; finite Jarzynski estimator ESS and exact reference.</p><h2>교정 결과와 적용 범위</h2><p>Declared-model reconstruction and native boundary; see canonical report.</p><p><a href="../evidence/R132/reports/Q19.md">승인된 상세 보고서</a> · <a href="../evidence/R132/ITEM_REPORTS132.json">승인 결정 원문</a> · <a href="../evidence/R132/THEORY.md">유도·가정</a> · <a href="../evidence/R132/RESULTS_KO.md">계산 결과</a></p><p>24 authenticated past t16 native states (12 underlying seeds, correlated across evaluators), maximum-area three-action subset with rank2 frozen Q/bonus features A,B; declared E=lambda A+mu B in U, baseline conditional Gibbs vs native TV &lt;=3.062e-8 from FP32 rounding. Single bath b0=5/3/U, quench path (1,1)-&gt;(1.8,.4), M1/4/16/64 and refresh .5. Forward Gibbs then quench/refresh; reverse Gibbs at final H then refresh/reverse quench, independently sampled. Exact count DP, work WA+WB, heat and DeltaE; log PF/PR=b0(W-DeltaF), reverse dissipation W_R+DeltaF. 96 actual protocols,55584 count cells/direction,786432 independent paths/direction. Exact JE and count Crooks max3.109e-15; all raw samples read back. Actual equal-context mean F dissipations .221400,.103523,.030873,.007889 U, Var(W) .397161,.178152,.042869,.009820 U², population ESS fractions .775143,.848294,.928888,.976417. Nominal 2SE F24/22/22/21 of24, R24/23/24/22; minimum reverse ESS245.319/8192. No forced sample agreement, no bin-center ratio. Original reverse=-F+noise, imposed driving trend and wrong reverse dissipation sign corrected. R121 hidden-reservoir result preserved: visible JE cannot identify full channel heat or entropy. No physical native H/reverse inferred.</p><details><summary>상세 보고서 원문</summary><pre># Q19 | Actual independently reversed work law and free energy
+
+**Scoped corrected artifact: ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R132. Original science: NOT_CERTIFIED.**
+
+Original member `quantum/research/visualization/plot_jarzynski_equality.py`, lines 54-246; span SHA256 `20e2ff1ef63bf8632ddf093fc84859a848d882738ac338a53c4b83a5bf7fadc9`.
+
+[Exact source](../source_spans/Q19.txt) · [Figure PNG](../plots/Q19_independent_reverse_work_law.png) · [PDF](../plots/Q19_independent_reverse_work_law.pdf) · [Theory](../THEORY.md) · [Audit](../AUDIT132.json)
+
+## Actual result and model boundary
+
+24 authenticated past t16 native states (12 underlying seeds, correlated across evaluators), maximum-area three-action subset with rank2 frozen Q/bonus features A,B; declared E=lambda A+mu B in U, baseline conditional Gibbs vs native TV &lt;=3.062e-8 from FP32 rounding. Single bath b0=5/3/U, quench path (1,1)-&gt;(1.8,.4), M1/4/16/64 and refresh .5. Forward Gibbs then quench/refresh; reverse Gibbs at final H then refresh/reverse quench, independently sampled. Exact count DP, work WA+WB, heat and DeltaE; log PF/PR=b0(W-DeltaF), reverse dissipation W_R+DeltaF. 96 actual protocols,55584 count cells/direction,786432 independent paths/direction. Exact JE and count Crooks max3.109e-15; all raw samples read back. Actual equal-context mean F dissipations .221400,.103523,.030873,.007889 U, Var(W) .397161,.178152,.042869,.009820 U², population ESS fractions .775143,.848294,.928888,.976417. Nominal 2SE F24/22/22/21 of24, R24/23/24/22; minimum reverse ESS245.319/8192. No forced sample agreement, no bin-center ratio. Original reverse=-F+noise, imposed driving trend and wrong reverse dissipation sign corrected. R121 hidden-reservoir result preserved: visible JE cannot identify full channel heat or entropy. No physical native H/reverse inferred.
+
+## Scoped report criteria
+
+- MET: Exact original source/criterion and native physical blocker preserved; SOURCE_CROSSWALK132.json; R122 THERMAL_SOURCE_AUDIT122.json; original physical obligation NOT_CERTIFIED.
+- MET: Explicit independently reversed declared Hamiltonian protocol, Gibbs endpoints and actual work/DeltaF; WORK132.json and raw paths; quench/refresh order reversed, independently seeded; native score shape only.
+- MET: Exact Crooks and both Jarzynski equalities over finite law; WORK_EXACT132.npz; independent flattened DP and 6048 exact words.
+- MET: Finite estimator uncertainty, ESS, driving subdivision and correct reverse sign; Sample convergence, dissipation and ESS retained incl 2SE misses, no physical native reverse.
+
+## Original final criterion (unchanged)
+
+Explicit forward/reverse protocol and Gibbs start, actual work and DeltaF; finite Jarzynski estimator ESS and exact reference.
+
+Original disposition: MODEL_SCOPED.
+
+## Remaining physical input
+
+Physically specified native Hamiltonian and work meter, Gibbs preparation, independently implemented reverse protocol and bath accounting.
+
+No new native histories, no physical certification.
+</pre></details><div class="note"><strong>원래 물리적 최종 판정: NOT_CERTIFIED.</strong><p>Physically specified native Hamiltonian and work meter, Gibbs preparation, independently implemented reverse protocol and bath accounting.</p></div><h3>물리 연구 재개 조건</h3><p>Physically specified native Hamiltonian and work meter, Gibbs preparation, independently implemented reverse protocol and bath accounting.</p><h2>정본 그림</h2><figure><a href="../evidence/R132/plots/Q19_independent_reverse_work_law.pdf"><img loading="lazy" src="../evidence/R132/plots/Q19_independent_reverse_work_law.png" alt="Q19 Q19_independent_reverse_work_law; Declared-model reconstruction and native boundary; see canonical report."></a><figcaption>Q19_independent_reverse_work_law · R132 · <a href="../evidence/R132/plots/Q19_independent_reverse_work_law.pdf">PDF</a> · <a href="../evidence/R132/plots/Q19_independent_reverse_work_law.png">PNG</a><br>Declared-model reconstruction and native boundary; see canonical report.</figcaption></figure><h2>원전과 identity</h2><dl><dt>원전 종류</dt><dd>EXACT_FUNCTION_SPAN</dd><dt>Archive</dt><dd>quantum.zip</dd><dt>Member</dt><dd>quantum/research/visualization/plot_jarzynski_equality.py</dd><dt>Archive SHA-256</dt><dd>5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9</dd><dt>Member SHA-256</dt><dd>23070ecf4e4632f15ecb4033921cf65575b8b906bfb1ef3df8a2d0941ebd5413</dd><dt>원문 위치</dt><dd>[54, 246]</dd><dt>표시 발췌 SHA-256</dt><dd>b7b32d7acd60b2e56e254ee9ce17b8a595b2de91ebed6d87edf69420d78e9417</dd><dt>원문 span SHA-256</dt><dd>20e2ff1ef63bf8632ddf093fc84859a848d882738ac338a53c4b83a5bf7fadc9</dd></dl><p><a href="../historical/R109/original_spans/Q19.txt">원문 발췌</a> · <a href="../historical/R109/items/Q19.html">보존된 R109 항목</a></p><p class="small">Line-numbered display excerpt and raw source span are different byte representations.</p><h2>연결된 주장</h2><p><a href="../claims.html#THERMO-LEDGER-01">THERMO-LEDGER-01</a> · <a href="../claims.html#THERMO-FEEDBACK-02">THERMO-FEEDBACK-02</a> · <a href="../claims.html#THERMO-ID-03">THERMO-ID-03</a> · <a href="../claims.html#THERMO-PHYSICAL-04">THERMO-PHYSICAL-04</a> · <a href="../claims.html#THERMO-DRIVE-21">THERMO-DRIVE-21</a> · <a href="../claims.html#THERMO-CHANNEL-CALIBRATION-83">THERMO-CHANNEL-CALIBRATION-83</a> · <a href="../claims.html#THERMO-RESERVOIR-IDENTIFICATION-84">THERMO-RESERVOIR-IDENTIFICATION-84</a> · <a href="../claims.html#THERMO-MARKED-OVERLAP-85">THERMO-MARKED-OVERLAP-85</a> · <a href="../claims.html#THERMO-TWO-CONTROL-WORK-112">THERMO-TWO-CONTROL-WORK-112</a></p><details><summary>재현 명령과 해시</summary><p>역사적 실행의 기록이다. 재실행은 격리된 복원 사본에서 정확한 입력을 준비하여 수행한다.</p><pre>[
+  &quot;python3 register132.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 thermal132.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 audit132.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 python3 supplement132.py&quot;,
+  &quot;PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 /usr/bin/python3 plot132.py&quot;,
+  &quot;OPENBLAS_NUM_THREADS=1 python3 decide132.py&quot;
+]</pre><pre>{
+  &quot;report&quot;: {
+    &quot;bytes&quot;: 3010,
+    &quot;embedded&quot;: &quot;evidence/R132/reports/Q19.md&quot;,
+    &quot;git_url&quot;: &quot;https://github.com/cosmosapjw-quantum/mcts_project/blob/5368bad09d712aa05615103c217e6199298860cb/research/restore132/reports/Q19.md&quot;,
+    &quot;repo_path&quot;: &quot;research/restore132/reports/Q19.md&quot;,
+    &quot;sha256&quot;: &quot;1cf733dc08ed8cb5d18e2a09c16ee8e495c9b877fb6d4d03d5157a9a1148d872&quot;,
+    &quot;source_commit&quot;: &quot;5368bad09d712aa05615103c217e6199298860cb&quot;,
+    &quot;source_relative_B&quot;: &quot;mqft_restore132_20261130/reports/Q19.md&quot;,
+    &quot;stage&quot;: 132
+  },
+  &quot;acceptance&quot;: {
+    &quot;bytes&quot;: 8341,
+    &quot;embedded&quot;: &quot;evidence/R132/ITEM_REPORTS132.json&quot;,
+    &quot;git_url&quot;: &quot;https://github.com/cosmosapjw-quantum/mcts_project/blob/5368bad09d712aa05615103c217e6199298860cb/research/restore132/ITEM_REPORTS132.json&quot;,
+    &quot;repo_path&quot;: &quot;research/restore132/ITEM_REPORTS132.json&quot;,
+    &quot;sha256&quot;: &quot;d630e9e57a0272730ba51051f31a664bd58e03d4b0bae83be37d24b6e430193c&quot;,
+    &quot;source_commit&quot;: &quot;5368bad09d712aa05615103c217e6199298860cb&quot;,
+    &quot;source_relative_B&quot;: &quot;mqft_restore132_20261130/ITEM_REPORTS132.json&quot;,
+    &quot;stage&quot;: 132
+  }
+}</pre></details></main><footer>RESTORE69 + R130 하네스 교정 · 실행 근거 RESTORE133 · 현재 통합 RESTORE134</footer></body></html>

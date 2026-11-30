@@ -1,0 +1,69 @@
+433:     def create_temperature_plots(self, 
+434:                                 analysis_results: Dict[str, Any],
+435:                                 output_dir: str) -> List[str]:
+436:         """Create plots of temperature-dependent phenomena"""
+437:         import matplotlib.pyplot as plt
+438:         from pathlib import Path
+439:         
+440:         output_path = Path(output_dir)
+441:         plot_paths = []
+442:         
+443:         if 'individual_data' not in analysis_results:
+444:             return plot_paths
+445:         
+446:         data = analysis_results['individual_data']
+447:         if not data:
+448:             return plot_paths
+449:         
+450:         # Sort by temperature
+451:         sorted_data = sorted(data, key=lambda x: x['temperature'])
+452:         temperatures = [d['temperature'] for d in sorted_data]
+453:         
+454:         # Plot 1: Temperature vs observables
+455:         fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+456:         fig.suptitle('Temperature-Dependent Phenomena in MCTS', fontsize=16)
+457:         
+458:         # Entropy vs temperature
+459:         entropies = [d['entropy'] for d in sorted_data]
+460:         axes[0, 0].plot(temperatures, entropies, 'bo-', label='Measured')
+461:         axes[0, 0].set_xlabel('Temperature')
+462:         axes[0, 0].set_ylabel('Entropy')
+463:         axes[0, 0].set_title('Entropy vs Temperature')
+464:         axes[0, 0].grid(True, alpha=0.3)
+465:         
+466:         # Order parameter vs temperature
+467:         order_params = [d['order_parameter'] for d in sorted_data]
+468:         axes[0, 1].plot(temperatures, order_params, 'ro-', label='Measured')
+469:         axes[0, 1].set_xlabel('Temperature')
+470:         axes[0, 1].set_ylabel('Order Parameter')
+471:         axes[0, 1].set_title('Order Parameter vs Temperature')
+472:         axes[0, 1].grid(True, alpha=0.3)
+473:         
+474:         # Susceptibility vs temperature
+475:         susceptibilities = [d['susceptibility'] for d in sorted_data]
+476:         axes[1, 0].plot(temperatures, susceptibilities, 'go-', label='Measured')
+477:         axes[1, 0].set_xlabel('Temperature')
+478:         axes[1, 0].set_ylabel('Susceptibility')
+479:         axes[1, 0].set_title('Susceptibility vs Temperature')
+480:         axes[1, 0].grid(True, alpha=0.3)
+481:         
+482:         # Free energy vs temperature
+483:         free_energies = [d['free_energy'] for d in sorted_data]
+484:         axes[1, 1].plot(temperatures, free_energies, 'mo-', label='Measured')
+485:         axes[1, 1].set_xlabel('Temperature')
+486:         axes[1, 1].set_ylabel('Free Energy')
+487:         axes[1, 1].set_title('Free Energy vs Temperature')
+488:         axes[1, 1].grid(True, alpha=0.3)
+489:         
+490:         plt.tight_layout()
+491:         
+492:         # Add measurement label
+493:         fig.text(0.02, 0.02, 'MEASURED FROM MCTS', fontsize=10, alpha=0.7, 
+494:                 bbox=dict(boxstyle="round,pad=0.3", facecolor="yellow", alpha=0.5))
+495:         
+496:         plot_path = output_path / 'temperature_dependent_phenomena.png'
+497:         plt.savefig(plot_path, dpi=300, bbox_inches='tight')
+498:         plt.close()
+499:         plot_paths.append(str(plot_path))
+500:         
+501:         return plot_paths

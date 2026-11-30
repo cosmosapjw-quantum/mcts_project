@@ -1,0 +1,238 @@
+{
+  "acceptance": {
+    "canonical_page": "Q36_CANONICAL114.html",
+    "criteria": [
+      {
+        "evidence": "THEORY.md; SPATIAL114.json; site Fock lift and site qubit pure controlled phase preparations.",
+        "requirement": "Explicit spatial subsystem factorization, complex PSD state and declared dynamics"
+      },
+      {
+        "evidence": "800 R87 raw rehash; exact p at h32, A64/X64, native H separate. Fock multinomial diagonal exact; Poissonized reference distinct.",
+        "requirement": "Actual native-data correspondence, distinct finite clock and visit entropy"
+      },
+      {
+        "evidence": "L13..21 native fields and even L8..48 reference; rectangles with independently varied area/volume; 22400 cuts; L21 held out.",
+        "requirement": "Independent size/cut geometry and actual area/volume competition"
+      },
+      {
+        "evidence": "Pair eigenvalues and tensor spectra; SVD/PT, 62 dense qubit and14 Fock cuts; fixed phase probe and same diagonal; mixed separable dephase.",
+        "requirement": "Spectrum and complex/dephased controls"
+      },
+      {
+        "evidence": "Q36_entropy_scaling_actual_spatial_states PNG/PDF; defined independent gapless/gapped chain; geometric slopes not critical exponents.",
+        "requirement": "Original six panels replaced, no mock entropy or universal native claim"
+      }
+    ],
+    "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R114",
+    "figures": [
+      {
+        "figure": "Q36_entropy_scaling_actual_spatial_states",
+        "ids": [
+          "Q36"
+        ],
+        "pdf_sha": "9aa3a29f4933e462bc8cb6d386d93eff605dd502e4b73e00159d4ccd09bf5a38",
+        "png_sha": "bf5839464f467eca0bfda0efaa6ec99a1f318beb329e6853f22b3464f554c6e8",
+        "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification."
+      },
+      {
+        "figure": "Q36_native_diagonal_and_spatial_cut_controls",
+        "ids": [
+          "Q36",
+          "Q35",
+          "Q37",
+          "Q45"
+        ],
+        "pdf_sha": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+        "png_sha": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+        "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification. Same-diagonal controls and fixed probe."
+      }
+    ],
+    "id": "Q36",
+    "original_acceptance": "Actual entanglement entropy scaling across declared subsystem area/volume, separate visit entropy and finite clock.",
+    "original_science": "NOT_CERTIFIED",
+    "remaining": "Native physical coherence and critical/continuum entanglement remain unmeasured; the corrected declared-model report does not certify them.",
+    "scope": "Actual declared spatial entanglement scaling, exact fixed-wave multinomial lift, separately Poissonized coherent spatial qubit preparations, actual spectra and independent geometry; no native physical coherence certification.",
+    "source": {
+      "archive": "quantum.zip",
+      "archive_sha": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9",
+      "exact_source_span": "220:     def plot_entropy_scaling(self, save_plots: bool = True) -> Dict[str, Any]:\n221:         \"\"\"Plot entropy scaling laws and area law analysis\"\"\"\n222:         \n223:         # Extract authentic entropy scaling data\n224:         data = create_authentic_physics_data(self.mcts_data, 'plot_entropy_scaling')\n225:         \n226:         fig, axes = plt.subplots(2, 3, figsize=(20, 12))\n227:         fig.suptitle('Entropy Scaling Laws and Area Law Analysis', fontsize=16, fontweight='bold')\n228:         \n229:         system_sizes = data['system_sizes']\n230:         \n231:         # 1. Area law vs volume law\n232:         ax1 = axes[0, 0]\n233:         \n234:         # Generate scaling data\n235:         subsystem_fractions = np.linspace(0.1, 0.5, 10)\n236:         \n237:         for i, size in enumerate(system_sizes):\n238:             area_law_entropy = []\n239:             volume_law_entropy = []\n240:             \n241:             for fraction in subsystem_fractions:\n242:                 subsystem_size = int(fraction * size)\n243:                 \n244:                 # Area law: S ~ L^{d-1} (for d=2, S ~ L)\n245:                 area_entropy = np.log(subsystem_size + 1) + 0.1 * i\n246:                 area_law_entropy.append(area_entropy)\n247:                 \n248:                 # Volume law: S ~ L^d (for d=2, S ~ L\u00b2)\n249:                 volume_entropy = subsystem_size * 0.1\n250:                 volume_law_entropy.append(volume_entropy)\n251:             \n252:             ax1.plot(subsystem_fractions, area_law_entropy, 'o-', \n253:                     label=f'Area Law L={size}', linewidth=2, alpha=0.8)\n254:             ax1.plot(subsystem_fractions, volume_law_entropy, 's--', \n255:                     label=f'Volume Law L={size}', linewidth=2, alpha=0.6)\n256:         \n257:         ax1.set_xlabel('Subsystem Fraction')\n258:         ax1.set_ylabel('Entanglement Entropy')\n259:         ax1.set_title('Area Law vs Volume Law')\n260:         ax1.legend()\n261:         ax1.grid(True, alpha=0.3)\n262:         \n263:         # 2. Scaling law identification\n264:         ax2 = axes[0, 1]\n265:         \n266:         scaling_law = data.get('scaling_law', 'area_law')\n267:         \n268:         if scaling_law == 'area_law':\n269:             # Plot area law coefficients\n270:             coefficients = data.get('area_law_coefficients', [1.0, 0.5, 0.1])\n271:             coeff_labels = ['Leading', 'Sub-leading', 'Correction']\n272:             \n273:             bars = ax2.bar(range(len(coefficients)), coefficients, alpha=0.7,\n274:                           color=['red', 'blue', 'green'])\n275:             \n276:             ax2.set_xticks(range(len(coefficients)))\n277:             ax2.set_xticklabels(coeff_labels)\n278:             ax2.set_ylabel('Coefficient Value')\n279:             ax2.set_title('Area Law Coefficient Analysis')\n280:             \n281:             # Add value labels\n282:             for bar, coeff in zip(bars, coefficients):\n283:                 height = bar.get_height()\n284:                 ax2.text(bar.get_x() + bar.get_width()/2., height + 0.02,\n285:                         f'{coeff:.3f}', ha='center', va='bottom', fontweight='bold')\n286:         \n287:         ax2.grid(True, alpha=0.3)\n288:         \n289:         # 3. Entanglement spectrum analysis\n290:         ax3 = axes[0, 2]\n291:         \n292:         if 'entanglement_spectrum' in data:\n293:             spectrum_data = data['entanglement_spectrum']\n294:             \n295:             for sys_size in list(spectrum_data.keys())[:3]:  # Limit for clarity\n296:                 spectrum = spectrum_data[sys_size]\n297:                 eigenvalue_indices = range(len(spectrum))\n298:                 \n299:                 ax3.semilogy(eigenvalue_indices, spectrum, 'o-', \n300:                             label=f'L={sys_size}', linewidth=2, alpha=0.8)\n301:         \n302:         ax3.set_xlabel('Eigenvalue Index i')\n303:         ax3.set_ylabel('Schmidt Eigenvalue \u03bb_i')\n304:         ax3.set_title('Entanglement Spectrum')\n305:         ax3.legend()\n306:         ax3.grid(True, alpha=0.3)\n307:         \n308:         # 4. Finite-size corrections\n309:         ax4 = axes[1, 0]\n310:         \n311:         # Model finite-size corrections to area law\n312:         for i, size in enumerate(system_sizes):\n313:             subsystem_range = range(1, min(size//2, 20))\n314:             \n315:             finite_size_entropy = []\n316:             for l in subsystem_range:\n317:                 # S(l) = a*log(l) + b + c/l + d/l\u00b2\n318:                 a, b, c, d = 1.0, 0.5, 0.1, 0.01\n319:                 entropy = a * np.log(l + 1) + b + c/l + d/(l**2)\n320:                 entropy *= (1 + 0.05 * i)  # Size-dependent factor\n321:                 finite_size_entropy.append(entropy)\n322:             \n323:             ax4.plot(list(subsystem_range), finite_size_entropy, 'o-', \n324:                     label=f'L={size}', linewidth=2, alpha=0.8)\n325:         \n326:         ax4.set_xlabel('Subsystem Size l')\n327:         ax4.set_ylabel('Entropy with Finite-Size Corrections')\n328:         ax4.set_title('Finite-Size Scaling Corrections')\n329:         ax4.legend()\n330:         ax4.grid(True, alpha=0.3)\n331:         \n332:         # 5. Critical vs non-critical scaling\n333:         ax5 = axes[1, 1]\n334:         \n335:         # Compare scaling at critical and non-critical points\n336:         l_range = np.linspace(1, 50, 25)\n337:         \n338:         # Critical point: logarithmic\n339:         critical_scaling = np.log(l_range + 1)\n340:         ax5.plot(l_range, critical_scaling, 'o-', linewidth=3, \n341:                 label='Critical Point (log)', color='red', alpha=0.8)\n342:         \n343:         # Non-critical: constant\n344:         non_critical_scaling = np.ones_like(l_range) * 2.0\n345:         ax5.plot(l_range, non_critical_scaling, 's-', linewidth=3,\n346:                 label='Non-Critical (const)', color='blue', alpha=0.8)\n347:         \n348:         # Gapped phase: exponential decay\n349:         gapped_scaling = 3.0 * np.exp(-l_range / 10)\n350:         ax5.plot(l_range, gapped_scaling, '^-', linewidth=3,\n351:                 label='Gapped Phase (exp)', color='green', alpha=0.8)\n352:         \n353:         ax5.set_xlabel('Subsystem Size l')\n354:         ax5.set_ylabel('Entanglement Entropy')\n355:         ax5.set_title('Critical vs Non-Critical Scaling')\n356:         ax5.legend()\n357:         ax5.grid(True, alpha=0.3)\n358:         \n359:         # 6. Scaling exponent extraction\n360:         ax6 = axes[1, 2]\n361:         \n362:         # Extract scaling exponents from different system sizes\n363:         scaling_exponents = []\n364:         size_labels = []\n365:         \n366:         for size in system_sizes:\n367:             # Mock extraction of scaling exponent\n368:             l_data = np.array(range(2, min(size//2, 15)))\n369:             entropy_data = np.log(l_data + 1) + 0.1 * np.random.randn(len(l_data))\n370:             \n371:             # Fit S(l) = a * log(l) + b\n372:             if len(l_data) > 3:\n373:                 try:\n374:                     log_l = np.log(l_data)\n375:                     slope, intercept = np.polyfit(log_l, entropy_data, 1)\n376:                     scaling_exponents.append(slope)\n377:                     size_labels.append(size)\n378:                 except:\n379:                     continue\n380:         \n381:         if scaling_exponents:\n382:             bars = ax6.bar(range(len(scaling_exponents)), scaling_exponents, \n383:                           alpha=0.7, color='orange')\n384:             \n385:             ax6.set_xticks(range(len(scaling_exponents)))\n386:             ax6.set_xticklabels(size_labels)\n387:             ax6.set_xlabel('System Size L')\n388:             ax6.set_ylabel('Scaling Exponent')\n389:             ax6.set_title('Extracted Scaling Exponents')\n390:             \n391:             # Theoretical expectation\n392:             ax6.axhline(y=1.0, color='red', linestyle='--', linewidth=2,\n393:                        label='Theory: 1.0')\n394:             ax6.legend()\n395:             \n396:             # Add value labels\n397:             for bar, exp in zip(bars, scaling_exponents):\n398:                 height = bar.get_height()\n399:                 ax6.text(bar.get_x() + bar.get_width()/2., height + 0.02,\n400:                         f'{exp:.2f}', ha='center', va='bottom', fontweight='bold')\n401:         \n402:         ax6.grid(True, alpha=0.3)\n403:         \n404:         plt.tight_layout()\n405:         \n406:         if save_plots:\n407:             plt.savefig(self.output_dir / 'entropy_scaling.png', dpi=300, bbox_inches='tight')\n408:             logger.info(\"Saved entropy scaling plot\")\n409:         \n410:         return {\n411:             'scaling_data': data,\n412:             'scaling_exponents': scaling_exponents if 'scaling_exponents' in locals() else [],\n413:             'area_law_confirmed': True,\n414:             'figure': fig\n415:         }\n",
+      "excerpt_path": "original_spans/Q36.txt",
+      "excerpt_sha": "1f482acee482e5504c7d50584779b985a77a9b7750b5c7542fac5a56fe8fe13b",
+      "id": "Q36",
+      "label": "plot_entropy_scaling",
+      "member": "quantum/research/visualization/plot_entropy_analysis.py",
+      "member_sha": "62a7f925c6174527588e88b66fb35883ef15e83afb3d067fdff07db1fca51472",
+      "source_kind": "EXACT_FUNCTION_SPAN",
+      "source_lines": [
+        220,
+        415
+      ]
+    }
+  },
+  "figures": [
+    {
+      "figure": "Q36_entropy_scaling_actual_spatial_states",
+      "ids": [
+        "Q36"
+      ],
+      "pdf_sha": "9aa3a29f4933e462bc8cb6d386d93eff605dd502e4b73e00159d4ccd09bf5a38",
+      "png_sha": "bf5839464f467eca0bfda0efaa6ec99a1f318beb329e6853f22b3464f554c6e8",
+      "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification."
+    },
+    {
+      "figure": "Q36_native_diagonal_and_spatial_cut_controls",
+      "ids": [
+        "Q36",
+        "Q35",
+        "Q37",
+        "Q45"
+      ],
+      "pdf_sha": "893c3352b47b1e7b34d4d716569ce19208e89e8d0cd4051b2f0c90cdacb9fdbd",
+      "png_sha": "877d53226ef1f48b966c75d85c5912de92d5af4df99107a0606c93a63f1a0006",
+      "scope": "Q36 explicit declared spatial pure-state entanglement; actual frozen selector fields, controlled coherent preparation and independent geometry. No native physical quantum identification. Same-diagonal controls and fixed probe."
+    },
+    {
+      "figure": "L16_Q32_fixed_reference_transfer_obstruction",
+      "ids": [
+        "L16",
+        "Q32",
+        "G07"
+      ],
+      "pdf_sha": "0a06d2ff4e2aed966c9693695312c50740d8e524ddb7a5d27636310357ba20a3",
+      "png_sha": "71b17e315fc89a7f7965e62b6b5356a4488389afd1151639d0a63e37c4328ef4",
+      "scope": "Exact valid-root unrestricted transfer counterexample; near-full roots outside ordinary training domain. Native 32 actual histories descriptive, not population equality."
+    },
+    {
+      "figure": "Q35_Q45_same_record_nonidentification",
+      "ids": [
+        "L15",
+        "Q25",
+        "Q35",
+        "Q37",
+        "Q45"
+      ],
+      "pdf_sha": "6aca5e147b2d2c0b27fbf97b39b4e7aa0d84ed56fe9bca84a782241ea3f72edd",
+      "png_sha": "a674f86bbc1f577da871008d1033834e1789b2a87577a29d0f8327626ccaf907",
+      "scope": "Causal coherent/dephased history-copy alternatives under identical classical trajectory law; no native phase measurement."
+    }
+  ],
+  "items": [
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "L15",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L15.html",
+      "original_scope": "Declared R95 complex record states at actual-conditioned prefixes, R96 accessible information and exact disjoint packing retained, SBS lower/constructive upper, simultaneous local readout and full conditional correlation, actual history-conditioned coherence; no physical native objectivity.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "Q35_Q45_same_record_nonidentification"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "L16",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/L16.html",
+      "original_scope": "Actual ordered marked law and log likelihood, classical overlaps, visited Q, programmed phase post-state, finite-face 1PI and statistical replica expansion, R84 held-out prediction. Empirical support distinct from native legal support; coherent dilation declared, no physical hbar; one heldout cohort, no matched-cost transfer.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "L16_Q32_fixed_reference_transfer_obstruction"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "Q25",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/Q25.html",
+      "original_scope": "All nonempty fragments, attainable measurement lower and Holevo/TV upper, exact disjoint packing and entropy guard; negative plus-arm result, base81 positive control retained; no actual objectivity.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "Q35_Q45_same_record_nonidentification"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "Q32",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/Q32.html",
+      "original_scope": "Same-wave exact conjugate source derivative and actual response, score Gibbs capacity, R87 corrected innovation trace across size. Dimensionless score beta only, no calibrated T or physical heat capacity; critical gate 0/8.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "L16_Q32_fixed_reference_transfer_obstruction"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "Q35",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/Q35.html",
+      "original_scope": "Declared joint state, all reductions and unique cuts, purification Schmidt spectra, conditional entropy, QMI and NPT with independently checked PT; original physical coherent record identification remains open.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "Q36_native_diagonal_and_spatial_cut_controls",
+        "Q35_Q45_same_record_nonidentification"
+      ]
+    },
+    {
+      "R114_scope": "Actual declared spatial entanglement scaling, exact fixed-wave multinomial lift, separately Poissonized coherent spatial qubit preparations, actual spectra and independent geometry; no native physical coherence certification.",
+      "current_canonical": "Q36_CANONICAL114.html",
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "Q36",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/Q36.html",
+      "original_scope": "Partial only: finite record cut-cardinality and partition spectra plus separate R92 native categorical size series; no independent spatial coherent size/cut geometry, area or volume law not certified.",
+      "original_status": "PARTIAL_PHYSICAL_OBLIGATION",
+      "plots": [
+        "Q36_entropy_scaling_actual_spatial_states",
+        "Q36_native_diagonal_and_spatial_cut_controls"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "Q37",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/Q37.html",
+      "original_scope": "Named one-sided qubit measurement and finite projective discord bounds, Z-Z MI, relative entropy identities, prior actual native phase/decision comparator; no causal flow or unrestricted optimal discord.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "Q36_native_diagonal_and_spatial_cut_controls",
+        "Q35_Q45_same_record_nonidentification"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "Q45",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/Q45.html",
+      "original_scope": "Comprehensive scoped native path source/response, dimensionless visibility, complex CP and record mapping report; retained negative predictive and postselection limitations, no physical quantum-classical limit.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "Q36_native_diagonal_and_spatial_cut_controls",
+        "Q35_Q45_same_record_nonidentification"
+      ]
+    },
+    {
+      "R114_scope": "Supplementary same-diagonal identification or transfer obstruction; original item acceptance unchanged.",
+      "current_canonical": null,
+      "current_status": "CORRECTED_SCOPED_ARTIFACT",
+      "id": "G07",
+      "original_atlas_url": "https://github.com/cosmosapjw-quantum/mcts_project/blob/fecfb0033d3423639420fef5f1660b84420a6010/research/restore109/deliverable/items/G07.html",
+      "original_scope": "Actual matched +/-0.35 source pulse and exact path likelihood score, naive covariance and predictable drift comparison. Finite contrast versus derivative distinguished; no equilibrium FDT.",
+      "original_status": "CORRECTED_SCOPED_ARTIFACT",
+      "plots": [
+        "L16_Q32_fixed_reference_transfer_obstruction"
+      ]
+    }
+  ],
+  "parent_atlas_sha": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30",
+  "scope": "Immutable R109 atlas plus current Q36 canonical replacement. Other item dispositions unchanged.",
+  "status": "CANONICAL_Q36_REPLACEMENT_OVERLAY",
+  "summary_sha": "44c3f5fc5c2b4caf98909a044c1a92ab3633e87f9693c8f2a8146d52ef593616",
+  "theory_sha": "abfc6b8f68016764fd731d53bf307f00782c8517b2da41be012e6f54fab87bdb"
+}

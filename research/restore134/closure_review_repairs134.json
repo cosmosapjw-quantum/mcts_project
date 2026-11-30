@@ -1,0 +1,22 @@
+[
+  {
+    "event": "Python parse failure: missing closing dict brace in review counts field; no review executed",
+    "repair": "close counts dictionary and ast.parse before rerun",
+    "type": "review_script_implementation",
+    "verification": "Targeted corrected reviewer rerun completed:26surface checks,1751local links,79file byte hashes"
+  },
+  {
+    "event": "Function-only archive/member equality test misapplied to27GUIDE_LABEL_ONLY catalog rows",
+    "evidence": "R69 intentionally uses guide_only, plot labels and empty source hashes; R79 ORIGINAL_SOURCE79 authenticates guide_source_member and guide_source_sha",
+    "repair": "Apply pre-registered94function/27guide distinction; preserve plotlabel relation and exact R79 guide source, original source record and authenticated archive hash",
+    "scope": "Checker corrected; no atlas data, source, threshold or acceptance changed",
+    "type": "review_contract_implementation",
+    "verification": "Targeted corrected reviewer rerun completed:26surface checks,1751local links,79file byte hashes"
+  },
+  {
+    "event": "Restore author finalized descriptive success status to PASS after complementary review began",
+    "repair": "Accept the two observed success labels; preserve exact checks on canonical coverage, code bytes, Git identity and numerical comparison",
+    "type": "current_receipt_schema",
+    "verification": "Targeted corrected reviewer rerun completed:26surface checks,1751local links,79file byte hashes"
+  }
+]

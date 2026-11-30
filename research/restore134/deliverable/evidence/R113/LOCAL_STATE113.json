@@ -1,0 +1,339 @@
+{
+  "rows": [
+    {
+      "counts": {
+        "different_clock_pairs_to_first_rep": 115853,
+        "events": 145920,
+        "pairs": 129913
+      },
+      "groups": 110463,
+      "label": "local_positive_wave_multiplicity_history",
+      "max_mark_gap": 0.0,
+      "multiple_output_groups": 0,
+      "witness": null
+    },
+    {
+      "counts": {
+        "different_clock_pairs_to_first_rep": 144252,
+        "events": 145920,
+        "mark_mismatch": 6782,
+        "pairs": 162501,
+        "path_mismatch": 6978,
+        "path_or_mark_mismatch": 6978
+      },
+      "groups": 102302,
+      "label": "local_count_only",
+      "max_mark_gap": 1.9999518394470215,
+      "multiple_output_groups": 963,
+      "witness": {
+        "a": {
+          "action": 11,
+          "family": 0,
+          "h": 88,
+          "history": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mark": -0.9999518394470215,
+          "opening": [
+            13,
+            74,
+            10,
+            50,
+            36,
+            61,
+            54,
+            70,
+            3,
+            75,
+            9,
+            26,
+            38,
+            37,
+            0,
+            1
+          ],
+          "path": [
+            11,
+            23,
+            29
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g0_b128/g0_b128_c07_r02.json.gz",
+          "state": [
+            5,
+            "-0x1.788f2f0000000p+0",
+            "0x1.c0cb38ea79378p+1",
+            10,
+            3
+          ]
+        },
+        "b": {
+          "action": 11,
+          "family": 0,
+          "h": 92,
+          "history": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            13,
+            74,
+            10,
+            50,
+            36,
+            61,
+            54,
+            70,
+            3,
+            75,
+            9,
+            26,
+            38,
+            37,
+            0,
+            1
+          ],
+          "path": [
+            11,
+            40,
+            12
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g0_b128/g0_b128_c07_r06.json.gz",
+          "state": [
+            5,
+            "-0x1.80a8010000000p+0",
+            "0x1.c8c2814c37638p+1",
+            9,
+            2
+          ]
+        },
+        "mark_gap": 1.9999518394470215
+      }
+    },
+    {
+      "counts": {
+        "different_clock_pairs_to_first_rep": 137837,
+        "events": 145920,
+        "mark_mismatch": 0,
+        "pairs": 155287,
+        "path_mismatch": 12,
+        "path_or_mark_mismatch": 12
+      },
+      "groups": 103592,
+      "label": "local_N_W_S2_capped_depth_sum_max",
+      "max_mark_gap": 0.0,
+      "multiple_output_groups": 7,
+      "witness": {
+        "a": {
+          "action": 60,
+          "family": 1,
+          "h": 100,
+          "history": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            12,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r00.json.gz",
+          "state": [
+            11,
+            "-0x1.8d48e87800000p+2",
+            "0x1.d402b410b54c6p+2",
+            30,
+            4
+          ]
+        },
+        "b": {
+          "action": 60,
+          "family": 1,
+          "h": 92,
+          "history": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            48,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r02.json.gz",
+          "state": [
+            11,
+            "-0x1.8d48e87800000p+2",
+            "0x1.d402b410b54c6p+2",
+            30,
+            4
+          ]
+        },
+        "mark_gap": 0.0
+      }
+    },
+    {
+      "counts": {
+        "events": 145920,
+        "mark_mismatch": 0,
+        "pairs": 17747,
+        "path_mismatch": 1,
+        "path_or_mark_mismatch": 1
+      },
+      "groups": 136670,
+      "label": "same_clock_local_N_W_S2_capped_depth_sum_max",
+      "max_mark_gap": 0.0,
+      "multiple_output_groups": 1,
+      "witness": {
+        "a": {
+          "action": 60,
+          "family": 1,
+          "h": 104,
+          "history": [
+            3,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            12,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r04.json.gz",
+          "state": [
+            11,
+            "-0x1.87bd24f800000p+2",
+            "0x1.c98e60104c256p+2",
+            28,
+            4
+          ]
+        },
+        "b": {
+          "action": 60,
+          "family": 1,
+          "h": 104,
+          "history": [
+            3,
+            1,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            48,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r07.json.gz",
+          "state": [
+            11,
+            "-0x1.87bd24f800000p+2",
+            "0x1.c98e60104c256p+2",
+            28,
+            4
+          ]
+        },
+        "mark_gap": 0.0
+      }
+    }
+  ],
+  "scope": "Post-replay constructive reduction: given exact opening/evaluator/root action and within-wave local rank, positive per-branch multiplicity history ignoring empty waves is sufficient under source premises. Exact local-stat collision tests on sampled actual histories, not independent pair trials or full-tree root law. No train/test fit.",
+  "seconds": 21.57999432098586,
+  "status": "PASS_SCOPED"
+}

@@ -1,0 +1,85 @@
+    def plot_fixed_point_analysis(self, flow_data: Dict[str, Any],
+                                 save_path: Optional[str] = None) -> str:
+        """
+        Detailed analysis of RG fixed points.
+        
+        Args:
+            flow_data: RG flow analysis results
+            save_path: Optional path to save figure
+            
+        Returns:
+            Path to saved figure
+        """
+        fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+        fig.suptitle('RG Fixed Point Analysis', fontsize=16)
+        
+        # Plot 1: Fixed point distribution
+        ax = axes[0]
+        fixed_points = flow_data.get('fixed_points', [])
+        
+        if fixed_points:
+            scales = [fp['mean_scale'] for fp in fixed_points]
+            couplings = [fp['mean_coupling'] for fp in fixed_points]
+            counts = [fp['count'] for fp in fixed_points]
+            stabilities = [fp['stability'] for fp in fixed_points]
+            
+            # Size by count, color by stability
+            scatter = ax.scatter(scales, couplings, s=np.array(counts)*50,
+                               c=stabilities, cmap='RdYlBu', alpha=0.7,
+                               edgecolors='black', linewidth=1)
+            
+            ax.set_xlabel('RG Scale')
+            ax.set_ylabel('Coupling (Q-variance)')
+            ax.set_title('Fixed Point Locations')
+            ax.grid(True, alpha=0.3)
+            
+            # Add colorbar
+            cbar = plt.colorbar(scatter, ax=ax)
+            cbar.set_label('Stability (fraction stable)')
+        
+        # Plot 2: Universality analysis
+        ax = axes[1]
+        universality = flow_data.get('ensemble_analysis', {}).get('universality_measure', {})
+        
+        if universality and 'mean_scaling_exponent' in universality:
+            # Show distribution of scaling exponents
+            exponent = universality['mean_scaling_exponent']
+            std = universality['std_scaling_exponent']
+            n_traj = universality['n_valid_trajectories']
+            
+            if not np.isnan(exponent):
+                # Create gaussian distribution visualization
+                x = np.linspace(exponent - 3*std, exponent + 3*std, 100)
+                y = np.exp(-(x - exponent)**2 / (2*std**2)) / (std * np.sqrt(2*np.pi))
+                
+                ax.fill_between(x, y, alpha=0.5, label=f'n={n_traj} trajectories')
+                ax.axvline(exponent, color='red', linestyle='--', 
+                          label=f'Mean = {exponent:.3f}')
+                
+                # Compare to known universality classes
+                known_exponents = {
+                    'Mean Field': -0.5,
+                    '2D Ising': -1.0,
+                    'Gaussian': 0.0
+                }
+                
+                for name, value in known_exponents.items():
+                    ax.axvline(value, color='gray', linestyle=':', alpha=0.5)
+                    ax.text(value, ax.get_ylim()[1]*0.9, name, 
+                           rotation=90, va='top', ha='right')
+                
+                ax.set_xlabel('Scaling Exponent')
+                ax.set_ylabel('Probability Density')
+                ax.set_title('Universality Class Analysis')
+                ax.legend()
+                ax.grid(True, alpha=0.3)
+        
+        plt.tight_layout()
+        
+        if save_path is None:
+            save_path = f"{self.output_dir}/rg_fixed_points.png"
+        
+        fig.savefig(save_path, dpi=150, bbox_inches='tight')
+        plt.close(fig)
+        
+        return save_path

@@ -1,0 +1,218 @@
+462:     def plot_rg_trajectories(self, save_plots: bool = True, show_temporal: bool = True) -> Dict[str, Any]:
+463:         """Plot RG trajectories with flow analysis and temporal evolution"""
+464:         
+465:         # Extract authentic RG trajectory data
+466:         data = create_authentic_physics_data(self.mcts_data, 'plot_rg_trajectories')
+467:         
+468:         if show_temporal:
+469:             fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+470:             fig.suptitle('RG Trajectories with Temporal Evolution Analysis', fontsize=16, fontweight='bold')
+471:         else:
+472:             fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+473:             fig.suptitle('RG Trajectories Analysis', fontsize=16, fontweight='bold')
+474:         
+475:         axes_flat = axes.flatten()
+476:         
+477:         lambda_grid = data['lambda_grid']
+478:         beta_grid = data['beta_grid']
+479:         trajectories = data['trajectories']
+480:         flow_field = data['flow_field']
+481:         flow_magnitude = data['flow_magnitude']
+482:         
+483:         # 1. Main trajectory plot with flow field
+484:         ax1 = axes_flat[0]
+485:         Lambda, Beta = np.meshgrid(lambda_grid, beta_grid)
+486:         
+487:         # Background flow field
+488:         skip = max(1, len(lambda_grid) // 12)
+489:         L_stream = Lambda[::skip, ::skip]
+490:         B_stream = Beta[::skip, ::skip]
+491:         U_stream = flow_field[0][::skip, ::skip]
+492:         V_stream = flow_field[1][::skip, ::skip]
+493:         
+494:         # Stream plot for flow field
+495:         ax1.streamplot(L_stream, B_stream, U_stream, V_stream,
+496:                       density=1.2, color='gray', linewidth=1)
+497:         
+498:         # Plot trajectories
+499:         colors = ['red', 'blue', 'green', 'orange', 'purple']
+500:         for i, traj in enumerate(trajectories):
+501:             color = colors[i % len(colors)]
+502:             
+503:             # Main trajectory
+504:             ax1.plot(traj['lambda'], traj['beta'], 'o-', color=color, linewidth=3,
+505:                     markersize=6, alpha=0.9, label=f'Trajectory {i+1}')
+506:             
+507:             # Mark start and end points
+508:             ax1.plot(traj['lambda'][0], traj['beta'][0], 's', color=color, 
+509:                     markersize=10, markeredgecolor='black', markeredgewidth=2)
+510:             ax1.plot(traj['lambda'][-1], traj['beta'][-1], '^', color=color,
+511:                     markersize=10, markeredgecolor='black', markeredgewidth=2)
+512:             
+513:             # Add arrows to show direction
+514:             if len(traj['lambda']) > 3:
+515:                 mid_idx = len(traj['lambda']) // 2
+516:                 dx = traj['lambda'][mid_idx+1] - traj['lambda'][mid_idx-1]
+517:                 dy = traj['beta'][mid_idx+1] - traj['beta'][mid_idx-1]
+518:                 ax1.arrow(traj['lambda'][mid_idx], traj['beta'][mid_idx], 
+519:                          dx*0.1, dy*0.1, head_width=0.05, head_length=0.05,
+520:                          fc=color, ec=color, alpha=0.8)
+521:         
+522:         ax1.set_xlabel('λ (coupling)')
+523:         ax1.set_ylabel('β (inverse temperature)')
+524:         ax1.set_title('RG Flow Trajectories')
+525:         ax1.legend()
+526:         ax1.grid(True, alpha=0.3)
+527:         
+528:         # 2. Flow length analysis
+529:         ax2 = axes_flat[1]
+530:         
+531:         flow_lengths = data['flow_lengths']
+532:         trajectory_labels = [f'Traj {i+1}' for i in range(len(flow_lengths))]
+533:         
+534:         bars = ax2.bar(range(len(flow_lengths)), flow_lengths, alpha=0.7, 
+535:                       color=colors[:len(flow_lengths)])
+536:         
+537:         ax2.set_xticks(range(len(flow_lengths)))
+538:         ax2.set_xticklabels(trajectory_labels)
+539:         ax2.set_xlabel('Trajectory')
+540:         ax2.set_ylabel('Flow Length')
+541:         ax2.set_title('RG Flow Path Lengths')
+542:         ax2.grid(True, alpha=0.3)
+543:         
+544:         # Add value labels on bars
+545:         for bar, length in zip(bars, flow_lengths):
+546:             height = bar.get_height()
+547:             ax2.text(bar.get_x() + bar.get_width()/2., height + height*0.02,
+548:                     f'{length:.2f}', ha='center', va='bottom', fontweight='bold')
+549:         
+550:         # 3. Convergence analysis
+551:         ax3 = axes_flat[2]
+552:         
+553:         convergence_times = data['convergence_times']
+554:         lyapunov_exponents = data['lyapunov_exponents']
+555:         
+556:         # Scatter plot of convergence vs Lyapunov
+557:         scatter = ax3.scatter(convergence_times, lyapunov_exponents, 
+558:                              s=100, c=flow_lengths, cmap='viridis', alpha=0.8, 
+559:                              edgecolors='black', linewidth=1)
+560:         
+561:         for i, (ct, le) in enumerate(zip(convergence_times, lyapunov_exponents)):
+562:             ax3.annotate(f'T{i+1}', (ct, le), xytext=(5, 5), 
+563:                         textcoords='offset points', fontweight='bold')
+564:         
+565:         ax3.set_xlabel('Convergence Time')
+566:         ax3.set_ylabel('Lyapunov Exponent')
+567:         ax3.set_title('Stability Analysis')
+568:         plt.colorbar(scatter, ax=ax3, label='Flow Length')
+569:         ax3.grid(True, alpha=0.3)
+570:         
+571:         # 4. Parameter evolution
+572:         ax4 = axes_flat[3]
+573:         
+574:         # Plot parameter evolution for selected trajectory
+575:         if trajectories:
+576:             main_traj = trajectories[0]  # Use first trajectory
+577:             scales = main_traj['scales']
+578:             
+579:             ax4.semilogx(scales, main_traj['lambda'], 'o-', label='λ(μ)', 
+580:                         linewidth=2, markersize=6)
+581:             ax4.semilogx(scales, main_traj['beta'], 's-', label='β(μ)', 
+582:                         linewidth=2, markersize=6)
+583:             ax4.semilogx(scales, main_traj['c_puct'], '^-', label='C_PUCT(μ)', 
+584:                         linewidth=2, markersize=6)
+585:             ax4.semilogx(scales, main_traj['hbar_eff'], 'd-', label='ℏ_eff(μ)',
+586:                         linewidth=2, markersize=6)
+587:         
+588:         ax4.set_xlabel('Energy Scale μ')
+589:         ax4.set_ylabel('Parameter Value')
+590:         ax4.set_title('Running Parameter Evolution')
+591:         ax4.legend()
+592:         ax4.grid(True, alpha=0.3)
+593:         
+594:         if show_temporal:
+595:             # 5. Blocking transformation
+596:             ax5 = axes_flat[4]
+597:             
+598:             blocking_factors = data['blocking_factors']
+599:             
+600:             # Show how trajectories change under blocking
+601:             for i, traj in enumerate(trajectories[:2]):  # Limit to first 2 for clarity
+602:                 color = colors[i]
+603:                 
+604:                 # Original trajectory
+605:                 ax5.plot(traj['lambda'], traj['beta'], 'o-', color=color, 
+606:                         linewidth=2, alpha=0.7, label=f'Original T{i+1}')
+607:                 
+608:                 # Blocked trajectories
+609:                 for j, block_factor in enumerate(blocking_factors):
+610:                     # Simple blocking: average over block_factor points
+611:                     if len(traj['lambda']) > block_factor:
+612:                         blocked_lambda = []
+613:                         blocked_beta = []
+614:                         
+615:                         for k in range(0, len(traj['lambda']) - block_factor + 1, block_factor):
+616:                             block_lam = np.mean(traj['lambda'][k:k+block_factor])
+617:                             block_bet = np.mean(traj['beta'][k:k+block_factor])
+618:                             blocked_lambda.append(block_lam)
+619:                             blocked_beta.append(block_bet)
+620:                         
+621:                         ax5.plot(blocked_lambda, blocked_beta, 's--', color=color,
+622:                                 alpha=0.5, linewidth=1.5, 
+623:                                 label=f'Blocked {block_factor}x T{i+1}')
+624:             
+625:             ax5.set_xlabel('λ (coupling)')
+626:             ax5.set_ylabel('β (inverse temperature)')
+627:             ax5.set_title('Blocking Transformation Effects')
+628:             ax5.legend()
+629:             ax5.grid(True, alpha=0.3)
+630:             
+631:             # 6. Critical exponent extraction
+632:             ax6 = axes_flat[5]
+633:             
+634:             # Plot correlation length vs reduced temperature for trajectories near criticality
+635:             reduced_temps = np.linspace(0.01, 2.0, 50)
+636:             
+637:             for i, traj in enumerate(trajectories[:3]):
+638:                 # Extract correlation length from trajectory
+639:                 correlation_lengths = []
+640:                 
+641:                 for temp in reduced_temps:
+642:                     # Find closest point in trajectory
+643:                     temp_diffs = np.abs(np.array(traj['beta']) - 1.0/temp)
+644:                     closest_idx = np.argmin(temp_diffs)
+645:                     
+646:                     # Model correlation length
+647:                     xi = 1.0 / (temp + 0.01) + np.log(1 + traj['lambda'][closest_idx])
+648:                     correlation_lengths.append(xi)
+649:                 
+650:                 ax6.loglog(reduced_temps, correlation_lengths, 'o-', 
+651:                           color=colors[i], linewidth=2, alpha=0.8,
+652:                           label=f'Trajectory {i+1}')
+653:             
+654:             # Theoretical power law
+655:             theoretical_xi = 10.0 / reduced_temps**0.63  # ν ≈ 0.63 for 2D Ising
+656:             ax6.loglog(reduced_temps, theoretical_xi, 'k--', linewidth=2,
+657:                       label='Theory: ν = 0.63')
+658:             
+659:             ax6.set_xlabel('Reduced Temperature |T - T_c|')
+660:             ax6.set_ylabel('Correlation Length ξ')
+661:             ax6.set_title('Critical Exponent Extraction')
+662:             ax6.legend()
+663:             ax6.grid(True, alpha=0.3)
+664:         
+665:         plt.tight_layout()
+666:         
+667:         if save_plots:
+668:             plt.savefig(self.output_dir / 'rg_trajectories.png', dpi=300, bbox_inches='tight')
+669:             logger.info("Saved RG trajectories plot")
+670:         
+671:         return {
+672:             'trajectory_data': data,
+673:             'flow_analysis': {
+674:                 'flow_lengths': flow_lengths,
+675:                 'convergence_times': convergence_times,
+676:                 'lyapunov_exponents': lyapunov_exponents
+677:             },
+678:             'figure': fig
+679:         }

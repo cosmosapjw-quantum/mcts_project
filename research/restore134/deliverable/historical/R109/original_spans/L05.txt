@@ -1,0 +1,25 @@
+1662:     def _plot_measurement_quality(self, ax):
+1663:         """Plot measurement quality metrics"""
+1664:         ax.axis('off')
+1665:         
+1666:         quality_text = "MEASUREMENT QUALITY\n" + "="*25 + "\n\n"
+1667:         
+1668:         # Count measurements
+1669:         n_temp = len(self.results['authentic_measurements'].get('temperatures', []))
+1670:         n_thermo = len(self.results['statistical_mechanics'].get('thermodynamics', []))
+1671:         n_critical = len(self.results['statistical_mechanics'].get('critical_points', []))
+1672:         
+1673:         quality_text += f"Authentic temperatures: {n_temp}\n"
+1674:         quality_text += f"Thermodynamic states: {n_thermo}\n"
+1675:         quality_text += f"Critical points: {n_critical}\n"
+1676:         
+1677:         # Cross-validation results
+1678:         if 'cross_validations' in self.results:
+1679:             quality_text += "\nCross-Validations:\n"
+1680:             for key, val in self.results['cross_validations'].items():
+1681:                 if isinstance(val, dict) and 'consistent' in val:
+1682:                     quality_text += f"  {key}: {'✓' if val['consistent'] else '✗'}\n"
+1683:         
+1684:         ax.text(0.05, 0.95, quality_text, transform=ax.transAxes,
+1685:                va='top', fontsize=10, family='monospace',
+1686:                bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))

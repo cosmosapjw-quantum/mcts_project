@@ -1,0 +1,58 @@
+1859:     def _generate_rg_flow_plots(self) -> Dict[str, str]:
+1860:         """Generate honest RG flow visualization from measurements"""
+1861:         # Use the new RG flow analysis
+1862:         try:
+1863:             from .authentic_physics_extractor import AuthenticPhysicsExtractor
+1864:         except ImportError:
+1865:             from authentic_physics_extractor import AuthenticPhysicsExtractor
+1866:         try:
+1867:             from .rg_flow_visualizer import RGFlowVisualizer
+1868:         except ImportError:
+1869:             from rg_flow_visualizer import RGFlowVisualizer
+1870:         
+1871:         physics_extractor = AuthenticPhysicsExtractor()
+1872:         visualizer = RGFlowVisualizer(str(self.config.output_dir))
+1873:         
+1874:         # Check if we have RG flow results already
+1875:         if 'rg_flow' in self.results.get('quantum_phenomena', {}):
+1876:             rg_results = self.results['quantum_phenomena']['rg_flow']
+1877:         else:
+1878:             return {}  # No RG flow data available
+1879:         
+1880:         # Store in results
+1881:         self.results['rg_flow_analysis'] = rg_results
+1882:         
+1883:         # Generate visualizations
+1884:         plot_paths = {}
+1885:         
+1886:         if rg_results and 'trajectories' in rg_results and rg_results['trajectories']:
+1887:             # Main RG flow plot
+1888:             path1 = visualizer.plot_rg_flow_trajectories(rg_results)
+1889:             plot_paths['rg_flow_trajectories'] = path1
+1890:             
+1891:             # Fixed point analysis
+1892:             if rg_results.get('fixed_points'):
+1893:                 path2 = visualizer.plot_fixed_point_analysis(rg_results)
+1894:                 plot_paths['rg_fixed_points'] = path2
+1895:             
+1896:             # Scale-dependent observables
+1897:             if rg_results.get('ensemble_analysis', {}).get('ensemble_flow'):
+1898:                 path3 = visualizer.plot_scale_dependent_observables(rg_results)
+1899:                 plot_paths['rg_scale_observables'] = path3
+1900:             
+1901:             return plot_paths
+1902:         else:
+1903:             # No RG data - create placeholder plot
+1904:             fig, ax = plt.subplots(1, 1, figsize=(8, 6))
+1905:             ax.text(0.5, 0.5, 'No RG Flow Data\n(Insufficient depth-wise information)', 
+1906:                    transform=ax.transAxes, ha='center', va='center',
+1907:                    bbox=dict(boxstyle='round', facecolor='lightcoral', alpha=0.7),
+1908:                    fontsize=14, weight='bold')
+1909:             ax.set_title('RG Flow Analysis')
+1910:             ax.axis('off')
+1911:             
+1912:             rg_path = self.config.output_dir / 'rg_flow_analysis.png'
+1913:             fig.savefig(rg_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+1914:             plt.close(fig)
+1915:             
+1916:             return {'rg_flow': str(rg_path)}

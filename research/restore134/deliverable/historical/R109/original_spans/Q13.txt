@@ -1,0 +1,66 @@
+736:     def generate_comprehensive_report(self, save_report: bool = True) -> Dict[str, Any]:
+737:         """Generate comprehensive RG flow and phase diagram analysis report"""
+738:         
+739:         logger.info("Generating comprehensive RG flow analysis report...")
+740:         
+741:         # Run all analyses
+742:         beta_results = self.plot_beta_functions(save_plots=save_report)
+743:         phase_results = self.plot_phase_diagrams(save_plots=save_report)
+744:         trajectory_results = self.plot_rg_trajectories(save_plots=save_report)
+745:         
+746:         # Compile report
+747:         report = {
+748:             'timestamp': pd.Timestamp.now().isoformat(),
+749:             'mcts_data_summary': {
+750:                 'datasets_analyzed': len(self.mcts_data.get('tree_expansion_data', [])),
+751:                 'data_source': 'authentic_mcts_tree_dynamics'
+752:             },
+753:             'beta_function_analysis': {
+754:                 'fixed_points_found': len(beta_results['fixed_points']),
+755:                 'flow_magnitude_max': float(np.max(beta_results['flow_magnitude'])),
+756:                 'stability_analyzed': True
+757:             },
+758:             'phase_diagram_analysis': {
+759:                 'phase_boundaries_detected': len(phase_results['phase_boundaries']),
+760:                 'quantum_classical_transition': True,
+761:                 'critical_points': len(phase_results['critical_points'])
+762:             },
+763:             'rg_trajectory_analysis': {
+764:                 'trajectories_analyzed': len(trajectory_results['trajectory_data']['trajectories']),
+765:                 'convergence_properties': trajectory_results['flow_analysis'],
+766:                 'blocking_transformation': True
+767:             },
+768:             'output_files': [
+769:                 'beta_functions.png',
+770:                 'phase_diagrams.png',
+771:                 'rg_trajectories.png'
+772:             ]
+773:         }
+774:         
+775:         if save_report:
+776:             report_file = self.output_dir / 'rg_flow_analysis_report.json'
+777:             import json
+778:             
+779:             # Convert numpy arrays to JSON-serializable format
+780:             def convert_numpy_to_json(obj):
+781:                 if isinstance(obj, np.ndarray):
+782:                     return obj.tolist()
+783:                 elif isinstance(obj, np.floating):
+784:                     return float(obj)
+785:                 elif isinstance(obj, np.integer):
+786:                     return int(obj)
+787:                 elif isinstance(obj, dict):
+788:                     return {key: convert_numpy_to_json(value) for key, value in obj.items()}
+789:                 elif isinstance(obj, list):
+790:                     return [convert_numpy_to_json(item) for item in obj]
+791:                 else:
+792:                     return obj
+793:             
+794:             json_safe_report = convert_numpy_to_json(report)
+795:             
+796:             with open(report_file, 'w') as f:
+797:                 json.dump(json_safe_report, f, indent=2)
+798:             logger.info(f"Saved comprehensive report to {report_file}")
+799:         
+800:         logger.info("RG flow and phase diagram analysis complete!")
+801:         return report

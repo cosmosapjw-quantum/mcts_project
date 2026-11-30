@@ -1,0 +1,141 @@
+480:     def _generate_comprehensive_plots(self, dynamics_data: Dict[float, List[Any]], 
+481:                                     transitions: List[PhaseTransitionPoint],
+482:                                     critical_analysis: Dict[str, Any],
+483:                                     hysteresis_analysis: Dict[str, Any],
+484:                                     topo_analysis: Dict[str, Any]) -> Dict[str, str]:
+485:         """Generate comprehensive phase transition plots"""
+486:         
+487:         plt.style.use('seaborn-v0_8')
+488:         
+489:         # Main phase diagram
+490:         fig, axes = plt.subplots(2, 3, figsize=(18, 12))
+491:         fig.suptitle('c_puct Phase Transition Analysis', fontsize=16, fontweight='bold')
+492:         
+493:         # Plot 1: Order parameter vs c_puct
+494:         ax1 = axes[0, 0]
+495:         if self.phase_data['cpuct_values'] and self.phase_data['order_parameters']:
+496:             cpuct_vals = np.array(self.phase_data['cpuct_values'])
+497:             order_params = np.array(self.phase_data['order_parameters'])
+498:             
+499:             sort_idx = np.argsort(cpuct_vals)
+500:             cpuct_vals = cpuct_vals[sort_idx]
+501:             order_params = order_params[sort_idx]
+502:             
+503:             ax1.plot(cpuct_vals, order_params, 'b-', linewidth=2, label='Order Parameter')
+504:             
+505:             # Mark phase transitions
+506:             for transition in transitions:
+507:                 ax1.axvline(transition.cpuct_critical, color='red', linestyle='--', 
+508:                            label=f'Transition (c_puct={transition.cpuct_critical:.3f})')
+509:             
+510:             ax1.set_xlabel('c_puct')
+511:             ax1.set_ylabel('Order Parameter')
+512:             ax1.set_title('Order Parameter vs c_puct')
+513:             ax1.legend()
+514:             ax1.grid(True, alpha=0.3)
+515:         
+516:         # Plot 2: Critical exponents
+517:         ax2 = axes[0, 1]
+518:         if critical_analysis:
+519:             transition_points = []
+520:             beta_exponents = []
+521:             
+522:             for key, data in critical_analysis.items():
+523:                 if 'cpuct_critical' in data and 'beta_exponent' in data:
+524:                     transition_points.append(data['cpuct_critical'])
+525:                     beta_exponents.append(data['beta_exponent'])
+526:             
+527:             if transition_points:
+528:                 ax2.scatter(transition_points, beta_exponents, c='red', s=100, alpha=0.7)
+529:                 ax2.axhline(0.5, color='gray', linestyle='--', alpha=0.5, label='Ising β=0.5')
+530:                 ax2.set_xlabel('c_puct critical')
+531:                 ax2.set_ylabel('β exponent')
+532:                 ax2.set_title('Critical Exponents')
+533:                 ax2.legend()
+534:                 ax2.grid(True, alpha=0.3)
+535:         
+536:         # Plot 3: Topological invariants
+537:         ax3 = axes[0, 2]
+538:         if topo_analysis:
+539:             cpuct_topo = []
+540:             betti_0 = []
+541:             betti_1 = []
+542:             
+543:             for cpuct, data in topo_analysis.items():
+544:                 cpuct_topo.append(cpuct)
+545:                 betti_0.append(data.get('n_persistent_features', 0))
+546:                 betti_1.append(data.get('n_critical_points', 0))
+547:             
+548:             if cpuct_topo:
+549:                 ax3.plot(cpuct_topo, betti_0, 'g-', label='Features', linewidth=2)
+550:                 ax3.plot(cpuct_topo, betti_1, 'b-', label='Critical Points', linewidth=2)
+551:                 ax3.set_xlabel('c_puct')
+552:                 ax3.set_ylabel('Count')
+553:                 ax3.set_title('Topological Invariants')
+554:                 ax3.legend()
+555:                 ax3.grid(True, alpha=0.3)
+556:         
+557:         # Plot 4: Phase diagram
+558:         ax4 = axes[1, 0]
+559:         if len(self.phase_data['cpuct_values']) > 1:
+560:             cpuct_vals = np.array(self.phase_data['cpuct_values'])
+561:             order_params = np.array(self.phase_data['order_parameters'])
+562:             
+563:             # Create phase regions
+564:             phase_regions = np.zeros_like(cpuct_vals)
+565:             for i, transition in enumerate(transitions):
+566:                 phase_regions[cpuct_vals > transition.cpuct_critical] = i + 1
+567:             
+568:             scatter = ax4.scatter(cpuct_vals, order_params, c=phase_regions, 
+569:                                 cmap='viridis', alpha=0.7, s=50)
+570:             ax4.set_xlabel('c_puct')
+571:             ax4.set_ylabel('Order Parameter')
+572:             ax4.set_title('Phase Diagram')
+573:             plt.colorbar(scatter, ax=ax4, label='Phase')
+574:         
+575:         # Plot 5: Derivative analysis
+576:         ax5 = axes[1, 1]
+577:         if len(self.phase_data['order_parameters']) > 3:
+578:             cpuct_vals = np.array(self.phase_data['cpuct_values'])
+579:             order_params = np.array(self.phase_data['order_parameters'])
+580:             
+581:             sort_idx = np.argsort(cpuct_vals)
+582:             cpuct_vals = cpuct_vals[sort_idx]
+583:             order_params = order_params[sort_idx]
+584:             
+585:             derivatives = np.gradient(order_params, cpuct_vals)
+586:             
+587:             ax5.plot(cpuct_vals, derivatives, 'r-', linewidth=2)
+588:             ax5.axhline(0, color='black', linestyle='-', alpha=0.3)
+589:             ax5.set_xlabel('c_puct')
+590:             ax5.set_ylabel('dψ/dc_puct')
+591:             ax5.set_title('Order Parameter Derivative')
+592:             ax5.grid(True, alpha=0.3)
+593:         
+594:         # Plot 6: Summary statistics
+595:         ax6 = axes[1, 2]
+596:         summary_text = f"Phase Transition Analysis Summary\n\n"
+597:         summary_text += f"c_puct range: {self.config.cpuct_range[0]:.1f} - {self.config.cpuct_range[1]:.1f}\n"
+598:         summary_text += f"Resolution: {self.config.cpuct_resolution} points\n"
+599:         summary_text += f"Games per point: {self.config.games_per_point}\n\n"
+600:         summary_text += f"Phase transitions detected: {len(transitions)}\n"
+601:         
+602:         for i, transition in enumerate(transitions):
+603:             summary_text += f"  Transition {i+1}: c_puct = {transition.cpuct_critical:.3f}\n"
+604:             summary_text += f"    Type: {transition.transition_type}\n"
+605:             summary_text += f"    Confidence: {transition.confidence:.3f}\n"
+606:         
+607:         ax6.text(0.05, 0.95, summary_text, transform=ax6.transAxes, 
+608:                 fontsize=10, verticalalignment='top', fontfamily='monospace')
+609:         ax6.set_xlim(0, 1)
+610:         ax6.set_ylim(0, 1)
+611:         ax6.axis('off')
+612:         
+613:         plt.tight_layout()
+614:         
+615:         # Save plot
+616:         plot_path = self.output_dir / 'cpuct_phase_transitions.png'
+617:         plt.savefig(plot_path, dpi=300, bbox_inches='tight')
+618:         plt.close()
+619:         
+620:         return {'comprehensive_phase_analysis': str(plot_path)}

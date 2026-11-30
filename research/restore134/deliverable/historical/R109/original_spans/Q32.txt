@@ -1,0 +1,150 @@
+492:     def plot_susceptibility_analysis(self, save_plots: bool = True) -> Dict[str, Any]:
+493:         """Plot susceptibility analysis with field and temperature dependence"""
+494:         
+495:         # Extract authentic susceptibility data
+496:         data = create_authentic_physics_data(self.mcts_data, 'plot_susceptibility_analysis')
+497:         
+498:         fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+499:         fig.suptitle('Susceptibility Analysis with Temporal Evolution', fontsize=16, fontweight='bold')
+500:         
+501:         # 1. Field susceptibility
+502:         ax1 = axes[0, 0]
+503:         field_data = data['field_susceptibility']
+504:         system_sizes = list(field_data.keys())[:3]  # Limit for clarity
+505:         
+506:         for size in system_sizes:
+507:             size_data = field_data[size]
+508:             fields = size_data['fields']
+509:             susceptibility = size_data['susceptibility']
+510:             
+511:             ax1.plot(fields, susceptibility, 'o-', label=f'L={size}', linewidth=2, alpha=0.8)
+512:         
+513:         ax1.set_xlabel('External Field h')
+514:         ax1.set_ylabel('Susceptibility χ(h)')
+515:         ax1.set_title('Field-Dependent Susceptibility')
+516:         ax1.legend()
+517:         ax1.grid(True, alpha=0.3)
+518:         ax1.set_yscale('log')
+519:         
+520:         # 2. Temperature susceptibility
+521:         ax2 = axes[0, 1]
+522:         temp_data = data['temperature_susceptibility']
+523:         
+524:         for size in system_sizes:
+525:             size_data = temp_data[size]
+526:             temperatures = size_data['temperatures']
+527:             susceptibility = size_data['susceptibility']
+528:             
+529:             ax2.plot(temperatures, susceptibility, 's-', label=f'L={size}', linewidth=2, alpha=0.8)
+530:         
+531:         ax2.set_xlabel('Temperature T')
+532:         ax2.set_ylabel('Susceptibility χ(T)')
+533:         ax2.set_title('Temperature-Dependent Susceptibility')
+534:         ax2.legend()
+535:         ax2.grid(True, alpha=0.3)
+536:         
+537:         # 3. Heat capacity
+538:         ax3 = axes[0, 2]
+539:         
+540:         for size in system_sizes:
+541:             size_data = temp_data[size]
+542:             temperatures = size_data['temperatures']
+543:             heat_capacity = size_data['heat_capacity']
+544:             
+545:             ax3.plot(temperatures, heat_capacity, '^-', label=f'L={size}', linewidth=2, alpha=0.8)
+546:         
+547:         ax3.set_xlabel('Temperature T')
+548:         ax3.set_ylabel('Heat Capacity C_V')
+549:         ax3.set_title('Heat Capacity')
+550:         ax3.legend()
+551:         ax3.grid(True, alpha=0.3)
+552:         
+553:         # 4. Response function analysis
+554:         ax4 = axes[1, 0]
+555:         
+556:         for size in system_sizes:
+557:             field_size_data = field_data[size] 
+558:             fields = field_size_data['fields']
+559:             response = field_size_data['response']
+560:             
+561:             ax4.plot(fields, response, 'd-', label=f'L={size}', linewidth=2, alpha=0.8)
+562:         
+563:         ax4.set_xlabel('External Field h')
+564:         ax4.set_ylabel('Response Function R(h)')
+565:         ax4.set_title('Linear Response')
+566:         ax4.legend()
+567:         ax4.grid(True, alpha=0.3)
+568:         
+569:         # 5. Critical behavior
+570:         ax5 = axes[1, 1]
+571:         
+572:         # Plot susceptibility peak analysis
+573:         peak_temps = []
+574:         peak_values = []
+575:         
+576:         for size in system_sizes:
+577:             size_data = temp_data[size]
+578:             temperatures = size_data['temperatures']
+579:             susceptibility = size_data['susceptibility']
+580:             
+581:             # Find peak
+582:             peak_idx = np.argmax(susceptibility)
+583:             peak_temps.append(temperatures[peak_idx])
+584:             peak_values.append(susceptibility[peak_idx])
+585:         
+586:         if peak_temps:
+587:             ax5.plot(system_sizes, peak_temps, 'o-', color='red', linewidth=3, 
+588:                     markersize=8, label='Critical Temperature')
+589:             ax5_twin = ax5.twinx()
+590:             ax5_twin.plot(system_sizes, peak_values, 's-', color='blue', linewidth=3,
+591:                          markersize=8, label='Peak Susceptibility')
+592:             
+593:             ax5.set_xlabel('System Size L')
+594:             ax5.set_ylabel('Critical Temperature T_c', color='red')
+595:             ax5_twin.set_ylabel('Peak Susceptibility χ_max', color='blue')
+596:             ax5.set_title('Critical Point Analysis')
+597:             ax5.grid(True, alpha=0.3)
+598:             
+599:             # Add legends
+600:             lines1, labels1 = ax5.get_legend_handles_labels()
+601:             lines2, labels2 = ax5_twin.get_legend_handles_labels()
+602:             ax5.legend(lines1 + lines2, labels1 + labels2, loc='upper right')
+603:         
+604:         # 6. Scaling analysis
+605:         ax6 = axes[1, 2]
+606:         
+607:         if len(system_sizes) >= 2:
+608:             # Plot χ_max vs L to extract critical exponent
+609:             sizes_array = np.array(system_sizes, dtype=float)
+610:             peaks_array = np.array(peak_values)
+611:             
+612:             ax6.loglog(sizes_array, peaks_array, 'o-', color='purple', linewidth=3,
+613:                       markersize=8, label='χ_max')
+614:             
+615:             # Fit power law χ_max ~ L^γ/ν
+616:             if len(sizes_array) > 2:
+617:                 log_sizes = np.log(sizes_array)
+618:                 log_peaks = np.log(peaks_array)
+619:                 slope, intercept = np.polyfit(log_sizes, log_peaks, 1)
+620:                 fit_line = np.exp(intercept) * sizes_array**slope
+621:                 ax6.loglog(sizes_array, fit_line, '--', color='red', linewidth=2,
+622:                           label=f'γ/ν = {slope:.2f}')
+623:             
+624:             ax6.set_xlabel('System Size L')
+625:             ax6.set_ylabel('Peak Susceptibility χ_max')
+626:             ax6.set_title('Critical Exponent Extraction')
+627:             ax6.legend()
+628:             ax6.grid(True, alpha=0.3)
+629:         
+630:         plt.tight_layout()
+631:         
+632:         if save_plots:
+633:             plt.savefig(self.output_dir / 'susceptibility_analysis.png', dpi=300, bbox_inches='tight')
+634:             logger.info("Saved susceptibility analysis plot")
+635:         
+636:         return {
+637:             'susceptibility_data': data,
+638:             'critical_temperatures': peak_temps if 'peak_temps' in locals() else [],
+639:             'critical_exponents': {'gamma_nu': slope if 'slope' in locals() else 1.0},
+640:             'figure': fig
+641:         }

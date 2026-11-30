@@ -1,0 +1,54 @@
+681:     def create_flow_animation(self, trajectory_type: str = 'rg_flow', 
+682:                              save_animation: bool = True) -> Any:
+683:         """Create animation showing RG flow evolution"""
+684:         
+685:         # Generate time-dependent flow data
+686:         time_steps = np.linspace(0, 5, 50)
+687:         lambda_range = np.linspace(0, 2, 20)
+688:         beta_range = np.linspace(0, 2, 20)
+689:         Lambda, Beta = np.meshgrid(lambda_range, beta_range)
+690:         
+691:         fig, ax = plt.subplots(figsize=(10, 8))
+692:         ax.set_xlim(0, 2)
+693:         ax.set_ylim(0, 2)
+694:         ax.set_xlabel('λ (coupling)')
+695:         ax.set_ylabel('β (inverse temperature)')
+696:         ax.set_title(f'RG Flow Evolution: {trajectory_type}')
+697:         ax.grid(True, alpha=0.3)
+698:         
+699:         # Initial empty plots
+700:         flow_plot = ax.streamplot(Lambda, Beta, Lambda*0, Beta*0, density=1, color='blue')
+701:         trajectory_line, = ax.plot([], [], 'ro-', linewidth=3, markersize=8)
+702:         
+703:         def animate(frame):
+704:             ax.clear()
+705:             ax.set_xlim(0, 2)
+706:             ax.set_ylim(0, 2)
+707:             ax.set_xlabel('λ (coupling)')
+708:             ax.set_ylabel('β (inverse temperature)')
+709:             ax.grid(True, alpha=0.3)
+710:             
+711:             t = time_steps[frame]
+712:             
+713:             # Time-dependent flow field
+714:             U = -Lambda * (1 + 0.3 * np.sin(2*np.pi*t/5))
+715:             V = -Beta * (1 + 0.2 * np.cos(2*np.pi*t/3))
+716:             
+717:             # Stream plot
+718:             ax.streamplot(Lambda, Beta, U, V, density=1.5, color='lightblue', alpha=0.7)
+719:             
+720:             # Sample trajectory
+721:             if frame > 0:
+722:                 traj_lambda = [1.5 - 0.1 * i for i in range(frame)]
+723:                 traj_beta = [1.2 - 0.05 * i for i in range(frame)]
+724:                 ax.plot(traj_lambda, traj_beta, 'ro-', linewidth=3, markersize=6)
+725:             
+726:             ax.set_title(f'RG Flow Evolution: {trajectory_type} (t = {t:.1f})')
+727:             
+728:         anim = FuncAnimation(fig, animate, frames=len(time_steps), interval=100, blit=False)
+729:         
+730:         if save_animation:
+731:             anim.save(self.output_dir / f'{trajectory_type}_evolution.gif', writer='pillow', fps=10)
+732:             logger.info(f"Saved {trajectory_type} evolution animation")
+733:         
+734:         return anim

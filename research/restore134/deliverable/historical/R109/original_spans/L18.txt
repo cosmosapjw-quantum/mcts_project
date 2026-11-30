@@ -1,0 +1,291 @@
+2514:     def _generate_non_equilibrium_plots(self) -> Dict[str, str]:
+2515:         """Generate non-equilibrium physics visualization with actual measurements"""
+2516:         fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+2517:         fig.suptitle('Non-Equilibrium Statistical Mechanics: MCTS Measurements', fontsize=16)
+2518:         
+2519:         # Import non-equilibrium analyzer
+2520:         try:
+2521:             from ..non_equilibrium_analyzer import NonEquilibriumAnalyzer
+2522:         except ImportError:
+2523:             import sys
+2524:             from pathlib import Path
+2525:             parent_dir = Path(__file__).parent.parent
+2526:             sys.path.insert(0, str(parent_dir))
+2527:             from non_equilibrium_analyzer import NonEquilibriumAnalyzer
+2528:         
+2529:         # Get temperature from measurements
+2530:         temp_data = self.results.get('authentic_measurements', {}).get('temperatures', [])
+2531:         if temp_data:
+2532:             temperature = np.mean([t['temperature'] for t in temp_data if not np.isnan(t['temperature'])])
+2533:         else:
+2534:             temperature = 1.0  # Default
+2535:         
+2536:         analyzer = NonEquilibriumAnalyzer(temperature=temperature)
+2537:         
+2538:         # Analyze all trajectories
+2539:         all_trajectories = []
+2540:         for dynamics in self.dynamics_data_list:
+2541:             trajectory = []
+2542:             for snapshot in dynamics.snapshots:
+2543:                 trajectory.append(snapshot)
+2544:             if trajectory:
+2545:                 all_trajectories.append(trajectory)
+2546:         
+2547:         # Get work distribution
+2548:         work_dist = analyzer.generate_work_distribution(all_trajectories)
+2549:         
+2550:         # Analyze first trajectory in detail
+2551:         if all_trajectories:
+2552:             ne_results = analyzer.analyze_trajectory(all_trajectories[0])
+2553:         else:
+2554:             ne_results = {}
+2555:         
+2556:         # Plot 1: Entropy production rate (MEASURED)
+2557:         ax = axes[0, 0]
+2558:         entropy_prod = ne_results.get('entropy_production', [])
+2559:         
+2560:         if entropy_prod:
+2561:             times = [ep['time'] for ep in entropy_prod]
+2562:             rates = [ep['entropy_production_rate'] for ep in entropy_prod]
+2563:             heat_contrib = [ep['heat_contribution'] for ep in entropy_prod]
+2564:             internal_contrib = [ep['internal_contribution'] for ep in entropy_prod]
+2565:             
+2566:             ax.plot(times, rates, 'b-', linewidth=2, label='Total')
+2567:             ax.plot(times, heat_contrib, 'r--', alpha=0.7, label='Heat/T')
+2568:             ax.plot(times, internal_contrib, 'g--', alpha=0.7, label='Internal')
+2569:             ax.axhline(y=0, color='k', linestyle='--', alpha=0.3)
+2570:             ax.fill_between(times, 0, rates, alpha=0.3)
+2571:             
+2572:             ax.set_xlabel('MCTS Step')
+2573:             ax.set_ylabel('dΣ/dt (Entropy Production Rate)')
+2574:             ax.set_title('Measured Entropy Production')
+2575:             ax.legend()
+2576:             ax.grid(True, alpha=0.3)
+2577:             
+2578:             # Add annotation
+2579:             ax.text(0.02, 0.98, 'MEASURED FROM MCTS', 
+2580:                    transform=ax.transAxes, va='top', fontweight='bold',
+2581:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2582:         else:
+2583:             ax.text(0.5, 0.5, 'No entropy production data', ha='center', va='center')
+2584:             ax.set_title('Entropy Production')
+2585:         
+2586:         # Plot 2: Work distribution and Jarzynski verification (MEASURED)
+2587:         ax = axes[0, 1]
+2588:         
+2589:         if work_dist and 'histogram' in work_dist:
+2590:             # Plot measured work distribution
+2591:             hist_data = work_dist['histogram']
+2592:             bins = hist_data['bins']
+2593:             counts = hist_data['counts']
+2594:             
+2595:             # Convert to probabilities
+2596:             bin_centers = [(bins[i] + bins[i+1])/2 for i in range(len(bins)-1)]
+2597:             probabilities = np.array(counts) / sum(counts) if sum(counts) > 0 else np.zeros_like(counts)
+2598:             
+2599:             ax.bar(bin_centers, probabilities, width=bins[1]-bins[0] if len(bins) > 1 else 1, 
+2600:                    alpha=0.7, edgecolor='black', label='Measured')
+2601:             
+2602:             # Show Jarzynski verification
+2603:             jarzynski = ne_results.get('jarzynski_verification', {})
+2604:             if jarzynski and 'satisfied' in jarzynski:
+2605:                 status = 'SATISFIED' if jarzynski['satisfied'] else 'NOT SATISFIED'
+2606:                 color = 'green' if jarzynski['satisfied'] else 'red'
+2607:                 
+2608:                 ax.text(0.95, 0.95, f'Jarzynski: {status}\n' + 
+2609:                        f'⟨e^(-βW)⟩ = {jarzynski["jarzynski_average"]:.3f}\n' + 
+2610:                        f'e^(-βΔF) = {jarzynski["exp_delta_f"]:.3f}',
+2611:                        transform=ax.transAxes, ha='right', va='top',
+2612:                        bbox=dict(boxstyle='round', facecolor='white', alpha=0.8),
+2613:                        fontsize=10)
+2614:             
+2615:             ax.set_xlabel('Work W')
+2616:             ax.set_ylabel('P(W)')
+2617:             ax.set_title('Measured Work Distribution')
+2618:             ax.legend()
+2619:             
+2620:             # Add annotation
+2621:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2622:                    va='top', fontweight='bold',
+2623:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2624:         else:
+2625:             ax.text(0.5, 0.5, 'No work distribution data', ha='center', va='center')
+2626:             ax.set_title('Work Distribution')
+2627:         ax.grid(True, alpha=0.3)
+2628:         
+2629:         # Plot 3: Landauer bound verification (MEASURED)
+2630:         ax = axes[0, 2]
+2631:         landauer = ne_results.get('landauer_bound', {})
+2632:         
+2633:         if landauer and 'landauer_bound_heat' in landauer:
+2634:             # Create bar chart comparing actual vs bound
+2635:             categories = ['Landauer\nBound', 'Actual\nHeat']  
+2636:             values = [landauer['landauer_bound_heat'], 
+2637:                      landauer['actual_heat_dissipated']]
+2638:             colors = ['blue', 'green' if landauer['bound_satisfied'] else 'red']
+2639:             
+2640:             bars = ax.bar(categories, values, color=colors, alpha=0.7, edgecolor='black')
+2641:             
+2642:             # Add value labels
+2643:             for bar, val in zip(bars, values):
+2644:                 ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.01,
+2645:                        f'{val:.3f}', ha='center', va='bottom')
+2646:             
+2647:             # Add information erased
+2648:             ax.text(0.5, 0.95, f'Information Erased: {landauer["information_erased_bits"]:.2f} bits',
+2649:                    transform=ax.transAxes, ha='center', va='top',
+2650:                    bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7))
+2651:             
+2652:             # Add satisfaction status
+2653:             status = 'SATISFIED' if landauer['bound_satisfied'] else 'VIOLATED'
+2654:             color = 'green' if landauer['bound_satisfied'] else 'red'
+2655:             ax.text(0.95, 0.05, f'Landauer: {status}',
+2656:                    transform=ax.transAxes, ha='right', va='bottom',
+2657:                    fontweight='bold', color=color)
+2658:             
+2659:             ax.set_ylabel('Heat (kT units)')
+2660:             ax.set_title('Landauer Bound Check')
+2661:             ax.set_ylim(0, max(values) * 1.2 if values else 1)
+2662:             
+2663:             # Add annotation
+2664:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2665:                    va='top', fontweight='bold',
+2666:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2667:         else:
+2668:             ax.text(0.5, 0.5, 'No Landauer data', ha='center', va='center')
+2669:             ax.set_title('Landauer Bound')
+2670:         ax.grid(True, alpha=0.3)
+2671:         
+2672:         # Plot 4: Work vs heat measurements (MEASURED)
+2673:         ax = axes[1, 0]
+2674:         work_measurements = ne_results.get('work_measurements', [])
+2675:         
+2676:         if work_measurements and len(work_measurements) > 5:
+2677:             work_values = [w['work'] for w in work_measurements]
+2678:             heat_values = [w['heat'] for w in work_measurements]
+2679:             times = [w['time'] for w in work_measurements]
+2680:             
+2681:             scatter = ax.scatter(work_values, heat_values, c=times, 
+2682:                                cmap='viridis', alpha=0.6, s=50)
+2683:             
+2684:             # Add first law line (W + Q = ΔE)
+2685:             max_val = max(max(work_values), max(heat_values)) if work_values and heat_values else 1
+2686:             min_val = min(min(work_values), min(heat_values)) if work_values and heat_values else -1
+2687:             ax.plot([min_val, max_val], [min_val, max_val], 'k--', 
+2688:                    alpha=0.5, label='W = -Q (closed system)')
+2689:             
+2690:             # Fit actual relationship
+2691:             if len(work_values) >= 10:
+2692:                 z = np.polyfit(work_values, heat_values, 1)
+2693:                 p = np.poly1d(z)
+2694:                 x_fit = np.linspace(min(work_values), max(work_values), 100)
+2695:                 ax.plot(x_fit, p(x_fit), 'r-', linewidth=2, 
+2696:                        label=f'Fit: Q = {z[0]:.2f}W + {z[1]:.2f}')
+2697:             
+2698:             ax.set_xlabel('Work W (ΔQ-value)')
+2699:             ax.set_ylabel('Heat Q (T × ΔS)')
+2700:             ax.set_title('Measured Work-Heat Relationship')
+2701:             ax.legend()
+2702:             ax.grid(True, alpha=0.3)
+2703:             plt.colorbar(scatter, ax=ax, label='MCTS Step')
+2704:             
+2705:             # Add annotation
+2706:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2707:                    va='top', fontweight='bold',
+2708:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2709:         else:
+2710:             ax.text(0.5, 0.5, 'Insufficient work-heat data', ha='center', va='center')
+2711:             ax.set_title('Work-Heat Relationship')
+2712:         ax.grid(True, alpha=0.3)
+2713:         
+2714:         # Plot 5: Crooks theorem verification (MEASURED)
+2715:         ax = axes[1, 1]
+2716:         crooks = ne_results.get('crooks_verification', {})
+2717:         
+2718:         if crooks and crooks.get('verified') is not None:
+2719:             # Show Crooks verification status
+2720:             if crooks['verified']:
+2721:                 ax.text(0.5, 0.6, '✓ CROOKS THEOREM VERIFIED', 
+2722:                        transform=ax.transAxes, ha='center', va='center',
+2723:                        fontsize=16, fontweight='bold', color='green',
+2724:                        bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.7))
+2725:                 
+2726:                 ax.text(0.5, 0.4, f'Mean log deviation: {crooks.get("mean_log_deviation", 0):.3f}\n' +
+2727:                        f'Test points: {crooks.get("test_points", 0)}\n' +
+2728:                        f'ΔF estimate: {crooks.get("delta_f", 0):.3f}',
+2729:                        transform=ax.transAxes, ha='center', va='center',
+2730:                        fontsize=12)
+2731:             else:
+2732:                 ax.text(0.5, 0.6, '✗ CROOKS THEOREM NOT VERIFIED', 
+2733:                        transform=ax.transAxes, ha='center', va='center',
+2734:                        fontsize=16, fontweight='bold', color='red',
+2735:                        bbox=dict(boxstyle='round', facecolor='lightcoral', alpha=0.7))
+2736:                 
+2737:                 reason = crooks.get('reason', 'Unknown')
+2738:                 ax.text(0.5, 0.4, f'Reason: {reason}',
+2739:                        transform=ax.transAxes, ha='center', va='center',
+2740:                        fontsize=12)
+2741:             
+2742:             ax.set_title('Crooks Fluctuation Theorem')
+2743:             ax.axis('off')
+2744:             
+2745:             # Add annotation
+2746:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2747:                    va='top', fontweight='bold',
+2748:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2749:         else:
+2750:             ax.text(0.5, 0.5, 'No Crooks verification data', ha='center', va='center')
+2751:             ax.set_title('Crooks Theorem')
+2752:             ax.axis('off')
+2753:         
+2754:         # Plot 6: Time-reversal asymmetry (MEASURED)
+2755:         ax = axes[1, 2]
+2756:         time_asymmetry = ne_results.get('time_reversal_asymmetry', 0.0)
+2757:         
+2758:         # Create a visual representation of asymmetry
+2759:         if time_asymmetry > 0:
+2760:             # Create arrow diagram showing irreversibility
+2761:             ax.arrow(0.2, 0.5, 0.3, 0, head_width=0.1, head_length=0.05, 
+2762:                     fc='blue', ec='blue', linewidth=3, label='Forward')
+2763:             ax.arrow(0.8, 0.5, -0.3, 0, head_width=0.05, head_length=0.025, 
+2764:                     fc='red', ec='red', linewidth=1, alpha=0.5, label='Reverse')
+2765:             
+2766:             ax.text(0.5, 0.7, f'Asymmetry Score: {time_asymmetry:.3f}',
+2767:                    ha='center', va='center', fontsize=14, fontweight='bold')
+2768:             
+2769:             # Interpretation
+2770:             if time_asymmetry < 0.1:
+2771:                 interpretation = 'Nearly Reversible'
+2772:                 color = 'green'
+2773:             elif time_asymmetry < 0.5:
+2774:                 interpretation = 'Moderately Irreversible'
+2775:                 color = 'orange'
+2776:             else:
+2777:                 interpretation = 'Strongly Irreversible'
+2778:                 color = 'red'
+2779:             
+2780:             ax.text(0.5, 0.3, interpretation, ha='center', va='center',
+2781:                    fontsize=16, fontweight='bold', color=color,
+2782:                    bbox=dict(boxstyle='round', facecolor=color, alpha=0.2))
+2783:             
+2784:             ax.set_xlim(0, 1)
+2785:             ax.set_ylim(0, 1)
+2786:             ax.set_title('Time-Reversal Asymmetry')
+2787:             ax.legend(loc='upper right')
+2788:             ax.axis('off')
+2789:             
+2790:             # Add annotation
+2791:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2792:                    va='top', fontweight='bold',
+2793:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2794:         else:
+2795:             ax.text(0.5, 0.5, 'No asymmetry data', ha='center', va='center')
+2796:             ax.set_title('Time-Reversal Asymmetry')
+2797:             ax.axis('off')
+2798:         
+2799:         plt.tight_layout()
+2800:         non_eq_path = self.config.output_dir / 'non_equilibrium_analysis.png'
+2801:         fig.savefig(non_eq_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+2802:         plt.close(fig)
+2803:         
+2804:         return {'non_equilibrium': str(non_eq_path)}

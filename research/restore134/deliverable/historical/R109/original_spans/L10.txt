@@ -1,0 +1,17 @@
+1779:     def _plot_tunneling(self, ax):
+1780:         """Plot tunneling events"""
+1781:         if 'tunneling_events' not in self.results['quantum_phenomena']:
+1782:             ax.text(0.5, 0.5, 'No tunneling events', ha='center', va='center')
+1783:             ax.set_title('Tunneling')
+1784:             return
+1785:             
+1786:         events = self.results['quantum_phenomena']['tunneling_events']
+1787:         if events:
+1788:             barriers = [e['barrier_height'] for e in events]
+1789:             probs = [e['tunneling_probability'] for e in events]
+1790:             
+1791:             ax.scatter(barriers, probs, alpha=0.6)
+1792:             ax.set_xlabel('Barrier Height')
+1793:             ax.set_ylabel('Tunneling Probability')
+1794:             ax.set_title(f'Quantum Tunneling ({len(events)} events)')
+1795:             ax.grid(True, alpha=0.3)

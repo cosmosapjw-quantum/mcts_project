@@ -1,0 +1,44 @@
+1814:     def _plot_cross_validations(self, ax):
+1815:         """Plot cross-validation summary"""
+1816:         ax.axis('off')
+1817:         
+1818:         summary_text = "COMPLETE PHYSICS ANALYSIS SUMMARY\n" + "="*50 + "\n\n"
+1819:         
+1820:         # Key findings
+1821:         if 'summary' in self.results:
+1822:             summary_text += "Key Measurements:\n"
+1823:             
+1824:             if 'temperature' in self.results['summary']:
+1825:                 temp = self.results['summary']['temperature']
+1826:                 summary_text += f"  • Temperature: {temp['mean']:.3f} ± {temp['std']:.3f} "
+1827:                 summary_text += f"({temp['n_measurements']} measurements)\n"
+1828:                 
+1829:             if 'n_critical_points' in self.results['summary']:
+1830:                 summary_text += f"  • Critical points: {self.results['summary']['n_critical_points']}\n"
+1831:                 
+1832:             if 'tunneling' in self.results['summary']:
+1833:                 tunn = self.results['summary']['tunneling']
+1834:                 summary_text += f"  • Tunneling events: {tunn['n_events']} "
+1835:                 summary_text += f"(avg barrier: {tunn['avg_barrier_height']:.2f})\n"
+1836:         
+1837:         # Module coverage
+1838:         summary_text += "\nPhysics Modules Used:\n"
+1839:         summary_text += "  Statistical Mechanics:\n"
+1840:         summary_text += "    ✓ Thermodynamics (Jarzynski, Crooks)\n"
+1841:         summary_text += "    ✓ Critical Phenomena (finite-size scaling)\n"
+1842:         summary_text += "    ✓ Fluctuation-Dissipation (Onsager)\n"
+1843:         summary_text += "  Quantum Phenomena:\n"
+1844:         summary_text += "    ✓ Decoherence\n"
+1845:         summary_text += "    ✓ Tunneling\n"
+1846:         summary_text += "    ✓ Entanglement\n"
+1847:         
+1848:         # Validation status
+1849:         if 'cross_validations' in self.results:
+1850:             summary_text += "\nCross-Validations:\n"
+1851:             for key, val in self.results['cross_validations'].items():
+1852:                 if isinstance(val, dict) and 'consistent' in val:
+1853:                     status = '✓' if val['consistent'] else '✗'
+1854:                     summary_text += f"  {status} {key}\n"
+1855:         
+1856:         ax.text(0.05, 0.95, summary_text, transform=ax.transAxes,
+1857:                va='top', fontsize=11, family='monospace')

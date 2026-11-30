@@ -1,0 +1,28 @@
+41:     def plot_temperature_extraction(self, ax):
+42:         """Plot temperature extraction results"""
+43:         temp_data = self.results.get('authentic_measurements', {}).get('temperatures', [])
+44:         
+45:         if temp_data and len(temp_data) > 0:
+46:             # Plot measured temperatures
+47:             temps = [t['temperature'] for t in temp_data if not np.isnan(t['temperature'])]
+48:             errors = [t['error'] for t in temp_data if not np.isnan(t['temperature'])]
+49:             
+50:             if temps:
+51:                 ax.hist(temps, bins=min(30, len(temps)//2), alpha=0.7, 
+52:                        edgecolor='black', color='blue')
+53:                 ax.axvline(np.mean(temps), color='red', linestyle='--', 
+54:                           label=f'Mean: {np.mean(temps):.3f}')
+55:                 ax.set_xlabel('Temperature (measured from π(a) ∝ exp(βQ(a)))')
+56:                 ax.set_ylabel('Count')
+57:                 ax.set_title('Authentic Temperature Measurements')
+58:                 ax.legend()
+59:                 self.add_measurement_label(ax)
+60:             else:
+61:                 ax.text(0.5, 0.5, 'All temperature fits failed\n(Poor R² or random Q-values)', 
+62:                        transform=ax.transAxes, ha='center', va='center',
+63:                        bbox=dict(boxstyle='round', facecolor='orange', alpha=0.7),
+64:                        fontsize=12, weight='bold')
+65:                 ax.set_title('Temperature Extraction Failed')
+66:         else:
+67:             self.add_no_data_label(ax, 'No temperature data')
+68:             ax.set_title('Temperature Measurements')

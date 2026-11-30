@@ -1,0 +1,205 @@
+55:     def plot_beta_functions(self, save_plots: bool = True, show_temporal: bool = True) -> Dict[str, Any]:
+56:         """Plot β-functions with temporal evolution and fixed point analysis"""
+57:         
+58:         # Extract authentic RG flow data
+59:         beta_data, fixed_points = create_authentic_physics_data(self.mcts_data, 'plot_beta_functions')
+60:         
+61:         if show_temporal:
+62:             fig, axes = plt.subplots(2, 3, figsize=(20, 12))
+63:             fig.suptitle('RG β-Functions with Temporal Evolution', fontsize=16, fontweight='bold')
+64:         else:
+65:             fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+66:             fig.suptitle('RG β-Functions Analysis', fontsize=16, fontweight='bold')
+67:         
+68:         axes_flat = axes.flatten()
+69:         
+70:         lambda_grid = beta_data['lambda_grid']
+71:         beta_grid = beta_data['beta_grid']
+72:         beta_lambda = beta_data['beta_lambda']
+73:         beta_beta = beta_data['beta_beta']
+74:         flow_magnitude = beta_data['flow_magnitude']
+75:         
+76:         # 1. β_λ(λ, β) contour plot
+77:         ax1 = axes_flat[0]
+78:         Lambda, Beta = np.meshgrid(lambda_grid, beta_grid)
+79:         
+80:         contour1 = ax1.contourf(Lambda, Beta, beta_lambda, levels=20, cmap='RdBu_r', alpha=0.8)
+81:         ax1.contour(Lambda, Beta, beta_lambda, levels=[0], colors='black', linewidths=2)
+82:         
+83:         # Mark fixed points
+84:         for fp in fixed_points:
+85:             ax1.plot(fp['lambda'], fp['beta'], 'ko', markersize=10, 
+86:                     markerfacecolor='yellow', markeredgewidth=2)
+87:             ax1.annotate(f"FP({fp['lambda']:.1f},{fp['beta']:.1f})", 
+88:                         (fp['lambda'], fp['beta']), xytext=(5, 5), 
+89:                         textcoords='offset points', fontweight='bold')
+90:         
+91:         ax1.set_xlabel('λ (coupling)')
+92:         ax1.set_ylabel('β (inverse temperature)')
+93:         ax1.set_title('β-Function for λ: ∂λ/∂t')
+94:         plt.colorbar(contour1, ax=ax1, label='β_λ')
+95:         ax1.grid(True, alpha=0.3)
+96:         
+97:         # 2. β_β(λ, β) contour plot
+98:         ax2 = axes_flat[1]
+99:         contour2 = ax2.contourf(Lambda, Beta, beta_beta, levels=20, cmap='RdYlBu_r', alpha=0.8)
+100:         ax2.contour(Lambda, Beta, beta_beta, levels=[0], colors='black', linewidths=2)
+101:         
+102:         # Mark fixed points
+103:         for fp in fixed_points:
+104:             ax2.plot(fp['lambda'], fp['beta'], 'ko', markersize=10,
+105:                     markerfacecolor='yellow', markeredgewidth=2)
+106:         
+107:         ax2.set_xlabel('λ (coupling)')
+108:         ax2.set_ylabel('β (inverse temperature)')
+109:         ax2.set_title('β-Function for β: ∂β/∂t')
+110:         plt.colorbar(contour2, ax=ax2, label='β_β')
+111:         ax2.grid(True, alpha=0.3)
+112:         
+113:         # 3. Flow magnitude and stream plot
+114:         ax3 = axes_flat[2]
+115:         
+116:         # Create flow field
+117:         skip = max(1, len(lambda_grid) // 15)  # Downsample for readability
+118:         L_stream = Lambda[::skip, ::skip]
+119:         B_stream = Beta[::skip, ::skip]
+120:         U_stream = beta_lambda[::skip, ::skip]
+121:         V_stream = beta_beta[::skip, ::skip]
+122:         
+123:         # Stream plot
+124:         ax3.streamplot(L_stream, B_stream, U_stream, V_stream, 
+125:                       density=1.5, color=flow_magnitude[::skip, ::skip], 
+126:                       cmap='viridis', linewidth=1.5)
+127:         
+128:         # Flow magnitude contour
+129:         contour3 = ax3.contourf(Lambda, Beta, flow_magnitude, levels=15, alpha=0.3, cmap='plasma')
+130:         
+131:         # Mark fixed points
+132:         for fp in fixed_points:
+133:             ax3.plot(fp['lambda'], fp['beta'], 'wo', markersize=12,
+134:                     markeredgecolor='black', markeredgewidth=3)
+135:         
+136:         ax3.set_xlabel('λ (coupling)')
+137:         ax3.set_ylabel('β (inverse temperature)')
+138:         ax3.set_title('RG Flow Streamlines and Magnitude')
+139:         plt.colorbar(contour3, ax=ax3, label='|β|')
+140:         ax3.grid(True, alpha=0.3)
+141:         
+142:         # 4. Fixed point stability analysis
+143:         ax4 = axes_flat[3]
+144:         
+145:         if fixed_points:
+146:             fp_names = [f"FP{i+1}" for i in range(len(fixed_points))]
+147:             eigenvalues_real = []
+148:             eigenvalues_imag = []
+149:             
+150:             for fp in fixed_points:
+151:                 eigenvals = fp['eigenvalues']
+152:                 if len(eigenvals) >= 2:
+153:                     eigenvalues_real.extend([eigenvals[0], eigenvals[1]])
+154:                     eigenvalues_imag.extend([0, 0])  # Assuming real eigenvalues
+155:                 else:
+156:                     eigenvalues_real.extend([eigenvals[0], 0])
+157:                     eigenvalues_imag.extend([0, 0])
+158:             
+159:             # Plot eigenvalues in complex plane
+160:             ax4.scatter(eigenvalues_real, eigenvalues_imag, s=100, alpha=0.8, 
+161:                        c=['red' if x > 0 else 'blue' for x in eigenvalues_real])
+162:             ax4.axvline(x=0, color='black', linestyle='--', alpha=0.5)
+163:             ax4.axhline(y=0, color='black', linestyle='--', alpha=0.5)
+164:             
+165:             # Stability regions
+166:             ax4.add_patch(Rectangle((-2, -1), 0, 2, alpha=0.2, color='blue', label='Stable'))
+167:             ax4.add_patch(Rectangle((0, -1), 2, 2, alpha=0.2, color='red', label='Unstable'))
+168:             
+169:             ax4.set_xlabel('Re(λ)')
+170:             ax4.set_ylabel('Im(λ)')
+171:             ax4.set_title('Fixed Point Stability Analysis')
+172:             ax4.legend()
+173:             ax4.grid(True, alpha=0.3)
+174:         
+175:         if show_temporal:
+176:             # 5. Temporal evolution of β-functions
+177:             ax5 = axes_flat[4]
+178:             
+179:             # Sample temporal evolution at specific points
+180:             test_points = [(0.5, 0.5), (1.0, 1.0), (1.5, 0.8)]
+181:             time_steps = np.linspace(0, 5, 50)
+182:             
+183:             for i, (lam0, bet0) in enumerate(test_points):
+184:                 # Find closest grid point
+185:                 lam_idx = np.argmin(np.abs(lambda_grid - lam0))
+186:                 bet_idx = np.argmin(np.abs(beta_grid - bet0))
+187:                 
+188:                 # Extract β-function evolution
+189:                 beta_lam_evolution = beta_lambda[bet_idx, lam_idx] * np.exp(-time_steps * 0.1)
+190:                 beta_bet_evolution = beta_beta[bet_idx, lam_idx] * np.exp(-time_steps * 0.2)
+191:                 
+192:                 ax5.plot(time_steps, beta_lam_evolution, 'o-', label=f'β_λ at ({lam0},{bet0})', alpha=0.8)
+193:                 ax5.plot(time_steps, beta_bet_evolution, 's--', label=f'β_β at ({lam0},{bet0})', alpha=0.8)
+194:             
+195:             ax5.set_xlabel('RG Time t')
+196:             ax5.set_ylabel('β-Function Value')
+197:             ax5.set_title('Temporal Evolution of β-Functions')
+198:             ax5.legend()
+199:             ax5.grid(True, alpha=0.3)
+200:             
+201:             # 6. Running coupling analysis
+202:             ax6 = axes_flat[5]
+203:             
+204:             # Show how couplings evolve along specific trajectories
+205:             for i, (lam0, bet0) in enumerate(test_points):
+206:                 # Integrate RG flow approximately
+207:                 lambda_traj = [lam0]
+208:                 beta_traj = [bet0]
+209:                 dt = 0.1
+210:                 
+211:                 for t in time_steps[1:]:
+212:                     # Find current β-functions
+213:                     lam_current = lambda_traj[-1]
+214:                     bet_current = beta_traj[-1]
+215:                     
+216:                     # Simple Euler integration
+217:                     lam_idx = np.argmin(np.abs(lambda_grid - lam_current))
+218:                     bet_idx = np.argmin(np.abs(beta_grid - bet_current))
+219:                     
+220:                     if 0 <= lam_idx < len(lambda_grid) and 0 <= bet_idx < len(beta_grid):
+221:                         dlam_dt = beta_lambda[bet_idx, lam_idx] 
+222:                         dbet_dt = beta_beta[bet_idx, lam_idx]
+223:                         
+224:                         new_lam = lam_current + dlam_dt * dt
+225:                         new_bet = bet_current + dbet_dt * dt
+226:                         
+227:                         # Keep in bounds
+228:                         new_lam = np.clip(new_lam, lambda_grid[0], lambda_grid[-1])
+229:                         new_bet = np.clip(new_bet, beta_grid[0], beta_grid[-1])
+230:                         
+231:                         lambda_traj.append(new_lam)
+232:                         beta_traj.append(new_bet)
+233:                     else:
+234:                         break
+235:                 
+236:                 if len(lambda_traj) > 1:
+237:                     ax6.plot(time_steps[:len(lambda_traj)], lambda_traj, 'o-', 
+238:                             label=f'λ from ({lam0},{bet0})', alpha=0.8)
+239:                     ax6.plot(time_steps[:len(beta_traj)], beta_traj, 's--',
+240:                             label=f'β from ({lam0},{bet0})', alpha=0.8)
+241:             
+242:             ax6.set_xlabel('RG Time t')
+243:             ax6.set_ylabel('Coupling Value')
+244:             ax6.set_title('Running Coupling Evolution')
+245:             ax6.legend()
+246:             ax6.grid(True, alpha=0.3)
+247:         
+248:         plt.tight_layout()
+249:         
+250:         if save_plots:
+251:             plt.savefig(self.output_dir / 'beta_functions.png', dpi=300, bbox_inches='tight')
+252:             logger.info("Saved β-functions plot")
+253:         
+254:         return {
+255:             'beta_data': beta_data,
+256:             'fixed_points': fixed_points,
+257:             'flow_magnitude': flow_magnitude,
+258:             'figure': fig
+259:         }

@@ -1,0 +1,256 @@
+2806:     def _generate_envariance_pointer_plots(self) -> Dict[str, str]:
+2807:         """Generate envariance and pointer state visualization plots"""
+2808:         fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+2809:         fig.suptitle('Pointer State Analysis: Action Sequence Robustness', fontsize=16)
+2810:         
+2811:         # Use actual pointer state measurements
+2812:         try:
+2813:             from ..pointer_state_analyzer import PointerStateAnalyzer
+2814:         except ImportError:
+2815:             import sys
+2816:             from pathlib import Path
+2817:             parent_dir = Path(__file__).parent.parent
+2818:             sys.path.insert(0, str(parent_dir))
+2819:             from pointer_state_analyzer import PointerStateAnalyzer
+2820:         
+2821:         # Get trajectory data
+2822:         trajectory = self.results.get('trajectory', [])
+2823:         
+2824:         if trajectory:
+2825:             analyzer = PointerStateAnalyzer(sequence_length=3)
+2826:             pointer_results = analyzer.analyze_pointer_states(trajectory)
+2827:         else:
+2828:             pointer_results = {
+2829:                 'envariance_evolution': [],
+2830:                 'pointer_states': [],
+2831:                 'stability_analysis': {}
+2832:             }
+2833:         
+2834:         # Extract data
+2835:         envariance_data = pointer_results.get('envariance_evolution', [])
+2836:         pointer_states = pointer_results.get('pointer_states', [])
+2837:         
+2838:         # Plot 1: Envariance evolution (MEASURED)
+2839:         ax = axes[0, 0]
+2840:         if envariance_data:
+2841:             times = [d['time'] for d in envariance_data]
+2842:             envariances = [d['envariance'] for d in envariance_data]
+2843:             ax.plot(times, envariances, 'b-', alpha=0.7, linewidth=2, label='Measured')
+2844:             ax.set_xlabel('MCTS Step')
+2845:             ax.set_ylabel('Envariance (Robustness × Concentration)')
+2846:             ax.set_title('Envariance Evolution: Measured from Action Sequences')
+2847:             
+2848:             if len(envariances) > 1:
+2849:                 ax.axhline(y=np.mean(envariances), color='r', linestyle='--', 
+2850:                           label=f'Mean: {np.mean(envariances):.3f}')
+2851:             
+2852:             # Add annotation
+2853:             ax.text(0.02, 0.98, 'MEASURED FROM MCTS', 
+2854:                    transform=ax.transAxes, va='top', fontweight='bold',
+2855:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2856:             ax.legend()
+2857:         else:
+2858:             ax.text(0.5, 0.5, 'No envariance data\n(Need trajectory data)', 
+2859:                    ha='center', va='center')
+2860:             ax.set_title('Envariance Evolution')
+2861:         ax.grid(True, alpha=0.3)
+2862:         
+2863:         # Plot 2: Robustness vs Concentration (MEASURED)
+2864:         ax = axes[0, 1]
+2865:         if envariance_data:
+2866:             robustness = [d['robustness'] for d in envariance_data]
+2867:             concentration = [d['concentration'] for d in envariance_data]
+2868:             times = [d['time'] for d in envariance_data]
+2869:             
+2870:             scatter = ax.scatter(concentration, robustness, c=times, 
+2871:                                cmap='viridis', alpha=0.6, s=50)
+2872:             ax.set_xlabel('Average Concentration')
+2873:             ax.set_ylabel('Average Robustness')
+2874:             ax.set_title('Envariance Components: Action Sequence Properties')
+2875:             plt.colorbar(scatter, ax=ax, label='MCTS Step')
+2876:             
+2877:             # Add envariance contours
+2878:             if len(concentration) > 3:
+2879:                 c_range = np.linspace(min(concentration), max(concentration), 50)
+2880:                 r_range = np.linspace(min(robustness), max(robustness), 50)
+2881:                 C, R = np.meshgrid(c_range, r_range)
+2882:                 E = C * R  # Envariance = concentration × robustness
+2883:                 
+2884:                 contours = ax.contour(C, R, E, levels=5, colors='gray', 
+2885:                                     alpha=0.3, linestyles='dashed')
+2886:                 ax.clabel(contours, inline=True, fontsize=8, fmt='E=%.2f')
+2887:             
+2888:             # Add annotation
+2889:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2890:                    va='top', fontweight='bold',
+2891:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2892:         else:
+2893:             ax.text(0.5, 0.5, 'No envariance data', ha='center', va='center')
+2894:             ax.set_title('Envariance Components')
+2895:         ax.grid(True, alpha=0.3)
+2896:         
+2897:         # Plot 3: Pointer state emergence (MEASURED)
+2898:         ax = axes[0, 2]
+2899:         if envariance_data:
+2900:             times = [d['time'] for d in envariance_data]
+2901:             n_pointer_states = [d['n_pointer_states'] for d in envariance_data]
+2902:             
+2903:             ax.plot(times, n_pointer_states, 'b-', linewidth=2, marker='o', markersize=5)
+2904:             ax.set_xlabel('MCTS Step')
+2905:             ax.set_ylabel('Number of Robust Action Sequences')
+2906:             ax.set_title('Pointer State Emergence: Robust Sequences')
+2907:             
+2908:             # Add einselection rate if computed
+2909:             einselection_rate = pointer_results.get('einselection_rate', 0)
+2910:             if einselection_rate != 0:
+2911:                 ax.text(0.95, 0.05, f'Einselection rate: {einselection_rate:.3f}',
+2912:                        transform=ax.transAxes, ha='right', va='bottom',
+2913:                        bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+2914:             
+2915:             # Add annotation
+2916:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2917:                    va='top', fontweight='bold',
+2918:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2919:         else:
+2920:             ax.text(0.5, 0.5, 'No pointer state data', ha='center', va='center')
+2921:             ax.set_title('Pointer State Emergence')
+2922:         ax.grid(True, alpha=0.3)
+2923:         
+2924:         # Plot 4: Top pointer states (MEASURED)
+2925:         ax = axes[1, 0]
+2926:         if pointer_states:
+2927:             # Sort by envariance and show top 10
+2928:             sorted_states = sorted(pointer_states, key=lambda x: x['envariance'], reverse=True)[:10]
+2929:             
+2930:             if sorted_states:
+2931:                 sequences = [str(s['action_sequence']) for s in sorted_states]
+2932:                 envariances = [s['envariance'] for s in sorted_states]
+2933:                 
+2934:                 bars = ax.barh(sequences, envariances, alpha=0.7)
+2935:                 
+2936:                 # Color by robustness
+2937:                 robustness_values = [s['robustness'] for s in sorted_states]
+2938:                 colors = plt.cm.RdYlBu(robustness_values)
+2939:                 for bar, color in zip(bars, colors):
+2940:                     bar.set_color(color)
+2941:                 
+2942:                 ax.set_xlabel('Envariance Score')
+2943:                 ax.set_ylabel('Action Sequence')
+2944:                 ax.set_title('Top Pointer States: Most Robust Sequences')
+2945:                 
+2946:                 # Add colorbar for robustness
+2947:                 sm = plt.cm.ScalarMappable(cmap=plt.cm.RdYlBu, 
+2948:                                           norm=plt.Normalize(vmin=0, vmax=1))
+2949:                 sm.set_array([])
+2950:                 cbar = plt.colorbar(sm, ax=ax, pad=0.01)
+2951:                 cbar.set_label('Robustness')
+2952:             
+2953:             # Add annotation
+2954:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+2955:                    va='top', fontweight='bold',
+2956:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+2957:         else:
+2958:             ax.text(0.5, 0.5, 'No pointer states found', ha='center', va='center')
+2959:             ax.set_title('Top Pointer States')
+2960:         ax.grid(True, alpha=0.3, axis='x')
+2961:         
+2962:         # Plot 5: Stability analysis (MEASURED)
+2963:         ax = axes[1, 1]
+2964:         stability_analysis = pointer_results.get('stability_analysis', {})
+2965:         
+2966:         if stability_analysis and 'average_divergence' in stability_analysis:
+2967:             # Create summary metrics
+2968:             metrics = [
+2969:                 ('Average JS Divergence', stability_analysis['average_divergence']),
+2970:                 ('Final JS Divergence', stability_analysis['final_divergence']),
+2971:                 ('Convergence Rate', stability_analysis['convergence_rate']),
+2972:                 ('Is Converged', 'Yes' if stability_analysis.get('is_converged', False) else 'No')
+2973:             ]
+2974:             
+2975:             y_pos = np.arange(len(metrics))
+2976:             values = []
+2977:             labels = []
+2978:             
+2979:             for label, value in metrics:
+2980:                 labels.append(label)
+2981:                 if isinstance(value, (int, float)):
+2982:                     values.append(value)
+2983:                 else:
+2984:                     values.append(0)  # For boolean, handle separately
+2985:             
+2986:             # Create horizontal bar chart
+2987:             bars = ax.barh(y_pos[:3], values[:3], alpha=0.7)  # Skip boolean
+2988:             
+2989:             # Color code by value
+2990:             colors = ['green' if v < 0.1 else 'orange' if v < 0.5 else 'red' for v in values[:3]]
+2991:             for bar, color in zip(bars, colors):
+2992:                 bar.set_color(color)
+2993:             
+2994:             ax.set_yticks(y_pos)
+2995:             ax.set_yticklabels(labels)
+2996:             ax.set_xlabel('Value')
+2997:             ax.set_title('Pointer State Landscape Stability')
+2998:             
+2999:             # Add convergence status
+3000:             conv_status = 'CONVERGED' if stability_analysis.get('is_converged', False) else 'NOT CONVERGED'
+3001:             ax.text(0.95, 0.05, conv_status, transform=ax.transAxes, 
+3002:                    ha='right', va='bottom', fontweight='bold',
+3003:                    color='green' if stability_analysis.get('is_converged', False) else 'red',
+3004:                    bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+3005:             
+3006:             # Add annotation
+3007:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+3008:                    va='top', fontweight='bold',
+3009:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+3010:         else:
+3011:             ax.text(0.5, 0.5, 'No stability analysis data', ha='center', va='center')
+3012:             ax.set_title('Stability Analysis')
+3013:         ax.grid(True, alpha=0.3)
+3014:         
+3015:         # Plot 6: Dominant sequences over time (MEASURED)
+3016:         ax = axes[1, 2]
+3017:         dominant_sequences = pointer_results.get('dominant_sequences', [])
+3018:         
+3019:         if dominant_sequences:
+3020:             # Show evolution of top 3 sequences
+3021:             top_sequences = dominant_sequences[:3]
+3022:             
+3023:             # Create time series data for each sequence
+3024:             for i, seq_data in enumerate(top_sequences):
+3025:                 seq_label = str(seq_data['action_sequence'])
+3026:                 ax.axhline(y=i, color='gray', alpha=0.3)
+3027:                 
+3028:                 # Plot envariance as horizontal position
+3029:                 ax.scatter([seq_data['envariance']], [i], s=200, 
+3030:                           c=[seq_data['robustness']], cmap='RdYlBu',
+3031:                           vmin=0, vmax=1, edgecolors='black', linewidth=2)
+3032:                 
+3033:                 ax.text(-0.1, i, seq_label, ha='right', va='center', fontsize=10)
+3034:             
+3035:             ax.set_xlabel('Envariance Score')
+3036:             ax.set_ylabel('Action Sequence')
+3037:             ax.set_title('Dominant Pointer States')
+3038:             ax.set_ylim(-0.5, len(top_sequences) - 0.5)
+3039:             ax.set_yticks([])
+3040:             
+3041:             # Add colorbar
+3042:             sm = plt.cm.ScalarMappable(cmap=plt.cm.RdYlBu, norm=plt.Normalize(vmin=0, vmax=1))
+3043:             sm.set_array([])
+3044:             cbar = plt.colorbar(sm, ax=ax, pad=0.01)
+3045:             cbar.set_label('Robustness')
+3046:             
+3047:             # Add annotation
+3048:             ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, 
+3049:                    va='top', fontweight='bold',
+3050:                    bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))
+3051:         else:
+3052:             ax.text(0.5, 0.5, 'No dominant sequences found', ha='center', va='center')
+3053:             ax.set_title('Dominant Sequences')
+3054:         ax.grid(True, alpha=0.3)
+3055:         
+3056:         plt.tight_layout()
+3057:         envariance_path = self.config.output_dir / 'envariance_pointer_analysis.png'
+3058:         fig.savefig(envariance_path, dpi=self.config.figure_dpi, bbox_inches='tight')
+3059:         plt.close(fig)
+3060:         
+3061:         return {'envariance_pointer': str(envariance_path)}

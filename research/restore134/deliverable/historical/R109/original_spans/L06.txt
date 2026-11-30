@@ -1,0 +1,28 @@
+1688:     def _plot_thermodynamics(self, ax):
+1689:         """Plot thermodynamic quantities"""
+1690:         if 'thermodynamics' not in self.results['statistical_mechanics']:
+1691:             ax.text(0.5, 0.5, 'No thermodynamic data', ha='center', va='center')
+1692:             ax.set_title('Thermodynamics')
+1693:             return
+1694:             
+1695:         thermo = self.results['statistical_mechanics']['thermodynamics']
+1696:         if thermo:
+1697:             energies = [t['energy'] for t in thermo]
+1698:             entropies = [t['entropy'] for t in thermo]
+1699:             
+1700:             ax2 = ax.twinx()
+1701:             ax.plot(energies, 'b-', label='Energy')
+1702:             ax2.plot(entropies, 'r-', label='Entropy')
+1703:             
+1704:             ax.set_xlabel('State')
+1705:             ax.set_ylabel('Energy', color='b')
+1706:             ax2.set_ylabel('Entropy', color='r')
+1707:             ax.set_title('Thermodynamic Evolution')
+1708:             
+1709:             # Add Jarzynski result if available
+1710:             if 'jarzynski' in self.results['statistical_mechanics']:
+1711:                 jarzynski = self.results['statistical_mechanics']['jarzynski']
+1712:                 if jarzynski['satisfied']:
+1713:                     ax.text(0.02, 0.98, '✓ Jarzynski satisfied', 
+1714:                            transform=ax.transAxes, va='top',
+1715:                            bbox=dict(boxstyle='round', facecolor='lightgreen'))

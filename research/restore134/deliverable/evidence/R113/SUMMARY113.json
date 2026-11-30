@@ -1,0 +1,519 @@
+{
+  "counts": {
+    "counterfactual_boards": 1797,
+    "direct_multisets": 2864555,
+    "new_native_paths": 0,
+    "permutation_checks": 72960,
+    "policies": 97222,
+    "replayed_events": 145920,
+    "replayed_paths": 1344,
+    "scalar_replay_events": 4608,
+    "wave_states": 48,
+    "waves": 36480
+  },
+  "local_state": [
+    {
+      "counts": {
+        "different_clock_pairs_to_first_rep": 115853,
+        "events": 145920,
+        "pairs": 129913
+      },
+      "groups": 110463,
+      "label": "local_positive_wave_multiplicity_history",
+      "max_mark_gap": 0.0,
+      "multiple_output_groups": 0,
+      "witness": null
+    },
+    {
+      "counts": {
+        "different_clock_pairs_to_first_rep": 144252,
+        "events": 145920,
+        "mark_mismatch": 6782,
+        "pairs": 162501,
+        "path_mismatch": 6978,
+        "path_or_mark_mismatch": 6978
+      },
+      "groups": 102302,
+      "label": "local_count_only",
+      "max_mark_gap": 1.9999518394470215,
+      "multiple_output_groups": 963,
+      "witness": {
+        "a": {
+          "action": 11,
+          "family": 0,
+          "h": 88,
+          "history": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mark": -0.9999518394470215,
+          "opening": [
+            13,
+            74,
+            10,
+            50,
+            36,
+            61,
+            54,
+            70,
+            3,
+            75,
+            9,
+            26,
+            38,
+            37,
+            0,
+            1
+          ],
+          "path": [
+            11,
+            23,
+            29
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g0_b128/g0_b128_c07_r02.json.gz",
+          "state": [
+            5,
+            "-0x1.788f2f0000000p+0",
+            "0x1.c0cb38ea79378p+1",
+            10,
+            3
+          ]
+        },
+        "b": {
+          "action": 11,
+          "family": 0,
+          "h": 92,
+          "history": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            13,
+            74,
+            10,
+            50,
+            36,
+            61,
+            54,
+            70,
+            3,
+            75,
+            9,
+            26,
+            38,
+            37,
+            0,
+            1
+          ],
+          "path": [
+            11,
+            40,
+            12
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g0_b128/g0_b128_c07_r06.json.gz",
+          "state": [
+            5,
+            "-0x1.80a8010000000p+0",
+            "0x1.c8c2814c37638p+1",
+            9,
+            2
+          ]
+        },
+        "mark_gap": 1.9999518394470215
+      }
+    },
+    {
+      "counts": {
+        "different_clock_pairs_to_first_rep": 137837,
+        "events": 145920,
+        "mark_mismatch": 0,
+        "pairs": 155287,
+        "path_mismatch": 12,
+        "path_or_mark_mismatch": 12
+      },
+      "groups": 103592,
+      "label": "local_N_W_S2_capped_depth_sum_max",
+      "max_mark_gap": 0.0,
+      "multiple_output_groups": 7,
+      "witness": {
+        "a": {
+          "action": 60,
+          "family": 1,
+          "h": 100,
+          "history": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            12,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r00.json.gz",
+          "state": [
+            11,
+            "-0x1.8d48e87800000p+2",
+            "0x1.d402b410b54c6p+2",
+            30,
+            4
+          ]
+        },
+        "b": {
+          "action": 60,
+          "family": 1,
+          "h": 92,
+          "history": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            48,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r02.json.gz",
+          "state": [
+            11,
+            "-0x1.8d48e87800000p+2",
+            "0x1.d402b410b54c6p+2",
+            30,
+            4
+          ]
+        },
+        "mark_gap": 0.0
+      }
+    },
+    {
+      "counts": {
+        "events": 145920,
+        "mark_mismatch": 0,
+        "pairs": 17747,
+        "path_mismatch": 1,
+        "path_or_mark_mismatch": 1
+      },
+      "groups": 136670,
+      "label": "same_clock_local_N_W_S2_capped_depth_sum_max",
+      "max_mark_gap": 0.0,
+      "multiple_output_groups": 1,
+      "witness": {
+        "a": {
+          "action": 60,
+          "family": 1,
+          "h": 104,
+          "history": [
+            3,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            12,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r04.json.gz",
+          "state": [
+            11,
+            "-0x1.87bd24f800000p+2",
+            "0x1.c98e60104c256p+2",
+            28,
+            4
+          ]
+        },
+        "b": {
+          "action": 60,
+          "family": 1,
+          "h": 104,
+          "history": [
+            3,
+            1,
+            2,
+            1,
+            1,
+            1,
+            2
+          ],
+          "mark": 1.0,
+          "opening": [
+            1,
+            21,
+            20,
+            7,
+            72,
+            77,
+            35,
+            74,
+            69,
+            76,
+            78,
+            30
+          ],
+          "path": [
+            60,
+            39,
+            51,
+            48,
+            42
+          ],
+          "rank": 1,
+          "raw_path": "mqft_restore112_20261129/data/g3_b128/g3_b128_c02_r07.json.gz",
+          "state": [
+            11,
+            "-0x1.87bd24f800000p+2",
+            "0x1.c98e60104c256p+2",
+            28,
+            4
+          ]
+        },
+        "mark_gap": 0.0
+      }
+    }
+  ],
+  "max_TV": {
+    "TV": 0.6633096641711108,
+    "average_pair_cov": -0.07468121604931982,
+    "clock": 64,
+    "continuous_changed_event": 0.672970689629331,
+    "core": 3,
+    "count_mark_cov": 0.7808474343664527,
+    "exact_mean": -1.2974342500945464,
+    "exact_var": 1.714914386524763,
+    "family": 0,
+    "iid_count_mark_cov": 1.2558674797894844,
+    "iid_mean": -0.3840409966360541,
+    "iid_var": 2.4672290926046614,
+    "quantized_coupling_bound": 0.6727272746198227,
+    "union_bound": 0.6731994863281247
+  },
+  "max_abs_mark_mean_difference": {
+    "TV": 0.6633096641711108,
+    "average_pair_cov": -0.07468121604931982,
+    "clock": 64,
+    "continuous_changed_event": 0.672970689629331,
+    "core": 3,
+    "count_mark_cov": 0.7808474343664527,
+    "exact_mean": -1.2974342500945464,
+    "exact_var": 1.714914386524763,
+    "family": 0,
+    "iid_count_mark_cov": 1.2558674797894844,
+    "iid_mean": -0.3840409966360541,
+    "iid_var": 2.4672290926046614,
+    "quantized_coupling_bound": 0.6727272746198227,
+    "union_bound": 0.6731994863281247
+  },
+  "replay_by_family": [
+    {
+      "depth1_depth_match": 24787,
+      "depth1_path_match": 24787,
+      "depth1_tested": 48640,
+      "depth1_visited_path_match": 1903,
+      "depth1_visited_tested": 25756,
+      "downstream_decisions": 25624,
+      "events": 48640,
+      "exact_ties": 5600,
+      "family": 0,
+      "noVL_deep_match": 18548,
+      "noVL_deep_tested": 23853,
+      "noVL_depth_match": 48421,
+      "noVL_path_match": 43335,
+      "noVL_tested": 48640,
+      "noVL_visited_path_match": 20451,
+      "noVL_visited_tested": 25756,
+      "permutation_checks": 24320,
+      "waves": 12160,
+      "zeroQ_deep_match": 9436,
+      "zeroQ_deep_tested": 23853,
+      "zeroQ_depth_match": 35540,
+      "zeroQ_path_match": 34223,
+      "zeroQ_tested": 48640,
+      "zeroQ_visited_path_match": 11339,
+      "zeroQ_visited_tested": 25756
+    },
+    {
+      "depth1_depth_match": 22766,
+      "depth1_path_match": 22766,
+      "depth1_tested": 48640,
+      "depth1_visited_path_match": 2115,
+      "depth1_visited_tested": 27989,
+      "downstream_decisions": 30383,
+      "events": 48640,
+      "exact_ties": 13306,
+      "family": 1,
+      "noVL_deep_match": 22706,
+      "noVL_deep_tested": 25874,
+      "noVL_depth_match": 48318,
+      "noVL_path_match": 45472,
+      "noVL_tested": 48640,
+      "noVL_visited_path_match": 24821,
+      "noVL_visited_tested": 27989,
+      "permutation_checks": 24320,
+      "waves": 12160,
+      "zeroQ_deep_match": 15827,
+      "zeroQ_deep_tested": 25874,
+      "zeroQ_depth_match": 39755,
+      "zeroQ_path_match": 38593,
+      "zeroQ_tested": 48640,
+      "zeroQ_visited_path_match": 17942,
+      "zeroQ_visited_tested": 27989
+    },
+    {
+      "depth1_depth_match": 29330,
+      "depth1_path_match": 29330,
+      "depth1_tested": 48640,
+      "depth1_visited_path_match": 1705,
+      "depth1_visited_tested": 21015,
+      "downstream_decisions": 20407,
+      "events": 48640,
+      "exact_ties": 7286,
+      "family": 2,
+      "noVL_deep_match": 17190,
+      "noVL_deep_tested": 19310,
+      "noVL_depth_match": 48447,
+      "noVL_path_match": 46520,
+      "noVL_tested": 48640,
+      "noVL_visited_path_match": 18895,
+      "noVL_visited_tested": 21015,
+      "permutation_checks": 24320,
+      "waves": 12160,
+      "zeroQ_deep_match": 9590,
+      "zeroQ_deep_tested": 19310,
+      "zeroQ_depth_match": 39398,
+      "zeroQ_path_match": 38920,
+      "zeroQ_tested": 48640,
+      "zeroQ_visited_path_match": 11295,
+      "zeroQ_visited_tested": 21015
+    }
+  ],
+  "scope": "Exact conditional replay and local history representation, exact one-wave 9x9 law; not autonomous reduced closure or physical time. No new native data.",
+  "status": "PASS_SCOPED",
+  "wave_stats": [
+    {
+      "clock": 16,
+      "family": 0,
+      "max_TV": 0.0006160666460710359,
+      "mean_TV": 8.304647065047673e-05,
+      "mean_average_pair_cov": -1.562117178280596e-05,
+      "mean_bound": 9.92407811286992e-05,
+      "mean_exact_mark": -0.25360412338338995,
+      "mean_exact_var": 0.9715178365197223,
+      "mean_iid_mark": -0.25371511375183686,
+      "mean_iid_var": 0.9716637535726463,
+      "states": 12
+    },
+    {
+      "clock": 64,
+      "family": 0,
+      "max_TV": 0.6633096641711108,
+      "mean_TV": 0.0651974283419161,
+      "mean_average_pair_cov": -0.008269825042795222,
+      "mean_bound": 0.06882954172160341,
+      "mean_exact_mark": 1.203364020445741,
+      "mean_exact_var": 1.8188155480211563,
+      "mean_iid_mark": 1.262333632738596,
+      "mean_iid_var": 1.8892033137404516,
+      "states": 12
+    },
+    {
+      "clock": 16,
+      "family": 1,
+      "max_TV": 0.20960194579543834,
+      "mean_TV": 0.058865152257047304,
+      "mean_average_pair_cov": -0.0012365900909449836,
+      "mean_bound": 0.12044018349317072,
+      "mean_exact_mark": 1.5948506131586233,
+      "mean_exact_var": 0.4852499962073409,
+      "mean_iid_mark": 1.6112054726638598,
+      "mean_iid_var": 0.5096991837236234,
+      "states": 12
+    },
+    {
+      "clock": 64,
+      "family": 1,
+      "max_TV": 0.3129400519214586,
+      "mean_TV": 0.059796198957675,
+      "mean_average_pair_cov": -0.0016740233669345695,
+      "mean_bound": 0.12424935684978167,
+      "mean_exact_mark": 1.363536606701112,
+      "mean_exact_var": 0.6856095722406751,
+      "mean_iid_mark": 1.353996236100546,
+      "mean_iid_var": 0.6995615667775841,
+      "states": 12
+    }
+  ]
+}

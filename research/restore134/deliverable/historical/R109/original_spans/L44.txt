@@ -1,0 +1,85 @@
+475:     def plot_timescale_separation(self, results: Dict[str, Any],
+476:                                 save_path: Optional[str] = None,
+477:                                 show: bool = True) -> Optional[str]:
+478:         """
+479:         Visualize timescale separation.
+480:         
+481:         Args:
+482:             results: Validation results dictionary
+483:             save_path: Path to save figure
+484:             show: Whether to display the plot
+485:             
+486:         Returns:
+487:             Path to saved figure or Figure object
+488:         """
+489:         fig, ax = plt.subplots(figsize=(8, 6))
+490:         fig.suptitle('Timescale Separation in MCTS', fontsize=16)
+491:         
+492:         # Extract or create timescale data
+493:         if 'timescales' in results:
+494:             tau_env = results['timescales']['tau_env']
+495:             tau_sys = results['timescales']['tau_sys']
+496:             ratio = results['timescales']['separation_ratio']
+497:         else:
+498:             # Estimate from correlation data
+499:             tau_env = 1.0
+500:             tau_sys = 1.0 / results['analytical_comparison'].get('c1_predicted', 0.01)
+501:             ratio = tau_sys / tau_env
+502:         
+503:         # Create visual representation
+504:         scales = [tau_env, tau_sys]
+505:         labels = ['τ_env\n(Environment)', 'τ_sys\n(System)']
+506:         colors = [self.colors['success'], self.colors['warning']]
+507:         
+508:         # Log scale bar plot
+509:         bars = ax.bar(labels, scales, color=colors, alpha=0.7)
+510:         ax.set_yscale('log')
+511:         
+512:         # Add value labels
+513:         for bar, scale in zip(bars, scales):
+514:             height = bar.get_height()
+515:             ax.text(bar.get_x() + bar.get_width()/2., height,
+516:                    f'{scale:.1f}',
+517:                    ha='center', va='bottom')
+518:         
+519:         # Add separation ratio
+520:         ax.text(0.5, 0.95, f'Separation Ratio: {ratio:.1f}',
+521:                transform=ax.transAxes,
+522:                fontsize=14,
+523:                ha='center',
+524:                bbox=dict(boxstyle="round,pad=0.5", 
+525:                         facecolor='lightblue' if ratio > 10 else 'lightyellow',
+526:                         alpha=0.8))
+527:         
+528:         ax.set_ylabel('Timescale')
+529:         ax.set_title('Environment vs System Timescales')
+530:         ax.grid(True, alpha=0.3, axis='y')
+531:         
+532:         # Add interpretation
+533:         if ratio > 10:
+534:             interpretation = "Strong separation: Mean-field approximation valid"
+535:             color = self.colors['success']
+536:         else:
+537:             interpretation = "Weak separation: Non-Markovian effects may be important"
+538:             color = self.colors['warning']
+539:         
+540:         ax.text(0.5, 0.05, interpretation,
+541:                transform=ax.transAxes,
+542:                fontsize=12,
+543:                ha='center',
+544:                color=color,
+545:                weight='bold')
+546:         
+547:         plt.tight_layout()
+548:         
+549:         if save_path:
+550:             plt.savefig(save_path, dpi=300, bbox_inches='tight')
+551:             logger.info(f"Saved timescale plot to {save_path}")
+552:             if show:
+553:                 plt.show()
+554:             plt.close()
+555:             return save_path
+556:         else:
+557:             if show:
+558:                 plt.show()
+559:             return fig

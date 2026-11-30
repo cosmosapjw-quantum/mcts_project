@@ -1,0 +1,226 @@
+{
+  "barrier": {
+    "eligible": 3071,
+    "height_mean": 0.8807365657014882,
+    "hits": 2783,
+    "registered": 3072,
+    "unit": "declared score landscape barrier"
+  },
+  "completed": 78,
+  "critical_points": 0,
+  "external_identity": {
+    "files": {
+      "config.toml": "32b9180c91247541d399ceef62906d5ffeb48e34eb5f261612987633820d5d3c",
+      "mix9svqfreestyle_bsmix.bin.lz4": "6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62",
+      "pbrain-rapfi-linux-clang-avx2": "4217c3202cdd8dbb58524110d9064299e314a695e58ddbd055d9a4dd99de201c"
+    },
+    "license": "GPL-3.0",
+    "release": "250615",
+    "release_url": "https://github.com/dotb1ue/rapfi/releases/tag/250615",
+    "rules": "freestyle15",
+    "score_semantics": "external strong move proxy, not exact",
+    "source": "https://github.com/dhbloo/rapfi"
+  },
+  "external_moves": 471,
+  "failed": 2,
+  "game_groups": [
+    {
+      "D": 0,
+      "L": 14,
+      "W": 2,
+      "failed": 0,
+      "match": "ext_clean",
+      "registered_score_bounds": [
+        0.125,
+        0.125
+      ]
+    },
+    {
+      "D": 0,
+      "L": 12,
+      "W": 3,
+      "failed": 1,
+      "match": "ext_recovery",
+      "registered_score_bounds": [
+        0.1875,
+        0.25
+      ]
+    },
+    {
+      "D": 0,
+      "L": 15,
+      "W": 0,
+      "failed": 1,
+      "match": "ext_single",
+      "registered_score_bounds": [
+        0.0,
+        0.0625
+      ]
+    },
+    {
+      "D": 0,
+      "L": 8,
+      "W": 8,
+      "failed": 0,
+      "match": "internal_recovery_clean",
+      "registered_score_bounds": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "D": 0,
+      "L": 7,
+      "W": 9,
+      "failed": 0,
+      "match": "internal_recovery_single",
+      "registered_score_bounds": [
+        0.5625,
+        0.5625
+      ]
+    }
+  ],
+  "native_searches": 853,
+  "panels": [
+    {
+      "id": "L03",
+      "limit": "No physical T; 4320 flat initial selections.",
+      "panel": "authentic temperature",
+      "source": "R103 SUMMARY103.json",
+      "status": "CORRECTED_ALGORITHMIC",
+      "unit": "identified conditional score slopes",
+      "value": 210720
+    },
+    {
+      "id": "L04",
+      "limit": "No universal scaling; prior held-size comparison negative.",
+      "panel": "scaling discovery",
+      "source": "R103 SUMMARY103.json; R106 SUMMARY106.json",
+      "status": "CORRECTED_FINITE",
+      "unit": "bounded slope scaling fits",
+      "value": 64
+    },
+    {
+      "id": "L05",
+      "limit": "Do not sum unlike units.",
+      "panel": "measurement quality",
+      "source": "R103 SUMMARY103.json",
+      "status": "CORRECTED_TYPED",
+      "unit": "full-support projections",
+      "value": 62400
+    },
+    {
+      "id": "L06",
+      "limit": "No native physical bath/work.",
+      "panel": "thermodynamics",
+      "source": "R104 SUMMARY104.json",
+      "status": "CORRECTED_REFERENCE",
+      "unit": "full-support reference cycle conditions",
+      "value": 2496
+    },
+    {
+      "id": "L07",
+      "limit": "Frozen peaks not critical; exponent not identified.",
+      "panel": "critical phenomena",
+      "source": "R106 SUMMARY106.json; R87 CRITICAL87.json; R99 FITS99.json",
+      "status": "PARTIAL",
+      "unit": "physical critical points identified",
+      "value": 0
+    },
+    {
+      "id": "L08",
+      "limit": "Native information not work; reference feedback distinct.",
+      "panel": "information thermodynamics",
+      "source": "R104 SUMMARY104.json",
+      "status": "CORRECTED_NATIVE_AND_REFERENCE",
+      "unit": "actual schedule label selections",
+      "value": 393216
+    },
+    {
+      "id": "L09",
+      "limit": "No native physical coherence.",
+      "panel": "decoherence",
+      "source": "R101 SUMMARY101.json",
+      "status": "CORRECTED_DECLARED_Q",
+      "unit": "history-conditioned declared channel events",
+      "value": 41472
+    },
+    {
+      "id": "L10",
+      "limit": "Not quantum tunneling; 3071 eligible risk paths.",
+      "panel": "tunneling",
+      "source": "R88 BARRIER88.json",
+      "status": "CORRECTED_NATIVE_RISK",
+      "unit": "observed eligible barrier hits",
+      "value": 2783
+    },
+    {
+      "id": "L11",
+      "limit": "No observed native entanglement.",
+      "panel": "entanglement",
+      "source": "R101 SUMMARY101.json; R107 RECORD107.json",
+      "status": "CORRECTED_DECLARED_Q",
+      "unit": "declared system-record NPT cases",
+      "value": 1728
+    },
+    {
+      "id": "L12",
+      "limit": "2 failed; external independent search same evaluator family, unmatched wall cost.",
+      "panel": "cross validations",
+      "source": "R68 AUDIT68.json; R107 SEQUENCE107.json",
+      "status": "CORRECTED_SCOPED",
+      "unit": "completed archived games",
+      "value": 78
+    }
+  ],
+  "registered_games": 80,
+  "scope": "Original ten panels each typed, partial/blocked preserved; authentic same-evaluator external search archival comparison; no new experiments.",
+  "subreports": [
+    {
+      "id": "L13",
+      "scope": "Exact legal-reference nested spatial pushforward, orthogonal density details, marked additive moments and heldout conditional/full decoder; no native autonomous RG closure.",
+      "state": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R105"
+    },
+    {
+      "id": "L14",
+      "scope": "Actual independent L/B finite order, frozen curvature and path score bracket, signed connected radial covariance from authenticated R92, legal graph H0 and finite-budget uncertainty; no physical correlation length.",
+      "state": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R106"
+    },
+    {
+      "id": "L15",
+      "scope": "Declared record information, SBS distance and joint readout; native physical objectivity unresolved.",
+      "state": "CORRECTED_SCOPED_R107"
+    },
+    {
+      "id": "L16",
+      "scope": "Actual ordered marked law and log likelihood, classical overlaps, visited Q, programmed phase post-state, finite-face 1PI and statistical replica expansion, R84 held-out prediction. Empirical support distinct from native legal support; coherent dilation declared, no physical hbar; one heldout cohort, no matched-cost transfer.",
+      "state": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R90"
+    },
+    {
+      "id": "L17",
+      "scope": "Partial: actual beta scans, same-history path likelihood and explicit overlap failures; signed radial covariance and prior scaling comparison, no physical entropy production or correlation-length identification.",
+      "state": "PARTIAL_CORRECTED_DIAGNOSTIC_R106"
+    },
+    {
+      "id": "L18",
+      "scope": "Full corrected finite non-equilibrium reference report: signed work/heat, entropy production, matched record reset, support-aware feedback fluctuation relation, independent R100 F/R work-heat and finite sample diagnostics; no native physical reversal or bath.",
+      "state": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R104"
+    },
+    {
+      "id": "L19",
+      "scope": "Actual disjoint and cumulative visited path stability; declared pointer controls, physical envariance unresolved.",
+      "state": "CORRECTED_SCOPED_R107"
+    },
+    {
+      "id": "L20",
+      "scope": "Exact complex history-conditioned CP instrument, Kraus completeness/Choi PSD and trace, noncommuting and singular channels; local piecewise dimensionless GKSL reference only.",
+      "state": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R101"
+    }
+  ],
+  "temperature": {
+    "R79_identified": 29760,
+    "R87_flat": 4320,
+    "R87_identified": 210720,
+    "physical_T": 0
+  }
+}

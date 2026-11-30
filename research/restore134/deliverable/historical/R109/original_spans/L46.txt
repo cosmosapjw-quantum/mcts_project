@@ -1,0 +1,23 @@
+487:     def export_for_plotting(self) -> Dict[str, List[Tuple[int, float]]]:
+488:         """Export metrics in format suitable for plotting
+489:         
+490:         Returns dict where each metric maps to list of (iteration, value) tuples
+491:         """
+492:         if not self.snapshots:
+493:             return {}
+494:             
+495:         metrics = defaultdict(list)
+496:         
+497:         for snapshot in self.snapshots:
+498:             data = asdict(snapshot)
+499:             iteration = snapshot.iteration
+500:             
+501:             for key, value in data.items():
+502:                 if key not in ['custom_metrics', 'iteration', 'epoch', 'timestamp'] and value is not None:
+503:                     metrics[key].append((iteration, value))
+504:                     
+505:             # Add custom metrics
+506:             for key, value in snapshot.custom_metrics.items():
+507:                 metrics[f'custom_{key}'].append((iteration, value))
+508:         
+509:         return dict(metrics)

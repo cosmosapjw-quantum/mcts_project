@@ -1,0 +1,61 @@
+413:     def plot_transition_matrices(self, results: Dict[str, Any],
+414:                                save_path: Optional[str] = None,
+415:                                show: bool = True) -> Optional[str]:
+416:         """
+417:         Plot transition matrices as heatmaps.
+418:         
+419:         Args:
+420:             results: Validation results dictionary
+421:             save_path: Path to save figure
+422:             show: Whether to display the plot
+423:             
+424:         Returns:
+425:             Path to saved figure or Figure object
+426:         """
+427:         markov_test = results['markov_test']
+428:         
+429:         if 'transition_matrices' not in markov_test:
+430:             logger.warning("No transition matrices in results")
+431:             return None
+432:         
+433:         matrices = markov_test['transition_matrices']
+434:         n_matrices = len(matrices)
+435:         
+436:         fig, axes = plt.subplots(1, n_matrices, figsize=(6*n_matrices, 5))
+437:         if n_matrices == 1:
+438:             axes = [axes]
+439:         
+440:         fig.suptitle('Transition Probability Matrices', fontsize=16)
+441:         
+442:         for i, (order, matrix) in enumerate(sorted(matrices.items())):
+443:             ax = axes[i]
+444:             
+445:             # Create heatmap
+446:             im = ax.imshow(matrix, cmap='YlOrRd', aspect='auto', vmin=0, vmax=1)
+447:             
+448:             # Add colorbar
+449:             cbar = plt.colorbar(im, ax=ax)
+450:             cbar.set_label('P(next|history)')
+451:             
+452:             ax.set_xlabel('Next State')
+453:             ax.set_ylabel('History State')
+454:             ax.set_title(f'Order {order} Transitions')
+455:             
+456:             # Add grid
+457:             ax.set_xticks(np.arange(matrix.shape[1]))
+458:             ax.set_yticks(np.arange(matrix.shape[0]))
+459:             ax.grid(True, alpha=0.3)
+460:         
+461:         plt.tight_layout()
+462:         
+463:         if save_path:
+464:             plt.savefig(save_path, dpi=300, bbox_inches='tight')
+465:             logger.info(f"Saved transition matrices to {save_path}")
+466:             if show:
+467:                 plt.show()
+468:             plt.close()
+469:             return save_path
+470:         else:
+471:             if show:
+472:                 plt.show()
+473:             return fig

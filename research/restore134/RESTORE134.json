@@ -1,0 +1,329 @@
+{
+  "authority_registration_sha256": "6a956436bb6e6497a75971e8cb253d140f34d1daf138454e2e13cfdee7ea099e",
+  "base_snapshot": "/home/cosmosapjw/Dropbox/personal_projects/mqft_backups/MQFT_RESTORE133_COMPLETE_20261130",
+  "bundles": [
+    {
+      "bundle_header_prerequisites": [],
+      "path": "evidence/mqft_restore117_20261129/MQFT_RESTORE117.git.bundle",
+      "required_parent": null,
+      "sha256": "8bd3374fc79f89c0c67cc541edc059901acedd5ce46955bb1b9384767447a385",
+      "stage": 117,
+      "target_commit": "fb404ffbeedc14522264dc28b8ef1ae7372df308"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "fb404ffbeedc14522264dc28b8ef1ae7372df308"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "99d87b44b7d375fbd47449bb701b5e96e6dc5570"
+      ],
+      "path": "evidence/mqft_restore118_20261129/MQFT_RESTORE118_INCREMENTAL.git.bundle",
+      "required_parent": "fb404ffbeedc14522264dc28b8ef1ae7372df308",
+      "sha256": "06eccc949ea1907e2836df3b4d8b8e851aa4d2da768fba6155f43af4fce39754",
+      "stage": 118,
+      "target_commit": "99d87b44b7d375fbd47449bb701b5e96e6dc5570"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "99d87b44b7d375fbd47449bb701b5e96e6dc5570"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "fa036c6f35518ca5f8100dae87f1db969b66d49b"
+      ],
+      "path": "evidence/mqft_restore119_20261129/MQFT_RESTORE119_INCREMENTAL.git.bundle",
+      "required_parent": "99d87b44b7d375fbd47449bb701b5e96e6dc5570",
+      "sha256": "36544d23ff458cdea53d3f9d24a369a9df4775e0d6b4759ed1862ae013c9cea5",
+      "stage": 119,
+      "target_commit": "fa036c6f35518ca5f8100dae87f1db969b66d49b"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "fa036c6f35518ca5f8100dae87f1db969b66d49b"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "44cf1e621442dd3df4550b12b1268bfb20dcf3aa"
+      ],
+      "path": "evidence/mqft_restore120_20261129/MQFT_RESTORE120_INCREMENTAL.git.bundle",
+      "required_parent": "fa036c6f35518ca5f8100dae87f1db969b66d49b",
+      "sha256": "ba870b62809ffd2170aab6dbc314a727a7d901bfc4e68829366da7a8f03ace84",
+      "stage": 120,
+      "target_commit": "44cf1e621442dd3df4550b12b1268bfb20dcf3aa"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "44cf1e621442dd3df4550b12b1268bfb20dcf3aa"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "29d2eea8976ff47b4d17efd6d184a44881ca5573"
+      ],
+      "path": "evidence/mqft_restore121_20261130/MQFT_RESTORE121_INCREMENTAL.git.bundle",
+      "required_parent": "44cf1e621442dd3df4550b12b1268bfb20dcf3aa",
+      "sha256": "b045936457d0c66f87f181077a29d669dd9e792c5ba813c6bd6f72c1cc0d95e5",
+      "stage": 121,
+      "target_commit": "29d2eea8976ff47b4d17efd6d184a44881ca5573"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "29d2eea8976ff47b4d17efd6d184a44881ca5573"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "3f7dca0ed678178c58995f14a7b840ab09179bb3"
+      ],
+      "path": "evidence/mqft_restore122_20261130/MQFT_RESTORE122_INCREMENTAL.git.bundle",
+      "required_parent": "29d2eea8976ff47b4d17efd6d184a44881ca5573",
+      "sha256": "0d68119b1c3e6898481ca1e3bc8b878e54e2d55f5d8340503b1d9918a9b16980",
+      "stage": 122,
+      "target_commit": "3f7dca0ed678178c58995f14a7b840ab09179bb3"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "3f7dca0ed678178c58995f14a7b840ab09179bb3"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "342a487ae4a8eb07aa2321237a325e4ffb4243bb"
+      ],
+      "path": "evidence/mqft_restore123_20261130/MQFT_RESTORE123_INCREMENTAL.git.bundle",
+      "required_parent": "3f7dca0ed678178c58995f14a7b840ab09179bb3",
+      "sha256": "9cdaf808b476f69a5615b3ac0182cfa3dfc3be7a882ea6d141b7237b7c45b97f",
+      "stage": 123,
+      "target_commit": "342a487ae4a8eb07aa2321237a325e4ffb4243bb"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "342a487ae4a8eb07aa2321237a325e4ffb4243bb"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "4fa390c29425a39d2a01cb4592760902be8be592"
+      ],
+      "path": "evidence/mqft_restore124_20261130/MQFT_RESTORE124_INCREMENTAL.git.bundle",
+      "required_parent": "342a487ae4a8eb07aa2321237a325e4ffb4243bb",
+      "sha256": "dcd1a04019387b5bf2ac46d05a17a292e661311de1996db8af8d81198cf283da",
+      "stage": 124,
+      "target_commit": "4fa390c29425a39d2a01cb4592760902be8be592"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "4fa390c29425a39d2a01cb4592760902be8be592"
+      ],
+      "imported_commit_count": 2,
+      "imported_commits": [
+        "30f2bb5d6bc35da0faf49fa5326fa45fa0f59dcb",
+        "f496545c52b31ca349a5c64fb5a7855176d198f4"
+      ],
+      "path": "evidence/mqft_restore125_20261130/MQFT_RESTORE125_INCREMENTAL.git.bundle",
+      "required_parent": "4fa390c29425a39d2a01cb4592760902be8be592",
+      "sha256": "6b1aa26099abbaac6ec66d3a5c7525cee8ca0309e83292a9b0aad4e0b2513256",
+      "stage": 125,
+      "target_commit": "f496545c52b31ca349a5c64fb5a7855176d198f4"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "f496545c52b31ca349a5c64fb5a7855176d198f4"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "09d242d2ad87c093b9cf4e794af50b300176590f"
+      ],
+      "path": "evidence/mqft_restore126_20261130/MQFT_RESTORE126_INCREMENTAL.git.bundle",
+      "required_parent": "f496545c52b31ca349a5c64fb5a7855176d198f4",
+      "sha256": "9ec4c3fbef7bea0dc5d8a76f3702b24756cb470ebf87c4cf0fea574113a11bff",
+      "stage": 126,
+      "target_commit": "09d242d2ad87c093b9cf4e794af50b300176590f"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "09d242d2ad87c093b9cf4e794af50b300176590f"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "462c3f22366bfc9ac399bbf653500af9de153624"
+      ],
+      "path": "evidence/mqft_restore127_20261130/MQFT_RESTORE127_INCREMENTAL.git.bundle",
+      "required_parent": "09d242d2ad87c093b9cf4e794af50b300176590f",
+      "sha256": "0f8010745e3c760a545ca1dac2de68bc0e0dca6bf3e48493fb96b7dca157a7c0",
+      "stage": 127,
+      "target_commit": "462c3f22366bfc9ac399bbf653500af9de153624"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "462c3f22366bfc9ac399bbf653500af9de153624"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9"
+      ],
+      "path": "evidence/mqft_restore128_20261130/MQFT_RESTORE128_INCREMENTAL.git.bundle",
+      "required_parent": "462c3f22366bfc9ac399bbf653500af9de153624",
+      "sha256": "baca063b2a408d3377a7ca12095992cceed02287c172c60338c264e36b3b6dff",
+      "stage": 128,
+      "target_commit": "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "1a5ded15625e375c00d1acf02f6938c99bb9adf3"
+      ],
+      "path": "evidence/mqft_restore129_20261130/MQFT_RESTORE129_INCREMENTAL.git.bundle",
+      "required_parent": "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9",
+      "sha256": "637383e048251156cc7690c7442899ae6111f8116924abd34a0894d3ee812920",
+      "stage": 129,
+      "target_commit": "1a5ded15625e375c00d1acf02f6938c99bb9adf3"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "1a5ded15625e375c00d1acf02f6938c99bb9adf3"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "cebf06eb808570c62058c8e37d2fb57c37dd3025"
+      ],
+      "path": "evidence/mqft_restore130_20261130/MQFT_RESTORE130_INCREMENTAL.git.bundle",
+      "required_parent": "1a5ded15625e375c00d1acf02f6938c99bb9adf3",
+      "sha256": "c34bc6eaa857c815c249a7db1ee4d62bf6984e1cf2687592bcc8c43f777333cc",
+      "stage": 130,
+      "target_commit": "cebf06eb808570c62058c8e37d2fb57c37dd3025"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "cebf06eb808570c62058c8e37d2fb57c37dd3025"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "68ea1afdb04536dd0fa8b55969a31b51d0096292"
+      ],
+      "path": "evidence/mqft_restore131_20261130/MQFT_RESTORE131_INCREMENTAL.git.bundle",
+      "required_parent": "cebf06eb808570c62058c8e37d2fb57c37dd3025",
+      "sha256": "f31eed4177f71816d517ae2595e5b82d8c553965fe8b1e5ddfa752ae64b73d22",
+      "stage": 131,
+      "target_commit": "68ea1afdb04536dd0fa8b55969a31b51d0096292"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "68ea1afdb04536dd0fa8b55969a31b51d0096292"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "5368bad09d712aa05615103c217e6199298860cb"
+      ],
+      "path": "evidence/mqft_restore132_20261130/MQFT_RESTORE132_INCREMENTAL.git.bundle",
+      "required_parent": "68ea1afdb04536dd0fa8b55969a31b51d0096292",
+      "sha256": "af992df094c97e396be8a4b8e691640cb3b89699d133ffbab16694307843a683",
+      "stage": 132,
+      "target_commit": "5368bad09d712aa05615103c217e6199298860cb"
+    },
+    {
+      "bundle_header_prerequisites": [
+        "5368bad09d712aa05615103c217e6199298860cb"
+      ],
+      "imported_commit_count": 1,
+      "imported_commits": [
+        "036ab1b08c86f2a204c5550b5272e243c83777cf"
+      ],
+      "path": "evidence/mqft_restore133_20261130/MQFT_RESTORE133_INCREMENTAL.git.bundle",
+      "required_parent": "5368bad09d712aa05615103c217e6199298860cb",
+      "sha256": "0890c14fa35284c3ce57d922f77140fc084f310dcf542db540eddc7db37f06de",
+      "stage": 133,
+      "target_commit": "036ab1b08c86f2a204c5550b5272e243c83777cf"
+    }
+  ],
+  "canonical": {
+    "bytes": 947007336,
+    "coverage_matches_original_catalog": true,
+    "item_count": 121,
+    "receipt_sha256": "66cab82e07e7db83145871ce5abd69645aee80edff9881868c263eccbed5971c",
+    "rows": 1905,
+    "source_manifest_sha256": "3cff85ea4ad5d0bb23ccc555a54f378018316ea79c212d82bb98a7d67a33e6dd",
+    "unique_files": 1905
+  },
+  "current_restore_utility_sha256": "d3fb278c573540f51221500474cc1a414b5c110318621df88930bee4becc5555",
+  "disk_ceiling_bytes": 21474836480,
+  "disk_free_bytes_after": 139179298816,
+  "disk_logical_bytes": 4081338664,
+  "drill_root": "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore134_drill_20261130",
+  "executed_assets_utility": {
+    "path": "restore134_executed.py",
+    "sha256": "882e4bac145b8beea3b9e15b83a071d3d861994b28fbc7aac671f28573d72c6b"
+  },
+  "git": {
+    "all_worktree_blob_identities_match": true,
+    "blob_manifest_sha256": "011d66937bf24c25e748e9eb08497fbf9c06fb3e410aba4ca0ed8e7025023069",
+    "clean_worktree": true,
+    "commit": "036ab1b08c86f2a204c5550b5272e243c83777cf",
+    "object_alternates": false,
+    "tracked_bytes": 1682442036,
+    "tracked_files": 7738,
+    "tree": "77395647acdb0d747d76e90839eda24436aed5ad"
+  },
+  "inputs_manifest_sha256": "b03ec1e9ef788156f3b91389340f32d9d4d81c5cc1be45b1e7e315ff57037f4e",
+  "limitations": {
+    "Dropbox_cloud_sync": "NOT_SEPARATELY_VERIFIED",
+    "all_historical_nested_archive_extraction": "NOT_RUN",
+    "fresh_native_engine_build_and_campaign": "NOT_RUN; external NNUE release/model weights are not implied by a Git bundle. Selected R133 audit uses archived raw evidence.",
+    "historical_campaign_reruns": "NOT_RUN; selected documented R133 audit only",
+    "physical_certification": "UNCHANGED_NOT_CERTIFIED"
+  },
+  "portable_resource_guard": "20GiB logical drill ceiling; 10GiB free reserve measured on the actual drill parent filesystem",
+  "preverification_sha256": "e971c978a19a31bf3102b91a49ed1aa1a7e434d7a93a27a200dba4a7a3d086bb",
+  "replay": {
+    "acceptance": "All original unmodified numerical assertions passed; exact integer populations and input hashes agree. Timing metadata excluded from scientific identity.",
+    "counts": {
+      "Euclidean_rows": 864,
+      "Hessian_cases": 144,
+      "direct_Kraus_contexts": 6,
+      "exact_qutrit_witness": 1,
+      "legacy_population_points": 41,
+      "noisy_settings": 864,
+      "noisy_shots": 3538944,
+      "phase_grid_rows": 4752,
+      "published_inputs": 42,
+      "quad_cases": 36,
+      "raw_receipts": 144,
+      "record_readbacks": 144,
+      "source_spans": 1,
+      "uniform_twirl_contexts": 6
+    },
+    "max_change_in_reported_residuals": 0.0,
+    "original_audit_sha256": "8895177276fdf2b2e1b698def14849805eea0c5e8a96fa5bdfc7c370f5d57e2c",
+    "replayed_audit_sha256": "e967a2e55b0cfb469ea45d23e0968f696f40a6f065cdd725c3750d193bd6fcf7",
+    "required_identity": "NUMERICAL_IDENTITY_AND_EXACT_INTEGER_COUNTS",
+    "run_seconds": 10.311686399043538,
+    "same_check_keys": true,
+    "same_counts": true,
+    "same_input_hashes": true,
+    "same_status": true,
+    "status": "PASS"
+  },
+  "restored_payload_bytes": 1690116934,
+  "restored_unique_files": 2141,
+  "schema": "mqft_restore_drill134_v1",
+  "scientific_inputs": 196,
+  "scope_status": "BACKUP_ONLY_GIT_SELECTED_EVIDENCE_AND_REPLAY",
+  "seconds": 47.279375849990174,
+  "skill_context_used": [
+    "physmath-research-loop1.3.0/SKILL.md",
+    "POLICY_INTEGRATION.md",
+    "EVIDENCE_AND_HANDOFF.md",
+    "CODING_LOOP.md"
+  ],
+  "snapshot_manifest_sha256": "334a9e8bbd4ac492878c59ac4baaa6a80d518a3cc93117cb2eb664d20ef1e005",
+  "software": {
+    "git": "git version 2.43.0",
+    "numpy": "2.4.2",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "scipy": "1.17.0"
+  },
+  "source": "ONLY_VERIFIED_BACKUP_ARCHIVES; no live checkout or network objects borrowed",
+  "status": "PASS",
+  "utility_change_after_core": "Added explicit portable archive/Git namespace maps, semantic canonical-ID binding check, optional snapshot/drill path configuration and postpublication receipt name. Scientific R133 audit source and tested assertions unchanged."
+}

@@ -1,0 +1,53 @@
+643:     def create_temporal_evolution_animation(self, quantity: str = 'correlations', 
+644:                                           save_animation: bool = True) -> Any:
+645:         """Create animation showing temporal evolution of statistical physics quantities"""
+646:         
+647:         # Generate time-dependent data
+648:         time_steps = np.linspace(0, 10, 50)
+649:         system_sizes = [10, 20, 50]
+650:         
+651:         fig, ax = plt.subplots(figsize=(10, 8))
+652:         ax.set_xlim(0, max(system_sizes) * 1.1)
+653:         ax.set_ylim(0, 1.2)
+654:         ax.set_xlabel('Distance/System Size')
+655:         ax.set_ylabel(f'{quantity.capitalize()} Value')
+656:         ax.set_title(f'Temporal Evolution of {quantity.capitalize()}')
+657:         ax.grid(True, alpha=0.3)
+658:         
+659:         lines = []
+660:         for i, size in enumerate(system_sizes):
+661:             line, = ax.plot([], [], 'o-', linewidth=2, alpha=0.8, label=f'L={size}')
+662:             lines.append(line)
+663:         
+664:         ax.legend()
+665:         
+666:         def animate(frame):
+667:             t = time_steps[frame]
+668:             
+669:             for i, (line, size) in enumerate(zip(lines, system_sizes)):
+670:                 # Generate time-dependent correlation data
+671:                 distances = np.linspace(1, size, 20)
+672:                 
+673:                 if quantity == 'correlations':
+674:                     # Oscillating correlation function
+675:                     values = np.exp(-distances/(size/3)) * (1 + 0.3*np.sin(2*np.pi*t/5))
+676:                 elif quantity == 'susceptibility':
+677:                     # Temperature sweep with time
+678:                     temp = 1.0 + 0.5 * np.sin(2*np.pi*t/10)
+679:                     values = size * 0.1 / (distances/size + temp)
+680:                 else:
+681:                     # Default: decaying oscillation
+682:                     values = np.exp(-distances/(size/2)) * np.cos(t + distances/size)
+683:                 
+684:                 line.set_data(distances, np.abs(values))
+685:             
+686:             ax.set_title(f'Temporal Evolution of {quantity.capitalize()} (t = {t:.1f})')
+687:             return lines
+688:         
+689:         anim = FuncAnimation(fig, animate, frames=len(time_steps), interval=100, blit=False)
+690:         
+691:         if save_animation:
+692:             anim.save(self.output_dir / f'{quantity}_evolution.gif', writer='pillow', fps=10)
+693:             logger.info(f"Saved {quantity} evolution animation")
+694:         
+695:         return anim

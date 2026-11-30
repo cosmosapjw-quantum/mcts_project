@@ -1,0 +1,112 @@
+{
+  "browser": "Chrome/158.0.8127.88",
+  "command": "MQFT_PUPPETEER_MODULE=/home/cosmosapjw/.npm/_npx/4b4c857f6efdfb61/node_modules/puppeteer node ui_check134.cjs",
+  "desktop": {
+    "height": 1000,
+    "width": 1440
+  },
+  "errors": [],
+  "mobile": {
+    "height": 844,
+    "width": 390
+  },
+  "runtime_repair": {
+    "cause": "Puppeteer installed in existing npx cache not on stage script module lookup path",
+    "failure_log": "UI_RUNTIME_MODULE_FAILURE134.log",
+    "repair": "Explicit MQFT_PUPPETEER_MODULE path; no installation or environment-global mutation"
+  },
+  "scope": "Headless actual local-file render and catalog filtering; screenshots require separate visual inspection. Not scientific plots.",
+  "screenshots": {
+    "qa/Q06_desktop.png": "43fa2fb92d56492318612d0b3d6f8e60e21cb9f51cb6d0e0cec28f4cc110ab79",
+    "qa/Q43_desktop.png": "a4b38265467ea4a7eebeca90339b8452fe9ca41d41b736fe3a166b2345549ad8",
+    "qa/Q43_mobile.png": "276cf7bab9532e03df1f7562c5801fd2388ea1ee349ac6ef3efe6e5bb8e05d6b",
+    "qa/index_desktop.png": "3664b6fa742d07d4c14fc9f23e44fb696b4e4bcd51c4686a741c02e769d270b2",
+    "qa/index_mobile.png": "65ef22f91803d6a6f2545c56bfc4807737f50c12224b850aaa825cc6b70b91cb"
+  },
+  "status": "PASS_BROWSER_FUNCTIONAL_AND_BOUNDED_VISUAL",
+  "tests": [
+    {
+      "expected": 121,
+      "name": "initial_visible_rows",
+      "pass": true,
+      "value": 121
+    },
+    {
+      "expected": 1,
+      "name": "search_Q43_rows",
+      "pass": true,
+      "value": 1
+    },
+    {
+      "expected": "Q43",
+      "name": "search_Q43_ID",
+      "pass": true,
+      "value": "Q43"
+    },
+    {
+      "expected": 27,
+      "name": "family_G_rows",
+      "pass": true,
+      "value": 27
+    },
+    {
+      "expected": 12,
+      "name": "physical_obligation_rows",
+      "pass": true,
+      "value": 12
+    },
+    {
+      "expected": 0,
+      "name": "zero_result_rows",
+      "pass": true,
+      "value": 0
+    },
+    {
+      "expected": true,
+      "name": "Q43_heading",
+      "pass": true,
+      "value": true
+    },
+    {
+      "expected": true,
+      "name": "Q43_images_decoded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "expected": true,
+      "name": "Q06_images_decoded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "expected": true,
+      "name": "mobile_page_no_horizontal_overflow",
+      "pass": true,
+      "value": true
+    },
+    {
+      "expected": true,
+      "name": "mobile_item_no_horizontal_overflow",
+      "pass": true,
+      "value": true
+    },
+    {
+      "expected": 0,
+      "name": "javascript_runtime_errors",
+      "pass": true,
+      "value": 0
+    }
+  ],
+  "visual_inspection": {
+    "images": [
+      "qa/index_desktop.png",
+      "qa/index_mobile.png",
+      "qa/Q43_desktop.png",
+      "qa/Q43_mobile.png",
+      "qa/Q06_desktop.png"
+    ],
+    "observed": "Legible header/navigation, provenance/scope text and status labels; no viewport clipping in inspected pages. Scientific figure bytes reused, not all historic scientific panels re-inspected.",
+    "reviewer": "parent assistant"
+  }
+}

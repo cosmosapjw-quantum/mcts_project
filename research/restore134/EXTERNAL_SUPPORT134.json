@@ -1,0 +1,39 @@
+{
+  "checked_date_kst": "2026-11-30",
+  "literature_scope": "No new physical result or novelty claim is admitted in this final integration; previous primary source/science evidence is reused with scope and identity bindings.",
+  "logic_tool": {
+    "name": "academic_writing_toolkit.review_paragraph_logic",
+    "observed": {
+      "issue_count": 0,
+      "issues": [],
+      "schema_version": 1,
+      "summary": "Paragraph logic review: no issues found."
+    },
+    "scope": "English paragraph expressing canonical coverage/recovery vs physical certification; deterministic prose check, not proof"
+  },
+  "schema": "mqft_external_support134_v1",
+  "sources": [
+    {
+      "checked_via": [
+        "Exa web_search_exa",
+        "Parallel web_search"
+      ],
+      "scope": "full/incremental Git bundle prerequisites, clone/fetch and verification; reachable refs/objects differ from local configuration or untracked files",
+      "type": "official Git manual",
+      "url": "https://git-scm.com/docs/git-bundle"
+    },
+    {
+      "checked_via": [
+        "Parallel web_search"
+      ],
+      "scope": "prerequisite objects are excluded from a bundle and must exist at destination",
+      "type": "official Git format manual",
+      "url": "https://git-scm.com/docs/gitformat-bundle"
+    }
+  ],
+  "wolfram_context": {
+    "effect": "No Wolfram computation claimed. Independent exact derivation and recorded Python finite check retained.",
+    "observed_error": "Mcp error: -32603: MCP request timed out",
+    "status": "ERROR_RUNTIME_ENVIRONMENT"
+  }
+}

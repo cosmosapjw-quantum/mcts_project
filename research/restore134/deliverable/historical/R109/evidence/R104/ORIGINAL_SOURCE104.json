@@ -1,0 +1,3383 @@
+{
+  "archives": {
+    "mcts_study.zip": "40057e44a49097a552933791a434afd075ac086d507a3af519e727af54ee61a4",
+    "omoknuni_quantum-main.zip": "915edcf90ef15a155d1fa1ba520f6d9cefc445e084c4980be8e8679c487124dd",
+    "quantum.zip": "5216ad17dc09757bd0b0f2b71669998ab684a251d57761cc2e2740cae18768c9"
+  },
+  "authority": "R69 archived source spans and thermal/feedback study documents",
+  "items": [
+    {
+      "acceptance": "Compute energy and entropy in a specified driven model, exact work/heat and forward/reverse Jarzynski with uncertainty and support.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L06",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _plot_thermodynamics(self, ax):",
+        "        \"\"\"Plot thermodynamic quantities\"\"\"",
+        "        if 'thermodynamics' not in self.results['statistical_mechanics']:",
+        "            ax.text(0.5, 0.5, 'No thermodynamic data', ha='center', va='center')",
+        "            ax.set_title('Thermodynamics')",
+        "            return",
+        "            ",
+        "        thermo = self.results['statistical_mechanics']['thermodynamics']",
+        "        if thermo:",
+        "            energies = [t['energy'] for t in thermo]",
+        "            entropies = [t['entropy'] for t in thermo]",
+        "            ",
+        "            ax2 = ax.twinx()",
+        "            ax.plot(energies, 'b-', label='Energy')",
+        "            ax2.plot(entropies, 'r-', label='Entropy')",
+        "            ",
+        "            ax.set_xlabel('State')",
+        "            ax.set_ylabel('Energy', color='b')",
+        "            ax2.set_ylabel('Entropy', color='r')",
+        "            ax.set_title('Thermodynamic Evolution')",
+        "            ",
+        "            # Add Jarzynski result if available",
+        "            if 'jarzynski' in self.results['statistical_mechanics']:",
+        "                jarzynski = self.results['statistical_mechanics']['jarzynski']",
+        "                if jarzynski['satisfied']:",
+        "                    ax.text(0.02, 0.98, '\u2713 Jarzynski satisfied', ",
+        "                           transform=ax.transAxes, va='top',",
+        "                           bbox=dict(boxstyle='round', facecolor='lightgreen'))"
+      ],
+      "source_function": "_plot_thermodynamics",
+      "span": [
+        1688,
+        1715
+      ]
+    },
+    {
+      "acceptance": "Define record, mutual information and feedback protocol; actual Sagawa-Ueda identity and work/energy sign, physical controller cost separate.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L08",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _plot_information_thermodynamics(self, ax):",
+        "        \"\"\"Plot Sagawa-Ueda information thermodynamics results\"\"\"",
+        "        if 'sagawa_ueda' not in self.results['statistical_mechanics']:",
+        "            ax.text(0.5, 0.5, 'No Sagawa-Ueda data', ha='center', va='center')",
+        "            ax.set_title('Information Thermodynamics')",
+        "            return",
+        "            ",
+        "        su_results = self.results['statistical_mechanics']['sagawa_ueda']",
+        "        if su_results:",
+        "            # Plot feedback efficiency distribution",
+        "            efficiencies = [r['feedback_efficiency'] for r in su_results]",
+        "            mutual_infos = [r['mutual_information'] for r in su_results]",
+        "            ",
+        "            # Scatter plot of efficiency vs information",
+        "            scatter = ax.scatter(mutual_infos, efficiencies, alpha=0.6, c='blue')",
+        "            ax.set_xlabel('Mutual Information (nats)')",
+        "            ax.set_ylabel('Feedback Efficiency')",
+        "            ax.set_title('Information-to-Work Conversion')",
+        "            ax.axhline(y=0, color='gray', linestyle='--', alpha=0.5)",
+        "            ax.grid(True, alpha=0.3)"
+      ],
+      "source_function": "_plot_information_thermodynamics",
+      "span": [
+        1737,
+        1756
+      ]
+    },
+    {
+      "acceptance": "Define heat/work/entropy and physical reverse or explicit reference; validate signed full balance, Crooks and finite sample rare tails.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L18",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/ensemble_analyzer_complete.py",
+      "member_sha": "2c5fe86559b477941b1adde09de0d7e181b6f6979462cd50192c3e8720ac45c7",
+      "source_excerpt": [
+        "    def _generate_non_equilibrium_plots(self) -> Dict[str, str]:",
+        "        \"\"\"Generate non-equilibrium physics visualization with actual measurements\"\"\"",
+        "        fig, axes = plt.subplots(2, 3, figsize=(16, 10))",
+        "        fig.suptitle('Non-Equilibrium Statistical Mechanics: MCTS Measurements', fontsize=16)",
+        "        ",
+        "        # Import non-equilibrium analyzer",
+        "        try:",
+        "            from ..non_equilibrium_analyzer import NonEquilibriumAnalyzer",
+        "        except ImportError:",
+        "            import sys",
+        "            from pathlib import Path",
+        "            parent_dir = Path(__file__).parent.parent",
+        "            sys.path.insert(0, str(parent_dir))",
+        "            from non_equilibrium_analyzer import NonEquilibriumAnalyzer",
+        "        ",
+        "        # Get temperature from measurements",
+        "        temp_data = self.results.get('authentic_measurements', {}).get('temperatures', [])",
+        "        if temp_data:",
+        "            temperature = np.mean([t['temperature'] for t in temp_data if not np.isnan(t['temperature'])])",
+        "        else:",
+        "            temperature = 1.0  # Default",
+        "        ",
+        "        analyzer = NonEquilibriumAnalyzer(temperature=temperature)",
+        "        ",
+        "        # Analyze all trajectories",
+        "        all_trajectories = []",
+        "        for dynamics in self.dynamics_data_list:",
+        "            trajectory = []",
+        "            for snapshot in dynamics.snapshots:",
+        "                trajectory.append(snapshot)",
+        "            if trajectory:",
+        "                all_trajectories.append(trajectory)",
+        "        ",
+        "        # Get work distribution",
+        "        work_dist = analyzer.generate_work_distribution(all_trajectories)",
+        "        ",
+        "        # Analyze first trajectory in detail",
+        "        if all_trajectories:",
+        "            ne_results = analyzer.analyze_trajectory(all_trajectories[0])",
+        "        else:",
+        "            ne_results = {}",
+        "        ",
+        "        # Plot 1: Entropy production rate (MEASURED)",
+        "        ax = axes[0, 0]",
+        "        entropy_prod = ne_results.get('entropy_production', [])",
+        "        ",
+        "        if entropy_prod:",
+        "            times = [ep['time'] for ep in entropy_prod]",
+        "            rates = [ep['entropy_production_rate'] for ep in entropy_prod]",
+        "            heat_contrib = [ep['heat_contribution'] for ep in entropy_prod]",
+        "            internal_contrib = [ep['internal_contribution'] for ep in entropy_prod]",
+        "            ",
+        "            ax.plot(times, rates, 'b-', linewidth=2, label='Total')",
+        "            ax.plot(times, heat_contrib, 'r--', alpha=0.7, label='Heat/T')",
+        "            ax.plot(times, internal_contrib, 'g--', alpha=0.7, label='Internal')",
+        "            ax.axhline(y=0, color='k', linestyle='--', alpha=0.3)",
+        "            ax.fill_between(times, 0, rates, alpha=0.3)",
+        "            ",
+        "            ax.set_xlabel('MCTS Step')",
+        "            ax.set_ylabel('d\u03a3/dt (Entropy Production Rate)')",
+        "            ax.set_title('Measured Entropy Production')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED FROM MCTS', ",
+        "                   transform=ax.transAxes, va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No entropy production data', ha='center', va='center')",
+        "            ax.set_title('Entropy Production')",
+        "        ",
+        "        # Plot 2: Work distribution and Jarzynski verification (MEASURED)",
+        "        ax = axes[0, 1]",
+        "        ",
+        "        if work_dist and 'histogram' in work_dist:",
+        "            # Plot measured work distribution",
+        "            hist_data = work_dist['histogram']",
+        "            bins = hist_data['bins']",
+        "            counts = hist_data['counts']",
+        "            ",
+        "            # Convert to probabilities",
+        "            bin_centers = [(bins[i] + bins[i+1])/2 for i in range(len(bins)-1)]",
+        "            probabilities = np.array(counts) / sum(counts) if sum(counts) > 0 else np.zeros_like(counts)",
+        "            ",
+        "            ax.bar(bin_centers, probabilities, width=bins[1]-bins[0] if len(bins) > 1 else 1, ",
+        "                   alpha=0.7, edgecolor='black', label='Measured')",
+        "            ",
+        "            # Show Jarzynski verification",
+        "            jarzynski = ne_results.get('jarzynski_verification', {})",
+        "            if jarzynski and 'satisfied' in jarzynski:",
+        "                status = 'SATISFIED' if jarzynski['satisfied'] else 'NOT SATISFIED'",
+        "                color = 'green' if jarzynski['satisfied'] else 'red'",
+        "                ",
+        "                ax.text(0.95, 0.95, f'Jarzynski: {status}\\n' + ",
+        "                       f'\u27e8e^(-\u03b2W)\u27e9 = {jarzynski[\"jarzynski_average\"]:.3f}\\n' + ",
+        "                       f'e^(-\u03b2\u0394F) = {jarzynski[\"exp_delta_f\"]:.3f}',",
+        "                       transform=ax.transAxes, ha='right', va='top',",
+        "                       bbox=dict(boxstyle='round', facecolor='white', alpha=0.8),",
+        "                       fontsize=10)",
+        "            ",
+        "            ax.set_xlabel('Work W')",
+        "            ax.set_ylabel('P(W)')",
+        "            ax.set_title('Measured Work Distribution')",
+        "            ax.legend()",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No work distribution data', ha='center', va='center')",
+        "            ax.set_title('Work Distribution')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 3: Landauer bound verification (MEASURED)",
+        "        ax = axes[0, 2]",
+        "        landauer = ne_results.get('landauer_bound', {})",
+        "        ",
+        "        if landauer and 'landauer_bound_heat' in landauer:",
+        "            # Create bar chart comparing actual vs bound",
+        "            categories = ['Landauer\\nBound', 'Actual\\nHeat']  ",
+        "            values = [landauer['landauer_bound_heat'], ",
+        "                     landauer['actual_heat_dissipated']]",
+        "            colors = ['blue', 'green' if landauer['bound_satisfied'] else 'red']",
+        "            ",
+        "            bars = ax.bar(categories, values, color=colors, alpha=0.7, edgecolor='black')",
+        "            ",
+        "            # Add value labels",
+        "            for bar, val in zip(bars, values):",
+        "                ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.01,",
+        "                       f'{val:.3f}', ha='center', va='bottom')",
+        "            ",
+        "            # Add information erased",
+        "            ax.text(0.5, 0.95, f'Information Erased: {landauer[\"information_erased_bits\"]:.2f} bits',",
+        "                   transform=ax.transAxes, ha='center', va='top',",
+        "                   bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7))",
+        "            ",
+        "            # Add satisfaction status",
+        "            status = 'SATISFIED' if landauer['bound_satisfied'] else 'VIOLATED'",
+        "            color = 'green' if landauer['bound_satisfied'] else 'red'",
+        "            ax.text(0.95, 0.05, f'Landauer: {status}',",
+        "                   transform=ax.transAxes, ha='right', va='bottom',",
+        "                   fontweight='bold', color=color)",
+        "            ",
+        "            ax.set_ylabel('Heat (kT units)')",
+        "            ax.set_title('Landauer Bound Check')",
+        "            ax.set_ylim(0, max(values) * 1.2 if values else 1)",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No Landauer data', ha='center', va='center')",
+        "            ax.set_title('Landauer Bound')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 4: Work vs heat measurements (MEASURED)",
+        "        ax = axes[1, 0]",
+        "        work_measurements = ne_results.get('work_measurements', [])",
+        "        ",
+        "        if work_measurements and len(work_measurements) > 5:",
+        "            work_values = [w['work'] for w in work_measurements]",
+        "            heat_values = [w['heat'] for w in work_measurements]",
+        "            times = [w['time'] for w in work_measurements]",
+        "            ",
+        "            scatter = ax.scatter(work_values, heat_values, c=times, ",
+        "                               cmap='viridis', alpha=0.6, s=50)",
+        "            ",
+        "            # Add first law line (W + Q = \u0394E)",
+        "            max_val = max(max(work_values), max(heat_values)) if work_values and heat_values else 1",
+        "            min_val = min(min(work_values), min(heat_values)) if work_values and heat_values else -1",
+        "            ax.plot([min_val, max_val], [min_val, max_val], 'k--', ",
+        "                   alpha=0.5, label='W = -Q (closed system)')",
+        "            ",
+        "            # Fit actual relationship",
+        "            if len(work_values) >= 10:",
+        "                z = np.polyfit(work_values, heat_values, 1)",
+        "                p = np.poly1d(z)",
+        "                x_fit = np.linspace(min(work_values), max(work_values), 100)",
+        "                ax.plot(x_fit, p(x_fit), 'r-', linewidth=2, ",
+        "                       label=f'Fit: Q = {z[0]:.2f}W + {z[1]:.2f}')",
+        "            ",
+        "            ax.set_xlabel('Work W (\u0394Q-value)')",
+        "            ax.set_ylabel('Heat Q (T \u00d7 \u0394S)')",
+        "            ax.set_title('Measured Work-Heat Relationship')",
+        "            ax.legend()",
+        "            ax.grid(True, alpha=0.3)",
+        "            plt.colorbar(scatter, ax=ax, label='MCTS Step')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'Insufficient work-heat data', ha='center', va='center')",
+        "            ax.set_title('Work-Heat Relationship')",
+        "        ax.grid(True, alpha=0.3)",
+        "        ",
+        "        # Plot 5: Crooks theorem verification (MEASURED)",
+        "        ax = axes[1, 1]",
+        "        crooks = ne_results.get('crooks_verification', {})",
+        "        ",
+        "        if crooks and crooks.get('verified') is not None:",
+        "            # Show Crooks verification status",
+        "            if crooks['verified']:",
+        "                ax.text(0.5, 0.6, '\u2713 CROOKS THEOREM VERIFIED', ",
+        "                       transform=ax.transAxes, ha='center', va='center',",
+        "                       fontsize=16, fontweight='bold', color='green',",
+        "                       bbox=dict(boxstyle='round', facecolor='lightgreen', alpha=0.7))",
+        "                ",
+        "                ax.text(0.5, 0.4, f'Mean log deviation: {crooks.get(\"mean_log_deviation\", 0):.3f}\\n' +",
+        "                       f'Test points: {crooks.get(\"test_points\", 0)}\\n' +",
+        "                       f'\u0394F estimate: {crooks.get(\"delta_f\", 0):.3f}',",
+        "                       transform=ax.transAxes, ha='center', va='center',",
+        "                       fontsize=12)",
+        "            else:",
+        "                ax.text(0.5, 0.6, '\u2717 CROOKS THEOREM NOT VERIFIED', ",
+        "                       transform=ax.transAxes, ha='center', va='center',",
+        "                       fontsize=16, fontweight='bold', color='red',",
+        "                       bbox=dict(boxstyle='round', facecolor='lightcoral', alpha=0.7))",
+        "                ",
+        "                reason = crooks.get('reason', 'Unknown')",
+        "                ax.text(0.5, 0.4, f'Reason: {reason}',",
+        "                       transform=ax.transAxes, ha='center', va='center',",
+        "                       fontsize=12)",
+        "            ",
+        "            ax.set_title('Crooks Fluctuation Theorem')",
+        "            ax.axis('off')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No Crooks verification data', ha='center', va='center')",
+        "            ax.set_title('Crooks Theorem')",
+        "            ax.axis('off')",
+        "        ",
+        "        # Plot 6: Time-reversal asymmetry (MEASURED)",
+        "        ax = axes[1, 2]",
+        "        time_asymmetry = ne_results.get('time_reversal_asymmetry', 0.0)",
+        "        ",
+        "        # Create a visual representation of asymmetry",
+        "        if time_asymmetry > 0:",
+        "            # Create arrow diagram showing irreversibility",
+        "            ax.arrow(0.2, 0.5, 0.3, 0, head_width=0.1, head_length=0.05, ",
+        "                    fc='blue', ec='blue', linewidth=3, label='Forward')",
+        "            ax.arrow(0.8, 0.5, -0.3, 0, head_width=0.05, head_length=0.025, ",
+        "                    fc='red', ec='red', linewidth=1, alpha=0.5, label='Reverse')",
+        "            ",
+        "            ax.text(0.5, 0.7, f'Asymmetry Score: {time_asymmetry:.3f}',",
+        "                   ha='center', va='center', fontsize=14, fontweight='bold')",
+        "            ",
+        "            # Interpretation",
+        "            if time_asymmetry < 0.1:",
+        "                interpretation = 'Nearly Reversible'",
+        "                color = 'green'",
+        "            elif time_asymmetry < 0.5:",
+        "                interpretation = 'Moderately Irreversible'",
+        "                color = 'orange'",
+        "            else:",
+        "                interpretation = 'Strongly Irreversible'",
+        "                color = 'red'",
+        "            ",
+        "            ax.text(0.5, 0.3, interpretation, ha='center', va='center',",
+        "                   fontsize=16, fontweight='bold', color=color,",
+        "                   bbox=dict(boxstyle='round', facecolor=color, alpha=0.2))",
+        "            ",
+        "            ax.set_xlim(0, 1)",
+        "            ax.set_ylim(0, 1)",
+        "            ax.set_title('Time-Reversal Asymmetry')",
+        "            ax.legend(loc='upper right')",
+        "            ax.axis('off')",
+        "            ",
+        "            # Add annotation",
+        "            ax.text(0.02, 0.98, 'MEASURED', transform=ax.transAxes, ",
+        "                   va='top', fontweight='bold',",
+        "                   bbox=dict(boxstyle='round', facecolor='yellow', alpha=0.7))",
+        "        else:",
+        "            ax.text(0.5, 0.5, 'No asymmetry data', ha='center', va='center')",
+        "            ax.set_title('Time-Reversal Asymmetry')",
+        "            ax.axis('off')",
+        "        ",
+        "        plt.tight_layout()",
+        "        non_eq_path = self.config.output_dir / 'non_equilibrium_analysis.png'",
+        "        fig.savefig(non_eq_path, dpi=self.config.figure_dpi, bbox_inches='tight')",
+        "        plt.close(fig)",
+        "        ",
+        "        return {'non_equilibrium': str(non_eq_path)}"
+      ],
+      "source_function": "_generate_non_equilibrium_plots",
+      "span": [
+        2514,
+        2804
+      ]
+    },
+    {
+      "acceptance": "Explicit information-to-work feedback, actual record variable, work sign and erasure/reset cost with finite protocol verification.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L32",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "member_sha": "9bdf459942df73695220e6b4a427bfb4382dedb57aff8fd280c70e02ff15808a",
+      "source_excerpt": [
+        "    def plot_information_work_conversion(self, ax):",
+        "        \"\"\"Plot information-to-work conversion\"\"\"",
+        "        # This would need actual measurements from the system",
+        "        # For now, show that it's not implemented",
+        "        ax.text(0.5, 0.5, 'Information-Work Conversion\\nNot yet implemented', ",
+        "               transform=ax.transAxes, ha='center', va='center',",
+        "               bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.7),",
+        "               fontsize=12, weight='bold')",
+        "        ax.set_title('Information-Work Conversion')"
+      ],
+      "source_function": "plot_information_work_conversion",
+      "span": [
+        297,
+        305
+      ]
+    },
+    {
+      "acceptance": "Explicit evolving Hamiltonian/channel, signed energy/work/heat and entropy ledger, temporal control and reverse reference.",
+      "archive": "omoknuni_quantum-main.zip",
+      "id": "L33",
+      "member": "omoknuni_quantum-main/python/mcts/quantum/analysis/honest_plots.py",
+      "member_sha": "9bdf459942df73695220e6b4a427bfb4382dedb57aff8fd280c70e02ff15808a",
+      "source_excerpt": [
+        "    def plot_thermodynamic_evolution(self, ax):",
+        "        \"\"\"Plot thermodynamic evolution\"\"\"",
+        "        # This would need actual measurements from the system",
+        "        # For now, show that it's not implemented",
+        "        ax.text(0.5, 0.5, 'Thermodynamic Evolution\\nNot yet implemented', ",
+        "               transform=ax.transAxes, ha='center', va='center',",
+        "               bbox=dict(boxstyle='round', facecolor='lightblue', alpha=0.7),",
+        "               fontsize=12, weight='bold')",
+        "        ax.set_title('Thermodynamic Evolution')"
+      ],
+      "source_function": "plot_thermodynamic_evolution",
+      "span": [
+        307,
+        315
+      ]
+    }
+  ],
+  "study_selected": [
+    {
+      "excerpts": [
+        [
+          5,
+          "We present a rigorous quantum field theory formulation of Monte Carlo Tree Search (MCTS) based on discrete information time \u03c4(N) = log(N+2). Starting from the classical UCB formula, we derive the PUCT action S[\u03b3] = -\u03a3[log N(s,a) + \u03bb log P(a|s)] through variational principles. The framework maps tree search onto a path integral formalism with an effective Planck constant \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)). Tree-level analysis recovers classical MCTS, while one-loop quantum corrections yield enhanced UCB formulas with measurable performance improvements. The discrete tree structure provides natural UV regularization, connecting to renormalization group flow. All results are implementable on classical hardware with controlled overhead."
+        ],
+        [
+          14,
+          "- Natural integration with neural network priors"
+        ],
+        [
+          19,
+          "This document develops the quantum field theory foundations of MCTS as a self-contained framework. We begin with information-theoretic time, derive the path integral formulation, compute quantum corrections, and provide practical implementations."
+        ],
+        [
+          47,
+          "2. **Information-theoretic cost**: The cost of exploring action a is the information gain:"
+        ],
+        [
+          71,
+          "where T(N) = T\u2080/log(N+2) is the temperature schedule."
+        ],
+        [
+          73,
+          "### 2.3 Information Time"
+        ],
+        [
+          75,
+          "**Definition 2.2** (Information Time)"
+        ],
+        [
+          80,
+          "**Physical Interpretation**: Each simulation provides information \u221d 1/(N+2), yielding logarithmic total information. The +2 offset ensures \u03c4(0) = log(2) > 0 and regularizes early behavior."
+        ],
+        [
+          130,
+          "4. Temperature T = T\u2080/log(N+2) provides Boltzmann weight \u25a1"
+        ],
+        [
+          132,
+          "### 3.3 Temperature Derivation"
+        ],
+        [
+          134,
+          "**Theorem 2.4** (Temperature from Fluctuation-Dissipation)"
+        ],
+        [
+          135,
+          "The temperature T(N) = T\u2080/log(N+2) emerges from matching quantum and thermal fluctuations."
+        ],
+        [
+          245,
+          "## 6. Discrete Evolution Framework"
+        ],
+        [
+          275,
+          "    def __init__(self, game, neural_network=None):"
+        ],
+        [
+          278,
+          "        self.T0 = 1.0  # Base temperature"
+        ],
+        [
+          279,
+          "        self.neural_network = neural_network"
+        ],
+        [
+          280,
+          "        self.lambda_puct = self.c_puct if neural_network else 0"
+        ],
+        [
+          286,
+          "    def compute_temperature(self, N):"
+        ],
+        [
+          287,
+          "        \"\"\"Temperature schedule from information time\"\"\""
+        ],
+        [
+          294,
+          "        T = self.compute_temperature(N)"
+        ],
+        [
+          315,
+          "                # Temperature-dependent exploitation"
+        ],
+        [
+          326,
+          "        \"\"\"Get neural network prior or uniform prior\"\"\""
+        ],
+        [
+          327,
+          "        if self.neural_network:"
+        ],
+        [
+          328,
+          "            priors, _ = self.neural_network.predict(state)"
+        ],
+        [
+          430,
+          "### 8.1 Information Scaling Test"
+        ],
+        [
+          433,
+          "def validate_information_scaling(game, num_trials=100):"
+        ],
+        [
+          446,
+          "        # Track information gain per simulation"
+        ],
+        [
+          448,
+          "            # Measure entropy before simulation"
+        ],
+        [
+          449,
+          "            entropy_before = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          454,
+          "            # Measure entropy after"
+        ],
+        [
+          455,
+          "            entropy_after = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          457,
+          "            # Information gain"
+        ],
+        [
+          458,
+          "            info_gain = entropy_before - entropy_after"
+        ],
+        [
+          462,
+          "        # Fit 1/N scaling for information gain"
+        ],
+        [
+          477,
+          "def compute_tree_entropy(node):"
+        ],
+        [
+          478,
+          "    \"\"\"Compute entropy of visit distribution in tree\"\"\""
+        ],
+        [
+          485,
+          "    # Shannon entropy"
+        ],
+        [
+          486,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))"
+        ],
+        [
+          490,
+          "        entropy += p * compute_tree_entropy(child)"
+        ],
+        [
+          492,
+          "    return entropy"
+        ],
+        [
+          594,
+          "1. **Rigorous foundation** based on information time \u03c4(N) = log(N+2)"
+        ],
+        [
+          602,
+          "The framework bridges abstract physics principles with concrete algorithmic improvements, eliminating empirical parameter tuning through first-principles derivations."
+        ]
+      ],
+      "lines": 602,
+      "member": "mcts_study/v3.0/qft-mcts-foundations.md",
+      "relevant_line_count": 42,
+      "sha256": "a0fc2fbda4a07e9b663a59e997e4a418c2f19aed04b071594b970d1f44c13ea3"
+    },
+    {
+      "excerpts": [
+        [
+          5,
+          "We develop the open quantum system formulation of MCTS, showing how environmental interactions lead to decoherence and the emergence of classical objectivity. Starting from the continuous Lindblad master equation, we derive its discrete-time version appropriate for MCTS evolution. The formalism reconciles position basis states |s,a\u27e9 with path states |\u03c8\u27e9 through partial trace operations. We detail the MinHash projection operator P_h and show how Dirichlet noise and evaluation uncertainty act as thermal baths. Quantum Darwinism explains convergence through redundant information encoding I(S:F) = H(S) - H(S|F) across tree fragments, with scaling R_\u03b4 ~ N^(-1/2). The Schwinger-Keldysh formalism on the closed-time contour justifies the decay of \u210f_eff(N) and provides numerical methods to validate the fluctuation-dissipation theorem."
+        ],
+        [
+          12,
+          "- Evaluation noise from neural networks (uncertainty bath)"
+        ],
+        [
+          55,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          57,
+          "**Definition 2.3** (Entropy)"
+        ],
+        [
+          81,
+          "For discrete information time \u03c4(N) = log(N+2):"
+        ],
+        [
+          115,
+          "Effect: Models neural network evaluation uncertainty"
+        ],
+        [
+          117,
+          "3. **MinHash Measurement** (information channel):"
+        ],
+        [
+          136,
+          "**Physical Interpretation**: MinHash groups similar states, creating measurement channels that extract partial information about the quantum state."
+        ],
+        [
+          213,
+          "### 5.1 Information-Theoretic Formulation"
+        ],
+        [
+          215,
+          "**Definition 5.1** (Quantum Mutual Information)"
+        ],
+        [
+          220,
+          "where H(\u00b7) is von Neumann entropy."
+        ],
+        [
+          226,
+          "Measures fraction of fragments containing substantial information about S."
+        ],
+        [
+          247,
+          "2. Fragment of size k contains information:"
+        ],
+        [
+          258,
+          "7. Branching factor b enters through entropy H(S) ~ log b \u25a1"
+        ],
+        [
+          272,
+          "        # Compute mutual information for different fragment sizes"
+        ],
+        [
+          281,
+          "                MI = compute_mutual_information(run.optimal_action, fragment)"
+        ],
+        [
+          308,
+          "def compute_mutual_information(optimal_action, fragment):"
+        ],
+        [
+          314,
+          "    # Classical mutual information (upper bound on quantum)"
+        ],
+        [
+          390,
+          "3. **In MCTS**: Information flows forward in simulation count N"
+        ],
+        [
+          407,
+          "Therefore, \u210f_eff \u2192 0 is necessary for causal information propagation \u25a1"
+        ],
+        [
+          564,
+          "        # Information time step"
+        ],
+        [
+          596,
+          "        # Von Neumann entropy"
+        ],
+        [
+          599,
+          "        entropy = -np.sum(eigenvals * np.log(eigenvals))"
+        ],
+        [
+          609,
+          "            'entropy': entropy,"
+        ],
+        [
+          612,
+          "            'max_entropy': np.log(self.dim),"
+        ],
+        [
+          621,
+          "    \"\"\"Measure information redundancy in MCTS tree\"\"\""
+        ],
+        [
+          627,
+          "    # Compute system entropy"
+        ],
+        [
+          642,
+          "            # Compute mutual information I(S:F)"
+        ],
+        [
+          671,
+          "        'system_entropy': H_system,"
+        ],
+        [
+          691,
+          "    # Estimate conditional entropy H(S|F)"
+        ],
+        [
+          694,
+          "    # Approximate mutual information"
+        ],
+        [
+          700,
+          "        # Partial information"
+        ],
+        [
+          820,
+          "        'entropy': [],"
+        ],
+        [
+          831,
+          "        metrics['entropy'].append(measures['entropy'])"
+        ],
+        [
+          861,
+          "    # Entropy growth"
+        ],
+        [
+          862,
+          "    entropy_rate = (metrics['entropy'][-1] - metrics['entropy'][0]) / len(metrics['N'])"
+        ],
+        [
+          868,
+          "        'entropy_growth_rate': entropy_rate,"
+        ],
+        [
+          900,
+          "        print(\"- Information spreads redundantly with R ~ N^(-1/2)\")"
+        ],
+        [
+          938,
+          "            \"determine optimal moves from partial tree information\""
+        ],
+        [
+          965,
+          "This framework explains how classical objectivity emerges from quantum superposition through environmental monitoring, information proliferation, and the selection of robust pointer states."
+        ]
+      ],
+      "lines": 965,
+      "member": "mcts_study/v3.0/qft-mcts-decoherence.md",
+      "relevant_line_count": 40,
+      "sha256": "64a0c6eb98c1f8695b4230cda9121f7f5adc463f217e412670808bf9408358e5"
+    },
+    {
+      "excerpts": [
+        [
+          5,
+          "We develop the complete statistical physics description of MCTS, revealing three distinct phases separated by critical points at N_c1 and N_c2. Starting from the quantum field theory framework with \u210f_eff(N) = c_puct/(\u221a(N+1)log(N+2)), we derive the renormalization group flow equations that yield optimal parameters from first principles: c_puct = \u221a(2 log b)[1 + 1/(4 log N_c)]. The connection to Document 1's path integral formalism appears through the RG transformation of the effective action. We provide numerical methods to extract all thermodynamic quantities directly from MCTS runs. The Landauer principle connects information erasure in node expansion to thermodynamic costs, while critical exponents match 3D Ising universality. Practical algorithms compute phase boundaries, order parameters, and validate theoretical predictions."
+        ],
+        [
+          14,
+          "- Thermodynamic constraints on computation efficiency"
+        ],
+        [
+          19,
+          "This document provides a self-contained statistical physics treatment of MCTS. We identify phase structure, derive optimal parameters via renormalization group analysis, establish thermodynamic principles, and provide numerical validation methods for all theoretical predictions."
+        ],
+        [
+          31,
+          "- m \u2248 0: Visits uncorrelated with neural network priors (exploration)"
+        ],
+        [
+          99,
+          "5. Prior coupling \u03bb shifts critical points through effective temperature \u25a1"
+        ],
+        [
+          160,
+          "- T(l) = T_0/log(N+2): Temperature"
+        ],
+        [
+          190,
+          "   - Neural network completely determines search"
+        ],
+        [
+          276,
+          "\u03b1 = -0.41 \u00b1 0.10   (specific heat)"
+        ],
+        [
+          486,
+          "## 5. Thermodynamics of Information"
+        ],
+        [
+          488,
+          "### 5.1 Landauer Principle in MCTS"
+        ],
+        [
+          490,
+          "**Definition 5.1** (Information Erasure Cost)"
+        ],
+        [
+          498,
+          "### 5.2 Numerical Measurement of Thermodynamic Quantities"
+        ],
+        [
+          501,
+          "def measure_thermodynamic_quantities(mcts_trajectory):"
+        ],
+        [
+          502,
+          "    \"\"\"Extract thermodynamic quantities from MCTS execution\"\"\""
+        ],
+        [
+          509,
+          "        # Temperature at this step"
+        ],
+        [
+          512,
+          "        # Entropy before and after expansion"
+        ],
+        [
+          513,
+          "        S_before = compute_tree_entropy(step.tree_before_expansion)"
+        ],
+        [
+          514,
+          "        S_after = compute_tree_entropy(step.tree_after_expansion)"
+        ],
+        [
+          516,
+          "        # Information erased (bits)"
+        ],
+        [
+          519,
+          "        # Landauer bound (energy units)"
+        ],
+        [
+          520,
+          "        landauer_bound = T * info_erased * np.log(2)"
+        ],
+        [
+          522,
+          "        # Actual \"work\" done (change in tree value function)"
+        ],
+        [
+          525,
+          "        work_done = abs(V_after - V_before)"
+        ],
+        [
+          534,
+          "            'temperature': T,"
+        ],
+        [
+          535,
+          "            'entropy_change': S_after - S_before,"
+        ],
+        [
+          536,
+          "            'information_erased': info_erased,"
+        ],
+        [
+          537,
+          "            'landauer_bound': landauer_bound,"
+        ],
+        [
+          538,
+          "            'work_done': work_done,"
+        ],
+        [
+          540,
+          "            'efficiency': landauer_bound / (work_done + 1e-10)"
+        ],
+        [
+          545,
+          "def compute_tree_entropy(tree_root):"
+        ],
+        [
+          546,
+          "    \"\"\"Compute total entropy of tree from visit distribution\"\"\""
+        ],
+        [
+          548,
+          "    total_entropy = 0"
+        ],
+        [
+          551,
+          "        nonlocal total_entropy"
+        ],
+        [
+          556,
+          "        # Local entropy at this node"
+        ],
+        [
+          561,
+          "        # Shannon entropy"
+        ],
+        [
+          563,
+          "        total_entropy += H"
+        ],
+        [
+          570,
+          "    return total_entropy"
+        ],
+        [
+          593,
+          "### 5.3 MCTS as Heat Engine"
+        ],
+        [
+          595,
+          "**Definition 5.2** (Thermodynamic Cycle)"
+        ],
+        [
+          598,
+          "3. Work extraction: Reduction in decision entropy"
+        ],
+        [
+          602,
+          "def analyze_mcts_heat_engine(game, N_final=1000):"
+        ],
+        [
+          603,
+          "    \"\"\"Analyze MCTS as thermodynamic engine\"\"\""
+        ],
+        [
+          609,
+          "    S_initial = np.log(game.branching_factor)  # Maximum entropy"
+        ],
+        [
+          629,
+          "    S_final = compute_tree_entropy(mcts.root)"
+        ],
+        [
+          631,
+          "    # Total work extracted (entropy reduction)"
+        ]
+      ],
+      "lines": 1308,
+      "member": "mcts_study/v3.0/qft-mcts-statistical.md",
+      "relevant_line_count": 100,
+      "sha256": "a6dabad21d3e47a037e5db9eaa81d4e3fe52a63ca0bf1994095ecce02b236499"
+    },
+    {
+      "excerpts": [
+        [
+          2,
+          "## Complete Theoretical Framework"
+        ],
+        [
+          140,
+          "## 3. Quantum Information Theory"
+        ],
+        [
+          249,
+          "For envariant channel, output entropy is constrained by:"
+        ],
+        [
+          259,
+          "### 5.1 Information Proliferation"
+        ],
+        [
+          261,
+          "**Definition 5.1 (Redundancy).** The redundancy of information about optimal move m*:"
+        ],
+        [
+          275,
+          "Mutual information with k fragments:"
+        ],
+        [
+          281,
+          "By information accumulation:"
+        ],
+        [
+          305,
+          "## 6. Thermodynamics"
+        ],
+        [
+          307,
+          "### 6.1 Landauer Principle"
+        ],
+        [
+          309,
+          "**Theorem 6.1 (Information Erasure Cost).** Each tree expansion requires:"
+        ],
+        [
+          319,
+          "By Landauer: W = k_B T ln 2 \u00b7 log\u2082 b = k_B T log b. \u25a1"
+        ],
+        [
+          321,
+          "### 6.2 Quantum Work Extraction"
+        ],
+        [
+          323,
+          "**Theorem 6.2 (Coherence Work).** Maximum extractable work:"
+        ],
+        [
+          345,
+          "Model as heat engine between exploration (hot) and exploitation (cold) reservoirs."
+        ],
+        [
+          447,
+          "The complete framework reveals:"
+        ],
+        [
+          463,
+          "4. **Information advantages**:"
+        ],
+        [
+          466,
+          "   - Thermodynamics: Fundamental bounds"
+        ],
+        [
+          468,
+          "This unified mathematical framework demonstrates that quantum principles provide optimal algorithms for tree search with provable advantages."
+        ]
+      ],
+      "lines": 468,
+      "member": "mcts_study/qft-mcts-math-foundations.md",
+      "relevant_line_count": 18,
+      "sha256": "3c981ef5bd36b04cd2e0c323d690d96c158b8f08b38e78f0cea68e30d2ffd374"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Information-Theoretic Enhancement of Monte Carlo Tree Search: A Research Proposal"
+        ],
+        [
+          7,
+          "3. [Theoretical Framework](#theoretical-framework)"
+        ],
+        [
+          19,
+          "Can we improve Monte Carlo Tree Search (MCTS) efficiency by 10-30% through principled application of information theory and empirically-validated selection strategies, while carefully accounting for computational overhead?"
+        ],
+        [
+          22,
+          "We propose **Information-Theoretic MCTS (IT-MCTS)**, which:"
+        ],
+        [
+          23,
+          "1. Uses **configuration entropy** as a complexity measure (not thermodynamic entropy)"
+        ],
+        [
+          24,
+          "2. Applies **information gain** metrics to guide selection (not free energy)"
+        ],
+        [
+          29,
+          "- **No thermodynamic claims**: We use information theory, not statistical mechanics"
+        ],
+        [
+          45,
+          "### 2.2 Information-Theoretic Perspective (Revised)"
+        ],
+        [
+          46,
+          "Rather than thermodynamics, we draw from:"
+        ],
+        [
+          47,
+          "- **Shannon Information Theory**: Quantify uncertainty and information gain"
+        ],
+        [
+          51,
+          "### 2.3 Why NOT Thermodynamics"
+        ],
+        [
+          52,
+          "After critical analysis, we avoid thermodynamic analogies because:"
+        ],
+        [
+          60,
+          "- Information content varies by position"
+        ],
+        [
+          66,
+          "## 3. Theoretical Framework {#theoretical-framework}"
+        ],
+        [
+          70,
+          "#### Definition 3.1.1 (Configuration Entropy)"
+        ],
+        [
+          71,
+          "For a game state s, the configuration entropy is:"
+        ],
+        [
+          77,
+          "**Interpretation**: Measures position complexity, NOT thermodynamic entropy."
+        ],
+        [
+          79,
+          "#### Definition 3.1.2 (Information Gain)"
+        ],
+        [
+          80,
+          "The information gain from action a in state s is:"
+        ],
+        [
+          84,
+          "where H is Shannon entropy and q is the transition model."
+        ],
+        [
+          101,
+          "#### Strategy 3.2.1 (Maximum Information)"
+        ],
+        [
+          102,
+          "Select actions maximizing expected information gain:"
+        ],
+        [
+          144,
+          "1. **Efficiency**: Can information-aware selection improve MCTS efficiency by 10-30% after accounting for overhead?"
+        ],
+        [
+          146,
+          "2. **Complexity Correlation**: Does configuration entropy correlate with optimal \u03bb values?"
+        ],
+        [
+          163,
+          "- Thermodynamic analogies"
+        ],
+        [
+          181,
+          "1. Add information bonus with \u03bb \u2208 [0, 0.3]"
+        ],
+        [
+          219,
+          "    # Information calculation"
+        ],
+        [
+          254,
+          "1. **Empirical validation** of information-theoretic selection"
+        ],
+        [
+          267,
+          "- Clarifies limits of information-theoretic approaches"
+        ],
+        [
+          278,
+          "def test_configuration_entropy():"
+        ],
+        [
+          279,
+          "    \"\"\"Test entropy calculation correctness\"\"\""
+        ],
+        [
+          280,
+          "    # Empty board should have near-zero entropy"
+        ],
+        [
+          282,
+          "    assert config_entropy(empty) < 0.1"
+        ],
+        [
+          284,
+          "    # Random board should have high entropy"
+        ],
+        [
+          286,
+          "    assert config_entropy(random) > 5.0"
+        ],
+        [
+          291,
+          "    assert abs(config_entropy(checkerboard) - expected) < 0.1"
+        ],
+        [
+          323,
+          "1. Information bonus only"
+        ],
+        [
+          342,
+          "- Develop entropy calculation"
+        ],
+        [
+          346,
+          "- Implement information bonus"
+        ],
+        [
+          389,
+          "This research proposal presents a realistic, empirically-grounded approach to improving MCTS through information-theoretic enhancements. By:"
+        ],
+        [
+          390,
+          "- Avoiding unsubstantiated thermodynamic claims"
+        ]
+      ],
+      "lines": 399,
+      "member": "mcts_study/thermodynamic-mcts-research-proposal_1.md",
+      "relevant_line_count": 41,
+      "sha256": "995e790cbe97938b44e1c04be51046e850d3760448b7270c8361b4c823a127c7"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Thermodynamically-Inspired MCTS: Practical Development Guide"
+        ],
+        [
+          8,
+          "5. [Validation Framework](#validation)"
+        ],
+        [
+          16,
+          "This guide provides a practical implementation framework for thermodynamically-inspired Monte Carlo Tree Search (TI-MCTS), which aims to improve search efficiency by 10-30% through information-theoretic principles."
+        ],
+        [
+          19,
+          "- **Information Theory**: Measure and maximize information gain per simulation"
+        ],
+        [
+          20,
+          "- **Small-System Effects**: Apply finite-system corrections, not thermodynamic limits"
+        ],
+        [
+          35,
+          "#### Configuration Entropy (Well-Defined)"
+        ],
+        [
+          52,
+          "### 2.2 Information-Theoretic Quantities (Not \"Free Energy\")"
+        ],
+        [
+          54,
+          "#### Information Gain (Primary Metric)"
+        ],
+        [
+          59,
+          "**Note**: This is NOT thermodynamic free energy. We avoid conflating physics with information theory."
+        ],
+        [
+          84,
+          "#### Component 1: Configuration Entropy Calculator"
+        ],
+        [
+          86,
+          "class SimpleConfigEntropyCalculator:"
+        ],
+        [
+          98,
+          "        # Shannon entropy"
+        ],
+        [
+          100,
+          "        entropy = 0"
+        ],
+        [
+          104,
+          "                entropy -= p * log(p)"
+        ],
+        [
+          106,
+          "        return entropy"
+        ],
+        [
+          111,
+          "#### Component 2: Information-Aware Selection"
+        ],
+        [
+          114,
+          "    \"\"\"Simple information-aware selection\"\"\""
+        ],
+        [
+          132,
+          "        # Information bonus (simplified)"
+        ],
+        [
+          153,
+          "    \"\"\"Adjust information bonus based on performance\"\"\""
+        ],
+        [
+          178,
+          "- Thermodynamic pruning (risky, can prune good moves)"
+        ],
+        [
+          196,
+          "#### Phase 2: Add Information Bonus (Week 2)"
+        ],
+        [
+          207,
+          "#### Phase 3: Add Configuration Entropy (Week 3)"
+        ],
+        [
+          209,
+          "# 1. Implement pattern-based entropy"
+        ],
+        [
+          213,
+          "    complexity = config_entropy(position)"
+        ],
+        [
+          231,
+          "    entropy_calculation_overhead: float"
+        ],
+        [
+          237,
+          "## 5. Validation Framework {#validation}"
+        ],
+        [
+          249,
+          "    # Time with entropy calculation"
+        ],
+        [
+          250,
+          "    entropy_time = time_simulation(mcts_with_entropy, n=10000)"
+        ],
+        [
+          252,
+          "    overhead = (entropy_time - standard_time) / standard_time"
+        ],
+        [
+          257,
+          "#### Test 2: Information Gain Correlation"
+        ],
+        [
+          283,
+          "- \"Entropy production\" in non-physical system"
+        ],
+        [
+          285,
+          "- Thermodynamic uncertainty relations"
+        ],
+        [
+          322,
+          "### Minimal Working Example"
+        ],
+        [
+          324,
+          "class InformationMCTS:"
+        ],
+        [
+          325,
+          "    \"\"\"Minimal information-aware MCTS\"\"\""
+        ],
+        [
+          330,
+          "        self.entropy_calc = SimpleConfigEntropyCalculator()"
+        ],
+        [
+          360,
+          "        \"\"\"Select with information bonus\"\"\""
+        ],
+        [
+          367,
+          "mcts = InformationMCTS(c_puct=1.0, lambda_info=0.1)"
+        ],
+        [
+          381,
+          "This revised guide provides a practical, honest approach to improving MCTS through information-theoretic principles. By focusing on simple, validated components and maintaining realistic expectations, developers can achieve modest but real improvements in search efficiency. The key is careful measurement, incremental development, and avoiding theoretical overreach."
+        ]
+      ],
+      "lines": 381,
+      "member": "mcts_study/thermodynamic-mcts-guide_1.md",
+      "relevant_line_count": 39,
+      "sha256": "7a60b83197916d83e528e89675228008a15b8dbb5864561ff9a87b39d540aaf3"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Information-Theoretic Enhancement of Monte Carlo Tree Search: A Research Proposal"
+        ],
+        [
+          5,
+          "We propose a research program to enhance Monte Carlo Tree Search (MCTS) efficiency through principled application of information theory. By recognizing that not all simulations provide equal information value, we develop methods to maximize information gain per unit computation. Our approach targets realistic improvements of 10-30% in appropriate game positions, with rigorous empirical validation and honest reporting of limitations. This proposal emphasizes scientific rigor over theoretical elegance, practical applicability over grand claims, and empirical validation over mathematical sophistication."
+        ],
+        [
+          11,
+          "Monte Carlo Tree Search remains one of the most successful algorithms in game AI, powering systems from AlphaGo to modern game-playing engines. However, MCTS treats all simulations uniformly, potentially wasting computation on low-information paths. This research investigates whether information-theoretic principles can guide more efficient exploration."
+        ],
+        [
+          15,
+          "**Central Hypothesis**: By measuring and maximizing information gain per simulation, MCTS can achieve equivalent playing strength with 10-30% fewer simulations in positions of moderate to high complexity."
+        ],
+        [
+          26,
+          "## 2. Background and Related Work"
+        ],
+        [
+          33,
+          "3. **Simulation**: Evaluate via rollout or neural network"
+        ],
+        [
+          41,
+          "### 2.2 Information Theory in Search"
+        ],
+        [
+          43,
+          "Previous work has explored information-theoretic concepts in tree search:"
+        ],
+        [
+          44,
+          "- **MENTS** (Xiao et al., 2019): Maximum entropy tree search"
+        ],
+        [
+          45,
+          "- **Information Set MCTS** (Cowling et al., 2012): Handle imperfect information"
+        ],
+        [
+          46,
+          "- **Best Arm Identification** (Kaufmann & Koolen, 2017): Information-theoretic bounds"
+        ],
+        [
+          51,
+          "1. Position-dependent information content"
+        ],
+        [
+          52,
+          "2. Computational overhead of information metrics"
+        ],
+        [
+          56,
+          "## 3. Theoretical Framework"
+        ],
+        [
+          58,
+          "### 3.1 Information-Theoretic Foundation"
+        ],
+        [
+          60,
+          "We base our approach on well-established information theory, avoiding questionable physical analogies."
+        ],
+        [
+          62,
+          "#### 3.1.1 Configuration Entropy"
+        ],
+        [
+          64,
+          "For a game position s, we define configuration entropy as:"
+        ],
+        [
+          70,
+          "**Interpretation**: Measures position complexity, not thermodynamic properties."
+        ],
+        [
+          72,
+          "#### 3.1.2 Information Gain"
+        ],
+        [
+          74,
+          "The information gain from action a in state s:"
+        ],
+        [
+          78,
+          "where H is Shannon entropy and \u03c0 is the policy."
+        ],
+        [
+          82,
+          "#### 3.1.3 Value of Information"
+        ],
+        [
+          98,
+          "### 3.3 Information Efficiency Principle"
+        ],
+        [
+          100,
+          "**Principle**: Optimal search maximizes cumulative information gain subject to computational constraints:"
+        ],
+        [
+          109,
+          "1. **Efficiency Improvement**: Can information-aware selection improve MCTS efficiency by 10-30% after accounting for computational overhead?"
+        ],
+        [
+          111,
+          "2. **Complexity Correlation**: Does configuration entropy reliably predict optimal exploration parameters?"
+        ],
+        [
+          117,
+          "4. **Overhead Bounds**: What is the minimum achievable computational overhead for information metrics?"
+        ],
+        [
+          119,
+          "5. **Failure Modes**: When does information-theoretic guidance harm performance?"
+        ],
+        [
+          121,
+          "6. **Human Correlation**: Do information metrics correlate with human move selection?"
+        ],
+        [
+          125,
+          "**H1**: Information-aware MCTS achieves equivalent strength with 10-30% fewer simulations in positions where S_config \u2208 [3, 7] bits."
+        ],
+        [
+          129,
+          "**H3**: Optimal information weight \u03bb correlates with position complexity: \u03bb_opt = f(S_config)."
+        ],
+        [
+          139,
+          "1. **Efficient Entropy Estimation**"
+        ],
+        [
+          144,
+          "2. **Information-Augmented Selection**"
+        ],
+        [
+          145,
+          "   - UCT + \u03bb * Information_Gain"
+        ],
+        [
+          161,
+          "- Implement configuration entropy"
+        ],
+        [
+          162,
+          "- Add information bonus to selection"
+        ],
+        [
+          208,
+          "        complexity = compute_entropy(position)"
+        ],
+        [
+          229,
+          "### 5.3 Validation Framework"
+        ],
+        [
+          235,
+          "2. + Configuration entropy only"
+        ],
+        [
+          236,
+          "3. + Information bonus only"
+        ],
+        [
+          245,
+          "        'entropy_calculation': [],"
+        ],
+        [
+          246,
+          "        'information_gain': [],"
+        ],
+        [
+          277,
+          "1. **Empirical Validation**: Whether information theory improves MCTS"
+        ],
+        [
+          316,
+          "- Information-theoretic components"
+        ]
+      ],
+      "lines": 397,
+      "member": "mcts_study/thermodynamic-mcts-research-proposal_2.md",
+      "relevant_line_count": 52,
+      "sha256": "db8ed5ca98bb718e2856a3c450e87d38d76806ac70fbe3fe8edbd80a76728f10"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Information Dynamics in Game Tree Search: A Nonequilibrium Statistical Mechanics Approach"
+        ],
+        [
+          9,
+          "3. [Theoretical Framework](#theoretical-framework)"
+        ],
+        [
+          27,
+          "Game tree search exhibits measurable information-theoretic patterns that follow principles from nonequilibrium statistical mechanics. By recognizing MCTS as an information extraction process that produces entropy while maintaining performance constraints, we can develop principled optimization strategies."
+        ],
+        [
+          30,
+          "1. **Information Dynamics Framework**: Quantify how information flows through game trees during search"
+        ],
+        [
+          32,
+          "3. **Empirical Validation**: Test multiple entropy production principles without theoretical assumptions"
+        ],
+        [
+          33,
+          "4. **Practical Algorithms**: Deliver working implementations with measurable efficiency gains"
+        ],
+        [
+          58,
+          "- Maintains homeostasis while processing information"
+        ],
+        [
+          66,
+          "- **Stochastic Thermodynamics**: Extends thermodynamics to small, discrete systems"
+        ],
+        [
+          67,
+          "- **Active Inference**: Provides mathematical framework for adaptive behavior"
+        ],
+        [
+          68,
+          "- **Information Theory**: Quantifies uncertainty and learning"
+        ],
+        [
+          70,
+          "We propose unifying these to understand game tree search as an information extraction process."
+        ],
+        [
+          75,
+          "- Neural network integration (AlphaZero)"
+        ],
+        [
+          79,
+          "Missing: Fundamental understanding of search as an information process with thermodynamic constraints."
+        ],
+        [
+          83,
+          "## 3. Theoretical Framework {#theoretical-framework}"
+        ],
+        [
+          87,
+          "#### 3.1.1 Game Tree Search as Information Engine"
+        ],
+        [
+          88,
+          "MCTS can be viewed as an information engine that:"
+        ],
+        [
+          90,
+          "- **Process**: Extracts information from game tree"
+        ],
+        [
+          94,
+          "This naturally connects to thermodynamic engines that convert energy to work under constraints."
+        ],
+        [
+          99,
+          "- **Directed Flow**: Information flows from tree to policy"
+        ],
+        [
+          100,
+          "- **Entropy Production**: Total uncertainty increases during search"
+        ],
+        [
+          101,
+          "- **Irreversibility**: Cannot \"unsearch\" - information extraction is one-way"
+        ],
+        [
+          103,
+          "#### 3.1.3 Information-Theoretic Quantities"
+        ],
+        [
+          106,
+          "- **Configuration Entropy**: S_config(s) = complexity of position"
+        ],
+        [
+          107,
+          "- **Policy Entropy**: H[\u03c0(\u00b7|s)] = decision uncertainty  "
+        ],
+        [
+          108,
+          "- **Mutual Information**: I(simulations; performance) = learning efficiency"
+        ],
+        [
+          109,
+          "- **Entropy Production**: \u03c3 = rate of information extraction"
+        ],
+        [
+          124,
+          "#### Information Measures"
+        ],
+        [
+          126,
+          "- Entropy: H(X) = -\u03a3 p(x) log p(x)"
+        ],
+        [
+          127,
+          "- Mutual Information: I(X;Y) = H(X) - H(X|Y)"
+        ],
+        [
+          134,
+          "- No thermodynamic limit required"
+        ],
+        [
+          141,
+          "- **Information Gain**: Analogous to useful work"
+        ],
+        [
+          142,
+          "- **Efficiency**: \u03b7 = Information/Computation"
+        ],
+        [
+          146,
+          "- **Thermal**: Maximum entropy given energy"
+        ],
+        [
+          147,
+          "- **Game**: Stable strategy given full information"
+        ],
+        [
+          156,
+          "Active inference provides a principled framework for intelligent behavior under uncertainty. We show how it naturally applies to game-playing:"
+        ],
+        [
+          177,
+          "Becomes in our framework:"
+        ],
+        [
+          184,
+          "- H[\u03c0]: Policy entropy (uncertainty)"
+        ],
+        [
+          186,
+          "- T: Temperature (exploration control)"
+        ],
+        [
+          208,
+          "1. **Principled Exploration**: Balance information gain with goal achievement"
+        ],
+        [
+          217,
+          "### 5.1 Information Dynamics in MCTS"
+        ],
+        [
+          219,
+          "#### 5.1.1 Information Flow Equation"
+        ],
+        [
+          221,
+          "During MCTS simulation, information flows according to:"
+        ],
+        [
+          227,
+          "- \u03c3_extract: Rate of information extraction from tree"
+        ],
+        [
+          228,
+          "- \u03c3_dissipate: Rate of information loss (forgetting, approximation)"
+        ],
+        [
+          230,
+          "#### 5.1.2 Entropy Production"
+        ]
+      ],
+      "lines": 614,
+      "member": "mcts_study/thermodynamic-mcts-research-proposal_4.md",
+      "relevant_line_count": 74,
+      "sha256": "9ab2ef483470accd2b6831fc622b788e266c2d18ee19d95840268249dba75c32"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Thermodynamically-Efficient MCTS: Practical Development Guide v2.0"
+        ],
+        [
+          9,
+          "6. [Validation Framework](#validation-framework)"
+        ],
+        [
+          18,
+          "This guide provides a **practical, incremental** implementation path for Thermodynamically-Efficient Monte Carlo Tree Search (TAI-MCTS), which reduces computational requirements by 30-50% while maintaining playing strength."
+        ],
+        [
+          21,
+          "TAI-MCTS treats game tree search as an information extraction process that naturally exhibits nonequilibrium thermodynamic properties. By tracking and optimizing information gain per unit computation, we achieve superior efficiency."
+        ],
+        [
+          24,
+          "- **Start Simple**: MVP with just information-theoretic selection"
+        ],
+        [
+          26,
+          "- **Engineering Rigor**: Clear metrics aligned with thermodynamic principles"
+        ],
+        [
+          40,
+          "| **S_config(s)** | Configuration entropy | \u211d\u22650 |"
+        ],
+        [
+          41,
+          "| **H[\u03c0]** | Policy entropy | \u211d\u22650 |"
+        ],
+        [
+          43,
+          "| **\u03c3** | Entropy production rate | \u211d\u22650 |"
+        ],
+        [
+          44,
+          "| **I(X;Y)** | Mutual information | \u211d\u22650 |"
+        ],
+        [
+          45,
+          "| **T** | Exploration temperature | \u211d>0 |"
+        ],
+        [
+          56,
+          "#### Definition 2.2.2: Configuration Entropy"
+        ],
+        [
+          63,
+          "#### Definition 2.2.3: Information Gain"
+        ],
+        [
+          64,
+          "Per-simulation information extraction:"
+        ],
+        [
+          72,
+          "Active inference provides a principled framework for balancing exploration and exploitation:"
+        ],
+        [
+          82,
+          "   - Temperature T controls risk tolerance"
+        ],
+        [
+          85,
+          "   - MCTS continuously extracts information from game tree"
+        ],
+        [
+          86,
+          "   - This process produces entropy (increases total uncertainty)"
+        ],
+        [
+          87,
+          "   - Optimal search maximizes information gain rate"
+        ],
+        [
+          121,
+          "### 3.2 Phase 1: Information-Theoretic Selection (Months 2-3)"
+        ],
+        [
+          125,
+          "    \"\"\"Add information gain to selection\"\"\""
+        ],
+        [
+          135,
+          "        # Information gain bonus"
+        ],
+        [
+          139,
+          "            h_current = self._policy_entropy(node)"
+        ],
+        [
+          140,
+          "            h_expected = self._predict_future_entropy(node, action)"
+        ],
+        [
+          152,
+          "### 3.3 Phase 2: Entropy Tracking (Months 4-5)"
+        ],
+        [
+          155,
+          "class EntropyMCTS(InfoMCTS):"
+        ],
+        [
+          156,
+          "    \"\"\"Add lightweight entropy tracking\"\"\""
+        ],
+        [
+          160,
+          "        self.entropy_window = deque(maxlen=100)"
+        ],
+        [
+          162,
+          "    def _track_entropy(self, trajectory):"
+        ],
+        [
+          166,
+          "            s_config = self._fast_config_entropy(root.state)"
+        ],
+        [
+          167,
+          "            h_policy = self._policy_entropy(root)"
+        ],
+        [
+          169,
+          "            self.entropy_window.append({"
+        ],
+        [
+          170,
+          "                'time': len(self.entropy_window),"
+        ],
+        [
+          175,
+          "    def _fast_config_entropy(self, state):"
+        ],
+        [
+          177,
+          "        if hasattr(self, 'entropy_net'):"
+        ],
+        [
+          178,
+          "            return self.entropy_net(state)"
+        ],
+        [
+          189,
+          "- Add thermodynamic pruning"
+        ],
+        [
+          198,
+          "### 4.1 Configuration Entropy Calculator"
+        ],
+        [
+          206,
+          "class EfficientEntropyCalculator:"
+        ],
+        [
+          207,
+          "    \"\"\"Production-ready entropy computation\"\"\""
+        ],
+        [
+          230,
+          "            entropy = self.predictor(state)"
+        ],
+        [
+          234,
+          "            entropy = self._shannon_entropy(patterns)"
+        ],
+        [
+          236,
+          "        self.cache[state_hash] = entropy"
+        ],
+        [
+          237,
+          "        return entropy"
+        ],
+        [
+          248,
+          "### 4.2 Information-Theoretic Selector"
+        ]
+      ],
+      "lines": 681,
+      "member": "mcts_study/thermodynamic-mcts-guide_4.md",
+      "relevant_line_count": 87,
+      "sha256": "9d034d48283166d71f299dceba75794e8c26ffcb82a7b353a09acfa0d58ad9bb"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Information-Theoretic MCTS: Practical Development Guide"
+        ],
+        [
+          8,
+          "5. [Validation Framework](#validation)"
+        ],
+        [
+          17,
+          "This guide provides a practical implementation framework for Information-Theoretic Monte Carlo Tree Search (IT-MCTS), which aims to improve search efficiency by 10-30% through principled information gain maximization."
+        ],
+        [
+          20,
+          "Not all MCTS simulations provide equal information. By measuring and maximizing information gain per simulation, we can achieve better performance with fewer resources."
+        ],
+        [
+          29,
+          "- Not a thermodynamic system"
+        ],
+        [
+          40,
+          "### Component 1: Configuration Entropy Calculator"
+        ],
+        [
+          49,
+          "class ConfigurationEntropyCalculator:"
+        ],
+        [
+          58,
+          "        \"\"\"Compute configuration entropy for a position.\"\"\""
+        ],
+        [
+          64,
+          "        \"\"\"Actual entropy computation.\"\"\""
+        ],
+        [
+          78,
+          "        # Compute Shannon entropy"
+        ],
+        [
+          80,
+          "        entropy = 0.0"
+        ],
+        [
+          85,
+          "                entropy -= p * np.log2(p)"
+        ],
+        [
+          87,
+          "        return entropy"
+        ],
+        [
+          120,
+          "### Component 2: Information-Aware Selection"
+        ],
+        [
+          122,
+          "Augments UCT with information gain bonus."
+        ],
+        [
+          125,
+          "class InformationAwareSelector:"
+        ],
+        [
+          126,
+          "    \"\"\"Selects actions considering both UCT value and information gain.\"\"\""
+        ],
+        [
+          131,
+          "        self.entropy_calc = ConfigurationEntropyCalculator()"
+        ],
+        [
+          134,
+          "        \"\"\"Select action using information-augmented UCT.\"\"\""
+        ],
+        [
+          140,
+          "        parent_entropy = self.entropy_calc.compute(node.state)"
+        ],
+        [
+          156,
+          "            # Information gain component (simplified but effective)"
+        ],
+        [
+          157,
+          "            info_gain = self._estimate_info_gain(node, action, parent_entropy)"
+        ],
+        [
+          168,
+          "    def _estimate_info_gain(self, node, action, parent_entropy):"
+        ],
+        [
+          169,
+          "        \"\"\"Estimate information gain from selecting this action.\"\"\""
+        ],
+        [
+          173,
+          "            # Unexplored nodes have high information potential"
+        ],
+        [
+          176,
+          "        # Simple but effective: information gain correlates with:"
+        ],
+        [
+          177,
+          "        # 1. Entropy gradient (complexity change)"
+        ],
+        [
+          181,
+          "        # Entropy gradient"
+        ],
+        [
+          182,
+          "        child_entropy = self.entropy_calc.compute(child.state)"
+        ],
+        [
+          183,
+          "        entropy_gradient = abs(child_entropy - parent_entropy)"
+        ],
+        [
+          196,
+          "        info_gain = 0.3 * entropy_gradient + 0.5 * uncertainty + 0.2 * visit_ratio"
+        ],
+        [
+          203,
+          "Dynamically adjusts information bonus based on position complexity and game phase."
+        ],
+        [
+          212,
+          "            'opening': {'entropy_range': (0, 3), 'optimal_lambda': 0.05},"
+        ],
+        [
+          213,
+          "            'midgame': {'entropy_range': (3, 7), 'optimal_lambda': 0.15},"
+        ],
+        [
+          214,
+          "            'endgame': {'entropy_range': (7, 10), 'optimal_lambda': 0.08}"
+        ],
+        [
+          219,
+          "        entropy = ConfigurationEntropyCalculator().compute(position)"
+        ],
+        [
+          222,
+          "        # Low complexity: less benefit from information bonus"
+        ],
+        [
+          225,
+          "        if entropy < 3.0:"
+        ],
+        [
+          227,
+          "        elif entropy < 5.0:"
+        ],
+        [
+          229,
+          "        elif entropy < 7.0:"
+        ],
+        [
+          233,
+          "            # Reduce information bonus to avoid missing tactics"
+        ],
+        [
+          239,
+          "            'entropy': ConfigurationEntropyCalculator().compute(position),"
+        ],
+        [
+          250,
+          "        # Group by entropy ranges"
+        ],
+        [
+          251,
+          "        entropy_buckets = defaultdict(list)"
+        ],
+        [
+          254,
+          "            bucket = int(record['entropy'])"
+        ]
+      ],
+      "lines": 832,
+      "member": "mcts_study/thermodynamic-mcts-guide_2.md",
+      "relevant_line_count": 97,
+      "sha256": "1b7738fa1542d9af25f226fd53db85985a64819ae4c7f99f495a11d0c08f7265"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Thermodynamic Active Inference in Monte Carlo Tree Search: A Research Proposal"
+        ],
+        [
+          9,
+          "5. [Mathematical Framework](#mathematical-framework)"
+        ],
+        [
+          23,
+          "Can we dramatically reduce the computational requirements of Monte Carlo Tree Search (MCTS) by 50-80% while maintaining playing strength, by treating game tree exploration as a nonequilibrium thermodynamic process governed by active inference principles?"
+        ],
+        [
+          26,
+          "We propose **Thermodynamic Active Inference MCTS (TAI-MCTS)**, which unifies three theoretical frameworks:"
+        ],
+        [
+          27,
+          "1. **Nonequilibrium Thermodynamics**: Game positions have measurable entropy; search produces entropy"
+        ],
+        [
+          29,
+          "3. **Information Theory**: Each simulation should maximize information gain per unit computation"
+        ],
+        [
+          32,
+          "1. MCTS exhibits thermodynamic properties with measurable entropy production"
+        ],
+        [
+          33,
+          "2. Optimal search strategies maximize entropy production rate under resource constraints"
+        ],
+        [
+          34,
+          "3. Active inference provides the mathematical framework for unifying perception (evaluation) and action (move selection)"
+        ],
+        [
+          53,
+          "- Cognitive resources are metabolically constrained (thermodynamics)"
+        ],
+        [
+          58,
+          "- Information content of different paths"
+        ],
+        [
+          60,
+          "- Thermodynamic constraints on computation"
+        ],
+        [
+          66,
+          "1. **Scale Issues**: We show thermodynamic behavior emerges even in finite systems through modern stochastic thermodynamics"
+        ],
+        [
+          67,
+          "2. **Energy Function**: We construct effective Hamiltonians using information-theoretic principles"
+        ],
+        [
+          69,
+          "4. **Principle Selection**: We empirically test multiple entropy production principles rather than assuming one"
+        ],
+        [
+          71,
+          "By addressing these challenges rigorously, we establish a solid foundation for applying thermodynamic principles to game AI."
+        ],
+        [
+          79,
+          "#### Foundational Work"
+        ],
+        [
+          82,
+          "- **Fields et al. (2024)**: Thermodynamic cost of active inference"
+        ],
+        [
+          90,
+          "### 3.2 MCTS and Information Theory"
+        ],
+        [
+          94,
+          "- **MENTS (Xiao et al., 2019)**: Maximum entropy tree search"
+        ],
+        [
+          98,
+          "These approaches don't consider thermodynamic constraints or active inference principles."
+        ],
+        [
+          100,
+          "### 3.3 Thermodynamics of Computation"
+        ],
+        [
+          103,
+          "- **Landauer's Principle**: Information erasure costs kT ln(2) energy"
+        ],
+        [
+          104,
+          "- **Stochastic Thermodynamics**: Entropy production in discrete systems"
+        ],
+        [
+          105,
+          "- **MaxEnt Production**: Systems evolve to maximize entropy production"
+        ],
+        [
+          108,
+          "No prior work applies these principles systematically to game tree search."
+        ],
+        [
+          112,
+          "Our work bridges these domains by:"
+        ],
+        [
+          115,
+          "3. Using entropy production to guide resource allocation"
+        ],
+        [
+          123,
+          "#### Definition 4.1.1 (Configuration Entropy)"
+        ],
+        [
+          124,
+          "For a game state $s$, the **configuration entropy** is:"
+        ],
+        [
+          132,
+          "#### Definition 4.1.2 (Policy Entropy)"
+        ],
+        [
+          133,
+          "For a policy $\\pi$ at state $s$, the **policy entropy** is:"
+        ],
+        [
+          140,
+          "#### Definition 4.1.3 (Thermodynamic Free Energy)"
+        ],
+        [
+          141,
+          "The **thermodynamic free energy** of a state is:"
+        ],
+        [
+          147,
+          "- $T$: Temperature (exploration parameter)"
+        ],
+        [
+          154,
+          "#### Principle 4.2.1 (Entropy Production)"
+        ],
+        [
+          155,
+          "During MCTS, total entropy production is:"
+        ],
+        [
+          160,
+          "**Physical Meaning**: Information extraction from game tree increases total entropy."
+        ],
+        [
+          168,
+          "**Cognitive Meaning**: Balance information gain with goal achievement."
+        ],
+        [
+          170,
+          "#### Principle 4.2.3 (Maximum Entropy Production)"
+        ],
+        [
+          171,
+          "Under constraints, systems evolve to maximize entropy production rate:"
+        ],
+        [
+          177,
+          "**Optimization Meaning**: Efficient search maximizes information extraction rate."
+        ],
+        [
+          193,
+          "- **Opening** = High temperature, crystallization"
+        ],
+        [
+          194,
+          "- **Midgame** = Critical temperature, maximum complexity"
+        ],
+        [
+          195,
+          "- **Endgame** = Low temperature, convergence"
+        ]
+      ],
+      "lines": 964,
+      "member": "mcts_study/thermodynamic-mcts-research-proposal_3.md",
+      "relevant_line_count": 146,
+      "sha256": "25f98f8901751e2bb3209c1554b0e0d5dbf82eee008555e5e790ba62ffe3b5f5"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Thermodynamically Efficient MCTS: Comprehensive Development Guide"
+        ],
+        [
+          5,
+          "2. [Core Mathematical Framework](#mathematical-framework)"
+        ],
+        [
+          6,
+          "3. [Component 1: Configuration Entropy Calculator](#component-1)"
+        ],
+        [
+          7,
+          "4. [Component 2: Information-Theoretic Node Selection](#component-2)"
+        ],
+        [
+          8,
+          "5. [Component 3: Entropy Production Tracker](#component-3)"
+        ],
+        [
+          10,
+          "7. [Component 5: Thermodynamic Pruning System](#component-5)"
+        ],
+        [
+          13,
+          "10. [Component 8: Discrete System Thermodynamics](#component-8)"
+        ],
+        [
+          16,
+          "13. [Testing and Validation Framework](#testing)"
+        ],
+        [
+          23,
+          "This guide provides a complete implementation blueprint for Thermodynamically Efficient Monte Carlo Tree Search (TAI-MCTS), which reduces simulation count by 50-80% while maintaining playing strength."
+        ],
+        [
+          26,
+          "TAI-MCTS treats game tree search as a nonequilibrium thermodynamic process where:"
+        ],
+        [
+          27,
+          "- **Information** is extracted from the game tree through simulations"
+        ],
+        [
+          28,
+          "- **Entropy production** measures the rate of information gain"
+        ],
+        [
+          30,
+          "- **Discrete systems** exhibit thermodynamic behavior without requiring infinite particles"
+        ],
+        [
+          33,
+          "By maximizing information gain per simulation using principles from:"
+        ],
+        [
+          36,
+          "- **Discrete H-theorem** (entropy evolution)"
+        ],
+        [
+          37,
+          "- **Alternative entropy principles** (MaxEPP/MEPP/InfoMax)"
+        ],
+        [
+          44,
+          "4. **Small system thermodynamics** validation"
+        ],
+        [
+          48,
+          "## 2. Core Mathematical Framework {#mathematical-framework}"
+        ],
+        [
+          52,
+          "#### 2.1 Configuration Entropy"
+        ],
+        [
+          64,
+          "#### 2.2 Policy Entropy"
+        ],
+        [
+          71,
+          "Combines value and entropy without requiring energy conservation:"
+        ],
+        [
+          82,
+          "#### 2.5 Entropy Production Rate"
+        ],
+        [
+          95,
+          "### Alternative Entropy Principles"
+        ],
+        [
+          97,
+          "# Entropy production principles to test"
+        ],
+        [
+          98,
+          "ENTROPY_PRINCIPLES = {"
+        ],
+        [
+          99,
+          "    'MaxEPP': lambda \u03c3: -\u03c3,  # Maximize entropy production"
+        ],
+        [
+          101,
+          "    'InfoMax': lambda I: -I,  # Maximize information"
+        ],
+        [
+          108,
+          "# Thermodynamic parameters"
+        ],
+        [
+          109,
+          "DEFAULT_TEMPERATURE = 1.0"
+        ],
+        [
+          111,
+          "MIN_ENTROPY_THRESHOLD = 0.01"
+        ],
+        [
+          116,
+          "# Configuration entropy evolution parameters"
+        ],
+        [
+          128,
+          "## 3. Component 1: Configuration Entropy Calculator {#component-1}"
+        ],
+        [
+          134,
+          "Configuration entropy quantifies position disorder using pattern frequencies:"
+        ],
+        [
+          139,
+          "**Evolution Model**: Configuration entropy follows predictable trajectory:"
+        ],
+        [
+          161,
+          "#### Fast Entropy Computation with Evolution Tracking"
+        ],
+        [
+          163,
+          "FUNCTION compute_config_entropy(position, game_progress):"
+        ],
+        [
+          173,
+          "    S_3x3 = shannon_entropy(freq_3x3)"
+        ],
+        [
+          174,
+          "    S_5x5 = shannon_entropy(freq_5x5)"
+        ],
+        [
+          190,
+          "class ConfigurationEntropyCalculator:"
+        ],
+        [
+          191,
+          "    \"\"\"Computes and tracks configuration entropy evolution\"\"\""
+        ],
+        [
+          204,
+          "        self.entropy_history = []"
+        ],
+        [
+          223,
+          "        \"\"\"Default maximum entropy\"\"\""
+        ],
+        [
+          231,
+          "        \"\"\"Compute configuration entropy with evolution tracking\"\"\""
+        ],
+        [
+          236,
+          "        # Compute measured entropy"
+        ],
+        [
+          237,
+          "        s_measured = self._shannon_entropy(patterns)"
+        ]
+      ],
+      "lines": 2937,
+      "member": "mcts_study/thermodynamic-mcts-guide_3.md",
+      "relevant_line_count": 397,
+      "sha256": "2fa7fa85d45c448933bc39f2bffb58fd7ca3159aaeeb710654765ecec1cf7c97"
+    },
+    {
+      "excerpts": [
+        [
+          2,
+          "## Path Integral Formulation with Discrete Information Time"
+        ],
+        [
+          6,
+          "2. [Discrete Time Framework](#discrete-time-framework)"
+        ],
+        [
+          15,
+          "This document establishes the rigorous mathematical foundations for quantum-enhanced MCTS based on path integral formulation and discrete information time. The key insight is that MCTS naturally exhibits quantum-like phenomena when viewed through the lens of information theory, with neural network priors acting as an external field in the quantum framework."
+        ],
+        [
+          18,
+          "- Information time \u03c4(N) = log(N+2) captures the logarithmic nature of information gain"
+        ],
+        [
+          20,
+          "- Neural network priors enter as external field, not subject to quantum corrections"
+        ],
+        [
+          24,
+          "## Discrete Time Framework"
+        ],
+        [
+          26,
+          "### Information Time"
+        ],
+        [
+          28,
+          "MCTS operates in discrete simulation steps, not continuous physical time. We define information time:"
+        ],
+        [
+          35,
+          "- Information gain per simulation ~ 1/N (diminishing returns)"
+        ],
+        [
+          36,
+          "- Total information ~ log N (Shannon entropy scaling)"
+        ],
+        [
+          49,
+          "- Temperature annealing"
+        ],
+        [
+          52,
+          "### Temperature Annealing"
+        ],
+        [
+          54,
+          "Temperature decreases with information time:"
+        ],
+        [
+          61,
+          "- High temperature (exploration) early: T(1) = T\u2080/log(3)"
+        ],
+        [
+          62,
+          "- Low temperature (exploitation) late: T \u2192 0 as N \u2192 \u221e"
+        ],
+        [
+          77,
+          "- P(a|s): Neural network prior (external guidance)"
+        ],
+        [
+          103,
+          "- **Prior field**: \u03c0(s,a) = log P(a|s) - external field from neural network"
+        ],
+        [
+          105,
+          "The prior field is classical (no quantum corrections) because it's determined externally by the trained network."
+        ],
+        [
+          165,
+          "- Information accumulation \u2192 power-law scaling"
+        ],
+        [
+          172,
+          "- Encode classical information"
+        ],
+        [
+          199,
+          "- Neural network priors shift critical points"
+        ],
+        [
+          233,
+          "### Information-Theoretic View"
+        ],
+        [
+          235,
+          "1. **Time as Information**: \u03c4 = log(N+2) measures accumulated information"
+        ],
+        [
+          237,
+          "3. **Priors as Beliefs**: Neural network encodes learned beliefs"
+        ],
+        [
+          252,
+          "The framework reveals how intelligence emerges:"
+        ],
+        [
+          254,
+          "2. **Learning**: Neural network encodes successful patterns"
+        ],
+        [
+          266,
+          "The power comes from recognizing that tree search naturally exhibits quantum-like interference and decoherence when viewed through information time, allowing us to apply powerful mathematical tools from quantum theory to optimize classical computation."
+        ]
+      ],
+      "lines": 266,
+      "member": "mcts_study/v2.0/quantum-theory-foundations-v2.md",
+      "relevant_line_count": 27,
+      "sha256": "9d884f6052227def6dee3736fb2094c31dd9081d47c9d6c8db0120eedd16b3d3"
+    },
+    {
+      "excerpts": [
+        [
+          6,
+          "2. [Discrete Time Framework](#discrete-time-framework)"
+        ],
+        [
+          12,
+          "8. [Complete Mathematical Framework](#complete-mathematical-framework)"
+        ],
+        [
+          16,
+          "This document provides the complete mathematical foundations for MCTS as a quantum field theory with discrete time evolution. The key insight is that MCTS admits an exact mapping to a field theory where visit counts and neural network priors combine in a path integral formulation."
+        ],
+        [
+          21,
+          "1. **Information time**: \u03c4(N) = log(N+2) capturing logarithmic information gain"
+        ],
+        [
+          33,
+          "## Discrete Time Framework"
+        ],
+        [
+          35,
+          "### 2.1 Information-Theoretic Time"
+        ],
+        [
+          37,
+          "**Definition 2.1** (Information Time):"
+        ],
+        [
+          43,
+          "Information time measures the total information accumulated through MCTS simulations. Each simulation provides information proportional to 1/N (diminishing returns), so total information scales logarithmically. The +2 offset ensures \u03c4(0) = log(2) > 0, representing initial uncertainty between at least two choices."
+        ],
+        [
+          62,
+          "The factor (N+2) shows that \"time moves faster\" in information space as N increases. Early simulations (small N) correspond to large information time steps, while later simulations (large N) correspond to tiny increments in information time."
+        ],
+        [
+          64,
+          "### 2.2 Temperature Dynamics"
+        ],
+        [
+          66,
+          "**Definition 2.2** (Temperature Schedule):"
+        ],
+        [
+          72,
+          "Temperature controls the exploration-exploitation tradeoff. High temperature (early in search) means high entropy and broad exploration. As information accumulates (\u03c4 increases), temperature decreases, leading to focused exploitation of promising regions."
+        ],
+        [
+          74,
+          "**Theorem 2.2** (Temperature Limits):"
+        ],
+        [
+          76,
+          "- lim\u2099\u2192\u221e T(N) = 0 (zero temperature)"
+        ],
+        [
+          84,
+          "The finite initial temperature prevents infinite exploration at start. The zero-temperature limit ensures eventual convergence to optimal play. The 1/log(N) decay is slower than exponential but faster than power law, providing balanced annealing."
+        ],
+        [
+          98,
+          "The evolution operator propagates the quantum state from simulation N to N+1. The Hamiltonian H(N) encodes the current value estimates and prior beliefs. The time step \u0394\u03c4(N) shrinks as N increases, reflecting diminishing information gain per simulation."
+        ],
+        [
+          140,
+          "The action measures the \"cost\" of a path. The visit term -log N is the surprisal (information content) of choosing rarely-visited actions. The prior term -\u03bb log P represents the influence of learned knowledge from neural networks. Paths with high visits and high prior probability have low action (are favored)."
+        ],
+        [
+          157,
+          "PUCT implements a Boltzmann distribution over paths where the \"energy\" combines visit frequency (kinetic term) and neural network guidance (potential term). Temperature controls the sharpness of this distribution."
+        ],
+        [
+          190,
+          "5. Residual Gaussian fluctuations give temperature T \u25a1"
+        ],
+        [
+          270,
+          "The prior field is \"frozen\"\u2014it comes from a pre-trained neural network and doesn't fluctuate during MCTS. Only the visit field \u03c6 has quantum dynamics. This separation is crucial for maintaining neural network guidance while adding quantum exploration."
+        ],
+        [
+          334,
+          "   - Pure neural network guidance"
+        ],
+        [
+          345,
+          "- **Prior-dominated**: Blind trust in neural network"
+        ],
+        [
+          347,
+          "The system flows toward Wilson-Fisher point, explaining why MCTS works well."
+        ],
+        [
+          368,
+          "- Base value \u221a(2 log b) comes from information theory (channel capacity)"
+        ],
+        [
+          399,
+          "The order parameter quantifies how well MCTS has learned to trust the neural network:"
+        ],
+        [
+          421,
+          "The neural network prior shifts critical points by factors (1+\u03bb/2\u03c0) and (1+\u03bb/\u03c0)."
+        ],
+        [
+          428,
+          "5. Prior field shifts effective temperature: T_eff = T/(1 + \u03bb/(2\u03c0)) \u25a1"
+        ],
+        [
+          449,
+          "1. Work in d = 4-\u03b5 dimensions where theory is perturbative"
+        ],
+        [
+          456,
+          "- **\u03bd** (correlation length): How far information propagates in tree"
+        ],
+        [
+          485,
+          "This explains why MCTS works similarly across different games\u2014near criticality, the behavior is universal. Only a few parameters (b, c_puct, \u03bb) matter, not game-specific details."
+        ],
+        [
+          490,
+          "The redundancy of information about optimal action a* is:"
+        ],
+        [
+          497,
+          "- I(F;a*): Mutual information between fragment and optimal action"
+        ],
+        [
+          498,
+          "- H(a*): Entropy of optimal action distribution"
+        ],
+        [
+          504,
+          "- Information about good moves is copied redundantly across fragments"
+        ],
+        [
+          518,
+          "3. Information content: I(F;a*) ~ k/\u221aN (from correlation decay)"
+        ],
+        [
+          526,
+          "- Late (large N): Lower redundancy, information more distributed"
+        ],
+        [
+          529,
+          "**Definition 7.3** (Mutual Information Plateau):"
+        ],
+        [
+          530,
+          "The mutual information I(F;a*) exhibits a plateau structure:"
+        ],
+        [
+          541,
+          "- Small fragments: Linear information gain"
+        ],
+        [
+          542,
+          "- Beyond plateau: Complete information about optimal action"
+        ],
+        [
+          592,
+          "- Results from discrete information time structure"
+        ],
+        [
+          653,
+          "Both limits coincide, ensuring consistency of the framework."
+        ],
+        [
+          665,
+          "- Higher temperature T\u2080 speeds up decoherence"
+        ],
+        [
+          667,
+          "## Complete Mathematical Framework"
+        ],
+        [
+          705,
+          "- Large G: Strong correlation, information propagates efficiently"
+        ]
+      ],
+      "lines": 821,
+      "member": "mcts_study/v2.0/qft-mcts-math-foundations-v2.md",
+      "relevant_line_count": 54,
+      "sha256": "8d3e75ea26d73364dd902e51230b4633f0fba4575238a1ca592d646e6d4df307"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Quantum-Inspired Monte Carlo Tree Search: Comprehensive Theoretical Framework"
+        ],
+        [
+          6,
+          "This document presents the complete theoretical development of a quantum and statistical field theory interpretation of Monte Carlo Tree Search (MCTS), as evolved through rigorous mathematical analysis and critical refinement. The framework emerged from recognizing that MCTS, despite being designed as a heuristic algorithm, naturally implements fundamental principles from physics."
+        ],
+        [
+          9,
+          "The theoretical framework underwent several critical refinements:"
+        ],
+        [
+          15,
+          "**Second Refinement**: Identification of emergent temperature parameter \u03b2(k) that controls exploration-exploitation"
+        ],
+        [
+          19,
+          "**Final Framework**: MCTS as a non-equilibrium open quantum system undergoing decoherence"
+        ],
+        [
+          23,
+          "1. A finite-temperature path integral on a discrete, directed acyclic graph"
+        ],
+        [
+          26,
+          "4. A Quantum Darwinism process where classical decisions emerge through information redundancy"
+        ],
+        [
+          27,
+          "5. A non-equilibrium thermodynamic process obeying fluctuation theorems"
+        ],
+        [
+          33,
+          "- Temperature \u03b2 is emergent, not prescribed"
+        ],
+        [
+          34,
+          "- The system is open, with the neural network acting as environment"
+        ],
+        [
+          37,
+          "## 2. Development of the Mathematical Framework"
+        ],
+        [
+          104,
+          "This is precisely the Boltzmann weight at temperature T=1."
+        ],
+        [
+          120,
+          "1. Consider softmax selection with inverse temperature $\\beta$: $P(a|s) = \\frac{e^{\\beta \\cdot \\text{Score}(s,a)}}{\\sum_b e^{\\beta \\cdot \\text{Score}(s,b)}}$"
+        ],
+        [
+          142,
+          "- $\\vec{P}_p$ is the neural network prior distribution"
+        ],
+        [
+          144,
+          "**Physical Intuition**: This information-theoretic term penalizes deviation from the prior, analogous to a restoring force in physics."
+        ],
+        [
+          160,
+          "**Resolution**: The neural network, noise sources, and simulation outcomes constitute an \"environment\" that drives the system dynamics."
+        ],
+        [
+          208,
+          "### 4.5 Derivation of Thermodynamic Equilibrium"
+        ],
+        [
+          225,
+          "**Key Result**: The effective temperature is not input but emerges from:"
+        ],
+        [
+          228,
+          "### 4.6 Connection to Measured Temperature"
+        ],
+        [
+          230,
+          "**Theorem 4.2 (Temperature Correspondence)**:"
+        ],
+        [
+          231,
+          "The \u03b2 appearing in the Gibbs state equals the measured temperature:"
+        ],
+        [
+          323,
+          "This maps microscopic (leaf) information to macroscopic (root) scales."
+        ],
+        [
+          390,
+          "**Critical Observation**: The flow is irreversible\u2014information flows from leaves to root but not vice versa, making this a non-equilibrium RG."
+        ],
+        [
+          398,
+          "**Answer**: Through Quantum Darwinism\u2014the environment (simulations) redundantly encodes information about pointer states (best moves)."
+        ],
+        [
+          412,
+          "where I is mutual information and H is entropy."
+        ],
+        [
+          414,
+          "**Theorem 7.1 (Information Redundancy in MCTS)**:"
+        ],
+        [
+          422,
+          "4. Information about best move is redundantly stored \u25a1"
+        ],
+        [
+          427,
+          "The von Neumann entropy quantifies superposition:"
+        ],
+        [
+          431,
+          "The entropy follows:"
+        ],
+        [
+          435,
+          "- $S_0$: Initial entropy"
+        ],
+        [
+          437,
+          "- $S_{\\infty}$: Residual entropy"
+        ],
+        [
+          450,
+          "1. High prior P(a) (network support)"
+        ],
+        [
+          463,
+          "A sudden drop in policy entropy:"
+        ],
+        [
+          466,
+          "**Physical Analogy**: First-order phase transition with latent heat."
+        ],
+        [
+          472,
+          "4. Entropy drops discontinuously"
+        ],
+        [
+          476,
+          "def detect_phase_transitions(entropy_trajectory):"
+        ],
+        [
+          477,
+          "    d2S = np.gradient(np.gradient(entropy_trajectory))"
+        ],
+        [
+          482,
+          "## 8. Non-Equilibrium Thermodynamics of MCTS"
+        ],
+        [
+          484,
+          "### 8.1 Thermodynamic Quantities in MCTS"
+        ],
+        [
+          489,
+          "**Definition 8.2 (Work and Heat)**:"
+        ],
+        [
+          490,
+          "- Work: $W = G(k_{final}) - G(k_{initial})$ (controlled change)"
+        ],
+        [
+          491,
+          "- Heat: $Q = \\sum_{i=1}^{N_{sim}} v_i$ (stochastic input from simulations)"
+        ],
+        [
+          505,
+          "3. Work along trajectory:"
+        ],
+        [
+          512,
+          "**Physical Significance**: Even irreversible MCTS trajectories obey universal thermodynamic relations."
+        ],
+        [
+          520,
+          "**Challenge**: Reverse protocol requires \"un-searching\"\u2014removing information."
+        ]
+      ],
+      "lines": 776,
+      "member": "mcts_study/v6.0/quantum_mcts_foundation.md",
+      "relevant_line_count": 71,
+      "sha256": "fc8bb41be8b8ec43a924d17c41a9a7528bc185a7df96a0d7da1a059d065389c6"
+    },
+    {
+      "excerpts": [
+        [
+          23,
+          "**Final Framework**: Comprehensive suite testing all theoretical predictions"
+        ],
+        [
+          73,
+          "## 2. Temperature Measurement: Complete Protocol"
+        ],
+        [
+          77,
+          "**Initial Challenge**: How to measure an emergent, non-prescribed temperature?"
+        ],
+        [
+          84,
+          "**Physical Quantity**: Inverse temperature \u03b2(k) characterizing exploration-exploitation balance"
+        ],
+        [
+          86,
+          "**Key Insight**: Temperature emerges from the dynamics, not prescribed:"
+        ],
+        [
+          113,
+          "def measure_temperature_comprehensive("
+        ],
+        [
+          120,
+          "    Comprehensive temperature measurement with multiple methods"
+        ],
+        [
+          190,
+          "        beta_eff, diagnostics = fit_temperature_mle("
+        ],
+        [
+          204,
+          "        ci_lower, ci_upper = bootstrap_temperature_ci("
+        ],
+        [
+          227,
+          "def fit_temperature_mle("
+        ],
+        [
+          233,
+          "    Maximum likelihood estimation of temperature with diagnostics"
+        ],
+        [
+          298,
+          "def bootstrap_temperature_ci("
+        ],
+        [
+          305,
+          "    Bootstrap confidence interval for temperature"
+        ],
+        [
+          323,
+          "        # Fit temperature to resampled data"
+        ],
+        [
+          324,
+          "        beta_boot, _ = fit_temperature_mle("
+        ],
+        [
+          347,
+          "    Multiple goodness-of-fit tests for temperature model"
+        ],
+        [
+          389,
+          "def analyze_temperature_evolution_comprehensive("
+        ],
+        [
+          395,
+          "    Comprehensive analysis of temperature dynamics"
+        ],
+        [
+          400,
+          "    3. Phase transitions in temperature"
+        ],
+        [
+          414,
+          "        # Track temperature at each snapshot"
+        ],
+        [
+          421,
+          "            # Measure temperature at scheduled points"
+        ],
+        [
+          423,
+          "                temp_data = measure_temperature_comprehensive(root, k)"
+        ],
+        [
+          427,
+          "                temp_data['entropy'] = compute_policy_entropy(root)"
+        ],
+        [
+          443,
+          "    return aggregate_temperature_results(all_results)"
+        ],
+        [
+          445,
+          "def test_temperature_predictions(results_df: pd.DataFrame) -> Dict[str, Any]:"
+        ],
+        [
+          474,
+          "    # Check if late-stage temperature stabilizes"
+        ],
+        [
+          498,
+          "   - Fixed temperature (no adaptation)"
+        ],
+        [
+          504,
+          "1. **Temperature Evolution**:"
+        ],
+        [
+          523,
+          "   - Correlated with entropy drops"
+        ],
+        [
+          535,
+          "4. **Final Form**: Temperature-dependent fluctuation awareness"
+        ],
+        [
+          561,
+          "    - Temperature-dependent fluctuation bonus"
+        ],
+        [
+          575,
+          "        self.temperature_cache = {}"
+        ],
+        [
+          588,
+          "        # Step 1: Measure or estimate temperature"
+        ],
+        [
+          589,
+          "        beta = self._get_temperature(node, k)"
+        ],
+        [
+          629,
+          "    def _get_temperature(self, node: MCTSNode, k: int) -> float:"
+        ],
+        [
+          631,
+          "        Get temperature using specified method"
+        ],
+        [
+          635,
+          "            return 1.0  # Default temperature"
+        ],
+        [
+          642,
+          "            # Cache temperature measurements"
+        ],
+        [
+          644,
+          "            if cache_key in self.temperature_cache:"
+        ],
+        [
+          645,
+          "                return self.temperature_cache[cache_key]"
+        ],
+        [
+          647,
+          "            # Measure temperature"
+        ],
+        [
+          648,
+          "            temp_data = measure_temperature_comprehensive(node, k)"
+        ],
+        [
+          656,
+          "            self.temperature_cache[cache_key] = beta"
+        ],
+        [
+          700,
+          "            info: Dictionary with diagnostic information"
+        ],
+        [
+          818,
+          "            self.temperature_cache.clear()"
+        ]
+      ],
+      "lines": 2497,
+      "member": "mcts_study/v6.0/quantum_mcts_validation.md",
+      "relevant_line_count": 154,
+      "sha256": "8f7a2ac7217fb661dbce199ff9de2f7bdb29e98d0d3eee1beabbcdb018766205"
+    },
+    {
+      "excerpts": [
+        [
+          1,
+          "# Comprehensive Mathematical Documentation of Quantum-MCTS Visualization Framework"
+        ],
+        [
+          5,
+          "This document provides rigorous mathematical definitions, explicit computational procedures, and physical intuitions for all variables visualized in the quantum-inspired Monte Carlo Tree Search (Q-MCTS) framework. Each physics variable is extracted from authentic MCTS tree dynamics using concrete algorithms detailed herein."
+        ],
+        [
+          15,
+          "5. [Thermodynamic Variables](#5-thermodynamic-variables)"
+        ],
+        [
+          16,
+          "6. [Information Theory Measures](#6-information-theory-measures)"
+        ],
+        [
+          20,
+          "10. [Non-Equilibrium Thermodynamics](#10-non-equilibrium-thermodynamics)"
+        ],
+        [
+          29,
+          "The quantum-MCTS framework extracts physics variables from the following raw MCTS data:"
+        ],
+        [
+          40,
+          "            'policy_entropy': 2.45,                 # Policy distribution entropy"
+        ],
+        [
+          136,
+          "### 2.2 System Temperatures"
+        ],
+        [
+          142,
+          "def compute_temperatures(q_values, tree_snapshots):"
+        ],
+        [
+          144,
+          "    Extract temperature schedule from Q-value fluctuations"
+        ],
+        [
+          147,
+          "    - High Q-value variance \u2192 high temperature (exploration)"
+        ],
+        [
+          148,
+          "    - Low Q-value variance \u2192 low temperature (exploitation)"
+        ],
+        [
+          152,
+          "    temp_base = max(0.1, q_std)  # Minimum temperature threshold"
+        ],
+        [
+          154,
+          "    # Step 2: Generate temperature range"
+        ],
+        [
+          157,
+          "    temperatures = np.linspace(temp_min, temp_max, 20)"
+        ],
+        [
+          159,
+          "    # Step 3: Apply information time scaling"
+        ],
+        [
+          162,
+          "        tau = np.log(N_total + 2)  # Information time"
+        ],
+        [
+          163,
+          "        temperatures[i] *= 1.0 / tau  # Annealing schedule"
+        ],
+        [
+          165,
+          "    return temperatures"
+        ],
+        [
+          171,
+          "temperatures = [0.032, 0.064, ..., 3.2] (20 values)"
+        ],
+        [
+          174,
+          "### 2.3 Von Neumann Entropy"
+        ],
+        [
+          180,
+          "def compute_von_neumann_entropy(visit_counts):"
+        ],
+        [
+          182,
+          "    Compute quantum information entropy from visit distribution"
+        ],
+        [
+          185,
+          "    - Uniform visits \u2192 high entropy (exploration)"
+        ],
+        [
+          186,
+          "    - Concentrated visits \u2192 low entropy (exploitation)"
+        ],
+        [
+          195,
+          "    # Step 3: Compute Shannon entropy (quantum analog)"
+        ],
+        [
+          196,
+          "    entropy = -np.sum(probs * np.log(probs + 1e-10))  # Regularization"
+        ],
+        [
+          198,
+          "    # Step 4: Normalize by maximum possible entropy"
+        ],
+        [
+          199,
+          "    max_entropy = np.log(len(probs))"
+        ],
+        [
+          200,
+          "    normalized_entropy = entropy / max_entropy if max_entropy > 0 else 0"
+        ],
+        [
+          202,
+          "    return entropy, normalized_entropy"
+        ],
+        [
+          207,
+          "entropy = -sum(p * log(p)) = 1.58 bits"
+        ],
+        [
+          208,
+          "max_entropy = log(6) = 1.79 bits"
+        ],
+        [
+          209,
+          "normalized = 1.58/1.79 = 0.88 (88% of maximum entropy)"
+        ],
+        [
+          212,
+          "**Physical Meaning**: High entropy indicates diverse exploration, low entropy indicates focused exploitation."
+        ],
+        [
+          246,
+          "    # Step 3: Temperature dependence"
+        ],
+        [
+          247,
+          "    for temp in temperatures:"
+        ],
+        [
+          287,
+          "def compute_susceptibility(visit_counts, temperatures):"
+        ],
+        [
+          298,
+          "    # Step 2: Susceptibility = variance / temperature"
+        ],
+        [
+          300,
+          "    for temp in temperatures:"
+        ],
+        [
+          306,
+          "    T_critical = np.mean(temperatures)"
+        ],
+        [
+          307,
+          "    for i, temp in enumerate(temperatures):"
+        ],
+        [
+          325,
+          "    Measure alignment between visits and neural network priors"
+        ],
+        [
+          339,
+          "        # Uniform priors if no neural network"
+        ],
+        [
+          363,
+          "def compute_correlation_length(correlations, temperatures, T_critical):"
+        ]
+      ],
+      "lines": 1278,
+      "member": "mcts_study/v5.0/COMPREHENSIVE_PLOT_DOCUMENTATION.md",
+      "relevant_line_count": 160,
+      "sha256": "1f9b43d4336cb47addd794c649533d11b9dcaeb77725b33d967203b70552f592"
+    }
+  ]
+}

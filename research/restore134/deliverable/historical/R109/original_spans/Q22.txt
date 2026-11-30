@@ -1,0 +1,60 @@
+551:     def create_jarzynski_animation(self, save_animation: bool = True) -> Any:
+552:         """Create animation showing Jarzynski equality convergence"""
+553:         
+554:         # Generate time-dependent Jarzynski convergence
+555:         n_frames = 100
+556:         max_trajectories = 1000
+557:         
+558:         fig, ax = plt.subplots(figsize=(10, 8))
+559:         ax.set_xlim(1, max_trajectories)
+560:         ax.set_ylim(0.5, 1.5)
+561:         ax.set_xlabel('Number of Trajectories')
+562:         ax.set_ylabel('Free Energy Estimate')
+563:         ax.set_title('Jarzynski Equality Convergence Animation')
+564:         ax.grid(True, alpha=0.3)
+565:         
+566:         # True free energy
+567:         true_delta_F = 1.0
+568:         ax.axhline(y=true_delta_F, color='red', linestyle='--', linewidth=2,
+569:                   label=f'True ΔF = {true_delta_F}')
+570:         
+571:         # Initialize plot elements
+572:         line, = ax.plot([], [], 'b-', linewidth=2, label='Jarzynski Estimate')
+573:         scatter = ax.scatter([], [], c='blue', alpha=0.6, s=20)
+574:         ax.legend()
+575:         
+576:         # Pre-generate work data
+577:         temperature = 1.0
+578:         all_work = np.random.normal(true_delta_F + 0.5, 1.0, max_trajectories)
+579:         
+580:         def animate(frame):
+581:             n_traj = int(10 + (max_trajectories - 10) * (frame / n_frames)**2)
+582:             
+583:             # Compute Jarzynski estimate up to n_traj
+584:             work_subset = all_work[:n_traj]
+585:             exp_work = np.exp(-work_subset / temperature)
+586:             cumulative_avg = np.cumsum(exp_work) / np.arange(1, len(exp_work) + 1)
+587:             jarzynski_estimates = -temperature * np.log(cumulative_avg)
+588:             
+589:             # Update line plot
+590:             n_points = np.arange(1, n_traj + 1)
+591:             line.set_data(n_points[::max(1, n_traj//100)], 
+592:                          jarzynski_estimates[::max(1, n_traj//100)])
+593:             
+594:             # Update scatter plot (show recent points)
+595:             if n_traj > 50:
+596:                 recent_n = n_points[-50:]
+597:                 recent_estimates = jarzynski_estimates[-50:]
+598:                 scatter.set_offsets(np.column_stack([recent_n, recent_estimates]))
+599:             
+600:             ax.set_title(f'Jarzynski Equality Convergence (N = {n_traj})')
+601:             
+602:             return line, scatter
+603:         
+604:         anim = FuncAnimation(fig, animate, frames=n_frames, interval=100, blit=False, repeat=True)
+605:         
+606:         if save_animation:
+607:             anim.save(self.output_dir / 'jarzynski_convergence.gif', writer='pillow', fps=10)
+608:             logger.info("Saved Jarzynski convergence animation")
+609:         
+610:         return anim

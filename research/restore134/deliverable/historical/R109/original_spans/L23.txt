@@ -1,0 +1,50 @@
+3795:     def _plot_quantum_error_correction(self, ax1, ax2, ax3):
+3796:         """Plot quantum error correction results"""
+3797:         if 'quantum_error_correction' in self.results.get('advanced_quantum', {}):
+3798:             qec_data = self.results['advanced_quantum']['quantum_error_correction']
+3799:             measurements = qec_data.get('measurements', [])
+3800:             
+3801:             if measurements:
+3802:                 # Plot 1: Error rates
+3803:                 error_rates = [m['error_rate'] for m in measurements if 'error_rate' in m]
+3804:                 if error_rates:
+3805:                     ax1.hist(error_rates, bins=20, alpha=0.7, edgecolor='black')
+3806:                     ax1.set_xlabel('Error Rate')
+3807:                     ax1.set_ylabel('Count')
+3808:                     ax1.set_title('Value Error Rate Distribution')
+3809:                     ax1.axvline(np.mean(error_rates), color='red', linestyle='--',
+3810:                                label=f'Mean: {np.mean(error_rates):.3f}')
+3811:                     ax1.legend()
+3812:                 
+3813:                 # Plot 2: Correction success vs redundancy
+3814:                 success_rates = [m['correction_success_rate'] for m in measurements if 'correction_success_rate' in m]
+3815:                 redundancy = [m['redundancy_score'] for m in measurements if 'redundancy_score' in m]
+3816:                 if success_rates and redundancy and len(success_rates) == len(redundancy):
+3817:                     ax2.scatter(redundancy, success_rates, alpha=0.6)
+3818:                     ax2.set_xlabel('Redundancy Score')
+3819:                     ax2.set_ylabel('Correction Success Rate')
+3820:                     ax2.set_title('Error Correction vs Value Redundancy')
+3821:                     ax2.set_xlim(-0.1, 1.1)
+3822:                     ax2.set_ylim(-0.1, 1.1)
+3823:                 
+3824:                 # Plot 3: Detection confidence
+3825:                 confidences = []
+3826:                 for m in measurements:
+3827:                     if 'avg_detection_confidence' in m and m['avg_detection_confidence'] > 0:
+3828:                         confidences.append(m['avg_detection_confidence'])
+3829:                 
+3830:                 if confidences:
+3831:                     ax3.hist(confidences, bins=20, alpha=0.7, edgecolor='black')
+3832:                     ax3.set_xlabel('Average Detection Confidence')
+3833:                     ax3.set_ylabel('Count')
+3834:                     ax3.set_title('Error Detection Confidence')
+3835:                 else:
+3836:                     ax3.text(0.5, 0.5, 'No errors detected', ha='center', va='center')
+3837:             else:
+3838:                 ax1.text(0.5, 0.5, 'No QEC data', ha='center', va='center')
+3839:                 ax2.text(0.5, 0.5, 'No QEC data', ha='center', va='center')
+3840:                 ax3.text(0.5, 0.5, 'No QEC data', ha='center', va='center')
+3841:         else:
+3842:             ax1.text(0.5, 0.5, 'No QEC data', ha='center', va='center')
+3843:             ax2.text(0.5, 0.5, 'No QEC data', ha='center', va='center')
+3844:             ax3.text(0.5, 0.5, 'No QEC data', ha='center', va='center')

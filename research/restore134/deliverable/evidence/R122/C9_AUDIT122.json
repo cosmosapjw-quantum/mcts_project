@@ -1,0 +1,478 @@
+{
+  "additional_inputs": {
+    "BONUS122.json": "2fffa355b283128ae37bdccc91ab07be7eb83a264da551447b250e0b2751a251",
+    "BONUS_PATHS122.npz": "d28c03f0ca2d13db812697055b95f621baaa0ee5b0f65a4caad9257378b40075",
+    "NATIVE122.json": "556364fe54808ec5775cf425fa0933c0e0cb2abf2c9962fc263d8cde75fc59e9",
+    "NATIVE_PATHS122.csv": "cd4cee94d6b0dade770ce69d245574e06f1b27601179a9c46128942198f1ae88",
+    "NATIVE_WAVES122.csv": "86bf697f0bfda82e78b96d7bc273922a80cb22df47259d67ce47c3a60250d1d7",
+    "bonus122.py": "8ea5d5d9aa05a58bcbc9739a657ba37340940d525fff6a0754f1321f055104d7",
+    "native122.py": "f2e712613f29fcabb3fe8d2a23c5c78eb972eed8a03823ca6470c2fb51c6e49d"
+  },
+  "auditor_sha256": "15b6748d2da6c12eb820517ccafd49c9203576f5c60fbe32fd9ea3bc35036329",
+  "bonus": {
+    "endpoint_coupling_violations": 0,
+    "independent_marginal_checks": [
+      {
+        "KS": 0.016462839322834544,
+        "alpha": 1,
+        "chain": "lower",
+        "exact_mean": 11.320252417206643,
+        "mean_z": 0.3194814855709732,
+        "n": 128,
+        "prior": "uniform",
+        "sample_mean": 11.3388671875
+      },
+      {
+        "KS": 0.015184318238630312,
+        "alpha": 1,
+        "chain": "upper",
+        "exact_mean": 19.2253728860252,
+        "mean_z": 0.06869908901214458,
+        "n": 128,
+        "prior": "uniform",
+        "sample_mean": 19.23046875
+      },
+      {
+        "KS": 0.01753780646704628,
+        "alpha": 1,
+        "chain": "lower",
+        "exact_mean": 9.88705486607735,
+        "mean_z": -0.09550857410185999,
+        "n": 128,
+        "prior": "cosine",
+        "sample_mean": 9.8818359375
+      },
+      {
+        "KS": 0.022284307964848593,
+        "alpha": 1,
+        "chain": "upper",
+        "exact_mean": 21.847427152940174,
+        "mean_z": -1.3300876290269361,
+        "n": 128,
+        "prior": "cosine",
+        "sample_mean": 21.7431640625
+      },
+      {
+        "KS": 0.0008841197976157122,
+        "alpha": 2,
+        "chain": "lower",
+        "exact_mean": 1.2754125375488594,
+        "mean_z": 0.06244500973746154,
+        "n": 128,
+        "prior": "uniform",
+        "sample_mean": 1.2763671875
+      },
+      {
+        "KS": 0.015893680944171984,
+        "alpha": 2,
+        "chain": "upper",
+        "exact_mean": 2.8958617963002817,
+        "mean_z": -0.440450768814538,
+        "n": 128,
+        "prior": "uniform",
+        "sample_mean": 2.8828125
+      },
+      {
+        "KS": 0.01121421665901512,
+        "alpha": 2,
+        "chain": "lower",
+        "exact_mean": 1.1560190241667243,
+        "mean_z": 1.0073632793411025,
+        "n": 128,
+        "prior": "cosine",
+        "sample_mean": 1.16796875
+      },
+      {
+        "KS": 0.018152841352492413,
+        "alpha": 2,
+        "chain": "upper",
+        "exact_mean": 3.754738227403487,
+        "mean_z": -0.3132926745426568,
+        "n": 128,
+        "prior": "cosine",
+        "sample_mean": 3.744140625
+      },
+      {
+        "KS": 0.0090286403928692,
+        "alpha": 1,
+        "chain": "lower",
+        "exact_mean": 25.620809297524865,
+        "mean_z": -0.42323417843770833,
+        "n": 512,
+        "prior": "uniform",
+        "sample_mean": 25.5830078125
+      },
+      {
+        "KS": 0.011746148321332611,
+        "alpha": 1,
+        "chain": "upper",
+        "exact_mean": 36.818089252985935,
+        "mean_z": -0.6133229588160055,
+        "n": 512,
+        "prior": "uniform",
+        "sample_mean": 36.7529296875
+      },
+      {
+        "KS": 0.02916093970322009,
+        "alpha": 1,
+        "chain": "lower",
+        "exact_mean": 23.383050522292752,
+        "mean_z": 1.1172469619195322,
+        "n": 512,
+        "prior": "cosine",
+        "sample_mean": 23.478515625
+      },
+      {
+        "KS": 0.021091880643841487,
+        "alpha": 1,
+        "chain": "upper",
+        "exact_mean": 40.27151302262104,
+        "mean_z": 0.2993333055137201,
+        "n": 512,
+        "prior": "cosine",
+        "sample_mean": 40.3046875
+      },
+      {
+        "KS": 0.004521038626537188,
+        "alpha": 2,
+        "chain": "lower",
+        "exact_mean": 1.4131086217146342,
+        "mean_z": -0.432725958773427,
+        "n": 512,
+        "prior": "uniform",
+        "sample_mean": 1.4052734375
+      },
+      {
+        "KS": 0.01253975034228709,
+        "alpha": 2,
+        "chain": "upper",
+        "exact_mean": 2.4426818327574726,
+        "mean_z": -0.43880191812923974,
+        "n": 512,
+        "prior": "uniform",
+        "sample_mean": 2.4306640625
+      },
+      {
+        "KS": 0.006453587037005493,
+        "alpha": 2,
+        "chain": "lower",
+        "exact_mean": 1.290248377105463,
+        "mean_z": 0.6106397001711067,
+        "n": 512,
+        "prior": "cosine",
+        "sample_mean": 1.2998046875
+      },
+      {
+        "KS": 0.006971829797076001,
+        "alpha": 2,
+        "chain": "upper",
+        "exact_mean": 2.877336365571696,
+        "mean_z": -0.1115377980520657,
+        "n": 512,
+        "prior": "cosine",
+        "sample_mean": 2.8740234375
+      }
+    ],
+    "max_abs_mean_z": 1.3300876290269361,
+    "max_marginal_KS": 0.02916093970322009,
+    "paths": 8192,
+    "scope": "Source inspection of frozen weights and two-uniform conditional categorical factorization; all8192 endpoint inequalities and16 exact sequential marginals checked. Every-draw2,621,440 coupling assertions are producer execution evidence, not a fresh full simulation."
+  },
+  "checks": {
+    "complete_action_words": 50550,
+    "coverage": [
+      144,
+      120,
+      15
+    ],
+    "csv_pmf_mean_max_abs": 0.0,
+    "ct_cases": 15,
+    "ct_max_abs": 1.3100631690576847e-14,
+    "edge_cases": 30,
+    "geometric_total": 122880,
+    "kernel_max_abs": 2.220446049250313e-16,
+    "kernel_rows": 252,
+    "pmf_cases": 10,
+    "pmf_max_abs": 1.6653345369377348e-16
+  },
+  "critical_uniformization": [
+    {
+      "max_abs": 1.3100631690576847e-14,
+      "poisson_remainder_bound": 0.0,
+      "rho": 0.5,
+      "tail_bound": 8.587821565343846e-190,
+      "theta": -2.0
+    },
+    {
+      "max_abs": 5.551115123125783e-17,
+      "poisson_remainder_bound": 0.0,
+      "rho": 0.5,
+      "tail_bound": 4.21326661294897e-224,
+      "theta": -1.0
+    },
+    {
+      "max_abs": 4.336808689942018e-19,
+      "poisson_remainder_bound": 0.0,
+      "rho": 0.5,
+      "tail_bound": 2.0670685128609483e-258,
+      "theta": 0.0
+    },
+    {
+      "max_abs": 3.469446951953614e-18,
+      "poisson_remainder_bound": 0.0,
+      "rho": 0.5,
+      "tail_bound": 1.0141233938838142e-292,
+      "theta": 1.0
+    },
+    {
+      "max_abs": 2.168404344971009e-19,
+      "poisson_remainder_bound": 0.0,
+      "rho": 0.5,
+      "tail_bound": 0.0,
+      "theta": 2.0
+    },
+    {
+      "max_abs": 2.7755575615628914e-15,
+      "poisson_remainder_bound": 1.1307219781431902e-294,
+      "rho": 1.0,
+      "tail_bound": 5.191019612293628e-166,
+      "theta": -2.0
+    },
+    {
+      "max_abs": 3.4416913763379853e-15,
+      "poisson_remainder_bound": 0.0,
+      "rho": 1.0,
+      "tail_bound": 2.546763396657084e-200,
+      "theta": -1.0
+    },
+    {
+      "max_abs": 5.551115123125783e-17,
+      "poisson_remainder_bound": 0.0,
+      "rho": 1.0,
+      "tail_bound": 1.2494662480549782e-234,
+      "theta": 0.0
+    },
+    {
+      "max_abs": 1.1102230246251565e-16,
+      "poisson_remainder_bound": 0.0,
+      "rho": 1.0,
+      "tail_bound": 6.129999775706655e-269,
+      "theta": 1.0
+    },
+    {
+      "max_abs": 1.3552527156068805e-20,
+      "poisson_remainder_bound": 0.0,
+      "rho": 1.0,
+      "tail_bound": 3.0074359598475695e-303,
+      "theta": 2.0
+    },
+    {
+      "max_abs": 1.5543122344752192e-15,
+      "poisson_remainder_bound": 1.333428550804471e-219,
+      "rho": 2.0,
+      "tail_bound": 3.137778819713771e-142,
+      "theta": -2.0
+    },
+    {
+      "max_abs": 5.551115123125783e-16,
+      "poisson_remainder_bound": 0.0,
+      "rho": 2.0,
+      "tail_bound": 1.5394240133340653e-176,
+      "theta": -1.0
+    },
+    {
+      "max_abs": 8.326672684688674e-16,
+      "poisson_remainder_bound": 0.0,
+      "rho": 2.0,
+      "tail_bound": 7.552560040053225e-211,
+      "theta": 0.0
+    },
+    {
+      "max_abs": 5.551115123125783e-17,
+      "poisson_remainder_bound": 0.0,
+      "rho": 2.0,
+      "tail_bound": 3.705357501541744e-245,
+      "theta": 1.0
+    },
+    {
+      "max_abs": 1.6263032587282567e-19,
+      "poisson_remainder_bound": 0.0,
+      "rho": 2.0,
+      "tail_bound": 1.8178834913485737e-279,
+      "theta": 2.0
+    }
+  ],
+  "execution": {
+    "command": "OPENBLAS_NUM_THREADS=1 python3 audit122.py",
+    "exit_code": 0,
+    "mpmath": "1.3.0",
+    "numpy": "2.4.2",
+    "observed_exit_code": 0,
+    "observed_runtime_seconds": 6.44,
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "remote_pid": 2699302,
+    "seconds": 3.229523212998174
+  },
+  "extension_seconds": 2.9279879060341045,
+  "geometric_checks": [
+    {
+      "KS": 0.0058153381509827295,
+      "alpha": 0.5,
+      "exact_mean": 69.93382908616059,
+      "exact_variance": 18.28973968308841,
+      "mean_z": 0.7571392858706667,
+      "sample_mean": 69.9696044921875
+    },
+    {
+      "KS": 0.005828816047464658,
+      "alpha": 1.0,
+      "exact_mean": 21.388387231411418,
+      "exact_variance": 6.632989027294218,
+      "mean_z": -0.642066370608561,
+      "sample_mean": 21.3701171875
+    },
+    {
+      "KS": 0.0021056015400114647,
+      "alpha": 1.5,
+      "exact_mean": 5.897819115119926,
+      "exact_variance": 1.8794345373775203,
+      "mean_z": -0.515257831061473,
+      "sample_mean": 5.8900146484375
+    },
+    {
+      "KS": 0.0037327166259520927,
+      "alpha": 2.0,
+      "exact_mean": 1.7983330950342018,
+      "exact_variance": 0.5392188888053137,
+      "mean_z": 0.6026737988536227,
+      "sample_mean": 1.80322265625
+    },
+    {
+      "KS": 0.0017723285319352078,
+      "alpha": 2.5,
+      "exact_mean": 1.0610529974364336,
+      "exact_variance": 0.05920032083385497,
+      "mean_z": -0.6423643202837845,
+      "sample_mean": 1.059326171875
+    }
+  ],
+  "inputs": {
+    "CONTROL122.json": "f3f525c35d574134eb1ab5d81d35ae030add688fdf6b40df990e78203d63603a",
+    "CONTROL_CASES122.csv": "5befd1018150226d53fb0933c49ba620394a8f7f35e8d255e294de7af65a8858",
+    "CONTROL_DISTRIBUTIONS122.npz": "57e3ad5ffefc31bf8b8f9a1eee9b8b5af383f218bb4db2030930a77f5d6fa73b",
+    "GEOMETRIC_CASES122.csv": "ca704b4bf6b93452a1a8bd7b905782b17f25883f49057b6b380fee519e46e866",
+    "GEOMETRIC_SAMPLES122.npz": "99bbe622e2495ea869e3485f1cad1fefc3ace31e381d3ba106df272bce087f78",
+    "HITTING_MOMENTS122.csv": "d674868b6e9e891c7a36f15289d3d4892f1eac6d81e1c48af4ba48459d3e411f",
+    "REGISTRATION.json": "24bb5367646fb31b7e2b469a02cd98cacaedd084ac6a8d25b95f0d3071bc1cfd",
+    "THEORY_REGISTERED122.md": "828420f2da6e2764efbf7f3076450f097f559780eb1dc4cdef2761b4223d3193",
+    "control122.py": "9ff97369b7897d8b225fab0f170ec0db023bd565baa2ea465cec910051b5ab3f"
+  },
+  "native": {
+    "csv_bracket_sum_error": 0.0,
+    "csv_events": 66240,
+    "csv_expected_sum_error": 0.0,
+    "csv_histories": 240,
+    "csv_waves": 17040,
+    "positive_pair_factorial2_max_abs": 8.881784197001252e-15,
+    "positive_pair_mean_max_abs": 1.3322676295501878e-15,
+    "positive_pair_variance_max_abs": 1.6889267762110194e-14,
+    "raw_checks": [
+      {
+        "id": "9063c43dd72774521a55359e",
+        "path": "mqft_restore116_20261129/data/L13/base/9063c43dd72774521a55359e.jsonl.gz",
+        "sha256": "20cf4d2ac3ee0bd16a968efa9deece980fd3a88aa90107de3bfe518f2581fb7f"
+      },
+      {
+        "id": "bc7adf59273b2adb36f4daf9",
+        "path": "mqft_restore116_20261129/data/L13/base/bc7adf59273b2adb36f4daf9.jsonl.gz",
+        "sha256": "4915763d0f341f726f67e6692c7a461bec20462cd0e391444f5cf913ef2bc42a"
+      },
+      {
+        "id": "5dcf8675f7da7fba98bfb0ca",
+        "path": "mqft_restore116_20261129/data/L13/base/5dcf8675f7da7fba98bfb0ca.jsonl.gz",
+        "sha256": "8fcae7f58115998b71d0ac06a56b943bf3257a0105f10a402fb88164c5534e01"
+      },
+      {
+        "id": "aa36996b2a65e0361198c86b",
+        "path": "mqft_restore116_20261129/data/L15/base/aa36996b2a65e0361198c86b.jsonl.gz",
+        "sha256": "6dbed01768608a47051295db5c2c18d8bf109200d3bbceac8ab262f50bf89637"
+      },
+      {
+        "id": "57e5b6037ef242db87020495",
+        "path": "mqft_restore116_20261129/data/L15/base/57e5b6037ef242db87020495.jsonl.gz",
+        "sha256": "6683808220cd09e5e53830ad411b0d8205e57fa8ed9ceb861fbeacc27b2a75ea"
+      },
+      {
+        "id": "ea8f94117dfcdfa313c0c11e",
+        "path": "mqft_restore116_20261129/data/L15/base/ea8f94117dfcdfa313c0c11e.jsonl.gz",
+        "sha256": "3f4585e43740b992eff05754bd5cf024b3d5a54e9bb8f586334193f0f6ef2232"
+      },
+      {
+        "id": "737093bd5a0a10ea785d1e61",
+        "path": "mqft_restore116_20261129/data/L17/base/737093bd5a0a10ea785d1e61.jsonl.gz",
+        "sha256": "a4d0fd9d212db149c1ff87df3cbff25ed26719b8914dcc74daee518bfc5002ff"
+      },
+      {
+        "id": "bc4e43a6ee4c328bc1208772",
+        "path": "mqft_restore116_20261129/data/L17/base/bc4e43a6ee4c328bc1208772.jsonl.gz",
+        "sha256": "fa892dbed5a3ffdfc8b3a08fb534095ba370a4b37d94c94d91f0da089e5688e0"
+      },
+      {
+        "id": "4ed6ac27e78dd07818ea29c1",
+        "path": "mqft_restore116_20261129/data/L17/base/4ed6ac27e78dd07818ea29c1.jsonl.gz",
+        "sha256": "d97d6049780656a1ccf42b35c96edae0ae086c8fc1b83bb4f7c29e7a58bee761"
+      },
+      {
+        "id": "e7103010841761e45bd10782",
+        "path": "mqft_restore116_20261129/data/L19/base/e7103010841761e45bd10782.jsonl.gz",
+        "sha256": "4e7552c8739294e34fbc7e471bddfb9a305a335630932435b0291a58e9369012"
+      },
+      {
+        "id": "1030851a52256847ee2776a8",
+        "path": "mqft_restore116_20261129/data/L19/base/1030851a52256847ee2776a8.jsonl.gz",
+        "sha256": "261aa5d5a2dc9f3f54efe8373f7bc28d6a70eaa2086da4bc2422c051e32f8011"
+      },
+      {
+        "id": "30e9732591173533ff0e4ca8",
+        "path": "mqft_restore116_20261129/data/L19/base/30e9732591173533ff0e4ca8.jsonl.gz",
+        "sha256": "212d5d8c7b24316cc24a30ecaafadf30d207c5f903319539bf06bf9d3d84f300"
+      },
+      {
+        "id": "9994c0a242ffb22ae39b6fb9",
+        "path": "mqft_restore116_20261129/data/L21/base/9994c0a242ffb22ae39b6fb9.jsonl.gz",
+        "sha256": "a7f33fe604c6885615b9952794928f15f6aa67433e75c4bbbdc1c7fd07848024"
+      },
+      {
+        "id": "cf63852cab09349d29c063fa",
+        "path": "mqft_restore116_20261129/data/L21/base/cf63852cab09349d29c063fa.jsonl.gz",
+        "sha256": "422a5bbdd581e8620cf2e7e6fe04c4084f7299d3c8164137e7c24d5c275afc74"
+      },
+      {
+        "id": "12fbfb3dfc48bf187599257a",
+        "path": "mqft_restore116_20261129/data/L21/base/12fbfb3dfc48bf187599257a.jsonl.gz",
+        "sha256": "168bf6eb64651428a62475f8bfe294f3fa6791a66c1e0bd4105aa23aacc985a8"
+      }
+    ],
+    "raw_histories_reopened": 15,
+    "raw_probability_max_abs": 0.0,
+    "scope": "Fresh rehash/read of15 original selected histories;20 registered waves; independent positive multinomial pair-hit formula. Full240-history replay is producer verification reused, not repeated.",
+    "selected_waves": 20,
+    "toy_cases": 24,
+    "toy_max_abs": 9.43689570931383e-16,
+    "unordered_pair_terms": 702391
+  },
+  "repairs_verified": [
+    "birth_pmf truncates discovery increment at n for small n",
+    "mesoscopic asymptotic target omitted outside genuine 0<alpha<2 scaling"
+  ],
+  "reviewer": "/root/limit_reviewer",
+  "reviewer_repair": "Initial 80-digit reference uniformization check incorrectly required rounded1-sum(weights) nonnegative. Fixed by bounding analytic omitted Poisson tail and allowing rounding-sign of the residual; production results unchanged.",
+  "scope": "One bounded independent C9 pass for control, native diagnostics and diffuse-prior control; no native physical/spatial-critical certification.",
+  "skill_context_used": [
+    "physmath-research-loop 1.3.0 CODING_LOOP.md C9",
+    "POLICY_INTEGRATION.md",
+    "mathbox proof-audit"
+  ],
+  "status": "PASS_SCOPED_C9"
+}

@@ -1,13 +1,16 @@
 {
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
+  "active_scope": "ORIGINAL_OUTPUT_REPRODUCTION_CLOSURE",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
+  "artifact_phase_closed": true,
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE133.json",
-  "current_atlas_overlay": "mqft_restore133_20261130/ATLAS_SUPPLEMENT133.html",
+  "convergence_ledger": "CONVERGENCE134.json",
+  "current_atlas_overlay": "mqft_restore134_20261130/deliverable/index.html",
+  "current_canonical_atlas": "mqft_restore134_20261130/deliverable/index.html",
   "current_original_physical_obligations": {
-    "artifact": "mqft_restore133_20261130/SCIENCE_OBLIGATIONS133.json",
+    "artifact": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
     "count": 12,
-    "sha256": "d9f5b0302f9873001c6af953a36cb008c9e00f6cfb3a856f2414a14b02a5941e"
+    "sha256": "b592ef2b770747b53de6708507b673d0cf8997e1d02cca0abfe91c39eb6b5bca"
   },
   "current_remaining_artifact_ids": [],
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
@@ -65,8 +68,8 @@
       "to": "X-TRAIN"
     }
   ],
-  "entry": "REPLAN-04.C",
-  "execution_update": "RESTORE39: source-preserving Quartz Rust + Python package migration; 4 parallel schedules + serial; Rapfi external adapter; original-target catalog. Software fixtures only, new empirical data NOT_RUN. Previous science statuses retained.",
+  "entry": null,
+  "execution_update": "RESTORE134: canonical original-output atlas and backup-only restoration. Scientific node statuses retained.",
   "field_theory_program": {
     "algorithm": {
       "contract": "mqft_restore34_20261125/NEXT_DYNAMICS.md",
@@ -180,9 +183,23 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE134-CANONICAL-ATLAS-AND-RESTORE-DRILL",
+  "next_stage_id": null,
   "nodes": [
     {
+      "current_canonical_item_pages": {
+        "L02": "mqft_restore134_20261130/deliverable/items/L02.html",
+        "L05": "mqft_restore134_20261130/deliverable/items/L05.html",
+        "L12": "mqft_restore134_20261130/deliverable/items/L12.html",
+        "L31": "mqft_restore134_20261130/deliverable/items/L31.html",
+        "L34": "mqft_restore134_20261130/deliverable/items/L34.html"
+      },
+      "current_canonical_items": [
+        "L02",
+        "L05",
+        "L12",
+        "L31",
+        "L34"
+      ],
       "decision": "재개 시 첫 작업",
       "deliverable": "완결된 자기대국의 한 실제 수에 대해 게임→search→wave→edge update→snapshot→그림 점의 역추적 표. 다음으로 같은 축을 여러 게임/수에서 볼 수 있는 공통 테이블. 첫 기록에는 π=N/ΣN, KL fit에 쓴 score, 실제 S₂와 player frame을 포함한다.",
       "depends_on": [],
@@ -243,6 +260,12 @@
         ],
         "supplementary_claims": []
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "complete_scoped_native_full_game_trace_line_and_trained",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore37_followup": "Priority returns to original complete-game outputs; fixed-root and declared model measurements do not substitute for these.",
       "restore68_followup": {
         "artifact": "mqft_restore68_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,AUDIT68.json,DIAGNOSTICS68.json,TACTICAL68.json}",
@@ -266,6 +289,30 @@
       "stochastic_prefix_followup": "RESTORE32: 6 distinct newly generated 8-ply self-play prefixes, 384 native backups; 90 stochastic root-intervention searches 2160 backups, 864 waves. New games not completed self-play."
     },
     {
+      "current_canonical_item_pages": {
+        "G01": "mqft_restore134_20261130/deliverable/items/G01.html",
+        "G02": "mqft_restore134_20261130/deliverable/items/G02.html",
+        "G03": "mqft_restore134_20261130/deliverable/items/G03.html",
+        "G05": "mqft_restore134_20261130/deliverable/items/G05.html",
+        "G15": "mqft_restore134_20261130/deliverable/items/G15.html",
+        "L03": "mqft_restore134_20261130/deliverable/items/L03.html",
+        "L04": "mqft_restore134_20261130/deliverable/items/L04.html",
+        "L25": "mqft_restore134_20261130/deliverable/items/L25.html",
+        "L26": "mqft_restore134_20261130/deliverable/items/L26.html",
+        "L45": "mqft_restore134_20261130/deliverable/items/L45.html"
+      },
+      "current_canonical_items": [
+        "G01",
+        "G02",
+        "G03",
+        "G05",
+        "G15",
+        "L03",
+        "L04",
+        "L25",
+        "L26",
+        "L45"
+      ],
       "decision": "고정 국면에서 부분 복원",
       "deliverable": "가로축 log k, 세로축 fitted β_eff 및 같은 score convention에서의 β_MF≈√ΣN/c_PUCT. 옆에 fit KL·식별 불가 비율, H(π)와 wave 내 경로 겹침/집중도를 원래 국면·대조 제어별로 제시한다.",
       "depends_on": [
@@ -331,6 +378,12 @@
           "L45"
         ],
         "supplementary_claims": []
+      },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_conditional_thermometry_and_occupancy_distinction_verified",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -409,6 +462,12 @@
       "barrier_followup": "RESTORE27 supplies explicit finite Hamiltonian, lattice action/asymptote, complex amplitudes, phase-current, detector and Zeno constraints, actual native gate negative result.",
       "coarse_followup": "RESTORE33 exact conditional pushforward and constrained Legendre, nested CPTP quotient, native dyadic tree block and external closure. No phase identification, native Gaussian assumption or strength claim.",
       "complex_representation_followup": "RESTORE21 provides complex Gram and path states, operational readout and CPTP reference. Revisit this node when independent phase law/channel/observable specified; preserve previous classical evidence.",
+      "current_canonical_item_pages": {
+        "L16": "mqft_restore134_20261130/deliverable/items/L16.html"
+      },
+      "current_canonical_items": [
+        "L16"
+      ],
       "decision": "모델별 부분 복원",
       "deliverable": "같은 degrees of freedom·score 단위에서 bare와 corrected 예측, 관측 connected covariance/response와 tangent Hessian의 예측·잔차, 경로별 action/가중치와 실제 path 빈도. 원전 보정자가 잘 정의된 후보에만 correction vs N 및 action별 변화를 붙인다.",
       "depends_on": [
@@ -503,6 +562,12 @@
         ],
         "remaining": "Original physical identification not certified; see SCIENCE_OBLIGATIONS114.json.",
         "supplement": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html"
+      },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_stochastic_parallel_joint_response_core_audited",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
       },
       "restore38_followup": "Exact finite shifted PUCT functional and KKT gap, derived frozen-field reference; adaptive response and actual one-loop not established.",
       "restore61_followup": {
@@ -639,6 +704,32 @@
     },
     {
       "core_followup": "RESTORE32 bounded joint response and tangent Fisher; history feature improved held-out conditional marks. Next actual graph pushforward and scale-dependent closure, not budget-only RG.",
+      "current_canonical_item_pages": {
+        "L13": "mqft_restore134_20261130/deliverable/items/L13.html",
+        "L29": "mqft_restore134_20261130/deliverable/items/L29.html",
+        "L35": "mqft_restore134_20261130/deliverable/items/L35.html",
+        "L36": "mqft_restore134_20261130/deliverable/items/L36.html",
+        "L37": "mqft_restore134_20261130/deliverable/items/L37.html",
+        "L38": "mqft_restore134_20261130/deliverable/items/L38.html",
+        "Q09": "mqft_restore134_20261130/deliverable/items/Q09.html",
+        "Q10": "mqft_restore134_20261130/deliverable/items/Q10.html",
+        "Q11": "mqft_restore134_20261130/deliverable/items/Q11.html",
+        "Q12": "mqft_restore134_20261130/deliverable/items/Q12.html",
+        "Q13": "mqft_restore134_20261130/deliverable/items/Q13.html"
+      },
+      "current_canonical_items": [
+        "L13",
+        "L29",
+        "L35",
+        "L36",
+        "L37",
+        "L38",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13"
+      ],
       "decision": "실제 트리 투영·closure 부분 복원",
       "deliverable": "① log₂k 대 Q_a, ΔQ_a, backup 분산(시간·예산 흐름). ② 실제 block scale 대 coupling/observable trajectory, coarse operator·누락 분산·closure 잔차. 같은 이름의 두 scale을 축에 풀어 쓴다.",
       "depends_on": [
@@ -854,6 +945,12 @@
         "remaining": "Tested free temporal candidates failed. New structural bounded state and physical RG fixed point unresolved.",
         "supplement": "mqft_restore120_20261129/ATLAS_SUPPLEMENT120.html"
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_native_tree_coarse_map_and_exact_effective_action_verified",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -963,6 +1060,54 @@
     {
       "coarse_followup": "RESTORE33 exact weighted graph quotient, count/path Fisher loss, covariance Hessian, complex partial trace and external game closure.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "G06": "mqft_restore134_20261130/deliverable/items/G06.html",
+        "G07": "mqft_restore134_20261130/deliverable/items/G07.html",
+        "G08": "mqft_restore134_20261130/deliverable/items/G08.html",
+        "G09": "mqft_restore134_20261130/deliverable/items/G09.html",
+        "L01": "mqft_restore134_20261130/deliverable/items/L01.html",
+        "L07": "mqft_restore134_20261130/deliverable/items/L07.html",
+        "L14": "mqft_restore134_20261130/deliverable/items/L14.html",
+        "L17": "mqft_restore134_20261130/deliverable/items/L17.html",
+        "L27": "mqft_restore134_20261130/deliverable/items/L27.html",
+        "L28": "mqft_restore134_20261130/deliverable/items/L28.html",
+        "Q02": "mqft_restore134_20261130/deliverable/items/Q02.html",
+        "Q14": "mqft_restore134_20261130/deliverable/items/Q14.html",
+        "Q15": "mqft_restore134_20261130/deliverable/items/Q15.html",
+        "Q16": "mqft_restore134_20261130/deliverable/items/Q16.html",
+        "Q17": "mqft_restore134_20261130/deliverable/items/Q17.html",
+        "Q18": "mqft_restore134_20261130/deliverable/items/Q18.html",
+        "Q29": "mqft_restore134_20261130/deliverable/items/Q29.html",
+        "Q30": "mqft_restore134_20261130/deliverable/items/Q30.html",
+        "Q31": "mqft_restore134_20261130/deliverable/items/Q31.html",
+        "Q32": "mqft_restore134_20261130/deliverable/items/Q32.html",
+        "Q33": "mqft_restore134_20261130/deliverable/items/Q33.html",
+        "Q34": "mqft_restore134_20261130/deliverable/items/Q34.html"
+      },
+      "current_canonical_items": [
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "L01",
+        "L07",
+        "L14",
+        "L17",
+        "L27",
+        "L28",
+        "Q02",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34"
+      ],
       "decision": "유한 crossover와 geometry 부분 복원",
       "deliverable": "가로 u·L 또는 r, 세로 m=π₁−π₂, source에 대한 χ, graph C(r). size별 원자료·peak 위치/폭·오차를 먼저 제시하고 가설을 분간할 수 있을 때 ξ, collapse와 대안 fit/잔차를 추가한다.",
       "depends_on": [
@@ -1390,6 +1535,12 @@
         "remaining": "Native physical action/phase remains unresolved; next consolidated atlas and restoration audit.",
         "supplement": "mqft_restore133_20261130/ATLAS_SUPPLEMENT133.html"
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_actual_board_size_source_and_graph_correlation_verified",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
         "artifact": "mqft_restore61_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,DIAGNOSTICS61.json,CONTROL_AUDIT61.json}",
@@ -1501,6 +1652,40 @@
       "complex_dynamics_followup": "RESTORE24 supplies actual-stream coherent system, isometric count+coin propagation, midpoint phase pulse, and explicit projectors. Use these and original native fragment records to build Stinespring record channels.",
       "complex_representation_followup": "RESTORE21 provides complex Gram and path states, operational readout and CPTP reference. Revisit this node when independent phase law/channel/observable specified; preserve previous classical evidence.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "G13": "mqft_restore134_20261130/deliverable/items/G13.html",
+        "G14": "mqft_restore134_20261130/deliverable/items/G14.html",
+        "G16": "mqft_restore134_20261130/deliverable/items/G16.html",
+        "G17": "mqft_restore134_20261130/deliverable/items/G17.html",
+        "G23": "mqft_restore134_20261130/deliverable/items/G23.html",
+        "L09": "mqft_restore134_20261130/deliverable/items/L09.html",
+        "L15": "mqft_restore134_20261130/deliverable/items/L15.html",
+        "L19": "mqft_restore134_20261130/deliverable/items/L19.html",
+        "L30": "mqft_restore134_20261130/deliverable/items/L30.html",
+        "Q24": "mqft_restore134_20261130/deliverable/items/Q24.html",
+        "Q25": "mqft_restore134_20261130/deliverable/items/Q25.html",
+        "Q26": "mqft_restore134_20261130/deliverable/items/Q26.html",
+        "Q27": "mqft_restore134_20261130/deliverable/items/Q27.html",
+        "Q28": "mqft_restore134_20261130/deliverable/items/Q28.html",
+        "Q37": "mqft_restore134_20261130/deliverable/items/Q37.html"
+      },
+      "current_canonical_items": [
+        "G13",
+        "G14",
+        "G16",
+        "G17",
+        "G23",
+        "L09",
+        "L15",
+        "L19",
+        "L30",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q37"
+      ],
       "decision": "실제 fragment의 고전적 정보 부분 복원",
       "deliverable": "k 대 H(π)·결정 안정성, f 대 I(S;F_f)와 H(S)>0에서의 I/H 및 독립 조각의 추가 정보. 포인터/비대각 coherence는 basis·ρ와 환경/기록 대응을 제시한 별도 패널이다.",
       "depends_on": [
@@ -1595,6 +1780,12 @@
         ],
         "remaining": "Original physical identification not certified; see SCIENCE_OBLIGATIONS114.json.",
         "supplement": "mqft_restore114_20261129/ATLAS_SUPPLEMENT114.html"
+      },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_actual_disjoint_records_and_complex_instrument_verified_redundancy_not_established",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore64_followup": {
@@ -1714,6 +1905,54 @@
       "complex_dynamics_followup": "RESTORE24 branch-uniform/projector unital stationary result and explicit nonunital Gibbs-reset reference; use a declared H(t), bath, energy/work/heat split, reversible protocol and independent DeltaF, not a presumed Gibbs state of original projector channel.",
       "complex_representation_followup": "RESTORE21 provides complex Gram and path states, operational readout and CPTP reference. Revisit this node when independent phase law/channel/observable specified; preserve previous classical evidence.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "G04": "mqft_restore134_20261130/deliverable/items/G04.html",
+        "G10": "mqft_restore134_20261130/deliverable/items/G10.html",
+        "G11": "mqft_restore134_20261130/deliverable/items/G11.html",
+        "G12": "mqft_restore134_20261130/deliverable/items/G12.html",
+        "L06": "mqft_restore134_20261130/deliverable/items/L06.html",
+        "L08": "mqft_restore134_20261130/deliverable/items/L08.html",
+        "L18": "mqft_restore134_20261130/deliverable/items/L18.html",
+        "L32": "mqft_restore134_20261130/deliverable/items/L32.html",
+        "L33": "mqft_restore134_20261130/deliverable/items/L33.html",
+        "Q01": "mqft_restore134_20261130/deliverable/items/Q01.html",
+        "Q03": "mqft_restore134_20261130/deliverable/items/Q03.html",
+        "Q04": "mqft_restore134_20261130/deliverable/items/Q04.html",
+        "Q05": "mqft_restore134_20261130/deliverable/items/Q05.html",
+        "Q06": "mqft_restore134_20261130/deliverable/items/Q06.html",
+        "Q07": "mqft_restore134_20261130/deliverable/items/Q07.html",
+        "Q08": "mqft_restore134_20261130/deliverable/items/Q08.html",
+        "Q19": "mqft_restore134_20261130/deliverable/items/Q19.html",
+        "Q20": "mqft_restore134_20261130/deliverable/items/Q20.html",
+        "Q21": "mqft_restore134_20261130/deliverable/items/Q21.html",
+        "Q22": "mqft_restore134_20261130/deliverable/items/Q22.html",
+        "Q23": "mqft_restore134_20261130/deliverable/items/Q23.html",
+        "Q38": "mqft_restore134_20261130/deliverable/items/Q38.html"
+      },
+      "current_canonical_items": [
+        "G04",
+        "G10",
+        "G11",
+        "G12",
+        "L06",
+        "L08",
+        "L18",
+        "L32",
+        "L33",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q38"
+      ],
       "decision": "native score protocol 부분 복원",
       "deliverable": "protocol 대 λ 및 native W 분포, state 갱신 항, 공통경로 log likelihood ratio. 정의가 갖춰지면 별도의 P_F(W), P_R(−W), 지수평균 대 독립 ΔF, 경로 cycle 또는 perturbation/response–correlation 패널.",
       "depends_on": [
@@ -1837,6 +2076,12 @@
         "remaining": "Native physical state energy, channel heat and reverse protocol not preserved in reviewed sources. Hardware metrology proposals exist.",
         "status": "SOURCE_LIMITED_EXTERNAL_MEASUREMENT_BLOCKER"
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "partial_actual_path_mixture_and_explicit_quantum_record_heat_verified",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore37_followup": "Actual same-clock P/Q/L/B, bounded path mixture, no generic variance improvement; declared finite Gibbs reset with identical M marginals, correlation entropy term; no physical reverse, native bath or strength.",
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore66_followup": {
@@ -1920,6 +2165,8 @@
     {
       "coarse_followup": "RESTORE33 exact conditional pushforward and constrained Legendre, nested CPTP quotient, native dyadic tree block and external closure. No phase identification, native Gaussian assumption or strength claim.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {},
+      "current_canonical_items": [],
       "decision": "조건부 알고리즘 비교",
       "deliverable": "root score/rank 변동과 entropy convergence/독립 move quality·regret/자가대국 품질 및 evaluator/query 비용을 나란히 표시하고 보정을 제거한 ablation을 둔다.",
       "depends_on": [
@@ -1950,6 +2197,12 @@
         "atlas": "mqft_restore109_20261129/deliverable/index.html",
         "original_items": [],
         "supplementary_claims": []
+      },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_response_selector_test_completed_not_admitted",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
       },
       "restore37_followup": "Bounded weights are estimator mathematics only. RESTORE35 contrast and RESTORE36 stopping non-admissions retained; no retuning without independent utility mechanism.",
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
@@ -1983,6 +2236,22 @@
       "complex_dynamics_followup": "RESTORE24 actual complex propagation and phase-only response; future coherent barrier transport must declare kinetic term, links, current and absorbing/readout boundary; retain classical first passage control.",
       "complex_representation_followup": "RESTORE21 provides complex Gram and path states, operational readout and CPTP reference. Revisit this node when independent phase law/channel/observable specified; preserve previous classical evidence.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "G18": "mqft_restore134_20261130/deliverable/items/G18.html",
+        "G19": "mqft_restore134_20261130/deliverable/items/G19.html",
+        "G20": "mqft_restore134_20261130/deliverable/items/G20.html",
+        "G21": "mqft_restore134_20261130/deliverable/items/G21.html",
+        "G22": "mqft_restore134_20261130/deliverable/items/G22.html",
+        "L10": "mqft_restore134_20261130/deliverable/items/L10.html"
+      },
+      "current_canonical_items": [
+        "G18",
+        "G19",
+        "G20",
+        "G21",
+        "G22",
+        "L10"
+      ],
       "decision": "확장 보류",
       "deliverable": "장벽 높이·폭에 따른 crossing 확률/시간, matched baseline·불확도.",
       "depends_on": [
@@ -2020,6 +2289,12 @@
         ],
         "supplementary_claims": []
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "partial_complex_transport_detection_and_native_gate_verified",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore75_followup": {
         "artifact": "mqft_restore75_20261127/{FIRST_RESULTS75.json,TRANSPORT75.json,GAMES75.json}",
         "evidence": "3072 fresh actual native full-support paths, 3071 risk-eligible geometries, exact minimax and predictable hazard, 95%+ nonneighbor hits; 96 declared score graph models, 288 energies, full/path exact scattering, WKB/continuum and gauge/phase/detector controls; 16 historical same-side game episodes.",
@@ -2053,6 +2328,42 @@
       "coarse_followup": "RESTORE33 exact conditional pushforward and constrained Legendre, nested CPTP quotient, native dyadic tree block and external closure. No phase identification, native Gaussian assumption or strength claim.",
       "complex_dynamics_followup": "RESTORE24 count+coin reduced rho and phase-source response; real-vs-complex controls retained, physical hbar still unidentified.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "G24": "mqft_restore134_20261130/deliverable/items/G24.html",
+        "G25": "mqft_restore134_20261130/deliverable/items/G25.html",
+        "G26": "mqft_restore134_20261130/deliverable/items/G26.html",
+        "G27": "mqft_restore134_20261130/deliverable/items/G27.html",
+        "L11": "mqft_restore134_20261130/deliverable/items/L11.html",
+        "L20": "mqft_restore134_20261130/deliverable/items/L20.html",
+        "L21": "mqft_restore134_20261130/deliverable/items/L21.html",
+        "Q35": "mqft_restore134_20261130/deliverable/items/Q35.html",
+        "Q36": "mqft_restore134_20261130/deliverable/items/Q36.html",
+        "Q39": "mqft_restore134_20261130/deliverable/items/Q39.html",
+        "Q40": "mqft_restore134_20261130/deliverable/items/Q40.html",
+        "Q41": "mqft_restore134_20261130/deliverable/items/Q41.html",
+        "Q42": "mqft_restore134_20261130/deliverable/items/Q42.html",
+        "Q43": "mqft_restore134_20261130/deliverable/items/Q43.html",
+        "Q44": "mqft_restore134_20261130/deliverable/items/Q44.html",
+        "Q45": "mqft_restore134_20261130/deliverable/items/Q45.html"
+      },
+      "current_canonical_items": [
+        "G24",
+        "G25",
+        "G26",
+        "G27",
+        "L11",
+        "L20",
+        "L21",
+        "Q35",
+        "Q36",
+        "Q39",
+        "Q40",
+        "Q41",
+        "Q42",
+        "Q43",
+        "Q44",
+        "Q45"
+      ],
       "decision": "표현별 조건부",
       "deliverable": "실제 N에 짝지은 후보 곡선과 잔차, 선언된 분할의 entropy/모형 민감도, compression error 대 retained dimension.",
       "depends_on": [
@@ -2156,6 +2467,12 @@
         ],
         "remaining": "Finite instrument and regenerative clock evidence; physical action and intrinsic closure unresolved, see SCIENCE_OBLIGATIONS117.json.",
         "supplement": "mqft_restore117_20261129/ATLAS_SUPPLEMENT117.html"
+      },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "partial_complex_density_path_tensor_native_probe_validated",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
       },
       "restore63_followup": {
         "artifact": "mqft_restore63_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,KERNEL_RESULTS63.json,VERIFICATION63.json,RAPFI_TRANSFER63.json,ORIGINAL_QUANTUM_TARGET63.md}",
@@ -2293,6 +2610,16 @@
     {
       "coarse_followup": "RESTORE33 exact conditional pushforward and constrained Legendre, nested CPTP quotient, native dyadic tree block and external closure. No phase identification, native Gaussian assumption or strength claim.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "L22": "mqft_restore134_20261130/deliverable/items/L22.html",
+        "L23": "mqft_restore134_20261130/deliverable/items/L23.html",
+        "L24": "mqft_restore134_20261130/deliverable/items/L24.html"
+      },
+      "current_canonical_items": [
+        "L22",
+        "L23",
+        "L24"
+      ],
       "decision": "구조가 정의될 때 복원",
       "deliverable": "filtration별 persistence 또는 오류율별 logical recovery와 대조를 각각 독립 산출한다.",
       "depends_on": [
@@ -2324,6 +2651,12 @@
           "L24"
         ],
         "supplementary_claims": []
+      },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "partial_native_quotient_complex_filtration_and_defined_qec_validated",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
       },
       "restore66_followup": {
         "artifact": "mqft_restore66_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,AUDIT66.json,VERIFY_AUX66.json,THERMAL66.json,ERASURE66.json,FEEDBACK66.json}",
@@ -2385,6 +2718,26 @@
       "barrier_followup": "RESTORE20: action-local measured stream closure predicts actual 3456 new two-arm stochastic events under controlled count penalties and independent seeds; no full-backend theorem.",
       "coarse_followup": "RESTORE33 exact conditional pushforward and constrained Legendre, nested CPTP quotient, native dyadic tree block and external closure. No phase identification, native Gaussian assumption or strength claim.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "L39": "mqft_restore134_20261130/deliverable/items/L39.html",
+        "L40": "mqft_restore134_20261130/deliverable/items/L40.html",
+        "L41": "mqft_restore134_20261130/deliverable/items/L41.html",
+        "L42": "mqft_restore134_20261130/deliverable/items/L42.html",
+        "L43": "mqft_restore134_20261130/deliverable/items/L43.html",
+        "L44": "mqft_restore134_20261130/deliverable/items/L44.html",
+        "L48": "mqft_restore134_20261130/deliverable/items/L48.html",
+        "L49": "mqft_restore134_20261130/deliverable/items/L49.html"
+      },
+      "current_canonical_items": [
+        "L39",
+        "L40",
+        "L41",
+        "L42",
+        "L43",
+        "L44",
+        "L48",
+        "L49"
+      ],
       "decision": "실제 시계열에 연결",
       "deliverable": "lag 대 ACF 및 표본수, Markov order별 조건부 분포 차이·history→successor 행렬과 시간척도. R의 block map/N의 약식 역 kernel 후보가 기억을 잃는지 판단한다.",
       "depends_on": [
@@ -2552,6 +2905,12 @@
         "remaining": "Finite instrument and regenerative clock evidence; physical action and intrinsic closure unresolved, see SCIENCE_OBLIGATIONS117.json.",
         "supplement": "mqft_restore117_20261129/ATLAS_SUPPLEMENT117.html"
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "partial_native_coarse_nonlumpability_and_stream_closure_validated",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore62_followup": {
         "artifact": "mqft_restore62_20261126/{RESULTS_KO.md,PHYSICS_RESULTS.json,LEGENDRE62.json,AUDIT62.json,SYMMETRY62.json}",
         "evidence": "32/32 geometry train/test split: occupancy closure wins 6 of 8 strata; mark or count ridge each wins one, history not robust.",
@@ -2640,6 +2999,14 @@
     {
       "coarse_followup": "RESTORE33 exact conditional pushforward and constrained Legendre, nested CPTP quotient, native dyadic tree block and external closure. No phase identification, native Gaussian assumption or strength claim.",
       "core_necessity_followup": "RESTORE32: preserve original objective; actual joint law and constraints core, complex CP/phase-sensitive observable quantum core, thermal and other extra mechanisms conditional. Original projector Gibbs and Euler claims refuted in stated scope. See CORE_POLICY.md.",
+      "current_canonical_item_pages": {
+        "L46": "mqft_restore134_20261130/deliverable/items/L46.html",
+        "L47": "mqft_restore134_20261130/deliverable/items/L47.html"
+      },
+      "current_canonical_items": [
+        "L46",
+        "L47"
+      ],
       "decision": "실제 학습 로그 조건부",
       "deliverable": "training step별 policy/value loss와 독립 평가 성능, 자원/비용. 표본이 없을 때는 누락을 기록한다.",
       "depends_on": [
@@ -2684,6 +3051,12 @@
         ],
         "supplementary_claims": []
       },
+      "restore134_closure": {
+        "phase": "artifact integration",
+        "prior_node_status_retained": "scoped_actual_iterative_selfplay_policy_value_three_generations_matched_arena_verified",
+        "residual_registry": "mqft_restore134_20261130/SCIENCE_OBLIGATIONS134.json",
+        "scientific_status_changed": false
+      },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore60_prior_status": {
         "execution_status": "partial_actual_fixed_teacher_learning_complex_features_native_evaluation_validated",
@@ -2725,6 +3098,7 @@
       "source": "training_metrics.py::export_for_plotting/plot_training_curves, 초기 vectorized-mcts guide."
     }
   ],
+  "physics_goal_closed": false,
   "plot_group_contract": {
     "additional_nodes": 0,
     "crosswalk": "docs/PLOT_GROUP_CROSSWALK.csv",
@@ -2754,7 +3128,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-04.C",
-  "quality_matrix": "QUALITY_MATRIX133.csv",
+  "quality_matrix": "QUALITY_MATRIX134.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -2768,7 +3142,33 @@
     "path": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
     "sha256": "6a958a83567aaf337e6515eb441bffb3190459988c903a824e185cfc39f0c44c"
   },
-  "research_phase": "CONVERGENCE",
+  "release_validation_status": "PASS_SCOPED",
+  "reopen_policy": {
+    "automatic_next_cycle": false,
+    "criteria_file": "SCIENCE_OBLIGATIONS134.json",
+    "open_claims": [
+      "Q-UTILITY-04",
+      "THERMO-PHYSICAL-04",
+      "MEM-CLOSURE-04",
+      "SCALE-CRITICAL-03"
+    ],
+    "original_physical_obligation_ids": [
+      "L07",
+      "L17",
+      "L28",
+      "L37",
+      "Q06",
+      "Q10",
+      "Q14",
+      "Q15",
+      "Q19",
+      "Q20",
+      "Q31",
+      "Q43"
+    ],
+    "reason": "New independent inputs required by preserved criteria, or a demonstrated material error in current artifacts."
+  },
+  "research_phase": "SCOPED_ARTIFACT_CLOSURE",
   "residual_physical_obligations108": {
     "artifact": "mqft_restore108_20261129/SCIENCE_OBLIGATIONS108.json",
     "count": 16,
@@ -5195,6 +5595,53 @@
     "residual_original_items": 0,
     "retained_pairs": 932,
     "status": "PASS_SCOPED_ACTION_RECONSTRUCTION"
+  },
+  "restore134": {
+    "atlas": "mqft_restore134_20261130/deliverable/index.html",
+    "automatic_next_stage": null,
+    "counts": {
+      "bare_claim_references_resolved": 6,
+      "base_accepted": 105,
+      "canonical_figure_pairs": 174,
+      "canonical_gif_files": 11,
+      "cumulative_generated_plot_pairs": 932,
+      "explicit_accepted_overrides": 16,
+      "historical_manifest_files": 1340,
+      "items": 121,
+      "negative_dispositions": 2,
+      "new_claims": 0,
+      "new_generated_plot_pairs": 0,
+      "open_claims": 4,
+      "original_scientific_certifications": 0,
+      "physical_priority_obligations": 12,
+      "scoped_claims": 138,
+      "source_kinds": {
+        "EXACT_FUNCTION_SPAN": 94,
+        "GUIDE_LABEL_ONLY": 27
+      },
+      "study_core_texts": 24,
+      "study_members": 60
+    },
+    "cumulative_native_histories": 96936,
+    "new_native_histories": 0,
+    "original_statuses_unchanged": true,
+    "parent": "036ab1b08c86f2a204c5550b5272e243c83777cf",
+    "physics_goal_closed": false,
+    "preservation": "Actual publication and storage are bound by postcommit receipts.",
+    "scope": "121 corrected scoped original reports canonically complete;138 retained accepted scoped claims;12 original physical obligations,4 overlapping OPEN claims and2 scoped negative dispositions retained;0 original final physical certifications.",
+    "scoped_artifact_phase_closed": true,
+    "validation": {
+      "CONVERGENCE134.json": "5314eff4108835673ee57f4263b61bb16fbe301e4ae21bf026b9b1bc60fd7d14",
+      "PROGRESS134.json": "1a77b37de7fbaf099c98511a064b4ace5390ea18c519cb4a3890dc4f7a777565",
+      "REGISTRATION.json": "6a956436bb6e6497a75971e8cb253d140f34d1daf138454e2e13cfdee7ea099e",
+      "RESTORE134.json": "2281fd6e5a41d9139db50eb96a88b4eb3c3889016a0c993e950761c2508fbe3d",
+      "RESTORE_CANONICAL134.json": "66cab82e07e7db83145871ce5abd69645aee80edff9881868c263eccbed5971c",
+      "REVIEW134.json": "5601eb48a2bb058a3bf2a3fcf915b864e8c176af9dd51e46294b55456f4f745d",
+      "THEORY.md": "0dcd0df1ef1941a89cafeecee9c0bf58f12cdb6e5816856d599336cc91bcad11",
+      "UI_VALIDATION134.json": "dc1ce60cffd2433a0f0cc8f50dcc0fcaeaf1956baee066ba70f8e8a2cdb8fb76",
+      "atlas_sources134.json": "3cff85ea4ad5d0bb23ccc555a54f378018316ea79c212d82bb98a7d67a33e6dd",
+      "atlas_validation134.json": "65324a57c7abc1e756582617d1a48cf159c6f23491413f55095e51f3f000c745"
+    }
   },
   "restore41": {
     "common_backups": 10032,
@@ -8785,8 +9232,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE133_20261130",
-  "scope": "121/121 corrected scoped reports, 0 remaining report obligations; 12 original physical obligations retained; 138 scoped claims, 4 OPEN, 2 prior negatives; zero final physical certifications.",
-  "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE133-ORIGINAL-ACTION-PHASE-RECONSTRUCTION"
+  "revision": "RESTORE134_20261130",
+  "scope": "All121 corrected scoped reports canonically integrated;12 original physical obligations,4 OPEN and2 scoped negative dispositions retained;0 final physical certifications.",
+  "status_scope": "Artifact-phase closure is separate from node scientific statuses and physical-goal completion.",
+  "supersedes_next": "MQFT-RESTORE134-CANONICAL-ATLAS-AND-RESTORE-DRILL"
 }

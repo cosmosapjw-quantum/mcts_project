@@ -1,10 +1,21 @@
 # MQFT: MCTS statistical field-theory measurement package
 
-Research-only migration of the original MQFT / mcts_study project, RESTORE58 (grouped Layer A/Q physics; explicit evaluator identity).
+Research package and canonical output reconstruction of the original MQFT / mcts_study project, through RESTORE134.
 **Rust Quartz backend + Python analysis frontend**, with Rapfi as a separate external opponent.
 This repository's main branch is now dedicated to MQFT. Legacy implementation
 remains in Git history (previous main eb19e5f4ca9a502d645ccab45a8dcfbcc733f537).
 No self-play campaign is launched by installation, import, planning, tests or plotting.
+
+## Final canonical output release — RESTORE134
+
+The 121 original output obligations are integrated in the [canonical atlas](research/restore134/deliverable/index.html), with exact source/report/figure provenance. The corrected artifact phase is closed. Original physical hypotheses retain their criteria and open obligations.
+
+- [Results and verification](research/restore134/RESULTS_KO.md)
+- [Scientific closure and reopen conditions](research/restore134/SCIENTIFIC_CLOSURE_KO.md)
+- [Actual backup-only recovery and numerical replay](research/restore134/RESTORE134.json)
+- [Reproduction and viewing commands](research/restore134/README.md)
+
+121 corrected artifacts;138 retained accepted scoped claims;932 cumulative plot pairs.13 nodes retain evidence:1 complete within scope,7 scoped,5 partial.12 physical obligations and4 overlapping OPEN claims remain;0 final original physical certifications. No automatic next cycle.
 
 ## Scope and evidence
 

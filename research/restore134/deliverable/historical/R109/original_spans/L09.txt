@@ -1,0 +1,20 @@
+1758:     def _plot_decoherence(self, ax):
+1759:         """Plot decoherence analysis"""
+1760:         if 'decoherence' not in self.results['quantum_phenomena']:
+1761:             ax.text(0.5, 0.5, 'No decoherence data', ha='center', va='center')
+1762:             ax.set_title('Decoherence')
+1763:             return
+1764:             
+1765:         dec_results = self.results['quantum_phenomena']['decoherence']
+1766:         if dec_results:
+1767:             dec_times = [r['relaxation_time'] for r in dec_results if r['relaxation_time'] > 0 and r['relaxation_time'] != float('inf')]
+1768:             
+1769:             if dec_times:
+1770:                 ax.hist(dec_times, bins=20, alpha=0.7, edgecolor='black')
+1771:                 ax.axvline(np.mean(dec_times), color='red', linestyle='--',
+1772:                           label=f'Mean: {np.mean(dec_times):.2f}')
+1773:                 ax.set_xlabel('Decoherence Time')
+1774:                 ax.set_ylabel('Count')
+1775:                 ax.set_title('Decoherence Time Distribution')
+1776:                 ax.legend()
+1777:                 ax.grid(True, alpha=0.3)

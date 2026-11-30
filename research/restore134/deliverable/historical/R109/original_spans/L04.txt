@@ -1,0 +1,23 @@
+1638:     def _plot_scaling_discovery(self, ax):
+1639:         """Plot scaling relation discovery"""
+1640:         if 'temperature_scaling' not in self.results['authentic_measurements']:
+1641:             ax.text(0.5, 0.5, 'Insufficient data for scaling', ha='center', va='center')
+1642:             ax.set_title('Scaling Discovery')
+1643:             return
+1644:             
+1645:         scaling = self.results['authentic_measurements']['temperature_scaling']
+1646:         if 'data' in scaling:
+1647:             params = scaling['data']['parameters']
+1648:             obs = scaling['data']['observables']
+1649:             ax.scatter(params, obs, alpha=0.6, s=30)
+1650:             ax.set_xscale('log')
+1651:             ax.set_yscale('log')
+1652:             ax.set_xlabel('N (visits)')
+1653:             ax.set_ylabel('Temperature')
+1654:             
+1655:             if 'best_model' in scaling:
+1656:                 ax.set_title(f"Best Scaling: {scaling['best_model']} "
+1657:                            f"(R² = {scaling['best_model_details']['r_squared']:.3f})")
+1658:             else:
+1659:                 ax.set_title('Temperature Scaling')
+1660:         ax.grid(True, alpha=0.3)

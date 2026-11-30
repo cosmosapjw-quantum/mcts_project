@@ -1,0 +1,60 @@
+784:     def create_critical_animation(self, quantity: str = 'order_parameter', 
+785:                                  save_animation: bool = True) -> Any:
+786:         """Create animation showing critical behavior evolution"""
+787:         
+788:         # Generate temperature sweep data
+789:         temp_steps = np.linspace(0.5, 1.5, 100)  # Around T_c = 1
+790:         system_sizes = [10, 20, 50]
+791:         
+792:         fig, ax = plt.subplots(figsize=(10, 8))
+793:         ax.set_xlim(0.5, 1.5)
+794:         ax.set_ylim(0, 1.2)
+795:         ax.set_xlabel('Temperature T')
+796:         ax.set_ylabel(f'{quantity.replace("_", " ").title()}')
+797:         ax.set_title(f'Critical Behavior: {quantity.replace("_", " ").title()}')
+798:         ax.grid(True, alpha=0.3)
+799:         
+800:         lines = []
+801:         for i, size in enumerate(system_sizes):
+802:             line, = ax.plot([], [], 'o-', linewidth=2, alpha=0.8, label=f'L={size}')
+803:             lines.append(line)
+804:         
+805:         ax.legend()
+806:         
+807:         # Add critical temperature line
+808:         ax.axvline(x=1.0, color='red', linestyle='--', alpha=0.7, label='T_c')
+809:         
+810:         def animate(frame):
+811:             current_temp = temp_steps[frame]
+812:             
+813:             for i, (line, size) in enumerate(zip(lines, system_sizes)):
+814:                 temps_up_to_current = temp_steps[:frame+1]
+815:                 
+816:                 if quantity == 'order_parameter':
+817:                     # Order parameter: sharp transition at T_c
+818:                     values = np.array([np.exp(-(t-0.8)**2 * size/10) if t < 1.0 
+819:                                      else np.exp(-(t-1.2)**2 * size/20) 
+820:                                      for t in temps_up_to_current])
+821:                 elif quantity == 'susceptibility':
+822:                     # Susceptibility: divergence at T_c
+823:                     values = np.array([size * 0.1 / abs(t - 1.0 + 0.01) 
+824:                                      for t in temps_up_to_current])
+825:                     values = np.clip(values, 0, 50)  # Clip for visibility
+826:                 else:
+827:                     # Heat capacity: peak at T_c
+828:                     values = np.array([size * 0.05 * np.exp(-10*(t-1.0)**2) 
+829:                                      for t in temps_up_to_current])
+830:                 
+831:                 line.set_data(temps_up_to_current, values)
+832:             
+833:             ax.set_title(f'Critical Behavior: {quantity.replace("_", " ").title()} (T = {current_temp:.2f})')
+834:             return lines
+835:         
+836:         anim = FuncAnimation(fig, animate, frames=len(temp_steps), interval=50, blit=False)
+837:         
+838:         if save_animation:
+839:             anim.save(self.output_dir / f'critical_{quantity}_evolution.gif', 
+840:                      writer='pillow', fps=20)
+841:             logger.info(f"Saved critical {quantity} evolution animation")
+842:         
+843:         return anim
