@@ -1,23 +1,23 @@
-# RESTORE132 R1-R10 / C1-C10
+# RESTORE133 R1-R10 / C1-C10
 | Stage | Actual evidence |
 |---|---|
-| R1 | R69/R130 authority, Q06/Q19/Q20 exact scope and criteria |
-| R2 | R100/R104/R121/R122 and R93/R117 evidence, Exa/SciSpace/Parallel primary excerpts |
-| R3 | Explicit declared energy, temperature, reservoirs, controller and reversal signs |
-| R4 | Otto/Carnot reference and actual native-conditioned two-control alternative |
-| R5 | Periodic affine law, Carnot limit, exact work/heat and path log-ratio |
-| R6 | Reverse boundary, component variance, exact count DP, hidden-reservoir limits |
-| R7 | Wolfram rational control, equilibrium FDT and IID repetition rate |
-| R8 | Evidence-defined scoped decision, no original physical promotion |
-| R9 | Registered exact and sampled computation/plots/animations |
-| R10 | Frozen scope, direct original reconstruction and stop condition |
-| C1 | 39 receipts,49 identities,24 raw native source receipts |
-| C2 | Frozen t16 native Q/bonus shape and historical ledger; reference preparation |
-| C3 | Actual finite cycles and exact count DP, independent F/R and force samples |
-| C4 | Registered M and refresh grid, independent seeds, 8 blocks |
-| C5 | 21 cycles,96 work protocols,96 equilibrium conditions and actual samples |
-| C6 | First law, Crooks/IFT/JE, exact work moments and dynamic response checks |
-| C7 | Three original plot pairs and two real reference GIFs |
-| C8 | Finite sample ESS/uncertainty, original acceptance and physical limits |
-| C9 | Independent matrix/flattened DP and all raw samples, rate/readback and visual QA |
-| C10 | Evidence-derived approval delta, DAG/Git/backup/cleanup receipts |
+| R1 | R69/R130 authority and exact final Q43 original obligation |
+| R2 | R81/R101/R103/R107/R108/R117/R122 historical data and Exa/SciSpace/Parallel literature |
+| R3 | Define finite path Gram, actual instrument vs declared phase/readout and model units |
+| R4 | Alternative Bayesian Gram; independently controlled generator vector and phase averaging alternatives |
+| R5 | Same-axis class operator identity, independent Ramsey ratio and scale invariance |
+| R6 | Signed response derivatives, periodic nonlimit, degenerate action pinching and Gaussian bound |
+| R7 | Wolfram exact controls, Euclidean Hessian and next scalar Laplace coefficient; original Gaussian defect |
+| R8 | Report-level vs physical criterion, actual remaining input and bounded decision |
+| R9 | Registered phase/noise/Hessian/Euclidean numerical contract |
+| R10 | Durable source links, convergence stop and next atlas closure |
+| C1 | 42 published receipts,52 identities,144 raw receipts, exact Q43 span |
+| C2 | Actual 576 outcome re-read, all11664 paths and R117 independent calibration |
+| C3 | Finite phase derivatives, twirl kernels, scalar quadrature and exact population formula |
+| C4 | Independent fixed jitter settings and seeds, prior frozen fit and separate reference truth |
+| C5 | 864 noisy settings/3538944 shots,4752 phase rows,864 Euclidean cases,144 Hessians |
+| C6 | Actual Gram/probability/normalization, signed derivative and PSD checks |
+| C7 | Two original-specific figures, explicit native vs declared limits |
+| C8 | All NLL comparisons and finite error/nonimprovement diagnostics |
+| C9 | Independent dense/Kraus/twirl/quad, all counts and rate/response readback, final PDF visual checks |
+| C10 | Evidence-derived approval, DAG/Git/verified backup and duplicate cleanup |

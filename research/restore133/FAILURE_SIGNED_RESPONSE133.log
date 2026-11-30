@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore133_20261130/phase133.py", line 146, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore133_20261130/phase133.py", line 101, in main
+    Jac[j]=qread(1j*k*DEL[:,:,j]*T)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore133_20261130/phase133.py", line 25, in qread
+    q=np.diag(np.fft.fft(np.fft.ifft(z,axis=1),axis=0));assert np.max(abs(q.imag))<1e-10 and q.real.min()>-1e-10
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

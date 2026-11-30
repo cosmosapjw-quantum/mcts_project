@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "animations": [],
+      "criteria": [
+        {
+          "evidence": "RECORD133.npz, PATHS133.json, exact R117 Gram readback and separate Kraus control. Native coherence not measured.",
+          "met": true,
+          "requirement": "Actual finite conditional instrument, complex path amplitude and probability measure"
+        },
+        {
+          "evidence": "R117 independent Ramsey software shots and frozen ratio; CALIBRATION_READBACK133.json; actual independent heldout readback. Fixed declared model A0, absolute physical hbar unresolved.",
+          "met": true,
+          "requirement": "Independent calibrated declared action/phase ratio and explicit scale nonidentification"
+        },
+        {
+          "evidence": "HESSIAN133.json and NOISE_SHOTS133.npz; all actual simulated readouts, model NLL and finite misses, not native hardware.",
+          "met": true,
+          "requirement": "Actual independently controlled coherent readout and Hessian, measured comparison with diagonal controls"
+        },
+        {
+          "evidence": "EUCLIDEAN133.csv actual scalar measure, saddle/one/next correction; original chi-square population formula.",
+          "met": true,
+          "requirement": "Actual effective action and Hessian/one-loop approximation, no mock continuum"
+        },
+        {
+          "evidence": "Exact action-block pinching, full independent phase average and Gaussian bound; Q43 native physical action remains unresolved.",
+          "met": true,
+          "requirement": "Explicit operational record limit and deterministic nonlimit, original physical blocker preserved"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R133",
+      "figure": "Q43_path_action_and_limit",
+      "figure_hashes": {
+        "figure": "Q43_path_action_and_limit",
+        "items": [
+          "Q43"
+        ],
+        "pdf_bytes": 35615,
+        "pdf_sha": "9dfa1dab5dfeb0e3ba7f5b801093fcc77041be85908b61cb29b56236619d8744",
+        "png_bytes": 327612,
+        "png_sha": "c6c14d963a03921df19fcf1f300f023f12ac463fc244758f4ef5b96a97d1c201"
+      },
+      "id": "Q43",
+      "original_acceptance": "Define complex path amplitude, measure, action and independently calibrated hbar; compare actual finite conditional instrument and coherent readout.",
+      "original_disposition": "MODEL_SCOPED",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Independent physical action/energy-time or phase-action standard, actual phase-sensitive coherent readout of the identified native degrees of freedom, and controlled continuum/physical classical limit if claimed. Native H, bath and physical hbar are not established by score or declared software instrument.",
+      "report": "reports/Q43.md",
+      "report_sha": "8c96b0f9afde1ebf2e10a5886171724715ee2aa1e30877b5d683e6199142309c",
+      "source_span_sha": "fc867168d0c83df5b6ba03cfa786314ea5d0e77a3da5614d24f12d60ce03d880",
+      "supplemental_figures": [
+        {
+          "figure": "Q43_calibrated_coherent_response",
+          "items": [
+            "Q43"
+          ],
+          "pdf_bytes": 43426,
+          "pdf_sha": "a5bc12feb28183f396c2e1e5ecaaadd161722ea6a543dd6791cccbdcd32db3fe",
+          "png_bytes": 359903,
+          "png_sha": "2df6fe11504b65947f38b3264a04d92725bfe5cf4f0847e1072fe4fd177d0365"
+        }
+      ],
+      "title": "Actual finite path amplitude, calibrated model action and operational limit"
+    }
+  ],
+  "new_corrected_artifacts": [
+    "Q43"
+  ],
+  "original_scientific_certifications": 0,
+  "scope": "Finite declared coherent model and independently calibrated model ratio; native physical action/phase not certified.",
+  "status": "EVIDENCE_DERIVED_ITEM_DECISIONS"
+}
