@@ -1,0 +1,50 @@
+
+### 3.2 RG Flow Equations
+
+**Definition 3.1** (Coupling Constants)
+- g(l) = 1/√N: Quantum coupling strength  
+- T(l) = T_0/log(N+2): Temperature
+- c(l): Exploration parameter
+- λ(l): Prior coupling
+
+**Theorem 3.1** (Beta Functions)
+```
+dg/dl = β_g = -g/2 + g³/(8πT) - gλ²/(4π²)
+dT/dl = β_T = -T/τ(N) + g²T/(4π) - λ²T/(8π)
+dc/dl = β_c = ηg²/(16π) - c/τ²(N) + λc/(4πτ(N))
+dλ/dl = β_λ = ελ/τ(N) + g²λ/(2π) - λ³/(12π)
+```
+
+where η, ε are anomalous dimensions.
+
+*Connection to Effective Action*: These beta functions arise from integrating out high-momentum modes in the path integral, corresponding to coarse-graining the tree structure.
+
+### 3.3 Fixed Points
+
+**Theorem 3.2** (Fixed Point Structure)
+
+1. **Gaussian Fixed Point**: (g*,T*,c*,λ*) = (0,0,c_0,0)
+   - No quantum effects, pure random walk
+
+2. **Wilson-Fisher Point**: 
+   ```
+   g* = 2√(2πεT_0), T* = T_0, c* = c_0√(1+η), λ* = 2πε
+   ```
+   - Optimal balance, universal behavior
+
+3. **Prior-Dominated Point**: (0,0,c_0,∞)
+   - Neural network completely determines search
+
+### 3.4 Optimal Parameters from RG
+
+**Theorem 3.3** (First-Principles Parameter Derivation)
+```
+c_puct = √(2 log b) · [1 + 1/(4 log N_c)]
+λ_opt = c_puct · [1 - ε/(2π)]
+```
+
+**Numerical Extraction from MCTS Data**:
+```python
+def extract_optimal_parameters(game_runs, branching_factors):
+    """Extract optimal c_puct from performance data"""
+    

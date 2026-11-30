@@ -1,23 +1,23 @@
-# RESTORE130 R1-R10 / C1-C10
+# R131 R1-R10 / C1-C10
 | Stage | Actual evidence |
 |---|---|
-| R1 | R69 and user-authorized harness overlay; exact six original obligations |
-| R2 | R79, R106, R114/R115/R117 precedents, R129 native evidence; Exa/SciSpace/Parallel literature |
-| R3 | Separate native score, Gibbs square controls and strip transfer operator, algorithmic clock |
-| R4 | Reuse independent reference, transfer spectrum and actual relaxation rather than another native scan |
-| R5 | Gibbs response, independent static estimates/correction and heldout competition |
-| R6 | Transfer operator positivity, Doob action rate, coherent row entropy, field response and spectral gap derivation |
-| R7 | SW detailed balance, stationary zero EP; Wolfram exact periodic small control |
-| R8 | Report vs hypothesis/physical certification separated, no fixed count |
-| R9 | Matrix-free parity tensor and odd response solve, finite ACF and model competition |
-| R10 | Frozen registration and correction overlay |
-| C1 | 41 authenticated input receipts,18 transfer cases,66 chain jobs |
-| C2 | Existing R115 raw blocks and R129 evidence re-reduced, fresh SW series |
-| C3 | Transfer operator, response, entropy and dynamic series code |
-| C4 | Independent seeds, train and holdout, two ACF windows |
-| C5 | Actual18 transfer cases and540672 recorded sweeps |
-| C6 | Eigen/response/norm and series checks |
-| C7 | Six item-specific plots and actual measured supplements |
-| C8 | Heldout competition, finite uncertainty, separate typed item decisions |
-| C9 | Exact rational16 states,7 dense controls,18 Walsh,706 bond patterns,132 scalar ACFs, visual review |
-| C10 | Data-driven acceptance ledger, DAG/Git/verified backup/cleanup receipts |
+| R1 | R69/R130 authority and exact L37/Q10 source criteria |
+| R2 | Guide v3 RG and R77/R98/R105/R118-120/R125/R115/R130, Exa/SciSpace/Parallel and primary references |
+| R3 | Distinguish native time, physical scale, normalized transfer operator and independent Kx/Ky |
+| R4 | Exact 1D decimation, full strip and projected strip alternatives |
+| R5 | Semigroup, fixed locus, tangent/normal stability and correlation-length scaling |
+| R6 | Exact generated-interaction cross ratio, nonclosure of two-coupling family |
+| R7 | Independent anisotropic grid, finite matching and derivative estimates; Wolfram exact control |
+| R8 | Native closure and rendering obstruction, acceptance separated from physical certification |
+| R9 | Matrix-free parity, log projection, independent Walsh/dense and exact controls |
+| R10 | Registered two original deliverables and stop condition |
+| C1 | 44 artifact receipts,58 source identities,2 exact source spans |
+| C2 | Reuse R77/R98/R105/R118-R120/R76 historical verified records |
+| C3 | Exact 1D and strip blocking and finite grid implementation |
+| C4 | Independent coupling/width grid, two size pairs and FD checks |
+| C5 | 84 chain rows,27 strip rows,336 grid cases,8 crossings |
+| C6 | Spectral residuals, exact semigroup and projection failure |
+| C7 | Original-specific plots and quantitative diagnostics |
+| C8 | Original criteria and scoped evidence decisions |
+| C9 | Fraction84+64 words,336 Walsh/36 dense/8 root readbacks; PDF visual checks |
+| C10 | Evidence-derived approval delta, DAG/Git/verified backup and duplicate cleanup |

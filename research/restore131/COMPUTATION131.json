@@ -1,0 +1,79 @@
+{
+  "chain": {
+    "boundary_multiplier": 2,
+    "composition_cases": 36,
+    "fixed": [
+      {
+        "H": -1,
+        "m": -0.7615941559557649,
+        "normal_multiplier": 0,
+        "residual": 1.3877787807814457e-17,
+        "tangent_multiplier": 1
+      },
+      {
+        "H": -0.5,
+        "m": -0.46211715726000974,
+        "normal_multiplier": 0,
+        "residual": 1.4686870114880517e-16,
+        "tangent_multiplier": 1
+      },
+      {
+        "H": 0,
+        "m": 0.0,
+        "normal_multiplier": 0,
+        "residual": 0.0,
+        "tangent_multiplier": 1
+      },
+      {
+        "H": 0.5,
+        "m": 0.46211715726000974,
+        "normal_multiplier": 0,
+        "residual": 1.4686870114880517e-16,
+        "tangent_multiplier": 1
+      },
+      {
+        "H": 1,
+        "m": 0.7615941559557649,
+        "normal_multiplier": 0,
+        "residual": 1.3877787807814457e-17,
+        "tangent_multiplier": 1
+      }
+    ],
+    "max_error": 5.551115123125783e-16,
+    "rows": 84
+  },
+  "files": {
+    "BLOCK_STATES131.npz": "add5000630c01d26a7389183b400ae149ab95345fef0e7acb86fc7debd8daa63",
+    "CHAIN_RG131.csv": "4ab869a3bf9224f005669eefe69ee8ae9619ef6958c5958b745205c5642d90ff",
+    "CROSSINGS131.json": "ad322e2c4e62e2a0fa4d9a286d66c02bbad402dd4d50ad0f1c60c8c53301aa9e",
+    "NATIVE_RG131.json": "73aa43ffefdc43f0fd065698e54055fad5efc69e024bf095f7a40d239dd4ee13",
+    "PHASE_GRID131.csv": "9023934af4fce09b8ff1319c77ba5f74a0775bbdba35b2236438bfe9dd2d820a",
+    "PHASE_MAP131.csv": "bbf0eb79750c2eab42d7d362e57f03d396f4d75368d0d2a315d2e189025d161c",
+    "STRIP_BLOCK131.csv": "2a13df7bda73ad03f6eda1f9979b7effaab853901d5ab1026660966717e4e5aa"
+  },
+  "native": {
+    "long_horizon_fail": 3,
+    "max_push_projection_TV": 0.978761774250099,
+    "projection_rows": 62400,
+    "scalar_collision_TV": 0.375
+  },
+  "phase": {
+    "crossings": 8,
+    "grid_cases": 336,
+    "map_cases": 168,
+    "max_cross_residual": 3.312905505481467e-13,
+    "max_eigen_residual": 1.1264087026104105e-15,
+    "max_error": 0.00806472631835875,
+    "refinement_eigensolves": 204,
+    "unique": 8
+  },
+  "scope": "Exact longitudinal blocking and finite anisotropic reference; native autonomous physical RG not identified.",
+  "seconds": 2.7969411029480398,
+  "status": "PASS_SCOPED_RG_REFERENCE",
+  "strip": {
+    "max_composition_TV": 0.07549627595637734,
+    "max_projection_TV": 0.6073892341891116,
+    "max_semigroup_spectral_error": 1.4210854715202004e-14,
+    "rows": 27
+  }
+}

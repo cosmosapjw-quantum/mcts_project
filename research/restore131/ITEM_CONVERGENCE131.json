@@ -1,0 +1,137 @@
+{
+  "artifact_reconstruction_sha256": "7f64f3f4ca5c9e8a5d99d7686a6a696bab0040cbcc9ea5e33409fe76b87701cb",
+  "claims": [
+    {
+      "claim": "Normalized longitudinal transfer blocking R_b(A)=A^b exactly composes and preserves physical correlation length after row-spacing rescaling. 1D two-coupling family closed, (m,r)->(m,r^b), rank-one fixed locus neutral tangents and zero normal multiplier. Exact 2D mixed conditional interaction cross-ratio78091532/74186657 refutes two-coupling closure;27 strip rows, projected stationary pair TV max .607389, composition TV .075496; full power semigroup error1.421e-14.",
+      "evidence": [
+        "mqft_restore131_20261130/THEORY.md",
+        "mqft_restore131_20261130/CHAIN_RG131.csv",
+        "mqft_restore131_20261130/STRIP_BLOCK131.csv",
+        "mqft_restore131_20261130/BLOCK_STATES131.npz",
+        "mqft_restore131_20261130/NATIVE_RG131.json",
+        "mqft_restore131_20261130/AUDIT131.json"
+      ],
+      "id": "SCALE-EXACT-TRANSFER-RG-109",
+      "items": [
+        "L37"
+      ],
+      "limit": "Longitudinal finite-width declared reference, not isotropic 2D critical fixed point or autonomous native coupling. Projection counterexample only to specified family.",
+      "stage": 131,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "336 independent anisotropic reference transfer cases,8 finite crossing roots, all four larger pairs closer to externally known exact line. Largest location error .00806473 -> .00231649; effective inverse nu .856769-.903588 for L6/12. Independent Walsh336 and dense36. Actual native cPUCT15 historical groups; legacy binary hbar contour rescaling does not change threshold labels.",
+      "evidence": [
+        "mqft_restore131_20261130/THEORY.md",
+        "mqft_restore131_20261130/PHASE_GRID131.csv",
+        "mqft_restore131_20261130/PHASE_MAP131.csv",
+        "mqft_restore131_20261130/CROSSINGS131.json",
+        "mqft_restore131_20261130/CPUCT131.csv",
+        "mqft_restore131_20261130/LEGACY_Q10_CHECK131.json",
+        "mqft_restore131_20261130/AUDIT131.json"
+      ],
+      "id": "SCALE-ANISOTROPIC-PHASE-110",
+      "items": [
+        "L37",
+        "Q10"
+      ],
+      "limit": "Finite strips analytic, deterministic numerical vs finite-size errors distinct, no native physical T or hbar, quantum phase, optimal c or native exponent; no additional native paths.",
+      "stage": 131,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "criteria": [
+        {
+          "evidence": "R77 audit, exact substitution and guide RG source.",
+          "met": true,
+          "requirement": "Exact original WF obstruction, finite candidate stability and source boundaries"
+        },
+        {
+          "evidence": "CHAIN_RG131.csv, STRIP_BLOCK131.csv, exact trace and independent spectral audit.",
+          "met": true,
+          "requirement": "Actual autonomous declared reference scale map, exact composition, fixed locus and stability"
+        },
+        {
+          "evidence": "Exact mixed interaction, measured projected composition, native R98/R105/R120, R77 fixed projector explicitly not physical.",
+          "met": true,
+          "requirement": "Actual truncation obstruction and native scope closure failure retained"
+        },
+        {
+          "evidence": "Finite independent scale-match slopes as distinct reference exponent evidence; no native universal class assigned.",
+          "met": true,
+          "requirement": "Original fixed point/universality question addressed without invented density"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R131",
+      "figure": "L37_rg_fixed_loci_and_closure",
+      "figure_hashes": {
+        "figure": "L37_rg_fixed_loci_and_closure",
+        "items": [
+          "L37"
+        ],
+        "pdf_bytes": 45485,
+        "pdf_sha": "3ab150ccaf6628576abb6a54df0546a90ec0487ad876116f7c20e173eea7be8b",
+        "png_bytes": 391110,
+        "png_sha": "531a323d3e8afd3bcba044dbabe5e14dac115beec0f0f3a3ebb4a49b92c1f34a"
+      },
+      "id": "L37",
+      "original_acceptance": "Original WF candidate fails beta_g; frozen-tau solution unstable; derive autonomous corrected coupling flow before physical fixed-point claim.",
+      "original_disposition": "REFUTED_LINKED_CLAIM",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Identify independent native microscopic state and admissible coarse maps with a genuinely closed coupling law, validate composition, stability, relevant perturbations and physical identification. No retuning failed R120 candidates.",
+      "report": "reports/L37.md",
+      "report_sha": "58a1e890272e38e51d091ff27ab5f5d620e5e886c0bc87e4d775dbe7c2a9380d",
+      "source_span_sha": "f9dc430ff334698896fdf521bfb22f03c3c90761dccce902e2ff88a3b8c90e0a",
+      "title": "Exact RG fixed loci, stability and closure obstruction"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": "PHASE_GRID131.csv and PHASE_MAP131.csv.",
+          "met": true,
+          "requirement": "Actual independent coupling and size grid with measured finite phase diagnostic and order"
+        },
+        {
+          "evidence": "CROSSINGS131.json, measured slopes and externally known line compared only after roots.",
+          "met": true,
+          "requirement": "Quantified independent size crossings and numerical vs finite-size error"
+        },
+        {
+          "evidence": "CPUCT131.csv with actual historical finite CIs, reference temperature transform only.",
+          "met": true,
+          "requirement": "Actual native cPUCT control, no imposed optimality and native physical axes separated"
+        },
+        {
+          "evidence": "LEGACY_Q10_CHECK131.json, R98 axis defect, Q43 unresolved; no fake quantum strength or physical hbar.",
+          "met": true,
+          "requirement": "Legacy quantum/phase boundary question addressed by exact negative source audit"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R131",
+      "figure": "Q10_anisotropic_reference_phase_map",
+      "figure_hashes": {
+        "figure": "Q10_anisotropic_reference_phase_map",
+        "items": [
+          "Q10"
+        ],
+        "pdf_bytes": 52391,
+        "pdf_sha": "4b7a6638b0f822137cfb83ee755388e76433e676c3ebfa571a325b06d2f66187",
+        "png_bytes": 363654,
+        "png_sha": "49b82e7ccd66998dc8fa2071d9fc56dfd3821a863a61e9e1b97921f35d225415"
+      },
+      "id": "Q10",
+      "original_acceptance": "Actual phase map across couplings/control with quantified transitions and size scaling; no prescribed phase diagram.",
+      "original_disposition": "PARTIAL",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Independent native control and order/conjugate fields, controlled size/budget limit with phase/crossover comparison, and independently calibrated action/temperature if physical phase is claimed.",
+      "report": "reports/Q10.md",
+      "report_sha": "ff2cc11e358c7ab5afc5df085ae8c69d080928b8eaea2f8ed443c20398f10728",
+      "source_span_sha": "e6e78775d8d3dd120b6bb492977b9a1b49dafb67e5dc7127343e144c8fc7779c",
+      "title": "Actual anisotropic reference coupling phase map"
+    }
+  ],
+  "parent_convergence_sha256": "7897e116ada613815633bd8cc011f6fd4231c6ce6bee19704a638c9871efdec9",
+  "parent_quality_matrix_sha256": "18a7368746f8a60586f58b0be7c1228402d738179a0faee5a8673094995d1e95"
+}
