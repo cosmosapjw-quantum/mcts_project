@@ -1,23 +1,23 @@
-# RESTORE129 R1-R10 / C1-C10
-| Stage | Executed evidence |
+# RESTORE130 R1-R10 / C1-C10
+| Stage | Actual evidence |
 |---|---|
-| R1 | R69/R128 authority and six exact original obligations |
-| R2 | Original source and R79, R76/R87/R99/R106/R116/R122-R128; primary Ising literature via Exa/SciSpace/Parallel |
-| R3 | Selector control, physical control, board size, legal support, full budget/prefix, observable definitions |
-| R4 | Original collapse objective and noncritical alternatives |
-| R5 | Strict monotonicity/translation invariance and exact uniform rescaling error bound |
-| R6 | Missing data, dimension/circularity, primary reference interval and finite-observable limits |
-| R7 | Wolfram exact arithmetic, Fraction controls specified |
-| R8 | Existing acceptance preserved, no generic scan or exponent admission |
-| R9 | Source-to-observable-to-panel and cohort-specific reconstruction contract |
-| R10 | Registration and input hashes frozen before reconstruction |
-| C1 | Six source spans, 40 manifest-matched inputs, 52 pinned identities |
-| C2 | 240 paths/17040 waves from existing ledger, 1080 group curve rows |
-| C3 | Exact occupancy mean/variance/bound and original loss demonstration |
-| C4 | Existing cohort-specific held-size comparisons, uncertainty and reference intervals |
-| C5 | Actual reconstruction script, 60 cut rows, 56 model comparisons, 7 reference rows |
-| C6 | Six distinct original-ID PNG/PDF pairs, Q15 3D renderer fixed and visually inspected |
-| C7 | Per-item reports with original fields and remaining physical input |
-| C8 | Finite null, sampled peaks, model competition and no native critical admission |
-| C9 | 394 exact words,12 cases,4 exact legacy loss controls,240 endpoints,1080 curves,75 array means and all source hashes |
-| C10 | Integrated atlas, original item evidence, DAG/Git/backup/cleanup receipts |
+| R1 | R69 and user-authorized harness overlay; exact six original obligations |
+| R2 | R79, R106, R114/R115/R117 precedents, R129 native evidence; Exa/SciSpace/Parallel literature |
+| R3 | Separate native score, Gibbs square controls and strip transfer operator, algorithmic clock |
+| R4 | Reuse independent reference, transfer spectrum and actual relaxation rather than another native scan |
+| R5 | Gibbs response, independent static estimates/correction and heldout competition |
+| R6 | Transfer operator positivity, Doob action rate, coherent row entropy, field response and spectral gap derivation |
+| R7 | SW detailed balance, stationary zero EP; Wolfram exact periodic small control |
+| R8 | Report vs hypothesis/physical certification separated, no fixed count |
+| R9 | Matrix-free parity tensor and odd response solve, finite ACF and model competition |
+| R10 | Frozen registration and correction overlay |
+| C1 | 41 authenticated input receipts,18 transfer cases,66 chain jobs |
+| C2 | Existing R115 raw blocks and R129 evidence re-reduced, fresh SW series |
+| C3 | Transfer operator, response, entropy and dynamic series code |
+| C4 | Independent seeds, train and holdout, two ACF windows |
+| C5 | Actual18 transfer cases and540672 recorded sweeps |
+| C6 | Eigen/response/norm and series checks |
+| C7 | Six item-specific plots and actual measured supplements |
+| C8 | Heldout competition, finite uncertainty, separate typed item decisions |
+| C9 | Exact rational16 states,7 dense controls,18 Walsh,706 bond patterns,132 scalar ACFs, visual review |
+| C10 | Data-driven acceptance ledger, DAG/Git/verified backup/cleanup receipts |

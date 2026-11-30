@@ -1,0 +1,320 @@
+{
+  "artifact_reconstruction_sha256": "f718c541f9b4d3b535a21bba44a083cd1777cba81e71fd21c77fdce4352083f7",
+  "claims": [
+    {
+      "claim": "Explicit finite-width symmetric positive transfer operator, Perron row Markov action and entropy rate, coherent PF row state half-cut entropy, spectral gap and spin correlation length, uniform field response via odd-sector solve.18 cases,7 dense controls and18 independent Walsh residuals. Kc L12->14 effective gap exponent1.00506 and chi1.75594.",
+      "evidence": [
+        "mqft_restore130_20261130/THEORY.md",
+        "mqft_restore130_20261130/TRANSFER130.csv",
+        "mqft_restore130_20261130/TRANSFER_STATES130.npz",
+        "mqft_restore130_20261130/TRANSFER_SLOPES130.json",
+        "mqft_restore130_20261130/AUDIT130.json"
+      ],
+      "id": "SCALE-TRANSFER-SPECTRAL-107",
+      "items": [
+        "Q31"
+      ],
+      "limit": "Declared infinite cylinder, not native Hamiltonian, physical action, real time, entanglement identification, or independent asymptotic exponent. Gap and xi inverse in checked sector.",
+      "stage": 130,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Explicit reversible SW chain with stationary zero algorithmic entropy production.66 independently seeded chains,540672 recorded sweeps, finite truncated autocorrelation at windows32/64; Kc bond tau64 L8 2.55469 to L64 4.92374, finite power/log heldout diagnostics.706 exact bond patterns and132 direct ACF readbacks.",
+      "evidence": [
+        "mqft_restore130_20261130/THEORY.md",
+        "mqft_restore130_20261130/DYNAMIC130.json",
+        "mqft_restore130_20261130/DYNAMIC_SERIES130.npz",
+        "mqft_restore130_20261130/DYNAMIC_COMPARISON130.json",
+        "mqft_restore130_20261130/SUPPLEMENT130.json",
+        "mqft_restore130_20261130/AUDIT130.json"
+      ],
+      "id": "SCALE-REFERENCE-DYNAMICS-108",
+      "items": [
+        "L17",
+        "Q14"
+      ],
+      "limit": "Reference algorithmic clock, no exact IAT or certified asymptotic z, no native physical entropy production or time calibration.",
+      "stage": 130,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "criteria": [
+        {
+          "evidence": "R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Original R79 exact source and native R129 diagnostics preserved"
+        },
+        {
+          "evidence": "REFERENCE130.json static_fits and critical_rows; 8 frozen R115 fits independently re-reduced, all 64/96 heldout.",
+          "met": true,
+          "requirement": "Actual independent reference exponent estimates and finite-size corrections"
+        },
+        {
+          "evidence": "REFERENCE130.json peaks, crossings and competition; R115 common K grid excludes known Kc.",
+          "met": true,
+          "requirement": "Independent grid internal peak/crossing and noncritical competition"
+        },
+        {
+          "evidence": "R129 L07 native peak/crossing and R87/R99 comparison.",
+          "met": true,
+          "requirement": "Native no identified transition reported, not replaced by reference"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130",
+      "figure": "L07_declared_reference_exponents",
+      "figure_hashes": {
+        "figure": "L07_declared_reference_exponents",
+        "items": [
+          "L07"
+        ],
+        "pdf_bytes": 29643,
+        "pdf_sha": "584820dc0f23e738fc9e91ac4b732b9d37f9e663d5dce7284cfabd25f4b61651",
+        "png_bytes": 184574,
+        "png_sha": "ad9576767b646d8347b60c35a27e7de5cf4da285818c2413fe718ced7c241802"
+      },
+      "id": "L07",
+      "original_acceptance": "Resolve internal peaks and scaling limit, infer exponents with uncertainty and corrections against null/crossover.",
+      "original_disposition": "PARTIAL",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Resolve a common interior transition with an independently justified order field and control; acquire controlled size/budget limits with corrections and noncritical alternatives. A finer scan alone cannot repair the missing definition.",
+      "report": "reports/L07.md",
+      "report_sha": "38fd2f2a1b880dadf14214de37a59b4775f5c841f92b9b4dd0888c93b376e2b9",
+      "source_span_sha": "0e67fc4a699d377f9fedc25500ae7aba871c443de7aeacd38a8ba7aba3f92404",
+      "title": "Critical exponent report"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": "R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Original R79 exact source and native R129 diagnostics preserved"
+        },
+        {
+          "evidence": "REFERENCE130.json common_grid and field_secants; Gibbs K,H.",
+          "met": true,
+          "requirement": "Defined phase/order and independent control and field"
+        },
+        {
+          "evidence": "SUPPLEMENT130.json actual R79 calibration; R129 native selector/size/budget and R91 G02 precedent.",
+          "met": true,
+          "requirement": "Temperature extraction and scaling distinguished from physical T"
+        },
+        {
+          "evidence": "REFERENCE130 xi/L; DYNAMIC130.json actual SW clock; exact stationary detailed balance, zero algorithmic EP. No native phase classification.",
+          "met": true,
+          "requirement": "Measured reference correlation length and actual dynamic clock / defined entropy production"
+        },
+        {
+          "evidence": "R129 L17 phase map and R87/R99 competition.",
+          "met": true,
+          "requirement": "Native finite/crossover diagnostics retained"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130",
+      "figure": "L17_reference_phase_and_response",
+      "figure_hashes": {
+        "figure": "L17_reference_phase_and_response",
+        "items": [
+          "L17"
+        ],
+        "pdf_bytes": 41523,
+        "pdf_sha": "c01be42fe9b9c9b2e491cdf4f2be1d05aaa38bd1346acc0a3315a5fef9032cce",
+        "png_bytes": 370927,
+        "png_sha": "081d6383e428d0273b4d71f2acb533a0380ff3f1169d06f16430bbc31c80b054"
+      },
+      "id": "L17",
+      "original_acceptance": "Replace assumed phase boundaries by independent control scan, phase observable, correlation length and entropy-production definition; test crossover.",
+      "original_disposition": "PARTIAL",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Specify independent physical control and order/field, correlation function with identified scale, system/controller entropy balance and calibrated time; then compare phase transition vs crossover. Neither frozen score capacity peak nor colored-board intervention alone gives phase boundaries.",
+      "report": "reports/L17.md",
+      "report_sha": "87869f5799759275003cb387d9f005d57263ee57f131bc22e76b87afc1e3d529",
+      "source_span_sha": "5fceba16493ac9693650849f843044003d96c157525da94b71780b06c2b9f351",
+      "title": "Phase transition and correlation report"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": "R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Original R79 exact source and native R129 diagnostics preserved"
+        },
+        {
+          "evidence": "R129 ISING_REFERENCE129.csv; five disjoint ranges, not statistical p-value.",
+          "met": true,
+          "requirement": "Actual original numerical equality contradiction with external reference"
+        },
+        {
+          "evidence": "R115 known 2D class, actual independent estimates and holdout; not native replacement universality.",
+          "met": true,
+          "requirement": "Actual independently specified reference universality and finite-size estimates"
+        },
+        {
+          "evidence": "R129 MODEL_COMPARISON129.csv.",
+          "met": true,
+          "requirement": "Native alternatives explicitly compared, no native admission"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130",
+      "figure": "L28_universality_reference_and_refutation",
+      "figure_hashes": {
+        "figure": "L28_universality_reference_and_refutation",
+        "items": [
+          "L28"
+        ],
+        "pdf_bytes": 22928,
+        "pdf_sha": "7a24930f7ecbbc0ca2788fbc726a009f2557c3b18b1f5203b668c90db3fb68d4",
+        "png_bytes": 150400,
+        "png_sha": "8cac754de65b88c379dec344a310a42101dd56ae2209e13ac2ac24bd59fc1d41"
+      },
+      "id": "L28",
+      "original_acceptance": "Original 3D Ising equality contradicted; use primary exponents and new controlled scaling to establish any replacement universality.",
+      "original_disposition": "REFUTED_LINKED_CLAIM",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Identify a genuine critical limit and independent exponent measurements with finite-size corrections and class competitors. Do not infer class from nearest reference vector or imposed scaling identities.",
+      "report": "reports/L28.md",
+      "report_sha": "4f89547b1ec350e3c9a735187a942e1296571aa46406173d71cd5138d7c8836a",
+      "source_span_sha": "978ac6dcbf178ac19e835763d53e476346aa7e517179cfb70eb8482b67818d9e",
+      "title": "Universality comparison"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": "R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Original R79 exact source and native R129 diagnostics preserved"
+        },
+        {
+          "evidence": "REFERENCE130.json actual static ratios, derivative, xi/L and independent H.",
+          "met": true,
+          "requirement": "Actual independent reference static exponents and conjugate response"
+        },
+        {
+          "evidence": "REFERENCE130 competition, four observable comparisons.",
+          "met": true,
+          "requirement": "Actual collapse against independent heldout alternative"
+        },
+        {
+          "evidence": "DYNAMIC130 raw series, two windows, power/log heldout comparison; z finite effective only; exact alpha,delta of reference not estimated independently.",
+          "met": true,
+          "requirement": "Actual relaxation time observable and finite clock/uncertainty"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130",
+      "figure": "Q14_static_and_dynamic_reference",
+      "figure_hashes": {
+        "figure": "Q14_static_and_dynamic_reference",
+        "items": [
+          "Q14"
+        ],
+        "pdf_bytes": 34475,
+        "pdf_sha": "20d282ec167698a4964de79c84ed85888241cdfec3436ac65d8f16949d4f0da2",
+        "png_bytes": 298208,
+        "png_sha": "f1e6324b94d22edfd6def466581251cd6e9a5ede629ed2fb3982a7af60ea05c4"
+      },
+      "id": "Q14",
+      "original_acceptance": "Infer independent finite-size exponents only with resolved transition, conjugate field and finite-size corrections.",
+      "original_disposition": "PARTIAL",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Independent resolved transition, defined order/conjugate field and spatial correlation estimator; actual dynamical correlation/relaxation observable with specified clock, finite-size corrections and held-out predictive competition.",
+      "report": "reports/Q14.md",
+      "report_sha": "6b34c5a4647e4cee21194711160d3b703f4264c4a84c7d99a1d18b930efbb41e",
+      "source_span_sha": "9f291874e70bec4529d5dd7d9f56294105c6b7b38e5ea00452a868e2e1e9bc05",
+      "title": "Static and dynamic critical analysis"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": "R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Original R79 exact source and native R129 diagnostics preserved"
+        },
+        {
+          "evidence": "R129 exact Q15 loss and |2-d|, true uniform occupancy collapse.",
+          "met": true,
+          "requirement": "Actual original objective obstruction proved and finite noncritical null retained"
+        },
+        {
+          "evidence": "REFERENCE130 x=(K-Kc)L; known critical ansatz, L64/96 independent data and two fixed-width competitors.",
+          "met": true,
+          "requirement": "Actual defined critical reference observable and independent scaled-coordinate holdout"
+        },
+        {
+          "evidence": "Q15_reference_critical_collapse_3d rendered PDF; original 3D visual is not spatial d=3.",
+          "met": true,
+          "requirement": "Three-dimensional plot of data and no physical dimension inference"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130",
+      "figure": "Q15_reference_critical_collapse_3d",
+      "figure_hashes": {
+        "figure": "Q15_reference_critical_collapse_3d",
+        "items": [
+          "Q15"
+        ],
+        "pdf_bytes": 24494,
+        "pdf_sha": "edb3ca43095f5b728318e62e5f3a189a491a5a319c88d33ce3f9b1d1766947e0",
+        "png_bytes": 308312,
+        "png_sha": "aceaf533b1fb4dc66931a991eb75c7a0d0bcabfc67d32a084b2384f36dc180c1"
+      },
+      "id": "Q15",
+      "original_acceptance": "3D collapse of defined physical observable under verified critical ansatz, heldout sizes and noncritical competitors; finite rescaling diagnostic separate.",
+      "original_disposition": "PARTIAL",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Defined physical observable and critical ansatz, scaling coordinate and actual common-support comparison, uncertainty and independent heldout-size predictions vs noncritical alternatives. Do not interpret a 3D display or exact uniform collapse as dimensional or universality evidence.",
+      "report": "reports/Q15.md",
+      "report_sha": "8c22c6edd2df5c4a4233ec2bcb8e57a40a750bffd1861bb087d9947bb1d7434f",
+      "source_span_sha": "9ea81d622e162030afb0cc8040bb2284f0a4634a9b80995f50c81a0fd8f80413",
+      "title": "Three-dimensional critical collapse"
+    },
+    {
+      "criteria": [
+        {
+          "evidence": "R129 SOURCE_CROSSWALK129.json and source-span SHA; old report links; original scientific certification NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Original R79 exact source and native R129 diagnostics preserved"
+        },
+        {
+          "evidence": "R129 native Q31 includes independent full fixed/joint budgets and covariance; no native physical gap.",
+          "met": true,
+          "requirement": "Native independent size/budget and finite entropy/response retained"
+        },
+        {
+          "evidence": "TRANSFER130.csv; symmetric positive T, row Markov path action, PF half-row coherent state, spectral gap/xi.",
+          "met": true,
+          "requirement": "Defined nontrivial operator, action, entropy, gap and correlation scale in one reference"
+        },
+        {
+          "evidence": "TRANSFER130.csv odd response; local finite-width slopes, not independent native exponents.",
+          "met": true,
+          "requirement": "Actual conjugate susceptibility and finite exponent diagnostics"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R130",
+      "figure": "Q31_transfer_spectrum_and_action",
+      "figure_hashes": {
+        "figure": "Q31_transfer_spectrum_and_action",
+        "items": [
+          "Q31"
+        ],
+        "pdf_bytes": 28922,
+        "pdf_sha": "e460c87c9b2893632b0c1487d5d3343bb2acf87653cd7c192547d7e84c219ce3",
+        "png_bytes": 288110,
+        "png_sha": "afd985fcb5658787973b56f167dba62856678a7e93b9637b5e294606f84f62cb"
+      },
+      "id": "Q31",
+      "original_acceptance": "Independent size/budget sweep for susceptibility, entropy, correlation length and gap; no universal exponent without limit.",
+      "original_disposition": "PARTIAL",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Independent size/budget controlled family and physical observable definitions, calibrated action and spectral operator/energy units, connected spatial correlation scale and physical conjugate response. Only then infer exponents or thermodynamic scaling.",
+      "report": "reports/Q31.md",
+      "report_sha": "ae4fce9bfb4630c31b46ca0264340817a04b0440cceb03c177ae29d508d5a607",
+      "source_span_sha": "753b74a9e5c9516c942bcf8eb81baa7185824342bb52e9a5610b051694d1f2af",
+      "title": "Action, entropy, gap and finite-size scaling"
+    }
+  ],
+  "parent_convergence_sha256": "fbef561e3ee861e9914202b209bca2f2f6c261f653e45ca0f6573a0bef09ace6",
+  "parent_quality_matrix_sha256": "4d511fe3c2a2daa0e68d9bcc429a67a7e2d344dab9622bb731ccd75ae1db5bd7"
+}
