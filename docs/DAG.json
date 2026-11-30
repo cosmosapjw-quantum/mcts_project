@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE124.json",
-  "current_atlas_overlay": "mqft_restore124_20261130/ATLAS_SUPPLEMENT124.html",
+  "convergence_ledger": "CONVERGENCE125.json",
+  "current_atlas_overlay": "mqft_restore125_20261130/ATLAS_SUPPLEMENT125.html",
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
   "edges": [
     {
@@ -152,8 +152,8 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R125 derive frozen-wave random startup law; compare exact finite wave DP with its own critical/supercritical limits",
-    "Do not retune R124; revisit closure requires new pre-outcome branch structure",
+    "R126 inspect original spatial order and response, exact conditional allocation-null separation and a genuinely new spatial discriminator",
+    "Do not repeat nonspatial size scans; preserve R124 free-forecast negative evidence",
     "12 residual,4 original OPEN,2 prior negatives; no optimization drift"
   ],
   "migration": {
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE125-FROZEN-WAVE-INITIAL-LAW",
+  "next_stage_id": "MQFT-RESTORE126-SPATIAL-ALLOCATION-NULL",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -1147,6 +1147,24 @@
         ],
         "remaining": "First-discovery field measured and improves conditional marks; free forecast not robust. Wave initialization and native critical limit unresolved.",
         "supplement": "mqft_restore124_20261130/ATLAS_SUPPLEMENT124.html"
+      },
+      "restore125_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-WAVE-STARTUP-93",
+          "SCALE-WAVE-CRITICAL-TV-94",
+          "SCALE-WAVE-LIMIT-DISCRIMINATOR-95"
+        ],
+        "original_items": [
+          "L07",
+          "L17",
+          "L28",
+          "Q14",
+          "Q15",
+          "Q31"
+        ],
+        "remaining": "Bounded wave control limit resolved; native spatial criticality, order/response identification and autonomous native closure unresolved.",
+        "supplement": "mqft_restore125_20261130/ATLAS_SUPPLEMENT125.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2512,7 +2530,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-04.C",
-  "quality_matrix": "QUALITY_MATRIX124.csv",
+  "quality_matrix": "QUALITY_MATRIX125.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -4201,6 +4219,81 @@
     "remaining": "First-mark field succeeds in finite sample; one finite gate, zero robust free forecast. Wave-specific limit, autonomous RG and physical criticality/thermal/action unresolved.",
     "residual_original_items": 12,
     "retained_pairs": 897,
+    "status": "PASS_SCOPED_FIRST_FIELD_PARTIAL_TRANSFER"
+  },
+  "restore125": {
+    "ATLAS_SUPPLEMENT125.html_sha256": "6422724823524a83dbe9a37bdc1f26d9bdbc1f6c5f2d2d4754645d6a02ecc716",
+    "AUDIT125.json_sha256": "55c0ab0bf3ca5c00bcbc768ecf146e06a1f63dc8e209bda86ea27c194533fa57",
+    "CONVERGENCE125.json_sha256": "7975d003c00c34ad29533108d07240b70375a373b008cf6e49ef571479b7d11d",
+    "COROLLARY125.json_sha256": "c1772d9cf80cf9683567731bd51207ec9b88803f1193777450e5d29047c9a405",
+    "CRITICAL_DISCRIMINATOR125.csv_sha256": "0d4ded2f94dec2d4cb48ce35eb2e2cb15e25a40670aa43fbb6982e51c42c5992",
+    "DRIFT_WATCHDOG.md_sha256": "c6ce9e1db7704222c97e7784f97a3c62a61bbead9d9fd85024a221d96d14bca3",
+    "GROWING_WIDTH125.csv_sha256": "3e5b066c891ac276b8982f4a010009eae6b0be1f30fe39ffe4f218f35f6289d8",
+    "ITEM_CONVERGENCE125.json_sha256": "96e4dcb8e189bd2183841e4b280f4dee67683c72c6dba2d230c9f4a220638af2",
+    "ITEM_RECONSTRUCTION125.json_sha256": "8781896f02b631180065ccbfe0223b3a2c942b9bb4e60fda4bb734e9af888066",
+    "NEXT_DYNAMICS.md_sha256": "e2049e9c72f1f00bb5f84a116fef2b88daac94d3df9ab79e631d0a2fbf0529e4",
+    "ORIGINAL_OUTPUT_EVIDENCE125.csv_sha256": "67a1abc3219db39b3896ce47dc7696f20744516f51e0d65cf0644807aa3f8718",
+    "ORIGINAL_OUTPUT_PROGRESS125.csv_sha256": "9aafb72b377de5885215862e5b20d5091fd2fd455a1151bfa5349dc87e3f82fb",
+    "ORIGINAL_OUTPUT_REPORT125.md_sha256": "e1e2ea4cabf78cd2710401602731cb912074a91b17855174092c5100bee10ce8",
+    "ORIGINAL_SOURCE125.json_sha256": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PLOT_INVENTORY125.csv_sha256": "5baec88cc1b57344829d9a61ab2e6a519c4a25e5f92ec232295127540b875443",
+    "PLOT_MANIFEST125.json_sha256": "cf8b812c60713f886438341835f1623efe600489cc3d3922b62a693de8808c6c",
+    "PROGRESS125.json_sha256": "fd17af25eeba29d05ea435cff0a440034cfef51c4ec4238179a54ff704670bae",
+    "QUALITY_MATRIX125.csv_sha256": "be2d996d411532fbc1a8537f861a16c639b4224172ae0b7ceb62d68e30592ec3",
+    "REGISTRATION.json_sha256": "3c588056111296306b26d28c2b07e265cf9554d463e7dfc61a81939331905452",
+    "RESULTS_KO.md_sha256": "631bf706d102ecb31025d7baae3fb9b6fbd74c4aad7101cca07f85176d18b3d2",
+    "SCIENCE_OBLIGATIONS125.json_sha256": "cfa841e81dec418eb9ccea8c41233a818753a88454100877b51636527e1235e2",
+    "STAGE_LEDGER.md_sha256": "9d6284ee644bfa09722e41ce059a8054cede3f10c7278ea162d3b5644ac516ff",
+    "STARTUP125.csv_sha256": "7687f8e3089997bd031bbf156578451ec81f94876627d34c92475476b8bccf32",
+    "SUMMARY125.json_sha256": "28b35e98e9a80e3ffe08ea12a61f9cec1a5cdac634f11e7a02c94947932884ad",
+    "THEORY.md_sha256": "643fa5af3dae0d164990d3c3cd612bdf5e081937631a280da1ebc5297a93f20f",
+    "THEORY_REGISTERED125.md_sha256": "d3cdee2b93c264f3ab4532e50647ebc6bd7993441789b4426ffb463fbdea42cd",
+    "WAVE125.json_sha256": "d4e5ede4eba277ded03d93ceb7d04c20f30948c334a0c310a53fa1ce98db2c2d",
+    "WAVE_CASES125.csv_sha256": "d87ad23b6168ea3bdd5f530d43d580fefc5f563b554e197e8ceb88f710fbac61",
+    "WAVE_PMFS125.npz_sha256": "ea964e2b510cab607bfaec9567ce6f1f86fbfa9b7fcadc489d2fdec8663730f6",
+    "accepted_corrected_subclaims": 119,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 109,
+    "counts": {
+      "analytic_bounds_checked": 64,
+      "correct_limit_closer": 48,
+      "critical_corollary_rows": 32,
+      "exact_finite_action_words": 768,
+      "exact_finite_joint_laws": 64,
+      "exact_startup_words": 24576,
+      "growing_width_controls": 10,
+      "independent_uniformization_cases": 14,
+      "new_native_histories": 0,
+      "new_plot_pairs": 4,
+      "nonsequential_discriminators": 48,
+      "nontrivial_analytic_bounds": 59,
+      "prior_full_DP_cases": 20,
+      "startup_law_cases": 6
+    },
+    "cumulative_fixed_root_histories": 96680,
+    "field_wrapper_searches": 0,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 3,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 6,
+    "original_evidence_union_R55_R125": 121,
+    "original_obligations": 121,
+    "parent_commit": "4fa390c29425a39d2a01cb4592760902be8be592",
+    "parent_dag_sha256": "6b0f4f53436b9d54715211fb707788490fcfe38a448356b9f3b53c3cb90e7514",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "Declared bounded-wave limit resolved; actual spatial order and response identification, native closure, physical thermal and action calibration unresolved.",
+    "residual_original_items": 12,
+    "retained_pairs": 901,
     "status": "PASS_SCOPED_FIRST_FIELD_PARTIAL_TRANSFER"
   },
   "restore41": {
@@ -7792,8 +7885,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE124_20261130",
-  "scope": "Two-type sequential limits and first-field finite improvement; robust free forecast and native physical criticality unresolved",
+  "revision": "RESTORE125_20261130",
+  "scope": "Bounded frozen-wave startup and critical/supercritical endpoint law; native spatial criticality unresolved",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE124-INDEPENDENT-FIRST-DISCOVERY-MARK-FIELD"
+  "supersedes_next": "MQFT-RESTORE125-FROZEN-WAVE-INITIAL-LAW"
 }

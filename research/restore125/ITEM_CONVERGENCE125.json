@@ -1,0 +1,197 @@
+{
+  "artifact_reconstruction_sha256": "8781896f02b631180065ccbfe0223b3a2c942b9bb4e60fda4bb734e9af888066",
+  "claims": [
+    {
+      "claim": "Bounded deterministic frozen-wave two-type first-positive-refresh joint startup law, closed PGF, moments and exact startup TV from sequential; direct finite-n startup coupling. At omega .4 native1,1,2,4 mean2.915588, multiple positive probability .135741, TV .260735.24576 exact Bernoulli words and Wolfram exact moments.",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/THEORY_REGISTERED125.md",
+        "mqft_restore125_20261130/STARTUP125.csv",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "id": "SCALE-WAVE-STARTUP-93",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Declared fixed-weight type model, fixed bounded wave schedule; not actual native mark field, not spatial or physical criticality.",
+      "stage": 125,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Joint endpoint TV convergence of bounded frozen-wave two-type critical law to wave-specific startup evolved by bounded-rate CTMC; supercritical joint law equals startup. Conservative full-law bound incl startup, Euler and tail.64 exact capped PMFs, all48 nonsequential closer to correct limit than sequential;59 nontrivial analytic bounds. f=.25 n2048 critical joint TV .00112330 vs wrong .15284440.14 separate uniformization and20 R124 full DP checks.",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/WAVE_CASES125.csv",
+        "mqft_restore125_20261130/WAVE_PMFS125.npz",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "id": "SCALE-WAVE-CRITICAL-TV-94",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Endpoint theorem under specified constant-weight, fixed type fractions and no PUCT bonus, not physical or native spatial exponent; no mesoscopic wave theorem.",
+      "stage": 125,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Positive-type marginal gives critical joint TV lower bound P(startup I>=2)*exp(-lambda*omega*rho), while total K=1 agrees for singleton-start sequential/native.32 finite critical corollary checks; growing-first-wave n^gamma 0<gamma<1/2 counterexample to tight bounded-start limit, exact expectation/collision controls.",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/COROLLARY125.json",
+        "mqft_restore125_20261130/CRITICAL_DISCRIMINATOR125.csv",
+        "mqft_restore125_20261130/GROWING_WIDTH125.csv",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "id": "SCALE-WAVE-LIMIT-DISCRIMINATOR-95",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Defined two-type law; growing-first-wave example does not classify arbitrary growing post-start width; native transfer and physical acceptance unresolved.",
+      "stage": 125,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/SUMMARY125.json",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "figures": [
+        "wave_startup_joint_law",
+        "wave_joint_critical_convergence"
+      ],
+      "id": "L07",
+      "method": "R125 bounded frozen-wave joint startup and critical/supercritical endpoint theorem; 64 exact finite distributions; wave-specific initial law resolves the declared control difference. Original spatial criticality and native transfer remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/SUMMARY125.json",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "figures": [
+        "wave_startup_joint_law",
+        "wave_limit_total_discovery_pmf"
+      ],
+      "id": "L17",
+      "method": "R125 bounded frozen-wave joint startup and critical/supercritical endpoint theorem; 64 exact finite distributions; wave-specific initial law resolves the declared control difference. Original spatial criticality and native transfer remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/SUMMARY125.json",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "figures": [
+        "wave_joint_critical_convergence",
+        "wave_limit_bounds_and_growing_width"
+      ],
+      "id": "L28",
+      "method": "R125 bounded frozen-wave joint startup and critical/supercritical endpoint theorem; 64 exact finite distributions; wave-specific initial law resolves the declared control difference. Original spatial criticality and native transfer remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/SUMMARY125.json",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "figures": [
+        "wave_startup_joint_law",
+        "wave_joint_critical_convergence",
+        "wave_limit_total_discovery_pmf",
+        "wave_limit_bounds_and_growing_width"
+      ],
+      "id": "Q14",
+      "method": "R125 bounded frozen-wave joint startup and critical/supercritical endpoint theorem; 64 exact finite distributions; wave-specific initial law resolves the declared control difference. Original spatial criticality and native transfer remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/SUMMARY125.json",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "figures": [
+        "wave_startup_joint_law",
+        "wave_limit_total_discovery_pmf"
+      ],
+      "id": "Q15",
+      "method": "R125 bounded frozen-wave joint startup and critical/supercritical endpoint theorem; 64 exact finite distributions; wave-specific initial law resolves the declared control difference. Original spatial criticality and native transfer remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore125_20261130/THEORY.md",
+        "mqft_restore125_20261130/SUMMARY125.json",
+        "mqft_restore125_20261130/WAVE125.json",
+        "mqft_restore125_20261130/AUDIT125.json"
+      ],
+      "figures": [
+        "wave_joint_critical_convergence",
+        "wave_limit_bounds_and_growing_width"
+      ],
+      "id": "Q31",
+      "method": "R125 bounded frozen-wave joint startup and critical/supercritical endpoint theorem; 64 exact finite distributions; wave-specific initial law resolves the declared control difference. Original spatial criticality and native transfer remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "1569cc09f4fc87a10e8db1b26c09628f74111132972870cc14fecd8e2b6223ed",
+  "parent_quality_matrix_sha256": "8de4b1992badda398e6a5837d4093a425efd0d987ebd7fbf82571c6e7f1ec99b",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}

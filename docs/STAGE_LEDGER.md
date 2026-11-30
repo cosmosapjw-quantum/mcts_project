@@ -1,23 +1,23 @@
-# RESTORE124 R1-R10 / C1-C10
+# RESTORE125 R1-R10 / C1-C10
 | Stage | Actual artifact and outcome |
 |---|---|
-| R1 | R69/R123, six critical residuals, target contract |
-| R2 | Pinned R116 evaluator source and Rapfi runtime, Exa/SciSpace/Parallel literature context |
-| R3 | Child state first mark sign, policy-sampled 4 replies, ticket/seed semantics |
-| R4 | Two-type constant weights, separate action-specific empirical field |
-| R5 | Embedded weighted discovery order, geometric holding, mesoscopic and random-start CTMC/geometric limits |
-| R6 | Same-agent adversarial check: f in(0,1), fixed a, r-<=1, sequential limit vs wave, startup |
-| R7 | Wolfram exact small finite DP, independent rational control specified |
-| R8 | Prespecified finite and robust gate; no physical extrapolation |
-| R9 | Exact two-type finite DP and full-root forecast construction |
-| R10 | Frozen THEORY_REGISTERED124.md and REGISTRATION.json before field acquisition |
-| C1 | Fresh independent seeds, geometry disjoint check, query/control budget |
-| C2 | 2544 pre-outcome field samples and16 fresh native histories |
-| C3 | Positive 2D DP and field-backed unchanged R123 revisit law |
-| C4 | Separate field/native seeds and target file, two MC batches |
-| C5 | acquire/extract/control/forecast/evaluate executable, actual output |
-| C6 | Clock-index bug repaired with failure preserved, source scores and policy verified |
-| C7 | 38 control distributions,96 exact baseline PMFs,611 first marks and96 target comparisons |
-| C8 | 262144 surrogate paths,4194304 draws; 1/4 finite gates,0/4 robust |
-| C9 | 2484+256 exact words,2 critical controls,2544+611 raw marks,32 prefix/PMF checks |
-| C10 | Four new static figure pairs, original item crosswalk and DAG, verified Git and backup receipts |
+| R1 | R69/R124 authority and six residual critical source items |
+| R2 | R124 exact finite/sequence evidence, Exa/SciSpace/Parallel background |
+| R3 | Deterministic bounded wave, first-positive barrier, count state |
+| R4 | Sequential/native/all4 alternatives and growing-first-width control |
+| R5 | Joint PGF, moments and TV; startup coupling; critical/supercritical endpoint theorem |
+| R6 | Same-agent adversarial check on state support, tail, boundary, conditional and growing-width assumptions |
+| R7 | Wolfram exact normalization/moments, rational checks |
+| R8 | Finite gate and original acceptance held fixed; no native transfer |
+| R9 | Finite positive capped DP, CTMC and finite bound equations |
+| R10 | THEORY_REGISTERED125.md and REGISTRATION.json locked before production |
+| C1 | 64 registered cases, cap80, 10 growing-width controls |
+| C2 | Parent source and original archive provenance, old full joint DP reused |
+| C3 | Sparse wave/stop transition matrices and exact overflow projection |
+| C4 | Deterministic case plan, independent positive uniformization control |
+| C5 | wave125.py, complete 64 distributions and limits |
+| C6 | Normalization, nonnegativity, input and code checks |
+| C7 | Correct-vs-sequential limits, all 64 analytic upper bounds; corollary 32 rows |
+| C8 | Exact finite TV, startup/tail errors and bounds, growing-width controls |
+| C9 | audit125.py: Fraction, grid uniformization,20 R124 full DP readbacks,64 PMFs |
+| C10 | Four scientific plot pairs, original crosswalk and DAG; Git/backup/cleanup receipts |

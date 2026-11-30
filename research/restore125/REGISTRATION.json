@@ -1,0 +1,78 @@
+{
+  "authority": "RESTORE69",
+  "authority_hashes": {
+    "CORE_POLICY.md": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
+    "ORIGINAL_TARGET_CATALOG.csv": "d5d58c6f48e1fb95a3b3a11f355a5260ce95744aa86bcfc988b65d9985155696",
+    "PLOT_GROUPS.json": "75f08bb66fa336c13161421973cd5de493cfcc88fe163791780a1ae589c3415f",
+    "PLOT_GROUP_CROSSWALK.csv": "5b930e681f7faa7f8229639e2c870f5200ab3d6f5b18bbca6916ef9bdfb3d6bb",
+    "QUANTUM_DYNAMICS_POLICY.md": "c0cd99ceb637a4bfa758bb9a9cb2e12d5fd8e9d1bae3f0007a536b4ce4744345",
+    "QUANTUM_REPRESENTATION_POLICY.md": "6a958a83567aaf337e6515eb441bffb3190459988c903a824e185cfc39f0c44c",
+    "RESEARCH_CHARTER.md": "021aa2604dd6c71ee906e94d7c18be0201786a739ef66954a84b8378e1394708"
+  },
+  "cap": 80,
+  "contract_sha": "d3cdee2b93c264f3ab4532e50647ebc6bd7993441789b4426ffb463fbdea42cd",
+  "native_subagent": "NOT_RUN",
+  "new_native_histories": 0,
+  "original_source_sha": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+  "params": {
+    "alpha": [
+      2,
+      2.5
+    ],
+    "extension": {
+      "f": [
+        0.25,
+        0.5
+      ],
+      "n": [
+        128,
+        512
+      ],
+      "rho": [
+        0.5,
+        2.0
+      ],
+      "theta": [
+        -1,
+        1
+      ]
+    },
+    "f": [
+      0.25,
+      0.5
+    ],
+    "n": [
+      32,
+      128,
+      512,
+      2048
+    ],
+    "rho": 1,
+    "schedules": [
+      "seq",
+      "native",
+      "all4"
+    ],
+    "theta": 0
+  },
+  "parent": "4fa390c29425a39d2a01cb4592760902be8be592",
+  "parent_dag_sha": "6b0f4f53436b9d54715211fb707788490fcfe38a448356b9f3b53c3cb90e7514",
+  "source_hashes": {
+    "mqft_restore124_20261130/CLOSEOUT124.json": "4407ca959df7a7f764ec57ccc0bcfbd24a559df228729195810099358bfb15b6",
+    "mqft_restore124_20261130/CONTROL124.json": "39a4191c63774050e08c25bdcd421245dc975391c2d869491b68d2229a5259cb",
+    "mqft_restore124_20261130/CONTROL_CASES124.csv": "c90277ef79a98136f590da8b1436275e43809f73cfc19a69e754b94ac3648dbe",
+    "mqft_restore124_20261130/CONTROL_PMFS124.npz": "86d4d5e0c2b63ce983a0c531b9b068c3258c5e540822166129c6938dfe9b9b2e",
+    "mqft_restore124_20261130/CONVERGENCE124.json": "1569cc09f4fc87a10e8db1b26c09628f74111132972870cc14fecd8e2b6223ed",
+    "mqft_restore124_20261130/DAG.json": "6b0f4f53436b9d54715211fb707788490fcfe38a448356b9f3b53c3cb90e7514",
+    "mqft_restore124_20261130/EVALUATION124.json": "8747f4dbfbee545d79c5a880a56956ca6ebd84692b6b7b39a058ffafec2b6e88",
+    "mqft_restore124_20261130/FIELD124.npz": "fa001c26e705954eed484ba4be377c72f4edf5cd4bff491679de3d2ab62d79a5",
+    "mqft_restore124_20261130/NEXT_DYNAMICS.md": "ff8428179a4e47626a5e71c3ea62c0c1e4846b583856b4e76094c9f66b6ac7bc",
+    "mqft_restore124_20261130/PLOT_INVENTORY124.csv": "c8ee936167bff82dbe2b1740e05e21fdb96031336c68e7c6938249f49ae591e4",
+    "mqft_restore124_20261130/PROGRESS124.json": "955eccc08b6ba8400f788712a99651801739332ab83c55db6430b41b743af261",
+    "mqft_restore124_20261130/REGISTRATION.json": "ec453193db3d31cc0d9faba427f29afbc4d0eaede1c414c637d4e6bf6b28dc25",
+    "mqft_restore124_20261130/SCIENCE_OBLIGATIONS124.json": "2355314a38d07438a9eff9bbb95dde4c43519d6e8b90a60a041b866fe4031b16",
+    "mqft_restore124_20261130/THEORY.md": "b81b05bfa8b53ea305be991b288815e9c008bd7fca2278feea2fcce815cfd681",
+    "mqft_restore124_20261130/control124.py": "c1fa78d447b1a2bc900fa607f1fd2f8decb27732878edf0abe17f6c1a9bb2902"
+  },
+  "stage": 125
+}

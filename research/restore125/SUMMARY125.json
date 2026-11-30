@@ -1,0 +1,59 @@
+{
+  "audit": {
+    "R124_exact_DP_regression": 9.71445146547012e-17,
+    "Wolfram_PGF": 4.440892098500626e-16,
+    "critical_one_probability": 1.3357370765021415e-16,
+    "finite_stop_word": 1.1102230246251565e-16,
+    "finite_word": 1.1102230246251565e-16,
+    "positive_uniformization": 3.0531133177191805e-16,
+    "prob_normalization": 8.260059303211165e-14,
+    "readback_joint_tv": 0.0,
+    "readback_startup_tv": 0.0,
+    "readback_total_tv": 0.0,
+    "readback_wrong_seq": 0.0,
+    "startup_fraction": 5.551115123125783e-17,
+    "startup_tail": 1.3010426069826053e-18
+  },
+  "corollary": {
+    "cases": 32,
+    "file_sha": "0d4ded2f94dec2d4cb48ce35eb2e2cb15e25a40670aa43fbb6982e51c42c5992",
+    "max_residual": 4.440892098500626e-16,
+    "scope": "Post-theory corollary; no change to registered cases or gates. I(t) marginal pure birth rate lambda*omega/i. Distinguishes critical laws even when P(total=1) matches.",
+    "status": "PASS_SCOPED"
+  },
+  "counts": {
+    "analytic_bounds_checked": 64,
+    "correct_limit_closer": 48,
+    "critical_corollary_rows": 32,
+    "exact_finite_action_words": 768,
+    "exact_finite_joint_laws": 64,
+    "exact_startup_words": 24576,
+    "growing_width_controls": 10,
+    "independent_uniformization_cases": 14,
+    "new_native_histories": 0,
+    "new_plot_pairs": 4,
+    "nonsequential_discriminators": 48,
+    "nontrivial_analytic_bounds": 59,
+    "prior_full_DP_cases": 20,
+    "startup_law_cases": 6
+  },
+  "evidence": {
+    "ATLAS_SUPPLEMENT125.html": "6422724823524a83dbe9a37bdc1f26d9bdbc1f6c5f2d2d4754645d6a02ecc716",
+    "AUDIT125.json": "55c0ab0bf3ca5c00bcbc768ecf146e06a1f63dc8e209bda86ea27c194533fa57",
+    "COROLLARY125.json": "c1772d9cf80cf9683567731bd51207ec9b88803f1193777450e5d29047c9a405",
+    "DRIFT_WATCHDOG.md": "c6ce9e1db7704222c97e7784f97a3c62a61bbead9d9fd85024a221d96d14bca3",
+    "NEXT_DYNAMICS.md": "e2049e9c72f1f00bb5f84a116fef2b88daac94d3df9ab79e631d0a2fbf0529e4",
+    "ORIGINAL_SOURCE125.json": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PLOT_MANIFEST125.json": "cf8b812c60713f886438341835f1623efe600489cc3d3922b62a693de8808c6c",
+    "REGISTRATION.json": "3c588056111296306b26d28c2b07e265cf9554d463e7dfc61a81939331905452",
+    "RESULTS_KO.md": "631bf706d102ecb31025d7baae3fb9b6fbd74c4aad7101cca07f85176d18b3d2",
+    "STAGE_LEDGER.md": "9d6284ee644bfa09722e41ce059a8054cede3f10c7278ea162d3b5644ac516ff",
+    "THEORY.md": "643fa5af3dae0d164990d3c3cd612bdf5e081937631a280da1ebc5297a93f20f",
+    "THEORY_REGISTERED125.md": "d3cdee2b93c264f3ab4532e50647ebc6bd7993441789b4426ffb463fbdea42cd",
+    "WAVE125.json": "d4e5ede4eba277ded03d93ceb7d04c20f30948c334a0c310a53fa1ce98db2c2d"
+  },
+  "limits": "Derived declared fixed-weight two-type bounded-wave limit and growing-first-wave counterexample. No native spatial criticality, no full RG closure or physical temperature.",
+  "max_tail": 1.5646576435013837e-17,
+  "normalization_max": 8.271161533457416e-14,
+  "status": "PASS_SCOPED_BOUNDED_WAVE_LIMIT"
+}
