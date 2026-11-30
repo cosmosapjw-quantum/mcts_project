@@ -1,23 +1,23 @@
-# R1–R10 / C1–C10
-| Stage | Executed evidence | Result |
-|---|---|---|
-| R1 | R69 authority, R122 parent and 6 original critical items | fixed |
-| R2 | R122/R119/R120 evidence, three archives, nine study docs, 12 spans; Exa/SciSpace/Parallel | authenticated/scoped literature |
-| R3 | Frozen wave chronology, exact native score, units, count observable | defined |
-| R4 | Fixed empirical heterogeneous mark distribution vs frozen p | constructed |
-| R5 | Positive occupancy EGF and coefficient recursion, local error transport | derived |
-| R6 | Boundary, coupling and hidden state review | same-agent self-review |
-| R7 | Wolfram rational 3-action control, exact checks planned | executed CAS |
-| R8 | Preserve hypotheses and scoped finite gate, no automatic transfer | decision contract |
-| R9 | Wave kernel, PMF, logscore and holdout algorithm | formalized |
-| R10 | THEORY_REGISTERED123.md and REGISTRATION.json before production | checkpointed |
-| C1 | Prior 1/2/4 wave, split, MC and gate contract | fixed |
-| C2 | 240 raw history receipts, 66240 events, 17040 waves, 480 prefixes | EXTRACT123 PASS |
-| C3 | Positive coefficient recursion and empirical pool construction | implemented |
-| C4 | Separate fit/validation, target isolation, two RNG batches and8 workers | executed |
-| C5 | forecast123.py:1310720 paths,20971520 draws | original run complete |
-| C6 | Exact normalization/chronology checks, py_compile, no production replay | verified |
-| C7 | evaluation of720 validation PMFs and3840 teacher-forced marks, beta0 control | finite1/4, robust0/4 |
-| C8 | Exact frozen baseline, MC batch discrepancy, size/block uncertainty | measured |
-| C9 | audit123.py: Fraction, convolution, all pools, scalar CDF, point-mass comparator | scoped same-agent PASS |
-| C10 | New4 PNG/PDF pairs, DAG/atlas and original obligations; Git and backup receipts | closeout verified separately |
+# RESTORE124 R1-R10 / C1-C10
+| Stage | Actual artifact and outcome |
+|---|---|
+| R1 | R69/R123, six critical residuals, target contract |
+| R2 | Pinned R116 evaluator source and Rapfi runtime, Exa/SciSpace/Parallel literature context |
+| R3 | Child state first mark sign, policy-sampled 4 replies, ticket/seed semantics |
+| R4 | Two-type constant weights, separate action-specific empirical field |
+| R5 | Embedded weighted discovery order, geometric holding, mesoscopic and random-start CTMC/geometric limits |
+| R6 | Same-agent adversarial check: f in(0,1), fixed a, r-<=1, sequential limit vs wave, startup |
+| R7 | Wolfram exact small finite DP, independent rational control specified |
+| R8 | Prespecified finite and robust gate; no physical extrapolation |
+| R9 | Exact two-type finite DP and full-root forecast construction |
+| R10 | Frozen THEORY_REGISTERED124.md and REGISTRATION.json before field acquisition |
+| C1 | Fresh independent seeds, geometry disjoint check, query/control budget |
+| C2 | 2544 pre-outcome field samples and16 fresh native histories |
+| C3 | Positive 2D DP and field-backed unchanged R123 revisit law |
+| C4 | Separate field/native seeds and target file, two MC batches |
+| C5 | acquire/extract/control/forecast/evaluate executable, actual output |
+| C6 | Clock-index bug repaired with failure preserved, source scores and policy verified |
+| C7 | 38 control distributions,96 exact baseline PMFs,611 first marks and96 target comparisons |
+| C8 | 262144 surrogate paths,4194304 draws; 1/4 finite gates,0/4 robust |
+| C9 | 2484+256 exact words,2 critical controls,2544+611 raw marks,32 prefix/PMF checks |
+| C10 | Four new static figure pairs, original item crosswalk and DAG, verified Git and backup receipts |

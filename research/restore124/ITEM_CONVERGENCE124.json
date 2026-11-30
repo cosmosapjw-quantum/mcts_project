@@ -1,0 +1,203 @@
+{
+  "artifact_reconstruction_sha256": "d82dc0f8bdaea3673d6abf7a9ccc846a176737b07e60a71ecea2a4b9f5c226e4",
+  "claims": [
+    {
+      "claim": "Explicit two-type sequential fixed-weight discovery model: weighted embedded order and geometric holds; 0<alpha<2 probability limit sqrt(2 rho abar/(a+ omega)), critical CTMC from (1,J) with J geometric failures, supercritical geometric(omega) instead of point mass.38 finite cases incl8 width4. Critical sequential TV f=.25 n512 .00169133; width4 n128 .131705 relative to sequential limit. Exact rational and uniformization checks.",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/THEORY_REGISTERED124.md",
+        "mqft_restore124_20261130/control124.py",
+        "mqft_restore124_20261130/CONTROL124.json",
+        "mqft_restore124_20261130/CONTROL_CASES124.csv",
+        "mqft_restore124_20261130/CONTROL_PMFS124.npz",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "id": "SCALE-TWO-TYPE-DISCOVERY-90",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Sequential theorem for fixed positive fraction and bounded negative visited weight; wave finite DP only, no wave limit equivalence, no mean convergence assertion from probability convergence alone, no native physical scaling.",
+      "stage": 124,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Pinned source-matched first-visit evaluation from child state, pre-outcome 2544 mark samples on636 legal actions across4 new geometry blocks, 2540 wrappers and4 terminal marks.16 fresh native histories/1280 backups;611 first-ever marks verified; field first-mark MSE .012274/.012393 vs R123 empirical .389423/.497352 at beta10/3/log n. All nonterminal first-ever child hashes and NNUE policies match.",
+      "evidence": [
+        "mqft_restore124_20261130/FIELD_RECEIPT124.json",
+        "mqft_restore124_20261130/ACQUISITION124.json",
+        "mqft_restore124_20261130/EXTRACT124.json",
+        "mqft_restore124_20261130/FIELD124.npz",
+        "mqft_restore124_20261130/FIRST_MARKS124.csv",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "id": "SCALE-INDEPENDENT-FIRST-MARK-91",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Four independent seeds per action, four geometry blocks, finite conditional mark prediction not full selection law or exact revisit model. Wrapper cost separate; no performance improvement claim.",
+      "stage": 124,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Prespecified fresh-geometry target comparisons 32 prefixes/96 exact frozen PMFs,262144 particle paths/4194304 draws. Replacing only first mark law reduces high-beta h4 bias -.081509 to -.018342 and logloss relative to empirical by1.179514; relative to frozen logloss worsens .205115. One of four finite gates, zero robust. Negative closure result retained.",
+      "evidence": [
+        "mqft_restore124_20261130/FORECAST_RECEIPT124.json",
+        "mqft_restore124_20261130/FORECAST124.npz",
+        "mqft_restore124_20261130/VALIDATION124.csv",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json",
+        "mqft_restore124_20261130/THEORY.md"
+      ],
+      "id": "SCALE-FIRST-FIELD-TRANSFER-92",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Field generated before native targets; forecasts computed from saved prefix and field after path acquisition, target isolated until scoring. Finite four-block and MC diagnostics, no universal transfer or causal native closure.",
+      "stage": 124,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/SUMMARY124.json",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "figures": [
+        "two_type_mesoscopic_scaling",
+        "two_type_critical_geometric",
+        "first_mark_forecast_gate"
+      ],
+      "id": "L07",
+      "method": "R124 two-type sequential limits, independently measured first-discovery field, finite forecast comparison; first marks improve but free forecast robust gate not met. Wave-specific critical startup and native physical criticality unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/SUMMARY124.json",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "figures": [
+        "two_type_critical_geometric",
+        "independent_first_mark_field"
+      ],
+      "id": "L17",
+      "method": "R124 two-type sequential limits, independently measured first-discovery field, finite forecast comparison; first marks improve but free forecast robust gate not met. Wave-specific critical startup and native physical criticality unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/SUMMARY124.json",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "figures": [
+        "two_type_mesoscopic_scaling"
+      ],
+      "id": "L28",
+      "method": "R124 two-type sequential limits, independently measured first-discovery field, finite forecast comparison; first marks improve but free forecast robust gate not met. Wave-specific critical startup and native physical criticality unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/SUMMARY124.json",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "figures": [
+        "two_type_mesoscopic_scaling",
+        "two_type_critical_geometric",
+        "independent_first_mark_field",
+        "first_mark_forecast_gate"
+      ],
+      "id": "Q14",
+      "method": "R124 two-type sequential limits, independently measured first-discovery field, finite forecast comparison; first marks improve but free forecast robust gate not met. Wave-specific critical startup and native physical criticality unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/SUMMARY124.json",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "figures": [
+        "two_type_critical_geometric",
+        "first_mark_forecast_gate"
+      ],
+      "id": "Q15",
+      "method": "R124 two-type sequential limits, independently measured first-discovery field, finite forecast comparison; first marks improve but free forecast robust gate not met. Wave-specific critical startup and native physical criticality unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore124_20261130/THEORY.md",
+        "mqft_restore124_20261130/SUMMARY124.json",
+        "mqft_restore124_20261130/EVALUATION124.json",
+        "mqft_restore124_20261130/AUDIT124.json"
+      ],
+      "figures": [
+        "independent_first_mark_field",
+        "first_mark_forecast_gate"
+      ],
+      "id": "Q31",
+      "method": "R124 two-type sequential limits, independently measured first-discovery field, finite forecast comparison; first marks improve but free forecast robust gate not met. Wave-specific critical startup and native physical criticality unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "2801d8231f5957957efef12282cc15b101408001b061fed108493d668a17c823",
+  "parent_quality_matrix_sha256": "4730520f839fcca05361858ab1956b96ceb0627dedc374442c5f3ad5f481f144",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}
