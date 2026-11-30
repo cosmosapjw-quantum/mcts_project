@@ -1,0 +1,200 @@
+{
+  "artifact_reconstruction_sha256": "07e0b44cd4a8ec06b9cd266d76f8cd6532ec777c99b83800bc548ff55232e5f4",
+  "claims": [
+    {
+      "claim": "Exact two-epoch first-discovery pulse null: delayed sitewise contrast equals minus immediate contrast times future hit probability; cumulative contrast decays by survival. Postpulse H36+D+M decomposition, exact finite secant excess. 1458 exact fixed/adaptive pulse words and2304 historical R74 paths with768 matched prefixes,294912 events and73728 waves. All15 final delayed total/ring nominal intervals include0.",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/THEORY_REGISTERED127.md",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/PULSE_PATHS127.npz",
+        "mqft_restore127_20261130/PULSE_RESPONSE127.csv",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "id": "SCALE-LOCALIZED-DEPLETION-99",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Reference selector fixed at common pre-pulse state; depletion is not feedback; finite retrospective non-rejection is not no-go or physical criticality.",
+      "stage": 127,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Pulse-only likelihood ratio and score are measurable at pulse end, postpulse M conditional mean0. Integrate H36 exactly and estimate score/LR times D only. Exact conditional LR second moment and Fraction checks. Controlled LR and score geometry-block SE lower130/135 each; median LR SE ratios .246446/.133503/.110436 across three families; no final spatial signal resolved.",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/EVALUATION127.json",
+        "mqft_restore127_20261130/PULSE_RESPONSE127.csv",
+        "mqft_restore127_20261130/PULSE_OVERLAP127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "id": "SCALE-PULSE-RESPONSE-CONTROL-100",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Under same-history h-independent downstream law; zero-mean control, not full Rao-Blackwellization or universal variance reduction; algorithmic source only.",
+      "stage": 127,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    },
+    {
+      "claim": "Exact n415 B412 occupancy DP and conditional discovery moments; joint retrospective residual calibration via16384 independent16-path ideal iid cohorts,262144 count paths,108003328 draw transitions, plus4096 explicit categorical paths. Historical lower-tail frequencies .01885986/.07208252, both .01837158; correlation .944039. Exact 81-word uniform controls, actual historical replay and cohort readback.",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/UNIFORM127.json",
+        "mqft_restore127_20261130/UNIFORM127.npz",
+        "mqft_restore127_20261130/uniform127.py",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "id": "SCALE-UNIFORM-RESIDUAL-CALIBRATION-101",
+      "items": [
+        "L07",
+        "L17",
+        "L28",
+        "Q14",
+        "Q15",
+        "Q31"
+      ],
+      "limit": "Historical thresholds selected after R122/R126; correlated same16 native paths, no confirmatory p-value, no native RNG certification; fresh native replication unresolved.",
+      "stage": 127,
+      "status": "ACCEPTED_DERIVED_AND_CHECKED"
+    }
+  ],
+  "items": [
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/SUMMARY127.json",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "figures": [
+        "pulse_delayed_spatial_feedback",
+        "uniform_residual_calibration"
+      ],
+      "id": "L07",
+      "method": "R127 exact localized discovery depletion null and controlled delayed response; historical R74 pulse and independent ideal uniform residual calibration. Physical spatial criticality and independent geometry response remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/SUMMARY127.json",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "figures": [
+        "pulse_delayed_allocation_null",
+        "pulse_delayed_spatial_feedback",
+        "pulse_controlled_response_precision"
+      ],
+      "id": "L17",
+      "method": "R127 exact localized discovery depletion null and controlled delayed response; historical R74 pulse and independent ideal uniform residual calibration. Physical spatial criticality and independent geometry response remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/SUMMARY127.json",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "figures": [
+        "pulse_delayed_spatial_feedback",
+        "uniform_residual_calibration"
+      ],
+      "id": "L28",
+      "method": "R127 exact localized discovery depletion null and controlled delayed response; historical R74 pulse and independent ideal uniform residual calibration. Physical spatial criticality and independent geometry response remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/SUMMARY127.json",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "figures": [
+        "pulse_delayed_allocation_null",
+        "pulse_delayed_spatial_feedback",
+        "pulse_controlled_response_precision",
+        "uniform_residual_calibration"
+      ],
+      "id": "Q14",
+      "method": "R127 exact localized discovery depletion null and controlled delayed response; historical R74 pulse and independent ideal uniform residual calibration. Physical spatial criticality and independent geometry response remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/SUMMARY127.json",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "figures": [
+        "pulse_delayed_allocation_null"
+      ],
+      "id": "Q15",
+      "method": "R127 exact localized discovery depletion null and controlled delayed response; historical R74 pulse and independent ideal uniform residual calibration. Physical spatial criticality and independent geometry response remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    },
+    {
+      "decision": "SUPPLEMENTAL_SCIENCE_NO_ACCEPTANCE_CHANGE",
+      "evidence": [
+        "mqft_restore127_20261130/THEORY.md",
+        "mqft_restore127_20261130/SUMMARY127.json",
+        "mqft_restore127_20261130/PULSE127.json",
+        "mqft_restore127_20261130/AUDIT127.json"
+      ],
+      "figures": [
+        "pulse_delayed_spatial_feedback",
+        "pulse_controlled_response_precision",
+        "uniform_residual_calibration"
+      ],
+      "id": "Q31",
+      "method": "R127 exact localized discovery depletion null and controlled delayed response; historical R74 pulse and independent ideal uniform residual calibration. Physical spatial criticality and independent geometry response remain unresolved.",
+      "original_science": "NOT_CERTIFIED"
+    }
+  ],
+  "parent_convergence_sha256": "a4585d4503990797ec7251615eb234d3d573f260273f58c0485921edd8d3c920",
+  "parent_quality_matrix_sha256": "2c2b545d87a0cba3ccc2928b5a17e1e64b460591fc8686577e27d483e1f4dd7a",
+  "prior_negative_dispositions": {
+    "Q-RECORD-03": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/RECORD114.json",
+        "mqft_restore114_20261129/SPATIAL114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Independent phase-sensitive operational preparation/readout and physical identification remain open conditional research questions. No native coherence or objectivity certification.",
+      "scope": "Native classical trajectory observations alone cannot identify coherent record/objectivity/entanglement: causal coherent/dephased history-copy alternatives yield identical full classical law and prefixes, distinct entanglement and fixed noncommuting readout.",
+      "status": "REFUTED_CLASSICAL_OBSERVATION_IDENTIFICATION_R114"
+    },
+    "STAT-TRANSFER-04": {
+      "evidence": [
+        "mqft_restore114_20261129/THEORY.md",
+        "mqft_restore114_20261129/TRANSFER114.json",
+        "mqft_restore114_20261129/REGISTRATION.json",
+        "mqft_restore114_20261129/ACQUISITION114.json",
+        "mqft_restore114_20261129/INDEPENDENT114.json"
+      ],
+      "remaining": "Restricted geometry-conditioned population model and independent prediction tolerances remain research questions; preserve accepted R84 bounded STAT-PRESEARCH-07.",
+      "scope": "Unrestricted exact or arbitrarily accurate root-independent prediction disproved by valid near-full roots; J4 minimax error >=.0310058693 nat. Outside prior regular opening domain; no rejection of bounded-domain prediction or loose-tolerance approximation.",
+      "status": "REFUTED_UNRESTRICTED_FIXED_REFERENCE_R114"
+    }
+  }
+}

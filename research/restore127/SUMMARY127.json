@@ -1,0 +1,118 @@
+{
+  "audit": {
+    "cohort_readback": 0.0,
+    "historical_stat": 0.0,
+    "null_dp_mean": 5.115907697472721e-13,
+    "null_dp_var": 1.6626700016786344e-12,
+    "raw_D": 6.217248937900877e-14,
+    "raw_H36": 7.815970093361102e-14,
+    "raw_M": 4.085620730620576e-14,
+    "raw_delay": 0.0,
+    "raw_immediate": 0.0,
+    "raw_ps": 5.551115123125783e-17,
+    "uniform_exact_pmf": 1.1102230246251565e-16,
+    "uniform_moments": 1.1102230246251565e-16
+  },
+  "counts": {
+    "controlled_lr_se_reduced": 130,
+    "controlled_score_se_reduced": 130,
+    "delayed_response_rows": 135,
+    "exact_null_words": 81,
+    "exact_pulse_words": 1458,
+    "final_primary_nonzero": 0,
+    "final_primary_rows": 15,
+    "independent_categorical_draws": 1687552,
+    "independent_categorical_paths": 4096,
+    "matched_prepulse_triples": 768,
+    "native_events": 294912,
+    "native_waves": 73728,
+    "new_native_histories": 0,
+    "new_plot_pairs": 4,
+    "postpulse_waves": 52992,
+    "raw_pulse_audit_paths": 36,
+    "response_rows": 351,
+    "reused_native_histories": 2304,
+    "uniform_cohorts": 16384,
+    "uniform_count_paths": 262144,
+    "uniform_draw_transitions": 108003328
+  },
+  "evaluation_checks": {
+    "immediate_ref_secant": 0.0,
+    "reference_secant": 1.9032301776245042e-14,
+    "response_decomposition": 4.707345624410664e-14
+  },
+  "evidence": {
+    "ATLAS_SUPPLEMENT127.html": "e328e7c31530168bbc5011abfc73cc2df2cd511866343e3a965565ab90bbf648",
+    "AUDIT127.json": "92b8b51cdf9e1dcb5d3907e3466edeef9cd2ca30d39112e405f0095709a802b5",
+    "DRIFT_WATCHDOG.md": "c7a5635784aed96aced5e7ff5fa309c79a786c8c07b815444950f98d6e922849",
+    "EVALUATION127.json": "12e10139ab7f7086b970778df7af81415e472ae5898e898fff2435d9b2824515",
+    "NEXT_DYNAMICS.md": "0ee4ba24b750a264f848e35d773967fa45b320e0d5c0f302a876465dfd2ed65f",
+    "ORIGINAL_SOURCE127.json": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PLOT_MANIFEST127.json": "49f3ceaff75d70b92944482db71e3a546c59f432656de62d482e209bc303aa7b",
+    "PULSE127.json": "da514cf87350862fff3aaaf6a3854ee26d4020a295204c4e0a1ecea357f77553",
+    "REGISTRATION.json": "ce6133087a055ca0eaaa31c78e54a3260272130316274c087c4d3ff6c280c6fb",
+    "RESULTS_KO.md": "f1ea62059a3b36770e544ca4caaf0660f3330fcc03f35f3c1d5960beccbce2d2",
+    "STAGE_LEDGER.md": "dc3143ecac684333661049f91d109bf85e6699ba77dca2450092cbf6bf7ae488",
+    "THEORY.md": "b106d855a7f336c3cb4534eef73e5b8deab3b47f722939250bebbda46a7238d1",
+    "THEORY_REGISTERED127.md": "afe6f3fafd352cb513b2a52f9e7fe351ffe163af20136a981f0b91b87d374f9e",
+    "UNIFORM127.json": "3141879024cb0eb536f200960ffa901a75d53639a72a2ac182e861654d21740a"
+  },
+  "limits": "Exact localized depletion-null and controlled adaptive response; no resolved late physical spatial response; independent ideal null calibration not actual native RNG certification.",
+  "native_checks": {
+    "cut_N": 0.0,
+    "cut_W": 0.0,
+    "p": 2.6645352591003757e-15,
+    "pulse_ring_partition": 0.0,
+    "ring_partition": 0.0,
+    "score": 0.0,
+    "telescope": 8.526512829121202e-14
+  },
+  "status": "PASS_SCOPED_DELAYED_DISCOVERY_PULSE_NULL",
+  "uniform_joint": {
+    "count": 301,
+    "frequency": 0.01837158203125,
+    "total": 16384,
+    "wilson95": [
+      0.016425331006614793,
+      0.02054362920349282
+    ]
+  },
+  "uniform_tail": [
+    {
+      "count": 309,
+      "frequency": 0.01885986328125,
+      "total": 16384,
+      "wilson95": [
+        0.016886917932278436,
+        0.021058375862713113
+      ]
+    },
+    {
+      "count": 1181,
+      "frequency": 0.07208251953125,
+      "total": 16384,
+      "wilson95": [
+        0.06822190630152608,
+        0.07614374824581449
+      ]
+    },
+    {
+      "count": 255,
+      "frequency": 0.01556396484375,
+      "total": 16384,
+      "wilson95": [
+        0.013778982894698349,
+        0.01757605920232663
+      ]
+    },
+    {
+      "count": 1464,
+      "frequency": 0.08935546875,
+      "total": 16384,
+      "wilson95": [
+        0.08508327438883147,
+        0.09382018072377836
+      ]
+    }
+  ]
+}
