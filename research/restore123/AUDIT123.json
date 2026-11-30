@@ -1,0 +1,100 @@
+{
+  "checks": {
+    "egf_independent_convolution": 5.551115123125783e-16,
+    "exact_control_pmf": 0.0,
+    "exact_word_pmf": 1.1102230246251565e-16,
+    "histogram_pmf": 0.0,
+    "raw_prefix_N": 0.0,
+    "raw_prefix_W": 0.0,
+    "uniform_count_pmf": 1.5543122344752192e-15,
+    "wolfram_rational_control": 1.1102230246251565e-16
+  },
+  "constant_mark_control_pmf": [
+    [
+      0.0015999999999999986,
+      0.05200000000000001,
+      0.308,
+      0.4704,
+      0.16799999999999998,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.5599999999999954e-06,
+      0.0009924275117819824,
+      0.028916763527081484,
+      0.1892165075217447,
+      0.39485473237937085,
+      0.2980572110027209,
+      0.08105045206437991,
+      0.006804389724698495,
+      0.00010495626822157431,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      6.5535999999999764e-12,
+      3.059557522062543e-07,
+      0.0001270344469713851,
+      0.005921065058388226,
+      0.06804250827315689,
+      0.26481213985392354,
+      0.3956732893794463,
+      0.2258008534335935,
+      0.039622803592214574,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "constant_mark_control_tv": [
+    0.002290161132812509,
+    0.0020890216456537713,
+    0.00418995882848804
+  ],
+  "counts": {
+    "categorical_draws_checked": 3400,
+    "constant_mark_control_particles": 65536,
+    "convolution_prefixes": 15,
+    "exact_cases": 36,
+    "exact_words": 576,
+    "pmf_readbacks": 1440,
+    "pool_checks": 960,
+    "raw_prefixes": 15,
+    "uniform_controls": 480
+  },
+  "inputs": {
+    "DEVELOPMENT_MARKS123.npz": "701cba3a3f6200e5529690be9c8107e4ea81f2d28f1ae04da5d1462c96701d44",
+    "EVALUATION123.json": "c75dc9f8d2bfc9c26285410b6ca2f95c748ccaed23cb562488b883de17f38031",
+    "FORECAST123.npz": "b49f393c60bf2827ec9d10cf0cfb81fb52fb033488cd58a11cbdad2af2de8e4a",
+    "MARK_KERNEL123.npz": "8801c0b42ffdeda20836c510bd5a9f9f9161b165a49f03fa8a6bfec8e6299dbd",
+    "PREFIX_STATES123.npz": "8ec6b8c9046359e72aaf9e4776d3bb42ba7c2707977c117d6bc8850b10ec7b6b",
+    "REGISTRATION.json": "d9292e976067712900b4497d13cd8d7f85108795887e98b5e9fe057080795a81",
+    "TARGETS123.json": "29766f92df0f18a940415f9bf0eda5c006ae2f06c990c6a2dbf8c7337136d4b4"
+  },
+  "native_subagent": "NOT_RUN",
+  "scope": "Distinct exact-word, convolution, uniform, raw and pool checks; point-mass sampling diagnostic. No independent model reviewer or native truth kernel certification.",
+  "seconds": 30.691820979001932,
+  "status": "PASS_SCOPED_SAME_AGENT_AUDIT"
+}

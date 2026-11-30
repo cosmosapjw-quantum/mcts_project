@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE122.json",
-  "current_atlas_overlay": "mqft_restore122_20261130/ATLAS_SUPPLEMENT122.html",
+  "convergence_ledger": "CONVERGENCE123.json",
+  "current_atlas_overlay": "mqft_restore123_20261130/ATLAS_SUPPLEMENT123.html",
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
   "edges": [
     {
@@ -152,9 +152,9 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R123 bounded heterogeneous-return/prior discovery bridge with independently held-out prediction gate",
-    "Preserve source-limited physical measurement blocker; use calibrated records if supplied",
-    "12 residual,4 original OPEN,2 prior negative; no strength optimization or claim inflation"
+    "R124 independently determined action-specific first-discovery mark field, source-matched operational queries or explicit controlled model; prospective discriminator",
+    "Do not retune R123 on validation; preserve thermal/action measurement and RG blockers",
+    "12 residual,4 original OPEN,2 prior negative; no optimization drift"
   ],
   "migration": {
     "data_generation": "NOT_RUN_USER_EXPLICITLY_DEFERRED",
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE123-HETEROGENEOUS-MARK-DISCOVERY-BRIDGE",
+  "next_stage_id": "MQFT-RESTORE124-INDEPENDENT-FIRST-DISCOVERY-MARK-FIELD",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -1112,6 +1112,23 @@
         ],
         "remaining": "Heterogeneous return/prior free discovery prediction and independent native asymptotic/physical critical identification unresolved.",
         "supplement": "mqft_restore122_20261130/ATLAS_SUPPLEMENT122.html"
+      },
+      "restore123_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-FROZEN-OCCUPANCY-88",
+          "SCALE-HETEROGENEOUS-TRANSFER-89"
+        ],
+        "original_items": [
+          "L07",
+          "L17",
+          "L28",
+          "Q14",
+          "Q15",
+          "Q31"
+        ],
+        "remaining": "No robust finite prediction gain; independent first-discovery field and native critical limit unresolved.",
+        "supplement": "mqft_restore123_20261130/ATLAS_SUPPLEMENT123.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2476,8 +2493,8 @@
     ],
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
-  "previous_entry": "REPLAN-06",
-  "quality_matrix": "QUALITY_MATRIX122.csv",
+  "previous_entry": "REPLAN-04.C",
+  "quality_matrix": "QUALITY_MATRIX123.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -4011,6 +4028,79 @@
       "/root/critical_constructor",
       "/root/limit_reviewer"
     ]
+  },
+  "restore123": {
+    "ATLAS_SUPPLEMENT123.html_sha256": "922e123fcacf0b53e14ab0616e8a845471563fe53bf5c82896430576782edebe",
+    "AUDIT123.json_sha256": "b65eebace962e41e4d267fd643f6d7fcf4c13412454f8e9ef0f4fb46afc88b20",
+    "CONVERGENCE123.json_sha256": "2801d8231f5957957efef12282cc15b101408001b061fed108493d668a17c823",
+    "DRIFT_WATCHDOG.md_sha256": "932fc95b2fae96cd47c2e852050f7d01f7ea5f6160be41aed5ae0a923100f737",
+    "EVALUATION123.json_sha256": "c75dc9f8d2bfc9c26285410b6ca2f95c748ccaed23cb562488b883de17f38031",
+    "EXTRACT123.json_sha256": "7b66300e9fc8912be7ae440f05f00587f90862340ae84d4e24a6f5a893f2e190",
+    "FIT123.json_sha256": "0072bf073493ffc1ba3e58fa840e77f1a81e212df41fdab6ed8dd83afc4c178d",
+    "FORECAST123.npz_sha256": "b49f393c60bf2827ec9d10cf0cfb81fb52fb033488cd58a11cbdad2af2de8e4a",
+    "FORECAST_RECEIPT123.json_sha256": "1075e325eb5500c57d7b8286ed1ffc306b83a126ae35eb1dc1e41b4462b27862",
+    "ITEM_CONVERGENCE123.json_sha256": "68d9255cd1f94b95a787d57e7471dee072bcc3b05cbb46323d15345025954971",
+    "ITEM_RECONSTRUCTION123.json_sha256": "baa6581faf37a7b6fbfdfac35c3e13a3a21c8381a25627507187aa6925ab7623",
+    "NEXT_DYNAMICS.md_sha256": "4f22de9355284c7b6442c864cd7784429fed6381e967020b75284f5a3ff4f07b",
+    "ORIGINAL_OUTPUT_EVIDENCE123.csv_sha256": "a988eb66f0c19e0baf5364b9c44b9ffdb951b33991b100162bf4beee2fad5003",
+    "ORIGINAL_OUTPUT_PROGRESS123.csv_sha256": "fc0781a76c83f76d41c9464f812697ba30403c705923be8a65f1bc48a0a774f1",
+    "ORIGINAL_OUTPUT_REPORT123.md_sha256": "ed8ee5688a89fb595601798758e8896e191f18d4fa70ab5f0228fffd249719e4",
+    "ORIGINAL_SOURCE123.json_sha256": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PLOT_INVENTORY123.csv_sha256": "f7430931ca093539fc600249e53a4678790e162c3da05d97758a98bf0df6d1e4",
+    "PLOT_MANIFEST123.json_sha256": "eed6403e34d125a9229f2bafdaee3dfb8b5b80da9781cc945cd76f6b3ca666bf",
+    "PROGRESS123.json_sha256": "96d198c2f393f01600e2ea2494e0ad833e6bcb092bd44ca14a4e02e23ff95870",
+    "QUALITY_MATRIX123.csv_sha256": "4730520f839fcca05361858ab1956b96ceb0627dedc374442c5f3ad5f481f144",
+    "REGISTRATION.json_sha256": "d9292e976067712900b4497d13cd8d7f85108795887e98b5e9fe057080795a81",
+    "RESULTS_KO.md_sha256": "cfeb34bb32380e35e4a7955fb1898cec60953db230de2f115fb21f43db92473a",
+    "SCIENCE_OBLIGATIONS123.json_sha256": "58eea577da398fbd500b998b45956396a0ca83c2e9f85d350aa09190b22dc144",
+    "STAGE_LEDGER.md_sha256": "b697bd85b47096ffaeaf56126ebe1f8124e0b1eac2881fad4174d8e6469e3cc4",
+    "SUMMARY123.json_sha256": "88d2077bae49341a9109aec1dabeb5e3f3f317f11dd4a5fe97dbc5ccdae57376",
+    "THEORY.md_sha256": "506c89ce1c4ce73f8f464af2cdf2af23d7638305f703e4a5e41b661bac832cb8",
+    "THEORY_REGISTERED123.md_sha256": "899e2bdf97926ca61a35824b800e8388c1e14786725186dc3aa52a2e67f5e3e8",
+    "accepted_corrected_subclaims": 113,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 109,
+    "counts": {
+      "constant_mark_audit_particles": 65536,
+      "development_marks": 33120,
+      "exact_frozen_pmfs": 1440,
+      "finite_gates_passed": 1,
+      "histories_reused": 240,
+      "native_events_replayed": 66240,
+      "native_waves": 17040,
+      "new_plot_pairs": 4,
+      "particle_paths": 1310720,
+      "prefixes": 480,
+      "robust_gates_passed": 0,
+      "simulated_draws": 20971520,
+      "teacher_forced_marks": 3840,
+      "validation_comparisons": 720,
+      "validation_prefixes": 240
+    },
+    "cumulative_fixed_root_histories": 96664,
+    "figures": 4,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 2,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 6,
+    "original_evidence_union_R55_R123": 121,
+    "original_obligations": 121,
+    "parent_commit": "3f7dca0ed678178c58995f14a7b840ab09179bb3",
+    "parent_dag_sha256": "48cdb9d4168cc8e0421b7f848007927a620fc1bc23c3a53c8ab4046ac14ffa03",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "One finite gate and zero robust gates; high-beta prediction fails. Independent first-discovery return structure, autonomous RG, physical criticality/thermal/action unresolved.",
+    "residual_original_items": 12,
+    "retained_pairs": 893,
+    "status": "PASS_SCOPED_NEGATIVE_TRANSFER"
   },
   "restore41": {
     "common_backups": 10032,
@@ -7601,8 +7691,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE122_20261130",
-  "scope": "Constructive adaptive-discovery critical control and exact finite-native novelty diagnostics; original physical critical/thermal claims remain open",
+  "revision": "RESTORE123_20261130",
+  "scope": "Exact frozen occupancy law and failed robust heterogeneous mark bridge, physical native criticality unresolved",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE122-RESERVOIR-DISCRIMINATOR-OR-CRITICAL-PIVOT"
+  "supersedes_next": "MQFT-RESTORE123-HETEROGENEOUS-MARK-DISCOVERY-BRIDGE"
 }

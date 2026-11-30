@@ -1,0 +1,11 @@
+FORECAST 48 elapsed 1.36
+FORECAST 96 elapsed 2.25
+FORECAST 144 elapsed 2.5
+FORECAST 192 elapsed 3.68
+FORECAST 240 elapsed 4.52
+FORECAST 288 elapsed 6.14
+FORECAST 336 elapsed 7.21
+FORECAST 384 elapsed 10.05
+FORECAST 432 elapsed 11.18
+FORECAST 480 elapsed 14.0
+FORECAST COMPLETE {"status": "PASS_IMPLEMENTATION_FORECASTS", "prefixes": 480, "exact_pmf": 1440, "positive_beta_prefixes": 320, "particle_paths": 1310720, "simulated_draws": 20971520, "max_normalization": 1.4432899320127035e-15, "max_one_wave_mean_error": 1.3322676295501878e-14, "max_one_wave_variance_error": 1.2795320358804929e-14, "sample_first_wave_tv_mean": 0.009423493931152618, "sample_first_wave_tv_max": 0.026405360832766282, "batch_tv_mean": [0.0189910888671875, 0.0252471923828125, 0.031317138671875], "batch_tv_max": [0.05712890625, 0.05859375, 0.06787109375], "fallback_counts": [18845738, 998652, 131772, 236179, 759179, 0], "inputs": {"REGISTRATION.json": "d9292e976067712900b4497d13cd8d7f85108795887e98b5e9fe057080795a81", "THEORY_REGISTERED123.md": "899e2bdf97926ca61a35824b800e8388c1e14786725186dc3aa52a2e67f5e3e8", "PREFIX_STATES123.npz": "8ec6b8c9046359e72aaf9e4776d3bb42ba7c2707977c117d6bc8850b10ec7b6b", "PREFIXES123.json": "364b56b440e04087828aaa85fafde3912898b824dd9031f5fca170061b850891", "DEVELOPMENT_MARKS123.npz": "701cba3a3f6200e5529690be9c8107e4ea81f2d28f1ae04da5d1462c96701d44", "MARK_KERNEL123.npz": "8801c0b42ffdeda20836c510bd5a9f9f9161b165a49f03fa8a6bfec8e6299dbd", "forecast123.py": "7f5f1118e2f47011b920a885ce0b7da81d6f74c44e98fab3efb1aff017a4e31e", "common123.py": "28945669dca71d1188cd9a7a9926a8928b7b6464356786a23f5af2b5ee16b7b8"}, "output_sha": "b49f393c60bf2827ec9d10cf0cfb81fb52fb033488cd58a11cbdad2af2de8e4a", "elapsed_seconds": 14.04241804999765, "workers": 8, "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "numpy": "2.4.2", "hardware": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39", "scope": "No TARGETS123.json read; 1-wave exact, beta0 exact; empirical model surrogate only."}
