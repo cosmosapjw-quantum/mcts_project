@@ -1,0 +1,153 @@
+{
+  "checks": {
+    "endpoint_fraction": 0,
+    "legacy_shift_and_closed_loss": 1.8189894035458565e-12
+  },
+  "counts": {
+    "budget_groups116": 30,
+    "discovery_curve_rows": 1080,
+    "discovery_cut_rows": 60,
+    "held_size_comparisons": 56,
+    "phase_groups106": 15,
+    "physical_new_histories": 0,
+    "published_groups76": 80,
+    "reference_rows": 7,
+    "reused_histories": 240,
+    "reused_waves": 17040
+  },
+  "files": {
+    "COLLAPSE_OBJECTIVE129.csv": "f384cabfa1edad2092f1f5d8927799f3d8a4f2d769c17a9725dca6a3ca8b55f1",
+    "DISCOVERY_CURVES129.csv": "9a85e462a964ffbceec601ae139b2a73a5d1f84c58677d6afcdf03bd8ef8d8f1",
+    "DISCOVERY_CUTS129.csv": "578285a0cbf637373884b226faad11e2047aef20cf52ff429172ea5dae54c6aa",
+    "ISING_REFERENCE129.csv": "036e4635cac75af9be1e45fa1d0882cd9d4aa09faf52361a0ee1eebcacabf90c",
+    "MODEL_COMPARISON129.csv": "c07035904228ff3eab685f4e895b6df6358c5e0f1d86a9945539e7966b85629e",
+    "PANEL_DATA129.json": "d4759de9fb35dc5299e0800b036059f5eaf0eaadb9bdcf5d5710ea58419d7989"
+  },
+  "largest_size": [
+    {
+      "L": 21,
+      "bi": 0,
+      "max_finite_null_bias": 0.0004436640737044417,
+      "rmse_continuum": 0.00199299819779651,
+      "rmse_uniform": 0.002243484481684795,
+      "terminal": {
+        "B": 412,
+        "L": 21,
+        "bi": 0,
+        "block_values": "[0.6445783132530121, 0.616867469879518, 0.6301204819277109, 0.6216867469879519, 0.6289156626506025, 0.6409638554216868, 0.6228915662650603, 0.6289156626506024]",
+        "finite_bound": 0.0004442871769844446,
+        "hi": 0.6372608156555539,
+        "limit": 0.62945155399176,
+        "lo": 0.6214741241034825,
+        "mean": 0.6293674698795182,
+        "n": 415,
+        "null": 0.6298952180654644,
+        "null_variance": 0.00023367402266622728,
+        "residual": -0.0005277481859462529,
+        "rho": 0.9927710843373494,
+        "se": 0.0033380972772815384,
+        "t": 412,
+        "target_rho": "terminal"
+      }
+    },
+    {
+      "L": 21,
+      "bi": 1,
+      "max_finite_null_bias": 0.0004436640737044417,
+      "rmse_continuum": 0.0834681820103753,
+      "rmse_uniform": 0.08384261710112068,
+      "terminal": {
+        "B": 412,
+        "L": 21,
+        "bi": 1,
+        "block_values": "[0.4819277108433735, 0.7192771084337349, 0.3168674698795181, 0.4108433734939759, 0.8987951807228916, 0.4626506024096385, 0.5578313253012048, 0.4530120481927711]",
+        "finite_bound": 0.0004442871769844446,
+        "hi": 0.6939088477457935,
+        "limit": 0.62945155399176,
+        "lo": 0.3813923570734837,
+        "mean": 0.5376506024096386,
+        "n": 415,
+        "null": 0.6298952180654644,
+        "null_variance": 0.00023367402266622728,
+        "residual": -0.09224461565582587,
+        "rho": 0.9927710843373494,
+        "se": 0.06608163864973521,
+        "t": 412,
+        "target_rho": "terminal"
+      }
+    },
+    {
+      "L": 21,
+      "bi": 2,
+      "max_finite_null_bias": 0.0004436640737044417,
+      "rmse_continuum": 0.25268469328725557,
+      "rmse_uniform": 0.25305839671451985,
+      "terminal": {
+        "B": 412,
+        "L": 21,
+        "bi": 2,
+        "block_values": "[0.25421686746987954, 0.35180722891566263, 0.12168674698795182, 0.23734939759036144, 0.9253012048192771, 0.163855421686747, 0.163855421686747, 0.21325301204819277]",
+        "finite_bound": 0.0004442871769844446,
+        "hi": 0.5219176289159743,
+        "limit": 0.62945155399176,
+        "lo": 0.08591369638523061,
+        "mean": 0.30391566265060244,
+        "n": 415,
+        "null": 0.6298952180654644,
+        "null_variance": 0.00023367402266622728,
+        "residual": -0.325979555414862,
+        "rho": 0.9927710843373494,
+        "se": 0.09219306877975568,
+        "t": 412,
+        "target_rho": "terminal"
+      }
+    }
+  ],
+  "models": {
+    "R87_common": 0,
+    "R87_crossing_cases": 12,
+    "R87_max_bootstrap": 0.075,
+    "R87_total": 8,
+    "R87_wins": 0,
+    "R99_dev_selected_CI_critical_favored": 1,
+    "R99_dev_selected_CI_noncritical_favored": 0,
+    "R99_h64_total": 16,
+    "R99_h64_wins": 3,
+    "R99_total": 48,
+    "R99_wins": 12
+  },
+  "peak_summary": {
+    "capacity": {
+      "interior": 20,
+      "positions": {
+        "0.0": 0,
+        "16.0": 0,
+        "3.3333333333333335": 5,
+        "8.0": 15
+      },
+      "total": 20
+    },
+    "chi_fixed": {
+      "interior": 14,
+      "positions": {
+        "0.0": 0,
+        "16.0": 6,
+        "3.3333333333333335": 3,
+        "8.0": 11
+      },
+      "total": 20
+    },
+    "chi_top": {
+      "interior": 8,
+      "positions": {
+        "0.0": 0,
+        "16.0": 12,
+        "3.3333333333333335": 0,
+        "8.0": 8
+      },
+      "total": 20
+    }
+  },
+  "seconds": 0.6016368310665712,
+  "status": "PASS_SCOPED_RECONSTRUCTION_DATA"
+}

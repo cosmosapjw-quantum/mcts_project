@@ -1,0 +1,188 @@
+{
+  "audit": {
+    "R106_array_mean": 8.881784197001252e-16,
+    "R106_frozen_curve": 0.0,
+    "block_mean": 0.0,
+    "block_se": 0.0,
+    "block_values": 0.0,
+    "longdouble_null": 1.1102230246251565e-16,
+    "reference_exact": 6.938893903907228e-17,
+    "uniform_exact": 5.551115123125783e-17
+  },
+  "counts": {
+    "authenticated_published_inputs": 40,
+    "discovery_curve_rows": 1080,
+    "discovery_cut_rows": 60,
+    "exact_uniform_cases": 12,
+    "exact_uniform_words": 394,
+    "held_size_comparisons": 56,
+    "legacy_exact_cases": 4,
+    "new_native_histories": 0,
+    "new_original_acceptances": 0,
+    "new_original_reports": 6,
+    "new_plot_pairs": 6,
+    "phase_array_field_readbacks": 75,
+    "reused_native_histories": 240,
+    "reused_waves": 17040
+  },
+  "evidence": {
+    "ATLAS_SUPPLEMENT129.html": "8d88715b29f4ceea5f0fda7728be20f289d2b164d63d93c8b1c36d5c50dbb3af",
+    "AUDIT129.json": "2bc0371e07dca7391f44d0c625eab4bbe5a33a27ca5d36410f1dd7e7f9ab601b",
+    "DRIFT_WATCHDOG.md": "eb8602370a5dac8c827d593c8fb96bf21a2b4b7fcbef1984bd4d6243377b6ff0",
+    "INPUT_RECEIPTS129.json": "1764fd57e0a466b2003b5fe339b739095ff6f052f6d81d9d08ae9417cffea353",
+    "ITEM_REPORTS129.json": "1b3d99756cc45cb2f4a9d65eb89c13d7b974e21c359e5d19a18d45be94eb4961",
+    "NEXT_DYNAMICS.md": "ee3833ce305118796aa3ab55eae2a138754a4705137713abd43c7fafe0f17325",
+    "ORIGINAL_SOURCE129.json": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PANEL_DATA129.json": "d4759de9fb35dc5299e0800b036059f5eaf0eaadb9bdcf5d5710ea58419d7989",
+    "PLOT_MANIFEST129.json": "ccad3f66139d62c1aa33735b03eec7427e34eb208eeafe1ee85344e8c9ffbbe7",
+    "RECONSTRUCTION129.json": "59319229de4690239c1067e8eb1a20f824e336cdc9e0fd83e867c2272532c3b2",
+    "REGISTRATION.json": "5be5acf62d64648c0d05d77da5f100b83e7d160c0d9dff4d908c99c035ec6654",
+    "RESULTS_KO.md": "526e801c208dde01737283dcb7aca82ddeb1bd65be7781a9c15f1630554481f9",
+    "SOURCE_CROSSWALK129.json": "69f686fb42f0c73d4739eff796d1b629d22b21b505deca8981f4a4e08672ad00",
+    "STAGE_LEDGER.md": "c5e4d4c61657c58f0208c160e3354f0df15a059e91ce0d75cd5770d1e2b7a704",
+    "THEORY.md": "a77719a303eeb9320adeced3f3b605671ff4cf990f82958205ba59dd9f2b6a0b",
+    "THEORY_REGISTERED129.md": "168a0751c2d8925848b05ce0f96401ee74743f57af76b036e993e2c3fed74dc5",
+    "reports/L07.md": "3378b775675722525b66670fcc01ca064d203579d96e95d96d05b9d6a292588a",
+    "reports/L17.md": "03973ead7a1489a03fef5cc1d1b12def40f76c95d6bbf17f5f58f3f71852b61e",
+    "reports/L28.md": "d12e199ab43ce60efc4f8fb530d136ce1cf631e26afc4659dc585665b432330b",
+    "reports/Q14.md": "c71340316e5817614a3a0c8ce201d9d3bc229f641f38dcac3b4b9f3516fed895",
+    "reports/Q15.md": "30a29458c31e04a233ee677c2d41f14f5b0bc2ae3949121c28128463f43ef962",
+    "reports/Q31.md": "037a6ac45d308138b689574c017d68abe5f8c7c273a8dfc1fcd260b374b77440",
+    "source_spans/L07.txt": "0e67fc4a699d377f9fedc25500ae7aba871c443de7aeacd38a8ba7aba3f92404",
+    "source_spans/L17.txt": "5fceba16493ac9693650849f843044003d96c157525da94b71780b06c2b9f351",
+    "source_spans/L28.txt": "978ac6dcbf178ac19e835763d53e476346aa7e517179cfb70eb8482b67818d9e",
+    "source_spans/Q14.txt": "9f291874e70bec4529d5dd7d9f56294105c6b7b38e5ea00452a868e2e1e9bc05",
+    "source_spans/Q15.txt": "9ea81d622e162030afb0cc8040bb2284f0a4634a9b80995f50c81a0fd8f80413",
+    "source_spans/Q31.txt": "753b74a9e5c9516c942bcf8eb81baa7185824342bb52e9a5610b051694d1f2af",
+    "source_spans/guide_0.txt": "b00fb3b23debf40cd2e855f16160ff5d13497f3c70de516b16c957d3105b5fad",
+    "source_spans/guide_1.txt": "3d59c52f83f07bef0f9ec6a61b3b42d74d574b4c0f9e502e1610d0698279a097",
+    "source_spans/guide_2.txt": "14cb229ee6f71572fb627110c70bb87d9519c60a02bccc61c8b0da6679f923f8"
+  },
+  "largest_size": [
+    {
+      "L": 21,
+      "bi": 0,
+      "max_finite_null_bias": 0.0004436640737044417,
+      "rmse_continuum": 0.00199299819779651,
+      "rmse_uniform": 0.002243484481684795,
+      "terminal": {
+        "B": 412,
+        "L": 21,
+        "bi": 0,
+        "block_values": "[0.6445783132530121, 0.616867469879518, 0.6301204819277109, 0.6216867469879519, 0.6289156626506025, 0.6409638554216868, 0.6228915662650603, 0.6289156626506024]",
+        "finite_bound": 0.0004442871769844446,
+        "hi": 0.6372608156555539,
+        "limit": 0.62945155399176,
+        "lo": 0.6214741241034825,
+        "mean": 0.6293674698795182,
+        "n": 415,
+        "null": 0.6298952180654644,
+        "null_variance": 0.00023367402266622728,
+        "residual": -0.0005277481859462529,
+        "rho": 0.9927710843373494,
+        "se": 0.0033380972772815384,
+        "t": 412,
+        "target_rho": "terminal"
+      }
+    },
+    {
+      "L": 21,
+      "bi": 1,
+      "max_finite_null_bias": 0.0004436640737044417,
+      "rmse_continuum": 0.0834681820103753,
+      "rmse_uniform": 0.08384261710112068,
+      "terminal": {
+        "B": 412,
+        "L": 21,
+        "bi": 1,
+        "block_values": "[0.4819277108433735, 0.7192771084337349, 0.3168674698795181, 0.4108433734939759, 0.8987951807228916, 0.4626506024096385, 0.5578313253012048, 0.4530120481927711]",
+        "finite_bound": 0.0004442871769844446,
+        "hi": 0.6939088477457935,
+        "limit": 0.62945155399176,
+        "lo": 0.3813923570734837,
+        "mean": 0.5376506024096386,
+        "n": 415,
+        "null": 0.6298952180654644,
+        "null_variance": 0.00023367402266622728,
+        "residual": -0.09224461565582587,
+        "rho": 0.9927710843373494,
+        "se": 0.06608163864973521,
+        "t": 412,
+        "target_rho": "terminal"
+      }
+    },
+    {
+      "L": 21,
+      "bi": 2,
+      "max_finite_null_bias": 0.0004436640737044417,
+      "rmse_continuum": 0.25268469328725557,
+      "rmse_uniform": 0.25305839671451985,
+      "terminal": {
+        "B": 412,
+        "L": 21,
+        "bi": 2,
+        "block_values": "[0.25421686746987954, 0.35180722891566263, 0.12168674698795182, 0.23734939759036144, 0.9253012048192771, 0.163855421686747, 0.163855421686747, 0.21325301204819277]",
+        "finite_bound": 0.0004442871769844446,
+        "hi": 0.5219176289159743,
+        "limit": 0.62945155399176,
+        "lo": 0.08591369638523061,
+        "mean": 0.30391566265060244,
+        "n": 415,
+        "null": 0.6298952180654644,
+        "null_variance": 0.00023367402266622728,
+        "residual": -0.325979555414862,
+        "rho": 0.9927710843373494,
+        "se": 0.09219306877975568,
+        "t": 412,
+        "target_rho": "terminal"
+      }
+    }
+  ],
+  "limits": "Six direct scoped reports delivered, not original physical acceptance. Legacy objective specifically invalid, no native critical point or universality identified.",
+  "models": {
+    "R87_common": 0,
+    "R87_crossing_cases": 12,
+    "R87_max_bootstrap": 0.075,
+    "R87_total": 8,
+    "R87_wins": 0,
+    "R99_dev_selected_CI_critical_favored": 1,
+    "R99_dev_selected_CI_noncritical_favored": 0,
+    "R99_h64_total": 16,
+    "R99_h64_wins": 3,
+    "R99_total": 48,
+    "R99_wins": 12
+  },
+  "peak_summary": {
+    "capacity": {
+      "interior": 20,
+      "positions": {
+        "0.0": 0,
+        "16.0": 0,
+        "3.3333333333333335": 5,
+        "8.0": 15
+      },
+      "total": 20
+    },
+    "chi_fixed": {
+      "interior": 14,
+      "positions": {
+        "0.0": 0,
+        "16.0": 6,
+        "3.3333333333333335": 3,
+        "8.0": 11
+      },
+      "total": 20
+    },
+    "chi_top": {
+      "interior": 8,
+      "positions": {
+        "0.0": 0,
+        "16.0": 12,
+        "3.3333333333333335": 0,
+        "8.0": 8
+      },
+      "total": 20
+    }
+  },
+  "status": "PASS_SCOPED_ORIGINAL_CRITICAL_RECONSTRUCTION"
+}

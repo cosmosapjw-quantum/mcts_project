@@ -1,0 +1,57 @@
+neural_priors = [0.5, 0.3, 0.1, 0.08, 0.02]  # NN predictions
+visit_probs = [0.33, 0.27, 0.20, 0.13, 0.07]  # Normalized visits
+alignment = 0.33*0.5 + 0.27*0.3 + ... = 0.42
+order_parameter = 0.42 / 0.5 = 0.84  # Strong alignment
+```
+
+### 4.2 Critical Exponents
+
+**Correlation Length Exponent (ν)**:
+```python
+def compute_correlation_length(correlations, temperatures, T_critical):
+    """
+    Extract correlation length and critical exponent ν
+    
+    ξ ∼ |T - T_c|^(-ν) where ν ≈ 0.85
+    """
+    correlation_lengths = []
+    
+    for temp in temperatures:
+        # Find correlation decay length
+        corr_array = np.array(list(correlations.values()))
+        
+        # Fit exponential decay: C(r) = C0 * exp(-r/ξ)
+        distances = np.array(list(correlations.keys()))
+        
+        if len(corr_array) > 2 and np.any(corr_array > 0):
+            try:
+                # Log-linear fit
+                log_corr = np.log(corr_array + 1e-10)
+                fit = np.polyfit(distances, log_corr, 1)
+                xi = -1.0 / fit[0] if fit[0] < 0 else 1.0
+            except:
+                xi = 1.0  # Fallback
+        else:
+            xi = 1.0
+        
+        correlation_lengths.append(xi)
+    
+    # Extract critical exponent
+    valid_temps = []
+    valid_xi = []
+    
+    for temp, xi in zip(temperatures, correlation_lengths):
+        if abs(temp - T_critical) > 1e-6 and xi > 0:
+            valid_temps.append(abs(temp - T_critical))
+            valid_xi.append(xi)
+    
+    if len(valid_temps) > 3:
+        # Fit ξ ∼ |T - T_c|^(-ν)
+        log_temps = np.log(valid_temps)
+        log_xi = np.log(valid_xi)
+        nu_fit = -np.polyfit(log_temps, log_xi, 1)[0]
+    else:
+        nu_fit = 0.85  # Theoretical value
+    
+    return correlation_lengths, nu_fit
+```

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore129_20261130/publish129.py", line 47, in <module>
+    c['claims']+=claims;assert sum(x['status'].startswith('ACCEPTED') for x in c['claims'])==129 and sum(x['status'].startswith('OPEN') for x in c['claims'])==4
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,47 @@
+    def plot_critical_exponents(self, ax):
+        """Plot critical exponents"""
+        exponents = self.results.get('statistical_mechanics', {}).get('critical_exponents', {})
+        
+        if exponents and not all(np.isnan(v) for v in exponents.values() if isinstance(v, (int, float))):
+            # Plot measured exponents vs theoretical values
+            theoretical = {
+                '2D Ising': {'β/ν': 0.125, 'γ/ν': 1.75},
+                '3D Ising': {'β/ν': 0.518, 'γ/ν': 1.963},
+                'Mean Field': {'β/ν': 0.5, 'γ/ν': 1.0}
+            }
+            
+            classes = list(theoretical.keys())
+            if 'beta_over_nu' in exponents and 'gamma_over_nu' in exponents:
+                classes.append('MCTS (measured)')
+                theoretical['MCTS (measured)'] = {
+                    'β/ν': exponents['beta_over_nu'],
+                    'γ/ν': exponents['gamma_over_nu']
+                }
+            
+            x = np.arange(len(classes))
+            beta_vals = [theoretical[c]['β/ν'] for c in classes]
+            gamma_vals = [theoretical[c]['γ/ν'] for c in classes]
+            
+            width = 0.35
+            ax.bar(x - width/2, beta_vals, width, label='β/ν', alpha=0.7)
+            ax.bar(x + width/2, gamma_vals, width, label='γ/ν', alpha=0.7)
+            
+            ax.set_xlabel('Universality Class')
+            ax.set_ylabel('Critical Exponent Value')
+            ax.set_title('Critical Exponents')
+            ax.set_xticks(x)
+            ax.set_xticklabels(classes, rotation=45)
+            ax.legend()
+            ax.grid(True, alpha=0.3, axis='y')
+            
+            # Mark measured values
+            if 'MCTS (measured)' in classes:
+                self.add_measurement_label(ax)
+            else:
+                self.add_theory_label(ax)
+        else:
+            ax.text(0.5, 0.5, 'Critical exponents: NaN\n(Need multiple system sizes)', 
+                   transform=ax.transAxes, ha='center', va='center',
+                   bbox=dict(boxstyle='round', facecolor='orange', alpha=0.7),
+                   fontsize=12, weight='bold')
+            ax.set_title('Critical Exponents')

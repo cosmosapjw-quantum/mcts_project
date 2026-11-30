@@ -1,0 +1,19 @@
+    def _plot_critical_phenomena(self, ax):
+        """Plot critical phenomena results"""
+        if 'critical_exponents' not in self.results['statistical_mechanics']:
+            ax.text(0.5, 0.5, 'No critical exponent data', ha='center', va='center')
+            ax.set_title('Critical Phenomena')
+            return
+            
+        exps = self.results['statistical_mechanics']['critical_exponents']
+        
+        # Bar plot of exponents
+        names = ['β/ν', 'γ/ν', 'ν']
+        values = [exps.get('beta_over_nu', 0), 
+                 exps.get('gamma_over_nu', 0),
+                 exps.get('nu', 0)]
+        
+        ax.bar(names, values, alpha=0.7)
+        ax.set_ylabel('Exponent Value')
+        ax.set_title('Critical Exponents')
+        ax.grid(True, alpha=0.3, axis='y')

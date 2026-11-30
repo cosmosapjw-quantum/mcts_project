@@ -2,8 +2,8 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE128.json",
-  "current_atlas_overlay": "mqft_restore128_20261130/ATLAS_SUPPLEMENT128.html",
+  "convergence_ledger": "CONVERGENCE129.json",
+  "current_atlas_overlay": "mqft_restore129_20261130/ATLAS_SUPPLEMENT129.html",
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
   "edges": [
     {
@@ -152,8 +152,8 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R129 reconstruct six original critical panels with source-authenticated existing evidence and precise physical blocker/closure decision",
-    "No repeated generic size, beta, pulse or geometry scan without new structural input",
+    "R130 direct original L37/Q10 RG reconstruction and autonomous-flow closure decision",
+    "Reopen critical route only with independently specified physical control/order and controlled limit",
     "12 residual,4 original OPEN,2 prior negatives; no optimization drift"
   ],
   "migration": {
@@ -173,7 +173,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE129-ORIGINAL-CRITICAL-PANEL-RECONSTRUCTION",
+  "next_stage_id": "MQFT-RESTORE130-ORIGINAL-RG-PANEL-RECONSTRUCTION",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -1219,6 +1219,23 @@
         ],
         "remaining": "Actual fixed-support geometry and independent first mark field established; first-update finite improvement not robust; physical criticality unresolved.",
         "supplement": "mqft_restore128_20261130/ATLAS_SUPPLEMENT128.html"
+      },
+      "restore129_followup": {
+        "acceptance_change": [],
+        "accepted_subclaims": [
+          "SCALE-COLLAPSE-OBJECTIVE-105",
+          "SCALE-ORIGINAL-FINITE-RECONSTRUCTION-106"
+        ],
+        "original_items": [
+          "L07",
+          "L17",
+          "L28",
+          "Q14",
+          "Q15",
+          "Q31"
+        ],
+        "remaining": "Six direct critical replacements delivered; original physical acceptance not met; no generic scan without new independent input.",
+        "supplement": "mqft_restore129_20261130/ATLAS_SUPPLEMENT129.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2584,7 +2601,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-04.C",
-  "quality_matrix": "QUALITY_MATRIX128.csv",
+  "quality_matrix": "QUALITY_MATRIX129.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -4602,6 +4619,84 @@
     "residual_original_items": 12,
     "retained_pairs": 913,
     "status": "PASS_SCOPED_GEOMETRY_FIRST_UPDATE_PARTIAL_TRANSFER"
+  },
+  "restore129": {
+    "ATLAS_SUPPLEMENT129.html_sha256": "8d88715b29f4ceea5f0fda7728be20f289d2b164d63d93c8b1c36d5c50dbb3af",
+    "AUDIT129.json_sha256": "2bc0371e07dca7391f44d0c625eab4bbe5a33a27ca5d36410f1dd7e7f9ab601b",
+    "COLLAPSE_OBJECTIVE129.csv_sha256": "f384cabfa1edad2092f1f5d8927799f3d8a4f2d769c17a9725dca6a3ca8b55f1",
+    "CONVERGENCE129.json_sha256": "fbef561e3ee861e9914202b209bca2f2f6c261f653e45ca0f6573a0bef09ace6",
+    "DISCOVERY_CURVES129.csv_sha256": "9a85e462a964ffbceec601ae139b2a73a5d1f84c58677d6afcdf03bd8ef8d8f1",
+    "DISCOVERY_CUTS129.csv_sha256": "578285a0cbf637373884b226faad11e2047aef20cf52ff429172ea5dae54c6aa",
+    "DRIFT_WATCHDOG.md_sha256": "eb8602370a5dac8c827d593c8fb96bf21a2b4b7fcbef1984bd4d6243377b6ff0",
+    "INPUT_RECEIPTS129.json_sha256": "1764fd57e0a466b2003b5fe339b739095ff6f052f6d81d9d08ae9417cffea353",
+    "ISING_REFERENCE129.csv_sha256": "036e4635cac75af9be1e45fa1d0882cd9d4aa09faf52361a0ee1eebcacabf90c",
+    "ITEM_CONVERGENCE129.json_sha256": "18232564ec20617609f3c5291e0cf9c70c023e436da7325ca3e713b56ee009d7",
+    "ITEM_RECONSTRUCTION129.json_sha256": "02122c201d735af1541a346ff57549c4e9af3e70ce521842d68a51bb0ef2a583",
+    "ITEM_REPORTS129.json_sha256": "1b3d99756cc45cb2f4a9d65eb89c13d7b974e21c359e5d19a18d45be94eb4961",
+    "MODEL_COMPARISON129.csv_sha256": "c07035904228ff3eab685f4e895b6df6358c5e0f1d86a9945539e7966b85629e",
+    "NEXT_DYNAMICS.md_sha256": "ee3833ce305118796aa3ab55eae2a138754a4705137713abd43c7fafe0f17325",
+    "ORIGINAL_OUTPUT_EVIDENCE129.csv_sha256": "ceb61d4a1c7cb18ab86aebdf5af4377f1dba2465b7649a54b26ec872176db9a3",
+    "ORIGINAL_OUTPUT_PROGRESS129.csv_sha256": "047c52ad18ec99f27edc7dc8d2fbb85d541897346ace3f32b5ba455afffc785b",
+    "ORIGINAL_OUTPUT_REPORT129.md_sha256": "9d98d7d436a13fb8e1a502bb33d539c28f7262af972919e06762f01d3ab19557",
+    "ORIGINAL_SOURCE129.json_sha256": "149926d67c00850f8ea669bccabd501c143005227583e41f235e30bf5167654d",
+    "PANEL_DATA129.json_sha256": "d4759de9fb35dc5299e0800b036059f5eaf0eaadb9bdcf5d5710ea58419d7989",
+    "PLOT_INVENTORY129.csv_sha256": "0947aea38d5f9447b5fdb4deef130f8302858bf14955b3d777ff264a0a641a18",
+    "PLOT_MANIFEST129.json_sha256": "ccad3f66139d62c1aa33735b03eec7427e34eb208eeafe1ee85344e8c9ffbbe7",
+    "PROGRESS129.json_sha256": "f4c31471ddca16b5df219fd658c46bfaacd6aeee3f5c13ffb296a88c7550b3eb",
+    "QUALITY_MATRIX129.csv_sha256": "4d511fe3c2a2daa0e68d9bcc429a67a7e2d344dab9622bb731ccd75ae1db5bd7",
+    "RECONSTRUCTION129.json_sha256": "59319229de4690239c1067e8eb1a20f824e336cdc9e0fd83e867c2272532c3b2",
+    "REGISTRATION.json_sha256": "5be5acf62d64648c0d05d77da5f100b83e7d160c0d9dff4d908c99c035ec6654",
+    "RESULTS_KO.md_sha256": "526e801c208dde01737283dcb7aca82ddeb1bd65be7781a9c15f1630554481f9",
+    "SCIENCE_OBLIGATIONS129.json_sha256": "21d154c86f36c0767ac94186cf5576109565969d25a211a6c8ae7a6d131d7bf4",
+    "SOURCE_CROSSWALK129.json_sha256": "69f686fb42f0c73d4739eff796d1b629d22b21b505deca8981f4a4e08672ad00",
+    "STAGE_LEDGER.md_sha256": "c5e4d4c61657c58f0208c160e3354f0df15a059e91ce0d75cd5770d1e2b7a704",
+    "SUMMARY129.json_sha256": "455410d9e6e71d444fd8ffeda70b4f9c5c037f7c4cb858f40cc1bb1e483f3e5f",
+    "THEORY.md_sha256": "a77719a303eeb9320adeced3f3b605671ff4cf990f82958205ba59dd9f2b6a0b",
+    "THEORY_REGISTERED129.md_sha256": "168a0751c2d8925848b05ce0f96401ee74743f57af76b036e993e2c3fed74dc5",
+    "accepted_corrected_subclaims": 130,
+    "animations": 0,
+    "compatibility_backups": 0,
+    "compatibility_replays": 0,
+    "corrected_report_artifact_accepted": 109,
+    "counts": {
+      "authenticated_published_inputs": 40,
+      "discovery_curve_rows": 1080,
+      "discovery_cut_rows": 60,
+      "exact_uniform_cases": 12,
+      "exact_uniform_words": 394,
+      "held_size_comparisons": 56,
+      "legacy_exact_cases": 4,
+      "new_native_histories": 0,
+      "new_original_acceptances": 0,
+      "new_original_reports": 6,
+      "new_plot_pairs": 6,
+      "phase_array_field_readbacks": 75,
+      "reused_native_histories": 240,
+      "reused_waves": 17040
+    },
+    "cumulative_fixed_root_histories": 96936,
+    "field_wrapper_searches": 0,
+    "figures": 6,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 2,
+    "new_corrected_artifacts": 0,
+    "open_claims": 4,
+    "original_evidence_items": 6,
+    "original_evidence_union_R55_R129": 121,
+    "original_obligations": 121,
+    "parent_commit": "83d9e5ba73a2ef8071ec9881ab57f965624aa7b9",
+    "parent_dag_sha256": "91208f156dbf30b3ad0dbf36c1d719f618dbd3637d1eecefa66d6529ed50d6f3",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "Six original critical reports reconstructed; original physical acceptance not met. Autonomous RG, thermal and action calibration remain unresolved.",
+    "residual_original_items": 12,
+    "retained_pairs": 919,
+    "status": "PASS_SCOPED_ORIGINAL_CRITICAL_RECONSTRUCTION"
   },
   "restore41": {
     "common_backups": 10032,
@@ -8192,8 +8287,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE128_20261130",
-  "scope": "Actual fixed-support geometry intervention, independent first-update response and fresh finite transfer; physical criticality unresolved",
+  "revision": "RESTORE129_20261130",
+  "scope": "Direct six critical output reconstruction and exact collapse-objective obstruction; physical transition unidentified",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE128-GEOMETRY-INTERVENTION"
+  "supersedes_next": "MQFT-RESTORE129-ORIGINAL-CRITICAL-PANEL-RECONSTRUCTION"
 }

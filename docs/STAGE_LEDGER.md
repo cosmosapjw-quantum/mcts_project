@@ -1,23 +1,23 @@
-# RESTORE128 R1–R10 / C1–C10
+# RESTORE129 R1-R10 / C1-C10
 | Stage | Executed evidence |
 |---|---|
-| R1 | R69/R127 authority and six residual item target |
-| R2 | R78/R124/126/127 source overlap, Exa/SciSpace/Parallel |
-| R3 | fixed-mask valid board swaps, rotated/reordered controls |
-| R4 | near/remote and two-factor hybrid alternatives |
-| R5 | exact first/second joint law, distinct-site expectation, attribution |
-| R6 | independence, split-product noise correction, boundary/scope check |
-| R7 | Wolfram rational toy, Fraction exact controls specified |
-| R8 | predeclared finite/robust gate, physical acceptance unchanged |
-| R9 | source-matched first-update computational form |
-| R10 | frozen theory and geometry/job registration before measurement |
-| C1 | 8 cores,32 arms,10216 wrapper queries,256 native paths registered |
-| C2 | all pre-outcome field/root queries executed and frozen |
-| C3 | conditional first-update and hybrid attribution implemented |
-| C4 | two field seeds/site, independent native seeds, geometry blocks |
-| C5 | prediction frozen before native;256 fresh native paths run |
-| C6 | raw score/mark/cut checks, common-random assertion repaired |
-| C7 | field and first-update/endpoint evaluations, finite4/4 robust0/4 |
-| C8 | ring estimates, noise debias, D4 control, block uncertainty |
-| C9 | Fraction36+16 words, all field/selector scalar readbacks,32 raw paths |
-| C10 | 4 plot pairs, item crosswalk, DAG/Git/backup/cleanup receipts |
+| R1 | R69/R128 authority and six exact original obligations |
+| R2 | Original source and R79, R76/R87/R99/R106/R116/R122-R128; primary Ising literature via Exa/SciSpace/Parallel |
+| R3 | Selector control, physical control, board size, legal support, full budget/prefix, observable definitions |
+| R4 | Original collapse objective and noncritical alternatives |
+| R5 | Strict monotonicity/translation invariance and exact uniform rescaling error bound |
+| R6 | Missing data, dimension/circularity, primary reference interval and finite-observable limits |
+| R7 | Wolfram exact arithmetic, Fraction controls specified |
+| R8 | Existing acceptance preserved, no generic scan or exponent admission |
+| R9 | Source-to-observable-to-panel and cohort-specific reconstruction contract |
+| R10 | Registration and input hashes frozen before reconstruction |
+| C1 | Six source spans, 40 manifest-matched inputs, 52 pinned identities |
+| C2 | 240 paths/17040 waves from existing ledger, 1080 group curve rows |
+| C3 | Exact occupancy mean/variance/bound and original loss demonstration |
+| C4 | Existing cohort-specific held-size comparisons, uncertainty and reference intervals |
+| C5 | Actual reconstruction script, 60 cut rows, 56 model comparisons, 7 reference rows |
+| C6 | Six distinct original-ID PNG/PDF pairs, Q15 3D renderer fixed and visually inspected |
+| C7 | Per-item reports with original fields and remaining physical input |
+| C8 | Finite null, sampled peaks, model competition and no native critical admission |
+| C9 | 394 exact words,12 cases,4 exact legacy loss controls,240 endpoints,1080 curves,75 array means and all source hashes |
+| C10 | Integrated atlas, original item evidence, DAG/Git/backup/cleanup receipts |
