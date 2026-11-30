@@ -2,17 +2,14 @@
   "active_research_charter": "docs/RESEARCH_CHARTER.md",
   "application_policy": "same-evaluator MQFT-on vs conventional baseline MCTS; conditional application only",
   "backup_policy": "DROPBOX_ONLY_VERIFIED_SNAPSHOT_NO_REDUNDANT_LOCAL_BACKUP",
-  "convergence_ledger": "CONVERGENCE131.json",
-  "current_atlas_overlay": "mqft_restore131_20261130/ATLAS_SUPPLEMENT131.html",
+  "convergence_ledger": "CONVERGENCE132.json",
+  "current_atlas_overlay": "mqft_restore132_20261130/ATLAS_SUPPLEMENT132.html",
   "current_original_physical_obligations": {
-    "artifact": "mqft_restore131_20261130/SCIENCE_OBLIGATIONS131.json",
+    "artifact": "mqft_restore132_20261130/SCIENCE_OBLIGATIONS132.json",
     "count": 12,
-    "sha256": "6b2de458b057763cc66b48a941a9298b407df06a942cd7c4062517f57bf365be"
+    "sha256": "4ef51c6883c074f480c1a71edf0f75bff71085f566ed2fbd4375c123db6add4b"
   },
   "current_remaining_artifact_ids": [
-    "Q06",
-    "Q19",
-    "Q20",
     "Q43"
   ],
   "dependency_semantics": "화살표는 원래 self-play 산출물을 위한 입력 의존성이다. source 해석·기존 자료 검토·작업 병렬성 및 완료율과 구분한다.",
@@ -164,9 +161,9 @@
     "sha256": "0a3ef32db763ecbe08b210ba3c7eedbfad4373fecff59aeb58eb2fdc52ebce30"
   },
   "mainline_priorities": [
-    "R132 original Q06/Q19/Q20 thermal direct reconstruction with explicit reference protocol and actual work/heat",
-    "Q43 independent action/phase instrument after thermal; physical claims separate",
-    "No generic RG/critical scan without new independent mechanism"
+    "R133 Q43 direct original action/phase instrument reconstruction with independent declared calibration",
+    "Consolidate all original canonical reports/plots/animations and scoped closure audit after Q43",
+    "Retain original physical obligations; no repeated software tests absent new substantive input"
   ],
   "migration": {
     "data_generation": "NOT_RUN_USER_EXPLICITLY_DEFERRED",
@@ -185,7 +182,7 @@
     "sha256": "3e2402b18609dae788bebcfb1c47cb56e0436f9f34949c3484b85cb9bda12e72",
     "status": "active_for_next_research_selection"
   },
-  "next_stage_id": "MQFT-RESTORE132-ORIGINAL-THERMAL-PANEL-RECONSTRUCTION",
+  "next_stage_id": "MQFT-RESTORE133-ORIGINAL-ACTION-PHASE-RECONSTRUCTION",
   "nodes": [
     {
       "decision": "재개 시 첫 작업",
@@ -1330,6 +1327,41 @@
         ],
         "remaining": "Native autonomous physical RG and physical phase remain unresolved; next thermal originals.",
         "supplement": "mqft_restore131_20261130/ATLAS_SUPPLEMENT131.html"
+      },
+      "restore132_followup": {
+        "acceptance_change": [
+          "Q06",
+          "Q19",
+          "Q20"
+        ],
+        "accepted_subclaims": [
+          "THERMO-PERIODIC-CARNOT-REFERENCE-111",
+          "THERMO-TWO-CONTROL-WORK-112"
+        ],
+        "artifact_remaining": [
+          "Q43"
+        ],
+        "original_items": [
+          "Q06",
+          "Q19",
+          "Q20"
+        ],
+        "physical_obligations": [
+          "L07",
+          "L17",
+          "L28",
+          "L37",
+          "Q06",
+          "Q10",
+          "Q14",
+          "Q15",
+          "Q19",
+          "Q20",
+          "Q31",
+          "Q43"
+        ],
+        "remaining": "Native physical metrology remains unresolved; next Q43 direct action/phase instrument.",
+        "supplement": "mqft_restore132_20261130/ATLAS_SUPPLEMENT132.html"
       },
       "restore38_followup": "mqft_restore38_20261125/ORIGINAL_CROSSWALK.json; partial new longitudinal observables and matched-opening controls; no promotion of existing unresolved physical claims or selector admission.",
       "restore61_followup": {
@@ -2695,7 +2727,7 @@
     "state": "SOFTWARE_AUDIT_SCOPED_VERIFIED"
   },
   "previous_entry": "REPLAN-04.C",
-  "quality_matrix": "QUALITY_MATRIX131.csv",
+  "quality_matrix": "QUALITY_MATRIX132.csv",
   "quantum_dynamics_policy": {
     "applies_to": "all quantum nodes; actual complex propagation and von Neumann entropies, operational controls and original source correspondence",
     "inherits": "mqft_restore21_20261125/QUANTUM_REPRESENTATION_POLICY.md",
@@ -4960,6 +4992,94 @@
     "residual_original_items": 4,
     "retained_pairs": 927,
     "status": "PASS_SCOPED_RG_RECONSTRUCTION"
+  },
+  "restore132": {
+    "ATLAS_SUPPLEMENT132.html_sha256": "b05d307b426db5825581d5f9e481787c0d73ec427fe6dcf0e8fab005b4ef06e8",
+    "AUDIT132.json_sha256": "dd796612abf04a1b8ca8d019c354e19693de0aa52a9ff6d8f51608beb6756205",
+    "COMPUTATION132.json_sha256": "3dc0a487b3173ad63438bddb2ce7fef28b420ef6af292bf6e01c8cf6fd91ac11",
+    "CONTEXTS132.json_sha256": "8043e68ed02413dd9208ba81fbb73db42a36afdec018488c49e1786f79101ca2",
+    "CONVERGENCE132.json_sha256": "e2c6c7bea42175d588b91c28cde0ecbbd61f98a06e3efa1658500220a92bf407",
+    "CYCLES132.json_sha256": "9a85a81c948501200640e9b06a72d816455fbf555db301d993c25d03d5f9424b",
+    "DRIFT_WATCHDOG.md_sha256": "57bb4cc15a5fe2464a3a1d06ead2ce29ea1f36e750c10d658d94b0b97c14836a",
+    "DYNAMIC_FDT132.csv_sha256": "6228cf981a146387a9e4bca0968b2021f2164c4e137ef7dd8d48d97659c5ac53",
+    "FDT132.json_sha256": "2d3d07739109e93140ffc7dd741e19078859583a6c758c420c85cd799f764775",
+    "HARNESS_CORRECTION.md_sha256": "7bb5f897154d44dc6f990e1f0fb1a990b95779c845e219f50257399cba79a068",
+    "HISTORICAL132.json_sha256": "38b2e057243384a910294579ed58dd8345e910fb93ebf76023bb14ca58cafdeb",
+    "ITEM_CONVERGENCE132.json_sha256": "f6ddd9c73629bd0813116542a7619976c00cd9e91ffcc4f59a1b9a197af610f1",
+    "ITEM_RECONSTRUCTION132.json_sha256": "80ca2248757eb5c6fb7c2016b57fd1edfcebf8217cf92576868cc454bf5eec58",
+    "ITEM_REPORTS132.json_sha256": "d630e9e57a0272730ba51051f31a664bd58e03d4b0bae83be37d24b6e430193c",
+    "NEXT_DYNAMICS.md_sha256": "dfa7ab434b3d312277b6b2f7246c89e18c42707f802c653db5371e9446bcbc22",
+    "ORIGINAL_OUTPUT_EVIDENCE132.csv_sha256": "20563d42a3b6d463b48795b385912fc18cb80192bac7d0e038f77f1c9ee4ee3b",
+    "ORIGINAL_OUTPUT_PROGRESS132.csv_sha256": "9d17c11b3dec2fa030366185d08b87f7eff53017d9332daa8a8e4b56318fe315",
+    "PLOT_INVENTORY132.csv_sha256": "111bf1d3bba8dae0ad6ba7649ec1a7b6f9b0b9153425f5019b199cc15a835d4a",
+    "PLOT_MANIFEST132.json_sha256": "b69952753394e6fb13b1840e17effa275e7aa80e5e118d82b56cbc7d9eeb982f",
+    "PROGRESS132.json_sha256": "5e272373a5791b701298c973336371d1d09649f0766d0cc097dc20a0951ff04e",
+    "QUALITY_MATRIX132.csv_sha256": "919794fedcb9a7d0a323a02763c37cb92a1e189d85d457ce9746caf0a7059ff6",
+    "RATE132.csv_sha256": "5da589fee20cf372bac5b99df85706b4ba26564f52f0b55fb4278326fe375889",
+    "REGISTRATION.json_sha256": "1e100079399a75aea55bb3da618e06a7d7421ef50c410df39d1cfff8e6e35dbc",
+    "RESULTS_KO.md_sha256": "3f956114bec488124a2c0eb8fdf09eaf5c5a07791083b6f72f9d883a7fd70332",
+    "SCIENCE_OBLIGATIONS132.json_sha256": "4ef51c6883c074f480c1a71edf0f75bff71085f566ed2fbd4375c123db6add4b",
+    "SOURCE_CROSSWALK132.json_sha256": "71b33b67c051e9ba7d131f52d8b6d195c0448531b1bd605035bb823b3b94f7a1",
+    "STAGE_LEDGER.md_sha256": "b816e74fcfa9c209639619ab31f6f8f1b81ee2acd20d19dbae7f132306ac051f",
+    "SUMMARY132.json_sha256": "1e82db12a4b0485d6a722213135886bc26d6bd4e346a810d76a39d67a1280a39",
+    "SUPPLEMENT132.json_sha256": "ec3f33418fff7982d3a21d79a29e59445c55b1ebf0a9d80c5637c1d96858952f",
+    "THEORY.md_sha256": "d739c1159b0da348610120cc50393c1c3c67cc4640656013101321d262d3b568",
+    "THEORY_REGISTERED132.md_sha256": "b9cecfd47132232c40cca1f399b40cabc114a8b9df12844b76e65e6627e72c57",
+    "WORK132.json_sha256": "d90f1d40f2b4866c74bb566ff8eea11f978a6126bb379b311d1facbd5bbd83a4",
+    "WORK_EXACT132.npz_sha256": "076f1af3004d449e0909033067d36078ad899668b6c06c7f6056daa1efa6db62",
+    "accepted_corrected_subclaims": 136,
+    "animations": 2,
+    "corrected_report_artifact_accepted": 120,
+    "counts": {
+      "cycle_cases": 21,
+      "cycle_exact_words": 96,
+      "cycle_paths": 688128,
+      "dynamic_fdt_rows": 1632,
+      "exact_work_words": 6048,
+      "fdt_cases": 96,
+      "fdt_samples": 4718592,
+      "native_source_receipts": 24,
+      "new_animations": 2,
+      "new_corrected_artifacts": 3,
+      "new_native_histories": 0,
+      "new_original_physical_certifications": 0,
+      "new_plot_pairs": 3,
+      "new_reports": 3,
+      "rate_rows": 19296,
+      "source_inputs": 39,
+      "work_cases": 96,
+      "work_count_support": 55584,
+      "work_paths": 1572864
+    },
+    "cumulative_fixed_root_histories": 96936,
+    "field_wrapper_searches": 0,
+    "figures": 3,
+    "final_scientific_certified": 0,
+    "fresh_backups": 0,
+    "fresh_fixed_root_histories": 0,
+    "native_subagent": "NOT_RUN",
+    "new_accepted_subclaims": 2,
+    "new_corrected_artifact_ids": [
+      "Q06",
+      "Q19",
+      "Q20"
+    ],
+    "new_corrected_artifacts": 3,
+    "open_claims": 4,
+    "original_evidence_items": 3,
+    "original_evidence_union_R55_R132": 121,
+    "original_obligations": 121,
+    "original_physical_obligations": 12,
+    "parent_commit": "68ea1afdb04536dd0fa8b55969a31b51d0096292",
+    "parent_dag_sha256": "87b7f938678c10964c5533619f92eea0a9feafdd5e42221712cba01d34963018",
+    "prior_negative_dispositions": [
+      "Q-RECORD-03",
+      "STAT-TRANSFER-04"
+    ],
+    "remaining": "120/121 corrected scoped reports, 1 remaining report obligations; 12 original physical obligations retained; 136 scoped claims, 4 OPEN, 2 prior negatives; zero final physical certifications.",
+    "residual_original_items": 1,
+    "retained_pairs": 930,
+    "status": "PASS_SCOPED_THERMAL_RECONSTRUCTION"
   },
   "restore41": {
     "common_backups": 10032,
@@ -8550,8 +8670,8 @@
     "reused_fixed_root_paths": 4320,
     "status": "five_corrected_artifacts_four_partial_three_new_scoped_claims"
   },
-  "revision": "RESTORE131_20261130",
-  "scope": "117/121 corrected scoped reports, 4 remaining report obligations; 12 original physical obligations retained; 134 scoped claims, 4 OPEN, 2 prior negatives; zero final physical certifications.",
+  "revision": "RESTORE132_20261130",
+  "scope": "120/121 corrected scoped reports, 1 remaining report obligations; 12 original physical obligations retained; 136 scoped claims, 4 OPEN, 2 prior negatives; zero final physical certifications.",
   "status_scope": "Execution updates distinguish observed finite scope, conditional mathematical results and unresolved original deliverables.",
-  "supersedes_next": "MQFT-RESTORE131-ORIGINAL-RG-PANEL-RECONSTRUCTION"
+  "supersedes_next": "MQFT-RESTORE132-ORIGINAL-THERMAL-PANEL-RECONSTRUCTION"
 }

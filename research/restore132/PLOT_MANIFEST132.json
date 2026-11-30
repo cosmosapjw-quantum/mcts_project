@@ -1,0 +1,88 @@
+{
+  "animation_count": 2,
+  "animations": [
+    {
+      "bytes": 130458,
+      "file": "animations/Q06_otto_reference.gif",
+      "frames": 5,
+      "items": [
+        "Q06"
+      ],
+      "scope": "Actual declared cycle, reference comparator and energy ledger; not native P-V or measured T-S.",
+      "sha256": "1e7dddc05fa1898f95d51b749bedbb18ccc4c21bedc5de1d6d5f113a3bb2911b"
+    },
+    {
+      "bytes": 1102938,
+      "file": "animations/Q06_carnot_reference.gif",
+      "frames": 40,
+      "items": [
+        "Q06"
+      ],
+      "scope": "Actual declared cycle, reference comparator and energy ledger; not native P-V or measured T-S.",
+      "sha256": "3d59c7c90b05a97e5422b576366843a908fc3691c310b0657aaa9481e9322291"
+    }
+  ],
+  "count": 3,
+  "figures": [
+    {
+      "figure": "Q06_finite_cycles_and_native_boundary",
+      "items": [
+        "Q06"
+      ],
+      "pdf_bytes": 42596,
+      "pdf_sha": "026d08afb876c308f373a8053f24be44a01876f15dcec39ce38950b1af2ac170",
+      "png_bytes": 423817,
+      "png_sha": "fbf755fecc07c17a53112032b087f594a34692bee85dabc90188004f10a6a6a3"
+    },
+    {
+      "figure": "Q19_independent_reverse_work_law",
+      "items": [
+        "Q19"
+      ],
+      "pdf_bytes": 37053,
+      "pdf_sha": "833c4a0ab5c661ffd1f7ef17cfdcfb6fa81db9fbe4bbe0fd1fb96c84bda943af",
+      "png_bytes": 317857,
+      "png_sha": "e5b63964b13b95637ec14907da2ef4bed9ebab3bed2067e7c9f0afd786079762"
+    },
+    {
+      "figure": "Q20_work_fluctuations_and_response",
+      "items": [
+        "Q20"
+      ],
+      "pdf_bytes": 40797,
+      "pdf_sha": "5ebd442885ad984b19c1488f86858408589164ffac46375435607625c3f126ba",
+      "png_bytes": 346796,
+      "png_sha": "4226bed0cf710756632cbd251385a55665ccbf1cb92c27594dfa94c597ffe75e"
+    }
+  ],
+  "matplotlib": "3.6.3",
+  "native_trace": {
+    "L": 13,
+    "metadata": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      64
+    ],
+    "metadata_fields": [
+      "cohort",
+      "core",
+      "arm",
+      "beta_index",
+      "rep",
+      "budget"
+    ],
+    "path_row": 192,
+    "scope": "Actual R100 score diagnostic, not native heat/work."
+  },
+  "sources": {
+    "AUDIT132.json": "dd796612abf04a1b8ca8d019c354e19693de0aa52a9ff6d8f51608beb6756205",
+    "COMPUTATION132.json": "3dc0a487b3173ad63438bddb2ce7fef28b420ef6af292bf6e01c8cf6fd91ac11",
+    "SUPPLEMENT132.json": "ec3f33418fff7982d3a21d79a29e59445c55b1ebf0a9d80c5637c1d96858952f",
+    "plot132.py": "eca777bfa4cdf7370eb5113ecf00e85c16047786bed6a571f6907a86c0b1180e"
+  },
+  "status": "GENERATED_STRUCTURALLY_CHECKED",
+  "visual_qa": "PDF raster and GIF frame review separately recorded"
+}

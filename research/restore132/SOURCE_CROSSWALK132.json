@@ -1,0 +1,43 @@
+{
+  "guide": {
+    "scope": "All nine original study member hashes verified; thermal source audit R122 separately pinned."
+  },
+  "items": [
+    {
+      "file": "source_spans/Q06.txt",
+      "id": "Q06",
+      "lines": [
+        1182,
+        1539
+      ],
+      "member": "quantum/research/visualization/plot_thermodynamics.py",
+      "original_acceptance": "Actual native/ideal cycle comparison needs common calibrated state variables, reservoirs and closure; reference switched-H animation explicitly separate.",
+      "original_disposition": "MODEL_SCOPED",
+      "span_sha": "958cb506a37e203b72de8fd150fa4e58184fed150085c63bf972d91db6d98b02"
+    },
+    {
+      "file": "source_spans/Q19.txt",
+      "id": "Q19",
+      "lines": [
+        54,
+        246
+      ],
+      "member": "quantum/research/visualization/plot_jarzynski_equality.py",
+      "original_acceptance": "Explicit forward/reverse protocol and Gibbs start, actual work and DeltaF; finite Jarzynski estimator ESS and exact reference.",
+      "original_disposition": "MODEL_SCOPED",
+      "span_sha": "20e2ff1ef63bf8632ddf093fc84859a848d882738ac338a53c4b83a5bf7fadc9"
+    },
+    {
+      "file": "source_spans/Q20.txt",
+      "id": "Q20",
+      "lines": [
+        248,
+        438
+      ],
+      "member": "quantum/research/visualization/plot_jarzynski_equality.py",
+      "original_acceptance": "Actual protocol work fluctuations, cumulants and uncertainty, no synthetic random-walk surrogate or native energy assumption.",
+      "original_disposition": "MODEL_SCOPED",
+      "span_sha": "d94aa924796d0015d061e44d03b4c68de86bbedeeee2ddec1d3c2d9495eb4e46"
+    }
+  ]
+}

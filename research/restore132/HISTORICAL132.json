@@ -1,0 +1,163 @@
+{
+  "hidden_reservoir": [
+    {
+      "cases": 96,
+      "full_ess_fraction": 0.2905543870670624,
+      "hidden_entropy": 0.41902250786439116,
+      "max_hidden": 0.6022127239907727,
+      "mean_entropy_full": 0.6206910778416296,
+      "mean_entropy_visible": 0.20166856997723817,
+      "mean_heat_cold": -0.37404649070186874,
+      "mean_heat_hot": 0.09198608481100069,
+      "mean_work": -1.6769180099983991,
+      "min_hidden": 0.08786490725505898,
+      "min_sample_J_ESS": 1784.5793871129167,
+      "min_sample_full_ESS": 245.8120447973293,
+      "protocol": "open",
+      "sample_J_F_2se": 92,
+      "sample_full_F_2se": 87,
+      "work_ess_fraction": 0.7349523283977999,
+      "work_var": 0.15602355628667228
+    },
+    {
+      "cases": 96,
+      "full_ess_fraction": 0.01722066161854245,
+      "hidden_entropy": 0.5254783307517145,
+      "max_hidden": 0.6303684530433077,
+      "mean_entropy_full": 1.3009776749372601,
+      "mean_entropy_visible": 0.7754993441855448,
+      "mean_heat_cold": -0.5341639358407984,
+      "mean_heat_hot": 0.06886432932947145,
+      "mean_work": 0.46529960651132685,
+      "min_hidden": 0.10354313837830455,
+      "min_sample_J_ESS": 246.29454014984384,
+      "min_sample_full_ESS": 9.484098655339572,
+      "protocol": "cycle",
+      "sample_J_F_2se": 91,
+      "sample_full_F_2se": 72,
+      "work_ess_fraction": 0.3027019975647363,
+      "work_var": 0.5534445336794668
+    }
+  ],
+  "native_checks": {
+    "compensator": 6.514788708500419e-13,
+    "conditional_IFT": 9.103828801926284e-15,
+    "conditional_KL_direct": 7.993605777301127e-15,
+    "likelihood_sum": 8.668621376273222e-13,
+    "raw_softmax": 1.7763568394002505e-14,
+    "score_ledger": 0.0,
+    "uniform_control": 0.0
+  },
+  "native_draws": 215040,
+  "native_histories": 4320,
+  "prior_cycle_groups": [
+    {
+      "Qh": 0.045504450544352246,
+      "W_out": 0.01516815018145075,
+      "eta": 0.33333333333333337,
+      "refresh": 0.25,
+      "scale": 1.5,
+      "sigma": 0.05056050060483585
+    },
+    {
+      "Qh": 0.19111869228627937,
+      "W_out": 0.06370623076209314,
+      "eta": 0.33333333333333337,
+      "refresh": 0.75,
+      "scale": 1.5,
+      "sigma": 0.2123541025403105
+    },
+    {
+      "Qh": 0.3185311538104657,
+      "W_out": 0.10617705127015523,
+      "eta": 0.33333333333333337,
+      "refresh": 1.0,
+      "scale": 1.5,
+      "sigma": 0.3539235042338508
+    },
+    {
+      "Qh": 0.041347880680028974,
+      "W_out": 0.020673940340014487,
+      "eta": 0.5,
+      "refresh": 0.25,
+      "scale": 2.0,
+      "sigma": 0.022971044822238322
+    },
+    {
+      "Qh": 0.17366109885612163,
+      "W_out": 0.08683054942806082,
+      "eta": 0.5,
+      "refresh": 0.75,
+      "scale": 2.0,
+      "sigma": 0.09647838825340092
+    },
+    {
+      "Qh": 0.2894351647602027,
+      "W_out": 0.14471758238010135,
+      "eta": 0.5,
+      "refresh": 1.0,
+      "scale": 2.0,
+      "sigma": 0.16079731375566822
+    }
+  ],
+  "prior_reference_paths": 2555904,
+  "prior_work_groups": [
+    {
+      "F_in2se": 99,
+      "R_in2se": 94,
+      "mean_diss": 0.07552997898729033,
+      "mean_heat": -0.0033669176186424347,
+      "min_ESS_F": 681.1461391682806,
+      "min_ESS_R": 238.98964055581195,
+      "refresh": 0.1,
+      "reverse_mean_diss": 0.054353160220248095,
+      "work_variance": 0.024032081660617495
+    },
+    {
+      "F_in2se": 101,
+      "R_in2se": 91,
+      "mean_diss": 0.05859204777200407,
+      "mean_heat": -0.013033798956765937,
+      "min_ESS_F": 969.6829269604096,
+      "min_ESS_R": 633.9977741751953,
+      "refresh": 0.5,
+      "reverse_mean_diss": 0.043947272654999946,
+      "work_variance": 0.01738166702505826
+    },
+    {
+      "F_in2se": 100,
+      "R_in2se": 95,
+      "mean_diss": 0.03741963375289624,
+      "mean_heat": -0.01656562507241649,
+      "min_ESS_F": 1969.8756783514593,
+      "min_ESS_R": 1695.2257281731268,
+      "refresh": 1.0,
+      "reverse_mean_diss": 0.03093991319843977,
+      "work_variance": 0.00876401685057324
+    }
+  ],
+  "scope": "Existing source-authenticated summary; not physical work or actual native reverse.",
+  "source_blocker": {
+    "bounded_positive_next_action": "Preserve R100/R104/R121 declared model results and thermal OPEN claims; pivot current cycle to a new native critical-scale limit discriminator as R121 NEXT_DYNAMICS requests. Do not repeat software Jarzynski solely to claim physical progress.",
+    "existing_instrument_availability": "NOT_ASSESSED",
+    "hardware_accounting_scope": "RAPL/NVML or power-meter energy can support computational resource efficiency. Total processor/GPU watts alone does not supply the Hamiltonian, bath-label law or microscopic reverse dynamics for an MCTS state-space fluctuation theorem.",
+    "hypothesis_status": "OPEN; external measurement required for physical interpretation",
+    "original_items_unchanged": [
+      "Q06",
+      "Q19",
+      "Q20",
+      "Q43"
+    ],
+    "physical_measurement_minimum": [
+      "Defined physical degrees of freedom and Hamiltonian H(x,lambda) with independent energy calibration and uncertainty, not a score transform alone.",
+      "Independently measured bath temperatures and reservoir/event labels or heat flux, system/controller energy accounting and time synchronization.",
+      "Physically implemented forward and reverse control, end ensembles and time-reversal convention, with raw metrology records; data reversal or negative virtual loss is insufficient by itself.",
+      "Q43 additionally needs independent time/energy or phase-action calibration and a specified coherent readout; a visit-derived dimensionless parameter cannot alone identify physical hbar."
+    ],
+    "physical_metrology_found": false,
+    "proposal_for_hardware_energy_found": true,
+    "software_metrology_found": true,
+    "source_limited_inference": "No source-linked independent physical E/T, reservoir-resolved heat labels or implemented microscopic reverse data found in the inspected archives and R121 registered inputs. Archives are source/documentation, not a physical measurement record. This is not an impossibility theorem and does not rule out unreviewed external measurements.",
+    "status": "EXTERNAL_PHYSICAL_MEASUREMENT_BLOCKER_IN_REVIEWED_SOURCES"
+  }
+}

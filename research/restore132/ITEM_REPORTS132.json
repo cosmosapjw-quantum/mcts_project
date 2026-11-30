@@ -1,0 +1,171 @@
+{
+  "items": [
+    {
+      "animations": [
+        {
+          "bytes": 130458,
+          "file": "animations/Q06_otto_reference.gif",
+          "frames": 5,
+          "items": [
+            "Q06"
+          ],
+          "scope": "Actual declared cycle, reference comparator and energy ledger; not native P-V or measured T-S.",
+          "sha256": "1e7dddc05fa1898f95d51b749bedbb18ccc4c21bedc5de1d6d5f113a3bb2911b"
+        },
+        {
+          "bytes": 1102938,
+          "file": "animations/Q06_carnot_reference.gif",
+          "frames": 40,
+          "items": [
+            "Q06"
+          ],
+          "scope": "Actual declared cycle, reference comparator and energy ledger; not native P-V or measured T-S.",
+          "sha256": "3d59c7c90b05a97e5422b576366843a908fc3691c310b0657aaa9481e9322291"
+        }
+      ],
+      "criteria": [
+        {
+          "evidence": "SOURCE_CROSSWALK132.json; R122 THERMAL_SOURCE_AUDIT122.json; original physical obligation NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Exact original source/criterion and native physical blocker preserved"
+        },
+        {
+          "evidence": "CYCLES132.json: nine Otto and twelve Carnot-type protocols; independent periodic matrix and path check.",
+          "met": true,
+          "requirement": "Actual periodic finite reference cycle, heat/work and reservoir entropy ledger"
+        },
+        {
+          "evidence": "CYCLES132.json: analytic Otto efficiency and Carnot reversible comparator; actual independent F/R samples, no forced sample agreement.",
+          "met": true,
+          "requirement": "Actual ideal and partial-refresh reference comparisons and finite Carnot limit"
+        },
+        {
+          "evidence": "Two verified GIFs, Q06 PDF, actual R100 score ledger. Missing common physical calibration explicitly blocked; no native/ideal efficiency claim.",
+          "met": true,
+          "requirement": "Original animation delivered with actual defined variables; native score history separate"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R132",
+      "figure": "Q06_finite_cycles_and_native_boundary",
+      "figure_hashes": {
+        "figure": "Q06_finite_cycles_and_native_boundary",
+        "items": [
+          "Q06"
+        ],
+        "pdf_bytes": 42596,
+        "pdf_sha": "026d08afb876c308f373a8053f24be44a01876f15dcec39ce38950b1af2ac170",
+        "png_bytes": 423817,
+        "png_sha": "fbf755fecc07c17a53112032b087f594a34692bee85dabc90188004f10a6a6a3"
+      },
+      "id": "Q06",
+      "original_acceptance": "Actual native/ideal cycle comparison needs common calibrated state variables, reservoirs and closure; reference switched-H animation explicitly separate.",
+      "original_disposition": "MODEL_SCOPED",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Independent native system/controller Hamiltonian, common calibrated state variables, reservoir-resolved heat and physical closure; actual native/ideal comparison is not established.",
+      "report": "reports/Q06.md",
+      "report_sha": "b8ec9cb1c9aa7ec9cad76548ce57173a7049f8a41d132e2a2c6131865c09a233",
+      "source_span_sha": "958cb506a37e203b72de8fd150fa4e58184fed150085c63bf972d91db6d98b02",
+      "title": "Finite reference Otto/Carnot cycles and native boundary"
+    },
+    {
+      "animations": [],
+      "criteria": [
+        {
+          "evidence": "SOURCE_CROSSWALK132.json; R122 THERMAL_SOURCE_AUDIT122.json; original physical obligation NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Exact original source/criterion and native physical blocker preserved"
+        },
+        {
+          "evidence": "WORK132.json and raw paths; quench/refresh order reversed, independently seeded; native score shape only.",
+          "met": true,
+          "requirement": "Explicit independently reversed declared Hamiltonian protocol, Gibbs endpoints and actual work/DeltaF"
+        },
+        {
+          "evidence": "WORK_EXACT132.npz; independent flattened DP and 6048 exact words.",
+          "met": true,
+          "requirement": "Exact Crooks and both Jarzynski equalities over finite law"
+        },
+        {
+          "evidence": "Sample convergence, dissipation and ESS retained incl 2SE misses, no physical native reverse.",
+          "met": true,
+          "requirement": "Finite estimator uncertainty, ESS, driving subdivision and correct reverse sign"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R132",
+      "figure": "Q19_independent_reverse_work_law",
+      "figure_hashes": {
+        "figure": "Q19_independent_reverse_work_law",
+        "items": [
+          "Q19"
+        ],
+        "pdf_bytes": 37053,
+        "pdf_sha": "833c4a0ab5c661ffd1f7ef17cfdcfb6fa81db9fbe4bbe0fd1fb96c84bda943af",
+        "png_bytes": 317857,
+        "png_sha": "e5b63964b13b95637ec14907da2ef4bed9ebab3bed2067e7c9f0afd786079762"
+      },
+      "id": "Q19",
+      "original_acceptance": "Explicit forward/reverse protocol and Gibbs start, actual work and DeltaF; finite Jarzynski estimator ESS and exact reference.",
+      "original_disposition": "MODEL_SCOPED",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Physically specified native Hamiltonian and work meter, Gibbs preparation, independently implemented reverse protocol and bath accounting.",
+      "report": "reports/Q19.md",
+      "report_sha": "1cf733dc08ed8cb5d18e2a09c16ee8e495c9b877fb6d4d03d5157a9a1148d872",
+      "source_span_sha": "20e2ff1ef63bf8632ddf093fc84859a848d882738ac338a53c4b83a5bf7fadc9",
+      "title": "Actual independently reversed work law and free energy"
+    },
+    {
+      "animations": [],
+      "criteria": [
+        {
+          "evidence": "SOURCE_CROSSWALK132.json; R122 THERMAL_SOURCE_AUDIT122.json; original physical obligation NOT_CERTIFIED.",
+          "met": true,
+          "requirement": "Exact original source/criterion and native physical blocker preserved"
+        },
+        {
+          "evidence": "WORK_PREFIX132.json, WORK_PATHS132.npz, exact cumulants separate from skew/excess.",
+          "met": true,
+          "requirement": "Actual cumulative protocol paths and exact work cumulants; no synthetic random walk"
+        },
+        {
+          "evidence": "CONTEXTS132.json, exact WA/WB joint count law and variance decomposition.",
+          "met": true,
+          "requirement": "Actual independently defined two control components and covariance, no fabricated quantum remainder"
+        },
+        {
+          "evidence": "RATE132.csv, FDT132.json and DYNAMIC_FDT132.csv; exact equilibrium response, finite secant bias and sample errors, not generic work FDT.",
+          "met": true,
+          "requirement": "Correct repeated-protocol rate function, force response and uncertainty"
+        }
+      ],
+      "decision": "ACCEPTED_CORRECTED_SCOPED_ARTIFACT_R132",
+      "figure": "Q20_work_fluctuations_and_response",
+      "figure_hashes": {
+        "figure": "Q20_work_fluctuations_and_response",
+        "items": [
+          "Q20"
+        ],
+        "pdf_bytes": 40797,
+        "pdf_sha": "5ebd442885ad984b19c1488f86858408589164ffac46375435607625c3f126ba",
+        "png_bytes": 346796,
+        "png_sha": "4226bed0cf710756632cbd251385a55665ccbf1cb92c27594dfa94c597ffe75e"
+      },
+      "id": "Q20",
+      "original_acceptance": "Actual protocol work fluctuations, cumulants and uncertainty, no synthetic random-walk surrogate or native energy assumption.",
+      "original_disposition": "MODEL_SCOPED",
+      "original_science": "NOT_CERTIFIED",
+      "physical_remaining": "Independent calibrated native work/control/time, physical conjugate response and reservoir/event labels; no generic work FDT or native quantum component without definition.",
+      "report": "reports/Q20.md",
+      "report_sha": "0f6a69ca85b4f09b183f4e443a63b2d64cdb6bba9ffbdfae4c322527a4394dd8",
+      "source_span_sha": "d94aa924796d0015d061e44d03b4c68de86bbedeeee2ddec1d3c2d9495eb4e46",
+      "title": "Work fluctuations, proper cumulants, rate and response"
+    }
+  ],
+  "new_corrected_artifacts": [
+    "Q06",
+    "Q19",
+    "Q20"
+  ],
+  "original_scientific_certifications": 0,
+  "scope": "Actual declared reference and native physical obstruction, original final criteria unchanged.",
+  "status": "EVIDENCE_DERIVED_ITEM_DECISIONS"
+}

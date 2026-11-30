@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/cosmosapjw/quantum/research/reboot_20261120/mqft_restore132_20261130/plot132.py", line 114, in <module>
+    (S/'PLOT_MANIFEST132.json').write_text(json.dumps(dict(status='GENERATED_STRUCTURALLY_CHECKED',count=len(figs),figures=figs,animations=anims,animation_count=len(anims),matplotlib=matplotlib.__version__,sources={k:sha(S/k) for k in ['COMPUTATION132.json','AUDIT132.json','SUPPLEMENT132.json','plot132.py']},native_trace=dict(L=13,path_row=ix,metadata=p0[ix].tolist(),scope='Actual R100 score diagnostic, not native heat/work.'),visual_qa='PDF raster and GIF frame review separately recorded'),indent=2,sort_keys=True)+'\n')
+                                                                                                                                                                                                                                                                                                                                                                  ~~^^^^
+IndexError: index 192 is out of bounds for axis 0 with size 153
